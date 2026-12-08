@@ -1,0 +1,1406 @@
+{
+  "id": "21",
+  "number": 21,
+  "route": "core",
+  "title": {
+    "en": "Timed questions: read, answer, review",
+    "zh": "限时题：读题、作答、复查"
+  },
+  "strapline": {
+    "en": "One clear idea, then your own explanation",
+    "zh": "一个清晰概念，再用自己的话解释"
+  },
+  "date": "2027-05-15",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Match the requested response to the command word and context",
+      "zh": "根据指令词与情境作出所需回答"
+    },
+    {
+      "en": "Complete a short timed set and analyse specific lost steps",
+      "zh": "完成短时题组并分析具体失误步骤"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Use only previously taught skills; confirm the selected WDD or DDD route",
+      "zh": "只使用已教技能，确认所选WDD或DDD路线"
+    },
+    {
+      "en": "Keep an untimed repair option if timing prevents meaningful work",
+      "zh": "若限时妨碍有效学习，保留不限时补缺路线"
+    }
+  ],
+  "website_topics": [
+    "exam-command-words",
+    "exam-trace",
+    "exam-evidence"
+  ],
+  "overview": {
+    "en": "A 60-minute lesson containing a 24-minute original practice set, review and fresh exits. It is not a 90-minute full official-paper simulation.",
+    "zh": "60分钟课堂内包含24分钟原创练习题组、核对及新退出题；不是90分钟完整官方试卷模拟。"
+  },
+  "slow_route": {
+    "en": "Use 12–16 minutes for fewer selected questions without rushing. Record omitted items as not sampled, then practise the missing method untimed.",
+    "zh": "用12–16分钟认真做较少题目，不赶工。省略题记未抽查，再不限时练缺失方法。"
+  },
+  "fast_route": {
+    "en": "Keep the same 24-minute limit, then use review time to explain and correct. Do not add the unchosen route as compulsory extra work.",
+    "zh": "保持24分钟限制，之后用核对时间解释并改正；不把未选方向加为必做。"
+  },
+  "timing": [
+    {
+      "minutes": "0–6",
+      "activity": {
+        "en": "Retrieve and set an achievable target",
+        "zh": "提取并设可达到目标"
+      }
+    },
+    {
+      "minutes": "6–12",
+      "activity": {
+        "en": "Practise command words and model one explanation",
+        "zh": "练指令词并示范一个解释"
+      }
+    },
+    {
+      "minutes": "12–36",
+      "activity": {
+        "en": "24-minute original short set: common questions + one option",
+        "zh": "24分钟原创短题组：共同题＋一个选项"
+      }
+    },
+    {
+      "minutes": "36–50",
+      "activity": {
+        "en": "Review first attempts and repair one method",
+        "zh": "核对首次答案并修补一种方法"
+      }
+    },
+    {
+      "minutes": "50–57",
+      "activity": {
+        "en": "Two fresh independent exit items",
+        "zh": "两道新独立退出题"
+      }
+    },
+    {
+      "minutes": "57–60",
+      "activity": {
+        "en": "Record the final follow-up",
+        "zh": "记录最后跟进"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record each first attempt: I = independent, P = prompted, R = revisit. Require two fresh independent successes with reasoning; recheck next session. Repeated answers are practice, not new independent evidence.",
+    "zh": "记录每题首次尝试：I＝独立，P＝提示后完成，R＝需重学。需要两道新题独立正确并能说明理由；下次再查。重复答案属于练习，不是新的独立证据。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: 6-minute attempt plus about 9-minute review. From [3,6,9], sum values >= 6: 15. Then explain encryption for an intercepted private message using contents and key.",
+      "zh": "如已约定：6分钟尝试＋约9分钟核对。从[3,6,9]累计>=6的值：15。再用内容与密钥解释加密怎样保护截获的私人消息。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification / N5课程规范",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Printed pages 4–10, 13 / 印刷页4–10、13"
+    },
+    {
+      "title": "Computing Science common questions / 计算机科学常见问题",
+      "url": "https://www.sqa.org.uk/files_ccc/cq-computing-science.pdf",
+      "section": "Pages 2, 4–5 / 第2、4–5页"
+    },
+    {
+      "title": "N5 reference language summary / N5参考语言摘要",
+      "url": "https://www.sqa.org.uk/files_ccc/Reference-language-for-Computing-Science-summary-Sep2016.pdf",
+      "section": "National 5, printed page 1 / N5印刷第1页"
+    }
+  ],
+  "coverage": [
+    "Command words, contextual answers, trace organisation",
+    "24-minute original mixed sample within 60-minute lesson",
+    "Input validation, selected running total, binary, encryption",
+    "Chosen WDD/DDD response and evidence",
+    "Repair logic, fresh exit, no official-grade claim"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Timed questions: read, answer, review",
+        "zh": "限时题：读题、作答、复查"
+      },
+      "body": [
+        {
+          "en": "A short classroom set, followed by useful feedback.",
+          "zh": "课堂短题组，随后给出有用反馈。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This lesson includes a short timed set, not a full official paper. The purpose is to notice how you read questions, organise answers and use time. We will keep the first attempts, review the reasons for mistakes, and finish with two fresh questions rather than judge readiness from one score.",
+          "zh": "本课包含短时题组，不是完整官方卷。目的是观察你怎样读题、组织答案和使用时间。我们保留首次答案、分析错误原因，再用两道新题收尾，不凭一次分数判定备考完成。"
+        },
+        "ask": {
+          "en": "What should feedback tell us besides how many answers were right?",
+          "zh": "反馈除了正确题数，还应告诉什么？"
+        },
+        "expected": {
+          "en": "Which method or reading step needs repair, and what to practise next.",
+          "zh": "哪个方法或读题步骤需要修补，以及接下来练什么。"
+        },
+        "if_wrong": {
+          "en": "If timing causes the learner to freeze, use the slow route and record the changed condition.",
+          "zh": "若限时使学生无法开始，使用慢路线并记录条件已变。"
+        }
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Read the instruction before the content",
+        "zh": "先看要求，再看内容"
+      },
+      "body": [
+        {
+          "en": "Identify asks for a name or choice; explain asks for a reasoned link.",
+          "zh": "identify要求名称或选择；explain要求说明理由联系。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Start with a quick comparison of instructions. Naming encryption may answer an identify question, but an explain question also needs how it protects the described communication. The command word helps you choose the shape of the answer. It does not tell you to ignore the details that follow it.",
+          "zh": "先快速比较题目要求。识别题可能只需说加密；解释题还需要说明它怎样保护描述中的通信。指令词帮助决定回答形式，但不意味着可以忽略后面细节。"
+        },
+        "ask": {
+          "en": "Which response best fits “Explain how encryption helps here”?",
+          "zh": "哪个回答最符合“解释加密在此怎样帮助”？"
+        },
+        "expected": {
+          "en": "A sentence connecting encrypted contents and the appropriate key to the described interception risk.",
+          "zh": "用句子把加密内容、适当密钥与题中截获风险联系。"
+        },
+        "if_wrong": {
+          "en": "Do not turn every question into a memorised definition; use the specific requested action.",
+          "zh": "不要把每题都变成背定义；按具体要求作答。"
+        }
+      },
+      "questions": [
+        {
+          "id": "21-Q1",
+          "prompt": {
+            "en": "Which answer better explains how encryption protects a transmitted report?",
+            "zh": "哪个答案更好地解释加密怎样保护传输报告？"
+          },
+          "hint": {
+            "en": "Look for how the protection works.",
+            "zh": "看是否说明保护怎样起作用。"
+          },
+          "answer": {
+            "en": "The second answer gives a mechanism and links it to intercepted contents.",
+            "zh": "第二个回答说明机制，并联系截获内容。"
+          },
+          "options": [
+            {
+              "en": "Encryption.",
+              "zh": "加密。"
+            },
+            {
+              "en": "It transforms the report so the appropriate key is needed to recover readable contents if intercepted.",
+              "zh": "它变换报告，使被截获后仍需适当密钥恢复可读内容。"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Choose the response the task asks for",
+        "zh": "给出任务要求的回答"
+      },
+      "body": [
+        {
+          "en": "Trace: follow changes in order. Write code: supply the required instructions.",
+          "zh": "trace：按顺序跟踪变化。write code：给出所需指令。"
+        },
+        {
+          "en": "Compare: give relevant differences or similarities in the stated context.",
+          "zh": "compare：给出情境相关的差异或相似点。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use the command word to decide what evidence belongs in your answer. A trace needs values in execution order. A coding task needs instructions that meet the requirement. A comparison needs linked points about both items. These are practical reading habits, not a universal promise about how many marks each sentence earns.",
+          "zh": "用指令词决定答案应提供什么证据。跟踪题要按执行顺序给值；编程题要有满足要求的指令；比较题要关联两边的要点。这些是实际读题习惯，不是每句一定得几分的普遍保证。"
+        },
+        "ask": {
+          "en": "What would be missing if a write-code task received only “use a loop”?",
+          "zh": "写代码题若只答“用循环”，缺什么？"
+        },
+        "expected": {
+          "en": "The actual loop and required operations.",
+          "zh": "实际循环及所需操作。"
+        },
+        "if_wrong": {
+          "en": "Ask the learner to underline the requested output: code, explanation, value or design.",
+          "zh": "让学生划出要求提供的形式：代码、解释、数值或设计。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Command",
+            "zh": "指令"
+          },
+          {
+            "en": "Useful response",
+            "zh": "有用回答"
+          }
+        ],
+        "rows": [
+          [
+            "Trace\n跟踪",
+            "Ordered changing values\n按序变化值"
+          ],
+          [
+            "Explain\n解释",
+            "Mechanism/reason linked to context\n机制理由联系情境"
+          ],
+          [
+            "Write code\n写代码",
+            "Instructions meeting the rule\n满足规则的指令"
+          ],
+          [
+            "Compare\n比较",
+            "Relevant linked points about both\n关联两者的相关点"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Improve a vague explanation",
+        "zh": "改进模糊解释"
+      },
+      "body": [
+        {
+          "en": "Weak: “A loop is better.”",
+          "zh": "模糊：“循环更好。”"
+        },
+        {
+          "en": "Specific: “A conditional loop asks again after every invalid entry until a valid value is entered.”",
+          "zh": "具体：“条件循环在每次无效输入后重新询问，直到输入有效值。”"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The improved answer names the mechanism and ties it to the repeated-input requirement. It does not claim that loops are always better than selection. In this task, a single check may allow a second invalid value to escape further checking. The explanation must be about that particular behaviour.",
+          "zh": "改进后的答案说出机制，并联系重复输入要求。它没有声称循环总比选择好。在此任务中，只检查一次可能让第二次无效值不再被查。解释必须针对这种具体行为。"
+        },
+        "ask": {
+          "en": "What detail makes the improved answer relevant?",
+          "zh": "哪个细节使改进答案切题？"
+        },
+        "expected": {
+          "en": "It explains repeated invalid inputs and continuing until valid.",
+          "zh": "它解释反复无效输入，以及持续到有效为止。"
+        },
+        "if_wrong": {
+          "en": "Replace “better” with what happens after another invalid input.",
+          "zh": "把“更好”换成再次无效输入后实际发生什么。"
+        }
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Plan before writing a full answer",
+        "zh": "写完整答案前先计划"
+      },
+      "body": [
+        {
+          "en": "Question: explain why a single if may be insufficient for repeated validation.",
+          "zh": "题目：解释为什么单个if可能不足以反复验证。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Before writing, identify the key relationship you must explain. We need repeated checking, not merely the name of a construct. Try a short answer using an example sequence of invalid, invalid, valid values. The example should support the reason rather than replace the explanation with an unexplained list.",
+          "zh": "写之前，找出必须解释的关键关系。需要的是重复检查，不只是结构名称。用“无效、无效、有效”的输入序列写短答案。例子应支持理由，不应以没有解释的数字表代替解释。"
+        },
+        "ask": {
+          "en": "What must happen after the second invalid value?",
+          "zh": "第二个无效值后必须发生什么？"
+        },
+        "expected": {
+          "en": "The program must ask and check again, which a single one-off if does not guarantee.",
+          "zh": "程序还要询问并检查；单次if不能保证这一点。"
+        },
+        "if_wrong": {
+          "en": "If the response only says while, ask why repetition is necessary.",
+          "zh": "若只答while，追问为什么需要重复。"
+        }
+      },
+      "questions": [
+        {
+          "id": "21-Q2",
+          "prompt": {
+            "en": "Explain why a conditional loop is appropriate when a user may enter several invalid values.",
+            "zh": "用户可能连续输入多个无效值时，解释为什么适合条件循环。"
+          },
+          "hint": {
+            "en": "Consider the second invalid entry.",
+            "zh": "考虑第二次无效输入。"
+          },
+          "answer": {
+            "en": "The loop can repeat input and checking after each invalid value until a valid value is entered; a single if only makes one decision.",
+            "zh": "循环可在每次无效值后重复输入和检查，直到有效；单个if只作一次判断。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Set up the 24-minute practice",
+        "zh": "开始24分钟练习"
+      },
+      "body": [
+        {
+          "en": "Common: trace 4 min; write 5 min; systems 7 min.",
+          "zh": "共同题：跟踪4分钟；编写5分钟；系统7分钟。"
+        },
+        {
+          "en": "Chosen option: 8 min. Use Web OR Database, not both.",
+          "zh": "所选方向：8分钟。网页或数据库二选一。"
+        },
+        {
+          "en": "Record any help or extra time; this is original practice.",
+          "zh": "记录任何帮助或额外时间；这是原创练习。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose the option before starting the clock. The common questions take sixteen planned minutes, followed by eight for the selected route. These are classroom targets, not official per-question timings. If a question stalls you, record a useful first step and move on, then return if time remains. Keep answer pages hidden until review.",
+          "zh": "计时前选定方向。共同题计划16分钟，所选方向8分钟。这是课堂目标，不是官方逐题限时。卡住时写下有用第一步后继续，剩时再回看。核对前隐藏答案页。"
+        },
+        "ask": {
+          "en": "Which option pages will you use?",
+          "zh": "要用哪组方向页？"
+        },
+        "expected": {
+          "en": "Only the confirmed WDD or DDD route; unknown route means omit and record pending.",
+          "zh": "只用已确认WDD或DDD；方向未知就省略并记待确认。"
+        },
+        "if_wrong": {
+          "en": "Do not spend the option time guessing which route is expected; confirm before the timer.",
+          "zh": "不要把选项时间花在猜路线，计时前确认。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Part",
+            "zh": "部分"
+          },
+          {
+            "en": "Target time",
+            "zh": "目标时间"
+          }
+        ],
+        "rows": [
+          [
+            "Trace\n跟踪",
+            "4 min\n4分钟"
+          ],
+          [
+            "Write\n编写",
+            "5 min\n5分钟"
+          ],
+          [
+            "Systems\n系统",
+            "7 min\n7分钟"
+          ],
+          [
+            "One option\n一个方向",
+            "8 min\n8分钟"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Timed A: follow selection inside a loop",
+        "zh": "限时A：跟踪循环内选择"
+      },
+      "body": [
+        {
+          "en": "Target: 4 minutes. Write the total after every iteration and the final output.",
+          "zh": "目标4分钟。写每轮后的总数及最终输出。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read the task, then work independently for the planned time. The selection belongs inside the loop, so evaluate it separately for each current value. I will not identify which values pass while you are attempting it. Preserve any trace you write, even if you are not sure of the final answer.",
+          "zh": "读任务后，在计划时间内独立完成。选择在循环内，所以每个当前值都要分别判断。尝试时我不会指出哪些值通过。即使不确定最终答案，也保留写下的跟踪过程。"
+        },
+        "ask": {
+          "en": "What does the task require you to record?",
+          "zh": "题目要求记录什么？"
+        },
+        "expected": {
+          "en": "The total after each iteration and the final displayed result.",
+          "zh": "每轮后的总数与最终显示结果。"
+        },
+        "if_wrong": {
+          "en": "After the timed attempt, check whether a failed condition leaves total unchanged. Do not cue this during the attempt.",
+          "zh": "限时尝试后，检查条件不成立时total是否保持。不要在尝试中提前提示。"
+        }
+      },
+      "code": "values = [2, 5, 7]\ntotal = 0\nfor value in values:\n    if value >= 5:\n        total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [2, 5, 7]\ntotal = 0\nfor value in values:\n    if value >= 5:\n        total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "12\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "21-T1",
+          "prompt": {
+            "en": "Trace total after each iteration and give the complete output.",
+            "zh": "跟踪每轮后的total并写完整输出。"
+          },
+          "hint": {
+            "en": "Test value >= 5 for each element.",
+            "zh": "为每个元素判断value >= 5。"
+          },
+          "answer": {
+            "en": "Totals after the three iterations: 0, 5, 12. Output: 12 once. The value 2 is skipped by the condition.",
+            "zh": "三轮后总数：0、5、12。输出一次12。值2未满足条件，因此不加入。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Timed B: write repeated validation",
+        "zh": "限时B：编写重复验证"
+      },
+      "body": [
+        {
+          "en": "Target: 5 minutes. Accept integers 2–6 inclusive; keep asking until valid.",
+          "zh": "目标5分钟。接受2至6整数，含边界；反复询问直到有效。"
+        },
+        {
+          "en": "Assume every entered value is an integer. No prompt wording is required.",
+          "zh": "假设每次输入都是整数；不要求提示文字。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Write actual code for the stated rule. You may use the programming language you have practised. Our model answer uses Python, and equivalent correct code is acceptable. The task assumes integer inputs, so focus on the permitted range and repeated checking rather than adding unrequested text-conversion exception handling.",
+          "zh": "为给定规则写实际代码。可用练过的编程语言。示范答案用Python，等效正确代码也接受。本题假设输入整数，所以关注允许范围与重复检查，不添加未要求的文本转换异常处理。"
+        },
+        "ask": {
+          "en": "What must happen when another invalid integer is entered?",
+          "zh": "再次输入无效整数时必须怎样？"
+        },
+        "expected": {
+          "en": "Input and checking must repeat until the value is within 2–6 inclusive.",
+          "zh": "必须反复输入检查，直到值在含边界的2至6中。"
+        },
+        "if_wrong": {
+          "en": "Only after timing, check first input, invalid condition, repeated input and use of valid result separately.",
+          "zh": "仅在计时后，分别查首次输入、无效条件、再次输入及有效结果使用。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "value = int(input())\nwhile value < 2 or value > 6:\n    value = int(input())\nprint(value)",
+          "stdin": [
+            "0",
+            "9",
+            "4"
+          ],
+          "stdout": "4\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "21-T2",
+          "prompt": {
+            "en": "Write code that repeatedly inputs an integer until it is between 2 and 6 inclusive, then displays it.",
+            "zh": "写代码反复输入整数，直到在含边界的2至6范围，再显示它。"
+          },
+          "hint": {
+            "en": "Invalid means below 2 OR above 6.",
+            "zh": "无效指小于2或大于6。"
+          },
+          "answer": {
+            "en": "Input before the loop; repeat input while outside the range; display after the loop. The sample inputs 0, 9, 4 produce 4.",
+            "zh": "循环前输入，范围外时重复输入，循环后显示。示例输入0、9、4得到4。"
+          },
+          "answer_code": "value = int(input())\nwhile value < 2 or value > 6:\n    value = int(input())\nprint(value)"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Timed C: two systems questions",
+        "zh": "限时C：两道系统题"
+      },
+      "body": [
+        {
+          "en": "Target: 7 minutes for both questions.",
+          "zh": "两题合计目标7分钟。"
+        },
+        {
+          "en": "Show the calculation and the protection mechanism.",
+          "zh": "写出计算与保护机制。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "These questions need different kinds of evidence. The first needs a conversion method and result. The second needs an explanation linked to the stated risk. Allocate time to both, and do not turn the explanation into a list of unrelated security terms just because the topic sounds familiar.",
+          "zh": "两题要求不同证据。第一题要转换方法与结果，第二题要联系风险的解释。为两题分配时间，不要因为安全主题熟悉，就把解释写成无关术语列表。"
+        },
+        "ask": {
+          "en": "What type of answer belongs in each part?",
+          "zh": "每部分应给什么形式答案？"
+        },
+        "expected": {
+          "en": "Selected binary weights for the conversion; a confidentiality mechanism for the transfer.",
+          "zh": "转换题给选中位权；传输题给保密机制。"
+        },
+        "if_wrong": {
+          "en": "Review only after the timed interval; separate calculation mistakes from explanation omissions.",
+          "zh": "限时结束后再核对，区分计算错误与解释遗漏。"
+        }
+      },
+      "questions": [
+        {
+          "id": "21-T3",
+          "prompt": {
+            "en": "Write denary 42 in eight-bit binary and show your check.",
+            "zh": "把十进制42写成八位二进制并验证。"
+          },
+          "hint": {
+            "en": "Use weights 32, 8 and 2.",
+            "zh": "使用位权32、8、2。"
+          },
+          "answer": {
+            "en": "00101010; 32 + 8 + 2 = 42.",
+            "zh": "00101010；32＋8＋2＝42。"
+          }
+        },
+        {
+          "id": "21-T4",
+          "prompt": {
+            "en": "A council sends a private document electronically. Explain how encryption helps if the data is intercepted.",
+            "zh": "市政机构电子发送私人文件。解释数据被截获时加密怎样帮助。"
+          },
+          "hint": {
+            "en": "Focus on readable contents and the key.",
+            "zh": "关注可读内容与密钥。"
+          },
+          "answer": {
+            "en": "Encryption transforms the document into encrypted data so the appropriate key is needed to recover readable contents. It does not itself prevent interception.",
+            "zh": "加密把文件变为加密数据，需适当密钥恢复可读内容；加密本身不阻止截获。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Timed D: Web option only",
+        "zh": "限时D：只选网页"
+      },
+      "body": [
+        {
+          "en": "Target: 8 minutes. index.html contains a paragraph with class=\"notice\".",
+          "zh": "目标8分钟。index.html内段落带class=\"notice\"。"
+        },
+        {
+          "en": "A picture is stored at images/map.png relative to index.html.",
+          "zh": "相对index.html，图片位于images/map.png。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this page only for the Web option. Write the requested CSS selector and rule, then the image element with the supplied relative path. Finally explain a relevant test. The class name is notice, so check that your selector targets a class rather than an ID or every paragraph.",
+          "zh": "仅网页方向使用此页。写所需CSS选择器与规则，再用给定相对路径写图片元素，最后解释相关测试。类名为notice，检查选择器是类，而不是ID或所有段落。"
+        },
+        "ask": {
+          "en": "What should the selector target?",
+          "zh": "选择器应针对什么？"
+        },
+        "expected": {
+          "en": "Elements with class notice; use .notice.",
+          "zh": "具有notice类的元素，使用.notice。"
+        },
+        "if_wrong": {
+          "en": "After the attempt, compare the dot for a class with the hash for an ID, and verify the exact relative path.",
+          "zh": "作答后比较类的点与ID的井号，并核对确切相对路径。"
+        }
+      },
+      "questions": [
+        {
+          "id": "21-W1",
+          "prompt": {
+            "en": "Write CSS that makes text in class notice blue, and write an image element for images/map.png.",
+            "zh": "写CSS让notice类文本为蓝色，并为images/map.png写图片元素。"
+          },
+          "hint": {
+            "en": "Use a class selector and a relative src path.",
+            "zh": "使用类选择器与相对src路径。"
+          },
+          "answer": {
+            "en": "CSS: .notice { color: blue; }. HTML: <img src=\"images/map.png\" alt=\"Map\">.",
+            "zh": "CSS：.notice { color: blue; }。HTML：<img src=\"images/map.png\" alt=\"Map\">。"
+          },
+          "answer_code": ".notice { color: blue; }",
+          "code_language": "css"
+        },
+        {
+          "id": "21-W2",
+          "prompt": {
+            "en": "Describe one test that checks the intended styling or image display. Include an expected result.",
+            "zh": "描述一项检查预期样式或图片显示的测试，包含预期结果。"
+          },
+          "hint": {
+            "en": "Observe the page in a browser.",
+            "zh": "在浏览器观察页面。"
+          },
+          "answer": {
+            "en": "Open the page and check that the notice paragraph text is blue, or that the map image displays from the specified path. State which behaviour you tested.",
+            "zh": "打开页面，检查notice段落文字为蓝色，或地图按指定路径显示。说清测试了哪种行为。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Timed D: Database option only",
+        "zh": "限时D：只选数据库"
+      },
+      "body": [
+        {
+          "en": "Target: 8 minutes. Use Book(bookID, title, price).",
+          "zh": "目标8分钟。使用Book(bookID,title,price)。"
+        },
+        {
+          "en": "Show titles and prices at least 10; sort by price, then title, ascending.",
+          "zh": "显示价格至少10的书名与价格；先按价格、再按书名升序。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this page only for the Database option. Read the selection and both sort fields carefully. Two books have the same price, so the second field determines their relative order. Write the SQL, then state the returned rows from the original table. Do not silently change the stored values.",
+          "zh": "仅数据库方向使用此页。仔细读筛选和两个排序字段。两本书同价，所以第二字段决定它们先后。写SQL，再根据原表给返回行，不悄悄修改原数据。"
+        },
+        "ask": {
+          "en": "Which two rows meet the condition?",
+          "zh": "哪两行满足条件？"
+        },
+        "expected": {
+          "en": "Rivers at 12 and Skies at 12; alphabetical title order puts Rivers first.",
+          "zh": "Rivers价格12与Skies价格12；按书名顺序Rivers在前。"
+        },
+        "if_wrong": {
+          "en": "After the attempt, check >= for at least and retain both ORDER BY fields in the requested order.",
+          "zh": "作答后检查“至少”用>=，并按要求保留两个ORDER BY字段顺序。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "bookID",
+            "zh": "图书编号"
+          },
+          {
+            "en": "title",
+            "zh": "书名"
+          },
+          {
+            "en": "price",
+            "zh": "价格"
+          }
+        ],
+        "rows": [
+          [
+            "1",
+            "Skies",
+            "12"
+          ],
+          [
+            "2",
+            "Paths",
+            "8"
+          ],
+          [
+            "3",
+            "Rivers",
+            "12"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "id": "21-D1",
+          "prompt": {
+            "en": "Write SQL to select title and price where price is at least 10, sorted by price then title, both ascending.",
+            "zh": "写SQL选择价格至少10的title与price，按price再title升序。"
+          },
+          "hint": {
+            "en": "Use >= and two ORDER BY fields.",
+            "zh": "使用>=及两个ORDER BY字段。"
+          },
+          "answer": {
+            "en": "The query returns Rivers, 12 then Skies, 12. The price tie is resolved by ascending title.",
+            "zh": "查询返回Rivers、12，然后Skies、12。价格相同时由书名升序决定。"
+          },
+          "answer_code": "SELECT title, price\nFROM Book\nWHERE price >= 10\nORDER BY price, title;",
+          "code_language": "sql"
+        },
+        {
+          "id": "21-D2",
+          "prompt": {
+            "en": "Give the returned rows in order and explain why Paths is excluded.",
+            "zh": "按序给返回行，并解释为什么不含Paths。"
+          },
+          "hint": {
+            "en": "Compare its price with the condition.",
+            "zh": "把它的价格与条件比较。"
+          },
+          "answer": {
+            "en": "Rivers, 12; Skies, 12. Paths costs 8, so it does not satisfy price >= 10.",
+            "zh": "Rivers、12；Skies、12。Paths价格8，不满足price >= 10。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Review A: keep unchanged totals",
+        "zh": "核对A：保留未变总数"
+      },
+      "body": [
+        {
+          "en": "After value 2, total is still 0. Then it becomes 5 and 12.",
+          "zh": "处理2后total仍为0，之后变5和12。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Stop the timer before reviewing. The first iteration still counts as an iteration even though the addition does not execute. The failed condition leaves total unchanged. If your trace omitted that row, correct the trace structure rather than only replacing the final answer. The final print remains outside the loop.",
+          "zh": "停止计时后再核对。第一轮即使没执行相加，仍然是一次循环。条件不成立使total保持不变。如果跟踪漏了那一行，要修正跟踪结构，不只是改最终答案。最后的print仍在循环外。"
+        },
+        "ask": {
+          "en": "Why is the first total 0 rather than 2?",
+          "zh": "第一个总数为何是0而不是2？"
+        },
+        "expected": {
+          "en": "2 does not satisfy value >= 5, so the update is skipped.",
+          "zh": "2不满足value >= 5，所以跳过更新。"
+        },
+        "if_wrong": {
+          "en": "Make columns for current value, condition and total to separate decision from update.",
+          "zh": "建立当前值、条件、总数三列，把判断与更新分开。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "value",
+            "zh": "当前值"
+          },
+          {
+            "en": "value >= 5",
+            "zh": "条件"
+          },
+          {
+            "en": "total after iteration",
+            "zh": "本轮后总数"
+          }
+        ],
+        "rows": [
+          [
+            "2",
+            "False\n假",
+            "0"
+          ],
+          [
+            "5",
+            "True\n真",
+            "5"
+          ],
+          [
+            "7",
+            "True\n真",
+            "12"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Review B: repeat the input",
+        "zh": "核对B：重复输入"
+      },
+      "body": [
+        {
+          "en": "Use OR between the two invalid conditions.",
+          "zh": "两个无效条件之间用OR。"
+        },
+        {
+          "en": "Include an input inside the loop so the value can change.",
+          "zh": "循环内包含输入，让值能够改变。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the solution by its parts, not by exact spelling alone. It needs an initial input, a repeated test for values outside the range, another input inside the loop, and a final display after success. Equivalent correct code is acceptable. A different variable name does not make a correct algorithm wrong.",
+          "zh": "按组成部分比较，不只看文字是否完全一致。需要首次输入、重复检查范围外值、循环内再次输入，以及成功后的最终显示。等效正确代码也接受；变量名不同不会使正确算法变错。"
+        },
+        "ask": {
+          "en": "Why is OR correct for the invalid condition?",
+          "zh": "无效条件为什么用OR？"
+        },
+        "expected": {
+          "en": "A value is invalid if either below 2 or above 6; it cannot be both at once.",
+          "zh": "低于2或高于6任一成立就无效；一个值不可能同时两者都成立。"
+        },
+        "if_wrong": {
+          "en": "Test values 1, 4 and 7 against each half of the condition.",
+          "zh": "用1、4、7分别检查条件两半。"
+        }
+      },
+      "code": "value = int(input())\nwhile value < 2 or value > 6:\n    value = int(input())\nprint(value)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "value = int(input())\nwhile value < 2 or value > 6:\n    value = int(input())\nprint(value)",
+          "stdin": [
+            "1",
+            "7",
+            "6"
+          ],
+          "stdout": "6\n"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Review C: different evidence for each task",
+        "zh": "核对C：不同任务用不同证据"
+      },
+      "body": [
+        {
+          "en": "42 = 32 + 8 + 2 → 00101010.",
+          "zh": "42＝32＋8＋2→00101010。"
+        },
+        {
+          "en": "Encryption protects readable contents using a key; it does not stop every interception.",
+          "zh": "加密借助密钥保护可读内容，不阻止所有截获。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Check whether your conversion included all eight positions and a correct sum. Then check the explanation separately: did it mention encrypted data and the appropriate key, and link that to intercepted contents? A correct technical name alone may leave the explanation incomplete. Keep the two types of error separate in your record.",
+          "zh": "检查转换是否保留八位并写对和，再单独看解释：有没有提加密数据、适当密钥，并联系截获内容？只有正确术语可能仍解释不完整。记录时分开这两类错误。"
+        },
+        "ask": {
+          "en": "Which part of your answer needs repair: method, fact, or explanation?",
+          "zh": "答案哪部分需要修补：方法、事实还是解释？"
+        },
+        "expected": {
+          "en": "Choose from the written first attempt, not the model answer just seen.",
+          "zh": "依据写下的首次答案选择，不依据刚看到的示范。"
+        },
+        "if_wrong": {
+          "en": "If the answer was copied after review, label it corrected practice and schedule a fresh check.",
+          "zh": "若核对后照抄答案，标为改正练习，并安排新题检查。"
+        }
+      }
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Review only the chosen option",
+        "zh": "只核对所选方向"
+      },
+      "body": [
+        {
+          "en": "Web: .notice targets a class; src uses images/map.png.",
+          "zh": "网页：.notice针对类；src使用images/map.png。"
+        },
+        {
+          "en": "Database: >= 10; ORDER BY price, title; Rivers before Skies.",
+          "zh": "数据库：>=10；ORDER BY price,title；Rivers在Skies前。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Review only the route attempted. For Web, distinguish the selector, relative path and observable test. For Database, distinguish the condition, sorting and returned rows. Do not turn the other option into an extra required test now. Mark it not applicable to this chosen-route practice, not as a failed item.",
+          "zh": "只核对做过的方向。网页要区分选择器、相对路径、可观察测试；数据库要区分条件、排序、返回行。现在不要把另一方向变成额外必做题。它应记为不适用于本次所选路线，而不是失败。"
+        },
+        "ask": {
+          "en": "Which exact part explains your route result?",
+          "zh": "哪个具体部分解释了你所选路线的结果？"
+        },
+        "expected": {
+          "en": "For Web, class targeting and path; for Database, condition and two-field ordering.",
+          "zh": "网页看类目标与路径；数据库看条件与两字段排序。"
+        },
+        "if_wrong": {
+          "en": "Use the original supplied values while repairing; do not invent a different question that happens to fit the answer.",
+          "zh": "修补时用原给定值，不另造一个刚好符合答案的题。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Classify the lost step",
+        "zh": "判断漏在哪一步"
+      },
+      "body": [
+        {
+          "en": "Reading, concept, trace, code detail, or time management?",
+          "zh": "是读题、概念、跟踪、代码细节还是时间分配？"
+        },
+        {
+          "en": "Select one repair with evidence.",
+          "zh": "选一个有证据的补缺。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "An incorrect answer can have different causes. Missing the word inclusive is a reading issue; using AND for two mutually exclusive invalid ranges is a logic issue. Running out of time after doing accurate work is different again. Use your written work to choose a specific repair instead of labelling the whole subject difficult.",
+          "zh": "错误可能有不同原因。漏读“含边界”是读题问题；把互斥的无效范围用AND连接是逻辑问题。准确作答后时间不足又不同。用书面过程选具体补缺，不把整门课笼统说成难。"
+        },
+        "ask": {
+          "en": "What evidence supports your chosen cause?",
+          "zh": "什么证据支持你判断的原因？"
+        },
+        "expected": {
+          "en": "A particular omitted word, incorrect condition, missing trace update or unfinished step.",
+          "zh": "某个漏读词、错误条件、漏掉的跟踪更新或未完成步骤。"
+        },
+        "if_wrong": {
+          "en": "If the cause is unclear, ask the learner to reconstruct one step aloud before deciding.",
+          "zh": "若原因不清，先让学生口述重建一步再判断。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Observed work",
+            "zh": "观察到的作答"
+          },
+          {
+            "en": "Likely repair",
+            "zh": "可能补缺"
+          }
+        ],
+        "rows": [
+          [
+            "Missed equality\n漏相等",
+            "Underline inclusive; test boundary\n划含边界并测试边界"
+          ],
+          [
+            "Wrong invalid AND\n错误无效AND",
+            "Test each side with a value\n用数值检验两半"
+          ],
+          [
+            "Vague security answer\n安全解释模糊",
+            "Mechanism plus context\n机制加情境"
+          ],
+          [
+            "Unfinished but accurate\n未完但准确",
+            "Practise a smaller timed set\n练更小限时题组"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Repair one condition with real values",
+        "zh": "用真实数值修正一个条件"
+      },
+      "body": [
+        {
+          "en": "Wrong invalid condition: value < 2 AND value > 6.",
+          "zh": "错误无效条件：value < 2 AND value > 6。"
+        },
+        {
+          "en": "A number cannot satisfy both at once.",
+          "zh": "一个数不可能同时满足两者。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use three values to expose the condition’s problem. One is too low, four is valid, and seven is too high. With AND, neither invalid value makes both halves true. For values outside the range, use OR. This is guided repair; the next fresh condition will need an independent explanation.",
+          "zh": "用三个数暴露条件问题。1太小，4有效，7太大。用AND时，两个无效数都不能让两半同时为真。表示范围外应使用OR。这是引导补缺；下一个新条件仍需独立解释。"
+        },
+        "ask": {
+          "en": "For value 1, are both comparisons true?",
+          "zh": "值为1时，两比较都真吗？"
+        },
+        "expected": {
+          "en": "No. 1 < 2 is true, but 1 > 6 is false.",
+          "zh": "不是。1＜2真，1＞6假。"
+        },
+        "if_wrong": {
+          "en": "Evaluate each comparison separately before combining them.",
+          "zh": "先分别判断每个比较，再组合。"
+        }
+      },
+      "questions": [
+        {
+          "id": "21-Q3",
+          "prompt": {
+            "en": "Replace the operator in “value < 2 AND value > 6” so it detects values outside 2–6. Explain.",
+            "zh": "把“value < 2 AND value > 6”中的运算符改成能检测2至6范围外的值，并解释。"
+          },
+          "hint": {
+            "en": "Either outside condition is enough.",
+            "zh": "任一范围外条件成立就够。"
+          },
+          "answer": {
+            "en": "Use OR: a value is invalid if it is below 2 or above 6. AND would require both incompatible comparisons.",
+            "zh": "用OR：小于2或大于6就无效。AND要求两个不可能同时成立的比较都真。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Fresh exit A: trace a new condition",
+        "zh": "新退出题A：跟踪新条件"
+      },
+      "body": [
+        {
+          "en": "Close the model and work independently.",
+          "zh": "合上示范，独立完成。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This fresh program changes both the values and the threshold. Record every iteration even if total does not change. Work without the earlier trace table. If a hint is needed, note it and use a delayed new version later; correcting this version repeatedly cannot establish independent retention by itself.",
+          "zh": "新程序改变数值和门槛。每轮都记录，即使total没变。不要用先前跟踪表。若需提示，就注明，之后用延迟新版本；反复改这同一版本本身不能证明独立保持。"
+        },
+        "ask": {
+          "en": "What totals and output occur?",
+          "zh": "总数与输出是什么？"
+        },
+        "expected": {
+          "en": "Totals 0, 4, 12; output 12.",
+          "zh": "总数0、4、12；输出12。"
+        },
+        "if_wrong": {
+          "en": "After recording, trace current value, condition and total in separate columns.",
+          "zh": "记录后，用不同列跟踪当前值、条件与总数。"
+        }
+      },
+      "code": "values = [1, 4, 8]\ntotal = 0\nfor value in values:\n    if value >= 4:\n        total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [1, 4, 8]\ntotal = 0\nfor value in values:\n    if value >= 4:\n        total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "12\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "21-E1",
+          "prompt": {
+            "en": "Trace each iteration and state the output of the fresh program.",
+            "zh": "跟踪新程序每轮并给输出。"
+          },
+          "hint": {
+            "en": "Only add values satisfying the current threshold.",
+            "zh": "只加入满足当前门槛的值。"
+          },
+          "answer": {
+            "en": "Totals are 0, 4 and 12; the program prints 12 once after the loop.",
+            "zh": "总数0、4、12；循环后程序打印一次12。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Fresh exit B: explain the idle setting",
+        "zh": "新退出题B：解释空闲设置"
+      },
+      "body": [
+        {
+          "en": "A computer will be unused during a two-hour meeting.",
+          "zh": "一台计算机在两小时会议期间无人使用。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This fresh explanation changes the context from active work to a long idle period. Suggest a suitable setting and connect it to reduced unnecessary electricity use. Do not merely name sleep mode. State why it fits the described time when no work is being done on the machine.",
+          "zh": "新解释从正在使用改为长时间空闲。建议合适设置并联系减少不必要用电。不要只说睡眠模式，要说明它为何适合没有人使用该机器的时段。"
+        },
+        "ask": {
+          "en": "What setting and reason fit this situation?",
+          "zh": "什么设置与理由符合此情境？"
+        },
+        "expected": {
+          "en": "Configured sleep or power-down during the idle period can reduce unnecessary electricity use.",
+          "zh": "空闲期设置睡眠或关机可减少不必要用电。"
+        },
+        "if_wrong": {
+          "en": "If brightness alone is given, acknowledge possible savings but ask for a setting suited to a long unused period.",
+          "zh": "若只说亮度，承认可能节能，再问更适合长时间无人使用的设置。"
+        }
+      },
+      "questions": [
+        {
+          "id": "21-E2",
+          "prompt": {
+            "en": "Suggest and explain an energy-saving setting for this unused computer.",
+            "zh": "为该无人使用的计算机建议并解释节能设置。"
+          },
+          "hint": {
+            "en": "Use the fact that no one needs the computer during the interval.",
+            "zh": "使用该时段无人需要计算机这一事实。"
+          },
+          "answer": {
+            "en": "Enable an appropriate sleep or power-down setting for the idle interval so the machine uses less electricity while no work is happening.",
+            "zh": "为空闲时段启用适当睡眠或关机设置，减少没有工作发生时的用电。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "A small final timed practice",
+        "zh": "最后一次小型限时练习"
+      },
+      "body": [
+        {
+          "en": "If agreed: 6 minutes to attempt, then about 9 minutes to review.",
+          "zh": "如已约定：6分钟尝试，再用约9分钟核对。"
+        },
+        {
+          "en": "Trace selected values; explain one protection.",
+          "zh": "跟踪筛选值，再解释一种保护。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Keep the final practice small enough to review properly. Sum values at least six from the array three, six, nine, then explain why encryption helps an intercepted private message. Write the first answers within six minutes, and use the remaining time to identify one repair rather than do a large unreviewed worksheet.",
+          "zh": "最后练习要小到能认真核对。从数组3、6、9累计至少6的值，再解释加密为何帮助保护被截获的私人消息。六分钟内写首次答案，剩余时间找一个补缺，不做大量未核对题。"
+        },
+        "ask": {
+          "en": "What should the review establish?",
+          "zh": "核对应确认什么？"
+        },
+        "expected": {
+          "en": "The selected total is 15; the security answer links encrypted contents and the key to confidentiality. Record the reason for any error.",
+          "zh": "筛选总数15；安全答案把加密内容与密钥联系到保密性。记录错误原因。"
+        },
+        "if_wrong": {
+          "en": "If the time target is unhelpful, remove it and record an untimed learning attempt.",
+          "zh": "若目标时间无助学习，就取消，并记录为不限时学习尝试。"
+        }
+      }
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Use the result to choose the final lesson",
+        "zh": "用结果选择最后一课重点"
+      },
+      "body": [
+        {
+          "en": "Keep one successful method and one precise repair target.",
+          "zh": "保留一个成功方法和一个准确补缺目标。"
+        },
+        {
+          "en": "A classroom short set is not an official grade prediction.",
+          "zh": "课堂短题组不是官方等级预测。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "End by choosing one method that helped and one specific difficulty to repair in the final lesson. The result describes this short set under its stated conditions. It cannot guarantee a grade or prove every topic is secure. Bring the first attempts to the final consolidation so we can use real evidence.",
+          "zh": "最后选一个有帮助的方法和一个最后一课要修补的具体难点。结果只描述本题组及其条件，不能保证等级或证明所有主题稳固。把首次尝试带到最后巩固课，用真实证据安排。"
+        },
+        "ask": {
+          "en": "What is your next specific action?",
+          "zh": "下一步具体做什么？"
+        },
+        "expected": {
+          "en": "For example, test an inclusive boundary, retain total between iterations, or add a mechanism to an explanation.",
+          "zh": "例如测试含边界条件、在迭代间保留total，或为解释补上机制。"
+        },
+        "if_wrong": {
+          "en": "Replace “do more revision” with an observable action and a fresh check.",
+          "zh": "把“多复习”改成可观察动作与一道新检查。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: translate the reference notation",
+        "zh": "支持：读懂参考语言表示"
+      },
+      "body": [
+        {
+          "en": "This is N5 reference language, not runnable Python.",
+          "zh": "这是N5参考语言，不是可直接运行的Python。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Use this only if reference notation is the remaining reading barrier. DECLARE gives the starting value. IF tests a condition, and SEND produces output. The actions are familiar even though the notation differs from Python. The reference language is formally defined; do not describe it as arbitrary informal pseudocode.",
+          "zh": "只在参考语言是剩余阅读障碍时使用。DECLARE给初值，IF测试条件，SEND产生输出。虽然写法不同于Python，动作仍熟悉。参考语言有正式定义，不要称为随意非正式伪代码。"
+        },
+        "ask": {
+          "en": "Which branch runs for points equal to 7?",
+          "zh": "points等于7时执行哪条分支？"
+        },
+        "expected": {
+          "en": "7 >= 6 is true, so SEND 2 TO DISPLAY runs.",
+          "zh": "7≥6为真，因此执行SEND 2 TO DISPLAY。"
+        },
+        "if_wrong": {
+          "en": "Compare actions rather than copying reference notation into a Python editor.",
+          "zh": "比较动作，不把参考语言直接复制到Python编辑器。"
+        }
+      },
+      "code": "DECLARE points INITIALLY 7\nIF points >= 6 THEN\n    SEND 2 TO DISPLAY\nELSE\n    SEND 0 TO DISPLAY\nEND IF",
+      "code_language": "text",
+      "questions": [
+        {
+          "id": "21-S1",
+          "prompt": {
+            "en": "What does this reference-language example display? Explain the branch.",
+            "zh": "参考语言示例显示什么？解释分支。"
+          },
+          "hint": {
+            "en": "The starting value is 7; compare it with 6.",
+            "zh": "初值7，与6比较。"
+          },
+          "answer": {
+            "en": "2, because 7 >= 6 is true and the first branch runs.",
+            "zh": "2，因为7≥6为真，执行第一条分支。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: make a useful start",
+        "zh": "支持：写下有用第一步"
+      },
+      "body": [
+        {
+          "en": "Write the known values and the operation the question requires.",
+          "zh": "写出已知值与题目要求的操作。"
+        },
+        {
+          "en": "Keep the work relevant; unrelated facts do not answer the question.",
+          "zh": "保持切题；无关事实不能回答问题。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "If you cannot finish a multi-step question, start with a relevant part you understand. For a total, write the initial value and planned update. For a test, give an input and expected result. This does not guarantee a mark, but it makes your reasoning visible and provides something precise to repair.",
+          "zh": "如果不能完成多步题，先写懂的相关部分。累计题可写初值与计划更新；测试题可给输入和预期结果。这不保证得分，但会显出推理，并提供准确可修补的部分。"
+        },
+        "ask": {
+          "en": "What is a useful first step for testing an inclusive range 3–9?",
+          "zh": "测试含边界范围3至9时，有用第一步是什么？"
+        },
+        "expected": {
+          "en": "Choose a boundary such as 3 and state that it should be accepted.",
+          "zh": "选择边界如3，并说明应接受。"
+        },
+        "if_wrong": {
+          "en": "Avoid dumping memorised definitions; tie the start to the required result.",
+          "zh": "避免堆背诵定义；把第一步联系到所需结果。"
+        }
+      },
+      "questions": [
+        {
+          "id": "21-S2",
+          "prompt": {
+            "en": "Give one useful test and expected result for accepting integers from 3 to 9 inclusive.",
+            "zh": "为接受含边界的3至9整数给一项有用测试及预期结果。"
+          },
+          "hint": {
+            "en": "An endpoint checks whether equality is included.",
+            "zh": "端点可检查是否含相等。"
+          },
+          "answer": {
+            "en": "For example, input 3 should be accepted. Input 9 should also be accepted; 2 or 10 should be rejected.",
+            "zh": "例如输入3应接受。9也应接受；2或10应拒绝。"
+          }
+        }
+      ]
+    }
+  ]
+}

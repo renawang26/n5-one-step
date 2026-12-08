@@ -1,0 +1,1295 @@
+{
+  "id": "14w",
+  "number": 14,
+  "route": "wdd",
+  "title": {
+    "en": "Test the behaviour you promised",
+    "zh": "测试承诺的网页行为"
+  },
+  "strapline": {
+    "en": "Action, expected result, actual result, decision.",
+    "zh": "操作、预期、实际、结论。"
+  },
+  "date": "2027-03-27",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Write specific tests for navigation, media and consistency.",
+      "zh": "为导航、媒体和一致性写具体测试。"
+    },
+    {
+      "en": "Identify and describe supplied mouse-event behaviour.",
+      "zh": "识别并描述给定鼠标事件行为。"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Read a small table and explain a simple condition.",
+      "zh": "能读小表格，并解释简单条件。"
+    }
+  ],
+  "website_topics": [
+    "web-events",
+    "web-testing",
+    "web-image-formats",
+    "web-audio-compression",
+    "web-copyright"
+  ],
+  "coverage": [
+    "onmouseover/onmouseout identification and description",
+    "test UI design/navigation/media/consistency",
+    "evaluation fitness for purpose",
+    "JPEG/PNG/GIF choice and compression support",
+    "WAV/MP3 sampling/compression support",
+    "HTML audio/video",
+    "copyright permission and attribution",
+    "colour depth and quality/file-size trade-offs support"
+  ],
+  "overview": {
+    "en": "WDD alternative. The main skill is gathering test evidence. Mouse-event code is supplied for interpretation, not a requirement to invent JavaScript programs. Media choices and rights have separate support pages.",
+    "zh": "WDD替代路线。主技能是收集测试证据。鼠标事件代码已给出，只需解释，不要求自行编写JavaScript程序。媒体选择与版权另设支架页。"
+  },
+  "slow_route": {
+    "en": "Keep one worked example and one guided task. Use the first exit task only as a diagnostic; schedule the second fresh check after reteaching, not after revealing its answer.",
+    "zh": "保留一个示范和一个指导任务。第一道离堂题可作诊断；重教后另排第二道新题，不要看答案后仍算独立。"
+  },
+  "fast_route": {
+    "en": "Complete the core first, then choose one support task and explain a new case. Do not rush through both school options.",
+    "zh": "先做核心，再选一个支架任务并解释新情境；不要赶进度把两条学校选项都学一遍。"
+  },
+  "timing": [
+    {
+      "minutes": "0–6",
+      "activity": {
+        "en": "Retrieve and set the goal",
+        "zh": "回顾并明确目标"
+      }
+    },
+    {
+      "minutes": "6–18",
+      "activity": {
+        "en": "Explain and model one small example",
+        "zh": "讲解并示范一个小例子"
+      }
+    },
+    {
+      "minutes": "18–34",
+      "activity": {
+        "en": "Guided practice and feedback",
+        "zh": "指导练习与反馈"
+      }
+    },
+    {
+      "minutes": "34–46",
+      "activity": {
+        "en": "Apply and repair",
+        "zh": "应用与修正"
+      }
+    },
+    {
+      "minutes": "46–56",
+      "activity": {
+        "en": "Two fresh independent checks",
+        "zh": "两道全新独立检查"
+      }
+    },
+    {
+      "minutes": "56–60",
+      "activity": {
+        "en": "Review and choose short follow-up",
+        "zh": "回顾并选简短后续任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record each exit first attempt as I (independent), P (prompted) or R (reteach). Both fresh checks need correct reasoning without hints. A repeat or answer view cannot become I; use a new equivalent case after support.",
+    "zh": "把每道离堂题第一次作答记为 I（独立）、P（提示后）或 R（需重教）。两道新题都须无提示且推理正确。重做或看过答案不能变为 I；帮助后改用等价新题。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: spend 5 minutes reading event code, 5 writing two tests, and 5 checking one media choice and its permission.",
+      "zh": "如商定：5分钟读事件代码，5分钟写两项测试，5分钟核对一项媒体选择及许可。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Web design and development / Database design and development"
+    },
+    {
+      "title": "MDN: HTML and CSS reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "section": "Elements, attributes and links; CSS selectors and declarations"
+    },
+    {
+      "title": "UK Intellectual Property Office: digital images, photographs and the internet",
+      "url": "https://www.gov.uk/government/publications/copyright-notice-digital-images-photographs-and-the-internet/copyright-notice-digital-images-photographs-and-the-internet",
+      "section": "Permission, licences, acknowledgement and permitted uses; educational overview"
+    }
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Test the behaviour you promised",
+        "zh": "测试承诺的网页行为"
+      },
+      "body": [
+        {
+          "en": "Action, expected result, actual result, decision.",
+          "zh": "操作、预期、实际、结论。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Our club page may look complete, but we still need evidence about what it does. Today we will perform a specific action, predict a result and compare the actual result. Some code is supplied for reading. You are learning to identify mouse events, not being asked to invent a new JavaScript application.",
+          "zh": "社团页面看似完成，但仍需行为证据。今天执行具体操作、预测结果、对照实际结果。部分代码给出供阅读；要学的是识别鼠标事件，不是自行开发新的JavaScript应用。"
+        },
+        "ask": {
+          "en": "What does the user need to achieve in this task?",
+          "zh": "用户需要在本任务完成什么？"
+        },
+        "expected": {
+          "en": "Write specific tests for navigation, media and consistency.",
+          "zh": "为导航、媒体和一致性写具体测试。"
+        },
+        "if_wrong": {
+          "en": "Return to the stated task before choosing implementation details.",
+          "zh": "先回到指定任务，再选择实现细节。"
+        }
+      },
+      "slide_number": 1
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Recall the target",
+        "zh": "回顾目标"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A behaviour or a style must affect the intended element. Before testing changes, recall how an ID selector names that element. Explain why the other two answers are different kinds of selectors. The spelling of times alone is not enough: its prefix tells the browser how to match it.",
+          "zh": "行为或样式必须影响正确元素。测试变化前，回顾id选择器怎样命名目标，并解释其他两项为何不同。只拼对times还不够；前缀告诉浏览器怎样匹配。"
+        },
+        "ask": {
+          "en": "Which selector targets the element with id=\"times\"?",
+          "zh": "哪个选择器选中id=\"times\"元素？"
+        },
+        "expected": {
+          "en": "#times selects the ID. .times selects a class value, and times alone would select an element named times.",
+          "zh": "#times选中id；.times选中class；单写times会选择名为times的元素。"
+        },
+        "if_wrong": {
+          "en": "Place id and class on two separate labels, then attach # and . respectively.",
+          "zh": "把id与class写在两张标签上，分别配#与点号。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q1",
+          "prompt": {
+            "en": "Which selector targets the element with id=\"times\"?",
+            "zh": "哪个选择器选中id=\"times\"元素？"
+          },
+          "hint": {
+            "en": "Recall the unique-ID prefix.",
+            "zh": "回想唯一id的前缀。"
+          },
+          "answer": {
+            "en": "#times selects the ID. .times selects a class value, and times alone would select an element named times.",
+            "zh": "#times选中id；.times选中class；单写times会选择名为times的元素。"
+          },
+          "options": [
+            {
+              "en": "#times",
+              "zh": "#times"
+            },
+            {
+              "en": ".times",
+              "zh": ".times"
+            },
+            {
+              "en": "times",
+              "zh": "times"
+            }
+          ],
+          "correct": 0
+        }
+      ],
+      "slide_number": 2
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "#times matches the unique ID.",
+          "zh": "#times匹配唯一id。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. #times selects the ID. .times selects a class value, and times alone would select an element named times. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。#times选中id；.times选中class；单写times会选择名为times的元素。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "#times selects the ID. .times selects a class value, and times alone would select an element named times.",
+          "zh": "#times选中id；.times选中class；单写times会选择名为times的元素。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 3
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Testing needs an expected result",
+        "zh": "测试需要明确预期"
+      },
+      "body": [
+        {
+          "en": "Testing compares observed behaviour with a specified expected result.",
+          "zh": "测试把观察到的行为与明确预期比较。"
+        },
+        {
+          "en": "Write the expected result before performing the action.",
+          "zh": "执行操作前先写预期结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A useful test does more than say click the page. It names the starting point, the action and the exact result we expect. Only then can we compare what happened. If we invent the expectation after seeing the output, we may accidentally accept a defect as the intended behaviour.",
+          "zh": "有效测试不只是说“点击页面”，还要说明起点、操作和准确预期，之后才能对照实际。若看过结果才编预期，就可能把错误当成预定行为接受。"
+        },
+        "ask": {
+          "en": "Why record the expectation first?",
+          "zh": "为什么先记录预期？"
+        },
+        "expected": {
+          "en": "It gives an independent basis for judging the actual result.",
+          "zh": "为判断实际结果提供独立标准。"
+        },
+        "if_wrong": {
+          "en": "Return to the requirement and write its observable outcome before running the action.",
+          "zh": "先回到需求写可观察结果，再执行操作。"
+        }
+      },
+      "slide_number": 4
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "A test is a checked journey",
+        "zh": "测试像核对行程"
+      },
+      "body": [
+        {
+          "en": "A route card names the start, destination and what counts as arriving.",
+          "zh": "路线卡说明起点、目的地及到达标准。"
+        },
+        {
+          "en": "The actual journey is evidence; the plan alone is not.",
+          "zh": "实际行程是证据，计划本身不是。"
+        },
+        {
+          "en": "Unlike a journey, a software test can isolate one small behaviour.",
+          "zh": "不同的是，软件测试可以只隔离一个小行为。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Imagine checking a bus route. The plan says where you start and where you should arrive; the actual journey tells you whether that happened. For a link test, the click is the action and the destination page is the expected result. The analogy helps organise evidence, but we can test software in smaller independent pieces.",
+          "zh": "想象检查公交线路。计划说明起点和应到达的位置，实际行程告诉你是否到达。链接测试里，点击是操作，目的页是预期结果。类比帮助组织证据，但软件能拆成更小的独立部分测试。"
+        },
+        "ask": {
+          "en": "What corresponds to arriving at the wrong stop?",
+          "zh": "到错站对应什么？"
+        },
+        "expected": {
+          "en": "A link opening a page other than its specified target.",
+          "zh": "链接打开了不是指定目标的页面。"
+        },
+        "if_wrong": {
+          "en": "Explain that opening any page is not the same as arriving at the required page.",
+          "zh": "说明打开任意页面不等于到达指定页面。"
+        }
+      },
+      "slide_number": 5
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Read a small test log",
+        "zh": "读小型测试记录"
+      },
+      "body": [
+        {
+          "en": "A failure is useful evidence for a correction and retest.",
+          "zh": "失败是修改与重测的有用证据。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read across one row at a time. The first link reaches the wrong page and therefore fails, even though a page loads. The second test confirms the image is displayed. The third checks the menu against the agreed design. These are separate requirements; passing one cannot erase a different failed test.",
+          "zh": "一次横向读一行。第一条链接虽加载页面，却到错页，所以失败。第二项确认图像显示，第三项核对菜单是否符合设计。它们是不同需求；一项通过不能抹掉另一项失败。"
+        },
+        "ask": {
+          "en": "Which test must be repeated after a correction?",
+          "zh": "哪项修改后必须重测？"
+        },
+        "expected": {
+          "en": "The Join-link test; other affected routes should also be checked.",
+          "zh": "Join链接测试；受影响的其他路径也应检查。"
+        },
+        "if_wrong": {
+          "en": "Compare the expected and actual cells directly instead of counting how many tests passed.",
+          "zh": "直接对照预期与实际，不只数通过几项。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Action",
+            "zh": "操作"
+          },
+          {
+            "en": "Expected",
+            "zh": "预期"
+          },
+          {
+            "en": "Actual",
+            "zh": "实际"
+          },
+          {
+            "en": "Result",
+            "zh": "结论"
+          }
+        ],
+        "rows": [
+          [
+            "Click Join\n点加入",
+            "join.html",
+            "photos.html",
+            "Fail\n失败"
+          ],
+          [
+            "Open Home\n打开首页",
+            "Badge visible\n徽章可见",
+            "Badge visible\n徽章可见",
+            "Pass\n通过"
+          ],
+          [
+            "Compare menus\n对比菜单",
+            "Same labels\n文字相同",
+            "Same labels\n文字相同",
+            "Pass\n通过"
+          ]
+        ]
+      },
+      "slide_number": 6
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Write a repeatable link test",
+        "zh": "写可重复的链接测试"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A partner should be able to perform your test without asking which page you mean. Include the starting page as well as the clicked label. The expected result is the destination and its visible confirmation. Do not pre-fill the actual result until someone has performed the test on the implemented page.",
+          "zh": "同伴应能不追问“哪一页”就执行测试。写明起点及点击文字，预期包含目标页和可见确认。没有在实现页面执行之前，不要预填实际结果。"
+        },
+        "ask": {
+          "en": "The requirement is “Join returns to Home when Home is clicked.” Write one test with start, action and expected result.",
+          "zh": "需求是“在加入页点Home返回首页”。写一项测试，包含起点、操作和预期。"
+        },
+        "expected": {
+          "en": "Start on join.html, click Home, and expect index.html with the home-page heading. Record the actual destination before deciding pass or fail.",
+          "zh": "从join.html开始，点击Home，预期index.html及首页标题。先记实际目的地，再判通过或失败。"
+        },
+        "if_wrong": {
+          "en": "Use the three prompts “start on”, “click” and “expect”.",
+          "zh": "用“从……开始”“点击……”“预期……”三个提示。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q2",
+          "prompt": {
+            "en": "The requirement is “Join returns to Home when Home is clicked.” Write one test with start, action and expected result.",
+            "zh": "需求是“在加入页点Home返回首页”。写一项测试，包含起点、操作和预期。"
+          },
+          "hint": {
+            "en": "Name both pages rather than saying “click a link”.",
+            "zh": "指明两个页面，不只说“点链接”。"
+          },
+          "answer": {
+            "en": "Start on join.html, click Home, and expect index.html with the home-page heading. Record the actual destination before deciding pass or fail.",
+            "zh": "从join.html开始，点击Home，预期index.html及首页标题。先记实际目的地，再判通过或失败。"
+          }
+        }
+      ],
+      "slide_number": 7
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Start on Join; click Home; expect index.html and its heading.",
+          "zh": "从加入页开始；点Home；预期index.html及其标题。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Start on join.html, click Home, and expect index.html with the home-page heading. Record the actual destination before deciding pass or fail. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。从join.html开始，点击Home，预期index.html及首页标题。先记实际目的地，再判通过或失败。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Start on join.html, click Home, and expect index.html with the home-page heading. Record the actual destination before deciding pass or fail.",
+          "zh": "从join.html开始，点击Home，预期index.html及首页标题。先记实际目的地，再判通过或失败。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 8
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Mouse events describe triggers",
+        "zh": "鼠标事件说明触发条件"
+      },
+      "body": [
+        {
+          "en": "onmouseover responds when the pointer moves onto the relevant element.",
+          "zh": "onmouseover响应指针移到相应元素上。"
+        },
+        {
+          "en": "onmouseout responds when the pointer moves away.",
+          "zh": "onmouseout响应指针移开。"
+        },
+        {
+          "en": "Identify the event and describe the supplied change.",
+          "zh": "识别事件，并描述给定的变化。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The event name tells us when a supplied instruction runs. In these simple examples there are no nested elements to complicate pointer movement. Read the event and the change separately: one is the trigger, the other is the effect. National 5 work here focuses on identifying and describing the supplied mouse-event code.",
+          "zh": "事件名告诉我们给定指令何时运行。这些简单例子没有嵌套元素干扰指针移动。分别读触发与变化：前者是时机，后者是效果。这里的N5任务侧重识别并描述给定鼠标事件代码。"
+        },
+        "ask": {
+          "en": "Does onmouseout mean the mouse button was clicked?",
+          "zh": "onmouseout表示点击鼠标按钮吗？"
+        },
+        "expected": {
+          "en": "No; it describes pointer movement away, not a click.",
+          "zh": "不是，是指针移开，不是点击。"
+        },
+        "if_wrong": {
+          "en": "Demonstrate move on, move away and click as three different actions.",
+          "zh": "分别演示移入、移开与点击三种操作。"
+        }
+      },
+      "slide_number": 9
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Predict the supplied behaviour",
+        "zh": "预测给定行为"
+      },
+      "body": [
+        {
+          "en": "Initial text: black. Move on: navy. Move away: black.",
+          "zh": "初始黑色；移入海军蓝；移开恢复黑色。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Start with the initial style so we know the baseline. Moving onto the paragraph triggers the first supplied assignment and changes the text to navy. Moving away triggers the second and returns it to black. Describe both transitions; do not say the words change, because the code changes a style property rather than the text content.",
+          "zh": "先读初始样式确定基线。移入段落触发第一条赋值，让文字海军蓝；移开触发第二条，恢复黑色。说明两次变化，不要说文字内容改变，因为代码改的是样式属性。"
+        },
+        "ask": {
+          "en": "What changes, and what stays the same?",
+          "zh": "什么改变，什么不变？"
+        },
+        "expected": {
+          "en": "Text colour changes; Meeting times remains the displayed text.",
+          "zh": "文字颜色改变，Meeting times内容不变。"
+        },
+        "if_wrong": {
+          "en": "Point to style.color rather than the text between the tags.",
+          "zh": "指向style.color，而非标签间的文字。"
+        }
+      },
+      "code": "<p style=\"color:black\"\n onmouseover=\"this.style.color='navy'\"\n onmouseout=\"this.style.color='black'\">\n Meeting times\n</p>",
+      "code_language": "html",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<p style=\"color:black\"\\n onmouseover=\"this.style.color=\\'navy\\'\"\\n onmouseout=\"this.style.color=\\'black\\'\">\\n Meeting times\\n</p>')\nassert p.tags==['p']\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 10
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Choose the trigger",
+        "zh": "选择触发条件"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Focus on the action in the question, not on the desired colour. We are choosing the event that responds to movement away. Explain what the alternative event would respond to. You do not need to write a JavaScript function to show that you understand this distinction.",
+          "zh": "聚焦题目动作，不要只看想要的颜色。我们选响应移开的事件，并解释另一事件响应什么。不需要写JavaScript函数也能展示对区别的理解。"
+        },
+        "ask": {
+          "en": "Which event should restore the original colour when the pointer leaves this simple paragraph?",
+          "zh": "指针离开这个简单段落时，哪个事件应恢复原色？"
+        },
+        "expected": {
+          "en": "onmouseout is the leave event in this example. onmouseover describes moving onto the element; neither name means clicking.",
+          "zh": "本例onmouseout对应离开；onmouseover对应移入；两者都不表示点击。"
+        },
+        "if_wrong": {
+          "en": "Move a finger onto a drawn box and then away; name each motion.",
+          "zh": "用手指先移入画框再移开，分别命名。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q3",
+          "prompt": {
+            "en": "Which event should restore the original colour when the pointer leaves this simple paragraph?",
+            "zh": "指针离开这个简单段落时，哪个事件应恢复原色？"
+          },
+          "hint": {
+            "en": "Match the event name to movement away.",
+            "zh": "把事件名与移开动作对应。"
+          },
+          "answer": {
+            "en": "onmouseout is the leave event in this example. onmouseover describes moving onto the element; neither name means clicking.",
+            "zh": "本例onmouseout对应离开；onmouseover对应移入；两者都不表示点击。"
+          },
+          "options": [
+            {
+              "en": "onmouseover",
+              "zh": "onmouseover"
+            },
+            {
+              "en": "onmouseout",
+              "zh": "onmouseout"
+            }
+          ],
+          "correct": 1
+        }
+      ],
+      "slide_number": 11
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "onmouseout responds to the pointer leaving in this example.",
+          "zh": "本例onmouseout响应指针离开。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. onmouseout is the leave event in this example. onmouseover describes moving onto the element; neither name means clicking. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。本例onmouseout对应离开；onmouseover对应移入；两者都不表示点击。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "onmouseout is the leave event in this example. onmouseover describes moving onto the element; neither name means clicking.",
+          "zh": "本例onmouseout对应离开；onmouseover对应移入；两者都不表示点击。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 12
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Test design, media and consistency",
+        "zh": "测试设计、媒体与一致性"
+      },
+      "body": [
+        {
+          "en": "Compare the interface with the planned layout.",
+          "zh": "把界面与规划布局对照。"
+        },
+        {
+          "en": "Check each link and each displayed or playable media item.",
+          "zh": "检查每条链接及每项应显示或播放的媒体。"
+        },
+        {
+          "en": "Compare shared headings and menus across pages.",
+          "zh": "比较各页共用标题和菜单。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Testing a website has several targets. A page can load while its image is missing; a video can appear while failing to play. Compare actual appearance with the design, follow the navigation, test media behaviour and check consistency across pages. Select evidence suited to each requirement rather than relying on one screenshot of the home page.",
+          "zh": "网站测试有多个目标。页面能加载，图片仍可能缺失；视频出现也可能不能播放。对照设计、执行导航、测试媒体行为并比较页面一致性。为每项需求选合适证据，不只靠首页截图。"
+        },
+        "ask": {
+          "en": "What does a still screenshot fail to prove about audio?",
+          "zh": "静态截图不能证明音频什么？"
+        },
+        "expected": {
+          "en": "That it plays, is audible and has the expected content.",
+          "zh": "不能证明能播放、可听见且内容正确。"
+        },
+        "if_wrong": {
+          "en": "Ask for a play action and an audible expected result.",
+          "zh": "要求写播放动作及可听到的预期内容。"
+        }
+      },
+      "slide_number": 13
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Choose media evidence",
+        "zh": "选择媒体证据"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Do not discard the visible-controls observation: it is useful but incomplete. Add the action needed to test sound. Keep the result honest if the device is muted or the file is missing. A test record should distinguish an observed failure from a guess about the underlying cause.",
+          "zh": "控件可见这个观察有用但不完整。补上测试声音所需动作。若设备静音或文件缺失，结果要如实记录，并区分观察到的失败与对原因的猜测。"
+        },
+        "ask": {
+          "en": "A page shows audio controls. The tester writes “sound works” without pressing Play. Explain the missing evidence and a better test.",
+          "zh": "页面显示音频控件，测试者没按Play就写“声音可用”。说明缺少的证据和更好测试。"
+        },
+        "expected": {
+          "en": "Controls prove only that a control is shown. Press Play and check the intended clip is audible, then record the observed result and any playback problem.",
+          "zh": "控件只证明界面显示。按Play，核对预期片段能听到，再记录观察结果及播放问题。"
+        },
+        "if_wrong": {
+          "en": "Ask “What did you hear?” If nothing was played, the playback claim is untested.",
+          "zh": "问“你听到了什么？”若未播放，播放结论就没测过。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q4",
+          "prompt": {
+            "en": "A page shows audio controls. The tester writes “sound works” without pressing Play. Explain the missing evidence and a better test.",
+            "zh": "页面显示音频控件，测试者没按Play就写“声音可用”。说明缺少的证据和更好测试。"
+          },
+          "hint": {
+            "en": "Visible controls and playable sound are different claims.",
+            "zh": "看得见控件与能播放声音是不同结论。"
+          },
+          "answer": {
+            "en": "Controls prove only that a control is shown. Press Play and check the intended clip is audible, then record the observed result and any playback problem.",
+            "zh": "控件只证明界面显示。按Play，核对预期片段能听到，再记录观察结果及播放问题。"
+          }
+        }
+      ],
+      "slide_number": 14
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Press Play; verify the intended sound and record the actual result.",
+          "zh": "按Play；核对预期声音并记录实际结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Controls prove only that a control is shown. Press Play and check the intended clip is audible, then record the observed result and any playback problem. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。控件只证明界面显示。按Play，核对预期片段能听到，再记录观察结果及播放问题。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Controls prove only that a control is shown. Press Play and check the intended clip is audible, then record the observed result and any playback problem.",
+          "zh": "控件只证明界面显示。按Play，核对预期片段能听到，再记录观察结果及播放问题。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 15
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Repair, then retest",
+        "zh": "修改后再测试"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The correction must address the observed difference rather than simply changing the colour. After editing, compare both pages and test the affected links. Record what happened after the repair as a new result. Do not overwrite the original failed observation; it explains why the change was needed.",
+          "zh": "修正要针对实际差异，不只是换颜色。编辑后比较两页并测试受影响链接，把修复后观察另记。不要覆盖原失败记录，因为它说明了修改理由。"
+        },
+        "ask": {
+          "en": "Requirement: both pages use a Home and Join menu. Home has both labels; Join has only Home. Is consistency met? Give a correction and retest.",
+          "zh": "需求：两页都用Home与Join菜单。首页都有，加入页只有Home。一致性满足吗？给修正和重测。"
+        },
+        "expected": {
+          "en": "No. Add the missing Join menu item on the Join page, with its correct target. Compare both menus again and follow each link to verify the destinations.",
+          "zh": "未满足。给加入页补Join菜单项及正确目标；再次比较两页菜单，并逐条点击核对目标。"
+        },
+        "if_wrong": {
+          "en": "List the expected menu labels above both page names, then find the missing one.",
+          "zh": "在两个页面名上方列出预期菜单文字，再找缺项。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q5",
+          "prompt": {
+            "en": "Requirement: both pages use a Home and Join menu. Home has both labels; Join has only Home. Is consistency met? Give a correction and retest.",
+            "zh": "需求：两页都用Home与Join菜单。首页都有，加入页只有Home。一致性满足吗？给修正和重测。"
+          },
+          "hint": {
+            "en": "Compare both pages with the same agreed menu.",
+            "zh": "用同一约定菜单比较两页。"
+          },
+          "answer": {
+            "en": "No. Add the missing Join menu item on the Join page, with its correct target. Compare both menus again and follow each link to verify the destinations.",
+            "zh": "未满足。给加入页补Join菜单项及正确目标；再次比较两页菜单，并逐条点击核对目标。"
+          }
+        }
+      ],
+      "slide_number": 16
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Add the missing item, compare the menus, then click-test the links.",
+          "zh": "补缺项，对比菜单，再点击测试链接。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. No. Add the missing Join menu item on the Join page, with its correct target. Compare both menus again and follow each link to verify the destinations. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。未满足。给加入页补Join菜单项及正确目标；再次比较两页菜单，并逐条点击核对目标。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "No. Add the missing Join menu item on the Join page, with its correct target. Compare both menus again and follow each link to verify the destinations.",
+          "zh": "未满足。给加入页补Join菜单项及正确目标；再次比较两页菜单，并逐条点击核对目标。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 17
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: failed route",
+        "zh": "独立检查：失败路径"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this new example without the previous solution. Read the exact request, make a prediction or plan, and explain your reason before checking. I will record your first response and whether a hint was used; a corrected repeat does not replace independent evidence.",
+          "zh": "不看前题答案，处理这个新例子。读清要求，先预测或规划，并在核对前说明理由。我会保留首次作答及是否用过提示；订正后的重做不能替代独立证据。"
+        },
+        "ask": {
+          "en": "An Events link on library.html should open events.html. It opens help.html instead. Write the test record and one retest after correction.",
+          "zh": "library.html的Events应打开events.html，实际打开help.html。写测试记录及修正后重测。"
+        },
+        "expected": {
+          "en": "Action: click Events on library.html. Expected: events.html. Actual: help.html. Fail. After changing the target, repeat the click and verify events.html and its events information.",
+          "zh": "操作：在library.html点Events；预期events.html；实际help.html；失败。改目标后重复点击，核对events.html及活动信息。"
+        },
+        "if_wrong": {
+          "en": "Record P or R before helping. Change the names, values and target condition for a fresh check after reteaching; do not reuse this revealed answer as independent evidence.",
+          "zh": "帮助前先记 P 或 R。重教后更换名称、数值和目标条件做新题，不把已经揭示的答案当独立证据。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E1",
+          "prompt": {
+            "en": "An Events link on library.html should open events.html. It opens help.html instead. Write the test record and one retest after correction.",
+            "zh": "library.html的Events应打开events.html，实际打开help.html。写测试记录及修正后重测。"
+          },
+          "hint": {
+            "en": "Record action, expected, actual and decision separately.",
+            "zh": "分别记录操作、预期、实际与结论。"
+          },
+          "answer": {
+            "en": "Action: click Events on library.html. Expected: events.html. Actual: help.html. Fail. After changing the target, repeat the click and verify events.html and its events information.",
+            "zh": "操作：在library.html点Events；预期events.html；实际help.html；失败。改目标后重复点击，核对events.html及活动信息。"
+          }
+        }
+      ],
+      "slide_number": 18
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: event sequence",
+        "zh": "独立检查：事件顺序"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this new example without the previous solution. Read the exact request, make a prediction or plan, and explain your reason before checking. I will record your first response and whether a hint was used; a corrected repeat does not replace independent evidence.",
+          "zh": "不看前题答案，处理这个新例子。读清要求，先预测或规划，并在核对前说明理由。我会保留首次作答及是否用过提示；订正后的重做不能替代独立证据。"
+        },
+        "ask": {
+          "en": "Initially the text is black. Describe its colour after moving onto the paragraph, then moving away. Name both events.",
+          "zh": "文字初始黑色。描述移入段落后再移开时的颜色，并命名两个事件。"
+        },
+        "expected": {
+          "en": "onmouseover changes the text to green when the pointer moves on; onmouseout changes it to purple when it moves away. It does not return to black in this code.",
+          "zh": "移入时onmouseover改绿色；移开时onmouseout改紫色。本代码不会恢复黑色。"
+        },
+        "if_wrong": {
+          "en": "Record P or R before helping. Change the names, values and target condition for a fresh check after reteaching; do not reuse this revealed answer as independent evidence.",
+          "zh": "帮助前先记 P 或 R。重教后更换名称、数值和目标条件做新题，不把已经揭示的答案当独立证据。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E2",
+          "prompt": {
+            "en": "Initially the text is black. Describe its colour after moving onto the paragraph, then moving away. Name both events.",
+            "zh": "文字初始黑色。描述移入段落后再移开时的颜色，并命名两个事件。"
+          },
+          "hint": {
+            "en": "Read the assigned colour in each event attribute.",
+            "zh": "读每个事件属性内赋予的颜色。"
+          },
+          "answer": {
+            "en": "onmouseover changes the text to green when the pointer moves on; onmouseout changes it to purple when it moves away. It does not return to black in this code.",
+            "zh": "移入时onmouseover改绿色；移开时onmouseout改紫色。本代码不会恢复黑色。"
+          },
+          "code": "<p style=\"color:black\"\n onmouseover=\"this.style.color='green'\"\n onmouseout=\"this.style.color='purple'\">\n Events\n</p>",
+          "code_language": "html"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<p style=\"color:black\"\\n onmouseover=\"this.style.color=\\'green\\'\"\\n onmouseout=\"this.style.color=\\'purple\\'\">\\n Events\\n</p>')\nassert p.tags==['p']\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 19
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check evidence, not assumptions",
+        "zh": "核对证据，不靠猜测"
+      },
+      "body": [
+        {
+          "en": "E1: wrong destination means fail; repair and repeat the specified route.",
+          "zh": "E1：目标错误即失败；修复后重复指定路径。"
+        },
+        {
+          "en": "E2: black → green → purple; leaving does not automatically restore the starting colour.",
+          "zh": "E2：黑→绿→紫；移开不会自动恢复初始颜色。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The library task needs a failure recorded against the expected destination. The event task needs careful reading of the supplied assignments. Moving away does not inherently mean restore: it runs whatever the supplied onmouseout instruction says. Keep these two reasoning points separate when deciding what the learner can now do independently.",
+          "zh": "图书馆题要按预期目标记录失败；事件题要仔细读取给定赋值。移开不天然表示恢复，它执行给定onmouseout指令。判断独立能力时，把这两个推理点分开记录。"
+        },
+        "ask": {
+          "en": "Why is purple correct even though the starting colour was black?",
+          "zh": "为什么开始黑色，最后却应是紫色？"
+        },
+        "expected": {
+          "en": "The supplied onmouseout handler explicitly assigns purple.",
+          "zh": "给定onmouseout处理明确赋值purple。"
+        },
+        "if_wrong": {
+          "en": "Point to the handler value; do not infer behaviour from the event name alone.",
+          "zh": "指出处理代码中的值，不只从事件名称推断行为。"
+        }
+      },
+      "slide_number": 20
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Explain the method",
+        "zh": "说清方法"
+      },
+      "body": [
+        {
+          "en": "Use evidence for each requirement; explain supplied triggers and effects precisely.",
+          "zh": "逐项需求用证据；准确说明给定触发与效果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A useful evaluation says which requirements are met and cites the relevant tests. Passing this small set does not certify the entire website. Tell me one remaining test you would prioritise and why. Keep media file choices and permission checks on the support pages available when you build your route application.",
+          "zh": "有用评价应说明哪些需求满足，并引用相关测试。这一小组通过并不证明整站无误。说出还会优先做哪项测试及原因。之后制作路线应用时可用支架页核对媒体格式与许可。"
+        },
+        "ask": {
+          "en": "What evidence would show the result meets the requirement?",
+          "zh": "什么证据表明结果满足需求？"
+        },
+        "expected": {
+          "en": "A specific observation or query result compared with a stated expected outcome.",
+          "zh": "把具体观察或查询结果与明确预期对照。"
+        },
+        "if_wrong": {
+          "en": "Replace “it works” with the tested action, expected result and observed result.",
+          "zh": "把“可以用”换成测试操作、预期结果与实际结果。"
+        }
+      },
+      "slide_number": 21
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Short follow-up, if agreed",
+        "zh": "商定后的简短练习"
+      },
+      "body": [
+        {
+          "en": "If agreed: spend 5 minutes reading event code, 5 writing two tests, and 5 checking one media choice and its permission.",
+          "zh": "如商定：5分钟读事件代码，5分钟写两项测试，5分钟核对一项媒体选择及许可。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose these short tasks only if time has been agreed between sessions. Work on a copy, keep your first attempt, and note where you used help. Bring one example and one explanation next time. The aim is a focused follow-up, not finishing every linked website topic in one sitting.",
+          "zh": "只有课间时间已商定才做这些短任务。在副本上练习，保留首次尝试并记录用过帮助的位置。下次带一个例子和一句解释。目标是聚焦巩固，不是一次完成所有关联网页知识点。"
+        },
+        "ask": {
+          "en": "Which small task can you complete and explain next time?",
+          "zh": "下次能完成并解释哪个小任务？"
+        },
+        "expected": {
+          "en": "One agreed task with an artefact or recorded result.",
+          "zh": "一个已商定任务及其作品或记录结果。"
+        },
+        "if_wrong": {
+          "en": "Reduce the task to one example and arrange the remaining practice in the next session.",
+          "zh": "把任务缩小到一个例子，其余练习安排到下次。"
+        }
+      },
+      "slide_number": 22
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: choose an image format",
+        "zh": "支架：选择图像格式"
+      },
+      "body": [
+        {
+          "en": "Choose for the image’s needs, then compare visual quality and file size.",
+          "zh": "按图像需要选择，再比较观感与文件大小。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "JPEG is often suitable for photographs but commonly uses lossy compression and does not support transparency. PNG uses lossless compression and supports transparency, which suits many logos. GIF supports simple animation and a limited palette. There is no rule that one format is always smallest; compare the exported files at an acceptable quality.",
+          "zh": "JPEG常适合照片，但通常有损且不支持透明；PNG无损并支持透明，常适合标志；GIF支持简单动画与有限调色板。没有哪种格式永远最小的规则，应比较满足质量要求的导出文件。"
+        },
+        "ask": {
+          "en": "Which is a suitable starting choice for a transparent logo?",
+          "zh": "透明标志适合从哪种格式开始？"
+        },
+        "expected": {
+          "en": "PNG; then check transparency, quality and actual file size.",
+          "zh": "PNG，再核对透明、质量及实际大小。"
+        },
+        "if_wrong": {
+          "en": "Separate support for transparency from the number of colours or whether compression is lossy.",
+          "zh": "区分透明支持、颜色数量与是否有损。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Format",
+            "zh": "格式"
+          },
+          {
+            "en": "Useful property",
+            "zh": "有用特性"
+          },
+          {
+            "en": "Caution",
+            "zh": "注意"
+          }
+        ],
+        "rows": [
+          [
+            "JPEG",
+            "Photographic detail\n照片细节",
+            "Lossy; no transparency\n有损；无透明"
+          ],
+          [
+            "PNG",
+            "Lossless; transparency\n无损；透明",
+            "Not always smallest\n未必最小"
+          ],
+          [
+            "GIF",
+            "Simple animation\n简单动画",
+            "Up to 256 palette colours\n最多256种调色板颜色"
+          ]
+        ]
+      },
+      "slide_number": 23
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: sound and compression",
+        "zh": "支架：声音与压缩"
+      },
+      "body": [
+        {
+          "en": "Typical PCM WAV stores uncompressed samples; MP3 uses lossy compression.",
+          "zh": "常见PCM WAV保存未压缩采样；MP3使用有损压缩。"
+        },
+        {
+          "en": "A higher sampling rate stores more samples per second.",
+          "zh": "更高采样率每秒保存更多采样。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Keep the recording conditions comparable. With the same duration, channels and sample depth, a higher sampling rate means more uncompressed data. Lossy MP3 encoding discards some information to reduce size; lossless compression preserves information for exact reconstruction. WAV is a container, so we specifically mean the common uncompressed PCM case rather than claiming every WAV file is uncompressed.",
+          "zh": "比较时条件一致：相同时长、声道和位深，更高采样率产生更多未压缩数据。MP3有损编码舍弃部分信息减小体积；无损压缩保留可精确恢复的信息。WAV是容器，此处特指常见未压缩PCM，不说所有WAV均未压缩。"
+        },
+        "ask": {
+          "en": "What must be held constant before comparing sampling rates and size?",
+          "zh": "比较采样率与大小前，哪些条件需相同？"
+        },
+        "expected": {
+          "en": "Duration, number of channels, sample depth and encoding assumptions.",
+          "zh": "时长、声道数、采样位深及编码假设。"
+        },
+        "if_wrong": {
+          "en": "Compare two recordings that differ in only one stated factor.",
+          "zh": "只比较一个明确因素不同的录音。"
+        }
+      },
+      "slide_number": 24
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: embed audio and video",
+        "zh": "支架：嵌入音频视频"
+      },
+      "body": [
+        {
+          "en": "src identifies the media file; controls offers playback controls.",
+          "zh": "src指定媒体文件；controls提供播放控件。"
+        },
+        {
+          "en": "A visible player still needs a playback test.",
+          "zh": "播放器可见仍需播放测试。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "These fragments assume intro.mp3 and tour.mp4 are supplied beside the current page. Read the element name to distinguish audio from video, and read src as a path. Controls gives the visitor a way to start playback. We still need the actual media files and a browser test to establish that the intended clip plays.",
+          "zh": "片段假定intro.mp3与tour.mp4已提供在当前页旁。通过元素名区分音频视频，把src读作路径。controls让访客可以开始播放。仍需实际文件和浏览器测试，才能证明预期片段可播放。"
+        },
+        "ask": {
+          "en": "What if the files are placed in a media folder?",
+          "zh": "若文件放media文件夹呢？"
+        },
+        "expected": {
+          "en": "Use media/intro.mp3 and media/tour.mp4 from a root page, then test playback.",
+          "zh": "根目录页面改用media/intro.mp3与media/tour.mp4，再测试播放。"
+        },
+        "if_wrong": {
+          "en": "Sketch the file locations before changing the paths.",
+          "zh": "先画文件位置，再改路径。"
+        }
+      },
+      "code": "<audio src=\"intro.mp3\" controls></audio>\n<video src=\"tour.mp4\" controls></video>",
+      "code_language": "html",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<audio src=\"intro.mp3\" controls></audio>\\n<video src=\"tour.mp4\" controls></video>')\nassert p.tags==['audio', 'video']\nassert ('audio', {'src': 'intro.mp3', 'controls': None}) in p.attrs\nassert ('video', {'src': 'tour.mp4', 'controls': None}) in p.attrs\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 25
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: permission before reuse",
+        "zh": "支架：复用前核对许可"
+      },
+      "body": [
+        {
+          "en": "Check ownership, licence or permission before reusing someone else’s media.",
+          "zh": "复用他人媒体前核对所有者、许可或授权。"
+        },
+        {
+          "en": "Credit is not automatically permission; follow the actual licence terms.",
+          "zh": "署名不自动等于获许可，应遵守具体许可条款。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Finding an image in a search result does not make it free to reuse. For this practice site, use your own suitable media or material with permission that covers the planned use. Record its source and the required credit. This is a classroom copyright habit; a credit line alone cannot replace permission or the conditions of a licence.",
+          "zh": "搜索到图片不代表可自由复用。练习站使用自己合适的媒体，或有覆盖该用途许可的材料。记录来源和要求的署名。这是课堂版权习惯；署名行不能替代许可或许可条件。"
+        },
+        "ask": {
+          "en": "Is “I credited the creator” enough by itself?",
+          "zh": "仅“我署名了作者”够吗？"
+        },
+        "expected": {
+          "en": "No; check that reuse is permitted and comply with the relevant terms.",
+          "zh": "不够；须确认允许复用并遵守相应条件。"
+        },
+        "if_wrong": {
+          "en": "Ask where the reuse permission comes from, not merely where the file was found.",
+          "zh": "问复用许可来自哪里，不只问文件在哪找到。"
+        }
+      },
+      "slide_number": 26
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: depth, detail and file size",
+        "zh": "支架：色深、细节与大小"
+      },
+      "body": [
+        {
+          "en": "Greater colour depth permits more colours and increases uncompressed pixel data when dimensions stay the same.",
+          "zh": "尺寸相同时，更高色深允许更多颜色，也增加未压缩像素数据。"
+        },
+        {
+          "en": "Stronger lossy JPEG compression can reduce file size while losing visible detail.",
+          "zh": "更强的JPEG有损压缩可减小文件，但可能损失可见细节。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Link this back to the bitmap lesson. Four bits per pixel can represent sixteen colour values, while eight can represent two hundred and fifty-six. That affects uncompressed pixel data at fixed dimensions. Exported file size also depends on compression and image content, so do not predict the exact PNG or JPEG size from colour depth alone.",
+          "zh": "联系位图课：每像素4位能表示16个颜色值，8位能表示256个。固定尺寸时，这影响未压缩像素数据。导出文件大小还取决于压缩和图像内容，不能只凭色深预测PNG或JPEG准确大小。"
+        },
+        "ask": {
+          "en": "Why must you inspect the exported file rather than assume a fixed size ranking?",
+          "zh": "为何应检查导出文件，而不假设固定大小排名？"
+        },
+        "expected": {
+          "en": "Compression and content affect actual size; appearance must still meet the requirement.",
+          "zh": "压缩与内容影响实际大小，外观仍须满足需求。"
+        },
+        "if_wrong": {
+          "en": "Hold dimensions constant when comparing depth, then compare actual exports separately.",
+          "zh": "比较色深时固定尺寸，再另行比较实际导出。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "print(2 ** 4, 2 ** 8)",
+          "stdin": [],
+          "stdout": "16 256\n"
+        }
+      ],
+      "slide_number": 27
+    }
+  ]
+}

@@ -1,0 +1,1273 @@
+{
+  "id": "13w",
+  "number": 13,
+  "route": "wdd",
+  "title": {
+    "en": "Style a page with clear selectors",
+    "zh": "用明确选择器设置网页样式"
+  },
+  "strapline": {
+    "en": "Choose the element first, then the appearance.",
+    "zh": "先选中元素，再设置外观。"
+  },
+  "date": "2027-03-20",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Use type, class and ID selectors accurately.",
+      "zh": "准确使用元素、class 与 id 选择器。"
+    },
+    {
+      "en": "Apply simple CSS and preserve correct relative links.",
+      "zh": "应用简单 CSS，保留正确相对链接。"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Read a small table and explain a simple condition.",
+      "zh": "能读小表格，并解释简单条件。"
+    }
+  ],
+  "website_topics": [
+    "web-html",
+    "web-css-selectors",
+    "web-css-style",
+    "web-links"
+  ],
+  "coverage": [
+    "HTML div/img/ol/ul/li support",
+    "CSS internal and external",
+    "type/class/id selectors",
+    "font colour,size,family,alignment,background",
+    "relative/absolute links and anchors"
+  ],
+  "overview": {
+    "en": "WDD alternative. Build on the minimal HTML from 12w; the main skill is selecting the intended elements for a style. Extra HTML tags are support, not a promise of instant fluency.",
+    "zh": "WDD 替代路线。承接12w最小HTML，主技能是选中正确元素设置样式。额外标签放支架，不承诺立即熟练。"
+  },
+  "slow_route": {
+    "en": "Keep one worked example and one guided task. Use the first exit task only as a diagnostic; schedule the second fresh check after reteaching, not after revealing its answer.",
+    "zh": "保留一个示范和一个指导任务。第一道离堂题可作诊断；重教后另排第二道新题，不要看答案后仍算独立。"
+  },
+  "fast_route": {
+    "en": "Complete the core first, then choose one support task and explain a new case. Do not rush through both school options.",
+    "zh": "先做核心，再选一个支架任务并解释新情境；不要赶进度把两条学校选项都学一遍。"
+  },
+  "timing": [
+    {
+      "minutes": "0–6",
+      "activity": {
+        "en": "Retrieve and set the goal",
+        "zh": "回顾并明确目标"
+      }
+    },
+    {
+      "minutes": "6–18",
+      "activity": {
+        "en": "Explain and model one small example",
+        "zh": "讲解并示范一个小例子"
+      }
+    },
+    {
+      "minutes": "18–34",
+      "activity": {
+        "en": "Guided practice and feedback",
+        "zh": "指导练习与反馈"
+      }
+    },
+    {
+      "minutes": "34–46",
+      "activity": {
+        "en": "Apply and repair",
+        "zh": "应用与修正"
+      }
+    },
+    {
+      "minutes": "46–56",
+      "activity": {
+        "en": "Two fresh independent checks",
+        "zh": "两道全新独立检查"
+      }
+    },
+    {
+      "minutes": "56–60",
+      "activity": {
+        "en": "Review and choose short follow-up",
+        "zh": "回顾并选简短后续任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record each exit first attempt as I (independent), P (prompted) or R (reteach). Both fresh checks need correct reasoning without hints. A repeat or answer view cannot become I; use a new equivalent case after support.",
+    "zh": "把每道离堂题第一次作答记为 I（独立）、P（提示后）或 R（需重教）。两道新题都须无提示且推理正确。重做或看过答案不能变为 I；帮助后改用等价新题。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: 5 minutes review selectors, 5 style two labelled paragraphs, 5 test a link in each direction.",
+      "zh": "如商定：5分钟复习选择器，5分钟给两段加样式，5分钟测试双向链接。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Web design and development / Database design and development"
+    },
+    {
+      "title": "MDN: HTML and CSS reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "section": "Elements, attributes and links; CSS selectors and declarations"
+    }
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Style a page with clear selectors",
+        "zh": "用明确选择器设置网页样式"
+      },
+      "body": [
+        {
+          "en": "Choose the element first, then the appearance.",
+          "zh": "先选中元素，再设置外观。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Last time we connected a small HTML page to a layout plan. Today we keep that structure and change its appearance using CSS. The main decision is which elements a rule should affect. We will practise a repeated class and a unique ID before choosing colours, fonts and alignment.",
+          "zh": "上次把小型HTML页面与布局计划对应。今天保留结构，用CSS改变外观。主要决定是规则影响哪些元素。先练可重复class与唯一id，再设置颜色、字体和对齐。"
+        },
+        "ask": {
+          "en": "What does the user need to achieve in this task?",
+          "zh": "用户需要在本任务完成什么？"
+        },
+        "expected": {
+          "en": "Use type, class and ID selectors accurately.",
+          "zh": "准确使用元素、class 与 id 选择器。"
+        },
+        "if_wrong": {
+          "en": "Return to the stated task before choosing implementation details.",
+          "zh": "先回到指定任务，再选择实现细节。"
+        }
+      },
+      "slide_number": 1
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Recall structure before style",
+        "zh": "样式前先回顾结构"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose the element by its role, not by how large it might look in a browser. A heading can later be styled smaller or larger without becoming a paragraph. Likewise the tab title is still separate from the main page content. Tell me the structural role first.",
+          "zh": "按元素作用选择，不按浏览器里可能显示的大小。标题以后可以调大调小，仍不会变成段落；标签页标题也始终与页面主体不同。先告诉我结构作用。"
+        },
+        "ask": {
+          "en": "Which HTML element makes the main heading visible inside the page?",
+          "zh": "哪个HTML元素在页面内显示主标题？"
+        },
+        "expected": {
+          "en": "h1 is the visible main heading. title names the browser tab; p marks a paragraph.",
+          "zh": "h1 是可见主标题；title 用于标签页标题；p 标记段落。"
+        },
+        "if_wrong": {
+          "en": "Locate head and body on a two-line sketch and place title and h1 separately.",
+          "zh": "画head/body两区，把title与h1分开放。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q1",
+          "prompt": {
+            "en": "Which HTML element makes the main heading visible inside the page?",
+            "zh": "哪个HTML元素在页面内显示主标题？"
+          },
+          "hint": {
+            "en": "Separate the tab title from the page body.",
+            "zh": "区分标签页标题与页面主体。"
+          },
+          "answer": {
+            "en": "h1 is the visible main heading. title names the browser tab; p marks a paragraph.",
+            "zh": "h1 是可见主标题；title 用于标签页标题；p 标记段落。"
+          },
+          "options": [
+            {
+              "en": "title",
+              "zh": "title"
+            },
+            {
+              "en": "h1",
+              "zh": "h1"
+            },
+            {
+              "en": "p",
+              "zh": "p"
+            }
+          ],
+          "correct": 1
+        }
+      ],
+      "slide_number": 2
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "h1 marks the main page heading; title names the tab.",
+          "zh": "h1 标记页面主标题；title 用于标签页标题。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. h1 is the visible main heading. title names the browser tab; p marks a paragraph. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。h1 是可见主标题；title 用于标签页标题；p 标记段落。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "h1 is the visible main heading. title names the browser tab; p marks a paragraph.",
+          "zh": "h1 是可见主标题；title 用于标签页标题；p 标记段落。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 3
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "CSS: selector and declarations",
+        "zh": "CSS：选择器与声明"
+      },
+      "body": [
+        {
+          "en": "Professional: CSS rules apply presentation properties to matching HTML elements.",
+          "zh": "专业：CSS规则给匹配的HTML元素应用呈现属性。"
+        },
+        {
+          "en": "Plain: choose what to change, then say how it should look.",
+          "zh": "通俗：先选择改谁，再说明怎样显示。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read this rule in two pieces. The selector h1 chooses all h1 elements in this simple page. Inside the braces, color is a property and navy is its value. The semicolon separates declarations. CSS changes appearance; it does not replace the heading’s HTML meaning or change the destination of a link.",
+          "zh": "把规则分两部分读。h1选择器选中这个简单页面的所有h1。大括号内color是属性、navy是值，分号分隔声明。CSS改变外观，不替换标题的HTML含义，也不改变链接目的地。"
+        },
+        "ask": {
+          "en": "Which part answers “what” and which answers “how”?",
+          "zh": "哪部分回答“改谁”，哪部分回答“怎样改”？"
+        },
+        "expected": {
+          "en": "h1 selects; color: navy declares the presentation.",
+          "zh": "h1 负责选择；color: navy 声明显示方式。"
+        },
+        "if_wrong": {
+          "en": "Circle the selector outside the braces, then underline the property/value pair inside.",
+          "zh": "圈出括号外选择器，再划出括号内属性与值。"
+        }
+      },
+      "code": "h1 {\n  color: navy;\n  text-align: center;\n}",
+      "code_language": "css",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.elements=[]\n def handle_starttag(self,t,a): self.elements.append((t,dict(a)))\np=P();p.feed('<h1>Club</h1><p>Welcome</p>')\nrules=['h1']\nmatched=[]\nfor tag,attrs in p.elements:\n names=[s for s in rules if (s==tag or (s.startswith('.') and s[1:] in attrs.get('class','').split()) or (s.startswith('#') and s[1:]==attrs.get('id')))]\n matched.append((tag,names))\nassert matched==[('h1', ['h1']), ('p', [])]\nprint(matched)",
+          "stdin": [],
+          "stdout": "[('h1', ['h1']), ('p', [])]\n"
+        }
+      ],
+      "slide_number": 4
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "Classes are reusable labels",
+        "zh": "class像可重复标签"
+      },
+      "body": [
+        {
+          "en": "A class can label several elements for the same styling rule.",
+          "zh": "class可标记多个元素，使同一规则适用。"
+        },
+        {
+          "en": "An ID identifies one element uniquely within a page.",
+          "zh": "id在同一页面中唯一标识一个元素。"
+        },
+        {
+          "en": "Like shared team badges and one locker number; neither label changes the content itself.",
+          "zh": "像多人共用队徽与唯一柜号；标签本身不改变内容。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A team badge can be worn by several people, while a locker number singles out one locker. A class works like that shared badge; an ID is the unique label on this page. The analogy is about matching labels, not people or security. Adding either attribute does not automatically create a visible style without a relevant rule.",
+          "zh": "队徽可由多人佩戴，柜号则指向一个柜子。class像共享队徽，id像此页唯一标签。类比只涉及标签匹配，不涉及人员或安全。仅加属性不会自动产生可见样式，还需相应规则。"
+        },
+        "ask": {
+          "en": "Which label suits three warning paragraphs?",
+          "zh": "三个警告段落适合用哪种标签？"
+        },
+        "expected": {
+          "en": "A shared class; an ID should not be repeated within the page.",
+          "zh": "共用class；同一页不应重复id。"
+        },
+        "if_wrong": {
+          "en": "Use two cards with the same class, but give the page’s unique target its own id.",
+          "zh": "让两张卡共用class，再给唯一目标单独id。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "HTML label",
+            "zh": "HTML标签"
+          },
+          {
+            "en": "CSS selector",
+            "zh": "CSS选择器"
+          },
+          {
+            "en": "Intended match",
+            "zh": "预期匹配"
+          }
+        ],
+        "rows": [
+          [
+            "class=\"notice\"",
+            ".notice",
+            "Every labelled element\n所有该标签元素"
+          ],
+          [
+            "id=\"times\"",
+            "#times",
+            "One page element\n页面唯一元素"
+          ],
+          [
+            "p",
+            "p",
+            "All paragraphs\n所有段落"
+          ]
+        ]
+      },
+      "slide_number": 5
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Match the labels before styling",
+        "zh": "设置样式前先匹配标签"
+      },
+      "body": [
+        {
+          "en": "The dot starts a class selector; the hash starts an ID selector.",
+          "zh": "点号开头表示class选择器，井号开头表示id选择器。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Trace each rule to the HTML labels. The notice class appears on two paragraphs, so the class rule affects both. The times ID appears once, so its rule selects only that paragraph. In this example the rules affect different elements; we are not relying on a complicated cascade or conflict to decide the result.",
+          "zh": "把每条规则对应到HTML标签。notice出现两次，所以class规则影响两个段落；times只出现一次，所以id规则只选中它。本例规则影响不同元素，不靠复杂层叠冲突来判断结果。"
+        },
+        "ask": {
+          "en": "How many elements match .notice, and how many match #times?",
+          "zh": "各有多少元素匹配.notice和#times？"
+        },
+        "expected": {
+          "en": "Two and one respectively.",
+          "zh": "分别是两个和一个。"
+        },
+        "if_wrong": {
+          "en": "Read the attribute values, not the visible paragraph words.",
+          "zh": "读属性值，不要只看段落可见文字。"
+        }
+      },
+      "code": "<p class=\"notice\">Bring a pencil.</p>\n<p class=\"notice\">Arrive at four.</p>\n<p id=\"times\">Tuesday, 4 pm.</p>\n<style>\n.notice { color: navy; }\n#times { background-color: yellow; }\n</style>",
+      "code_language": "html",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.elements=[]\n def handle_starttag(self,t,a): self.elements.append((t,dict(a)))\np=P();p.feed('<p class=\"notice\">Bring a pencil.</p>\\n<p class=\"notice\">Arrive at four.</p>\\n<p id=\"times\">Tuesday, 4 pm.</p>')\nrules=['.notice', '#times']\nmatched=[]\nfor tag,attrs in p.elements:\n names=[s for s in rules if (s==tag or (s.startswith('.') and s[1:] in attrs.get('class','').split()) or (s.startswith('#') and s[1:]==attrs.get('id')))]\n matched.append((tag,names))\nassert matched==[('p', ['.notice']), ('p', ['.notice']), ('p', ['#times'])]\nprint(matched)",
+          "stdin": [],
+          "stdout": "[('p', ['.notice']), ('p', ['.notice']), ('p', ['#times'])]\n"
+        }
+      ],
+      "slide_number": 6
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Choose the intended group",
+        "zh": "选中目标组"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Work from the visible HTML attributes and choose the smallest rule that matches the required group. This is not a colour question yet. Explain what the other selectors would match, because that reveals whether you understand the difference between a tag name, class value and ID value.",
+          "zh": "根据HTML属性，选能匹配目标组的规则。现在还不是选颜色。解释其他选择器会匹配什么，这能显示你是否区分标签名、class值和id值。"
+        },
+        "ask": {
+          "en": "Which selector changes both labelled offer paragraphs, but not the plain paragraph?",
+          "zh": "哪个选择器改变两个标记的offer段落，不改变普通段落？"
+        },
+        "expected": {
+          "en": ".offer matches both paragraphs with class=\"offer\". #offer would look for an id; p would also select the plain paragraph.",
+          "zh": ".offer 匹配两个class=\"offer\"段落；#offer寻找id；p还会选中普通段落。"
+        },
+        "if_wrong": {
+          "en": "Mark the two repeated attribute values, then add the class-selector prefix.",
+          "zh": "标出两个重复属性值，再加class选择器前缀。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q2",
+          "prompt": {
+            "en": "Which selector changes both labelled offer paragraphs, but not the plain paragraph?",
+            "zh": "哪个选择器改变两个标记的offer段落，不改变普通段落？"
+          },
+          "hint": {
+            "en": "Read the repeated class value.",
+            "zh": "读取重复的class值。"
+          },
+          "answer": {
+            "en": ".offer matches both paragraphs with class=\"offer\". #offer would look for an id; p would also select the plain paragraph.",
+            "zh": ".offer 匹配两个class=\"offer\"段落；#offer寻找id；p还会选中普通段落。"
+          },
+          "code": "<p class=\"offer\">Save today.</p>\n<p>Opening hours.</p>\n<p class=\"offer\">Save tomorrow.</p>",
+          "code_language": "html",
+          "options": [
+            {
+              "en": ".offer",
+              "zh": ".offer"
+            },
+            {
+              "en": "#offer",
+              "zh": "#offer"
+            },
+            {
+              "en": "p",
+              "zh": "p"
+            }
+          ],
+          "correct": 0
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.elements=[]\n def handle_starttag(self,t,a): self.elements.append((t,dict(a)))\np=P();p.feed('<p class=\"offer\">Save today.</p>\\n<p>Opening hours.</p>\\n<p class=\"offer\">Save tomorrow.</p>')\nrules=['.offer', '#offer', 'p']\nmatched=[]\nfor tag,attrs in p.elements:\n names=[s for s in rules if (s==tag or (s.startswith('.') and s[1:] in attrs.get('class','').split()) or (s.startswith('#') and s[1:]==attrs.get('id')))]\n matched.append((tag,names))\nassert matched==[('p', ['.offer', 'p']), ('p', ['p']), ('p', ['.offer', 'p'])]\nprint(matched)",
+          "stdin": [],
+          "stdout": "[('p', ['.offer', 'p']), ('p', ['p']), ('p', ['.offer', 'p'])]\n"
+        }
+      ],
+      "slide_number": 7
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": ".offer selects the two labelled paragraphs; it leaves the plain paragraph out.",
+          "zh": ".offer 选中两个已标记段落，不包括普通段落。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. .offer matches both paragraphs with class=\"offer\". #offer would look for an id; p would also select the plain paragraph. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。.offer 匹配两个class=\"offer\"段落；#offer寻找id；p还会选中普通段落。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": ".offer matches both paragraphs with class=\"offer\". #offer would look for an id; p would also select the plain paragraph.",
+          "zh": ".offer 匹配两个class=\"offer\"段落；#offer寻找id；p还会选中普通段落。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 8
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Keep style rules together",
+        "zh": "把样式规则集中管理"
+      },
+      "body": [
+        {
+          "en": "Internal CSS sits in a style element, normally in head.",
+          "zh": "内部CSS写在style元素中，通常位于head。"
+        },
+        {
+          "en": "External CSS is a separate stylesheet linked by each page.",
+          "zh": "外部CSS是独立样式文件，由各页面链接。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "For one tiny demonstration, internal CSS keeps the code together. For several pages, an external stylesheet lets them share the same rules. Changing the shared stylesheet can update those pages consistently, provided their links point to it. The external file contains CSS rules without wrapping style tags.",
+          "zh": "单个小示例用内部CSS方便展示；多页则可共用外部样式表。只要链接正确，修改共享文件就能一致更新页面。外部文件写CSS规则，不套style标签。"
+        },
+        "ask": {
+          "en": "Why might one shared file help a three-page site?",
+          "zh": "一个共享文件为何有助三页站点？"
+        },
+        "expected": {
+          "en": "It reduces repeated rules and supports consistent updates across linked pages.",
+          "zh": "减少重复规则，并支持关联页面一致更新。"
+        },
+        "if_wrong": {
+          "en": "Distinguish linking a stylesheet from copying three independent sets of rules.",
+          "zh": "区分链接一个样式表与复制三套独立规则。"
+        }
+      },
+      "code": "<head>\n  <title>Club</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>",
+      "code_language": "html",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<head>\\n<title>Club</title>\\n<link rel=\"stylesheet\" href=\"styles.css\">\\n</head>')\nassert p.tags==['head', 'title', 'link']\nassert ('link', {'rel': 'stylesheet', 'href': 'styles.css'}) in p.attrs\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 9
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Check the property and the target",
+        "zh": "同时核对属性与目标"
+      },
+      "body": [
+        {
+          "en": "Use font-size, font-family, color, text-align and background-color for their stated jobs.",
+          "zh": "按各自作用使用字号、字体、文字颜色、文字对齐与背景色属性。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This style belongs to the info class. The word color changes text colour, whereas background-color changes the area behind it. Font size is given with a unit. Text-align centres inline text inside the element; it does not mean the whole page has been moved to the middle of the screen.",
+          "zh": "样式属于info类。color改文字颜色，background-color改背后区域；字号需要单位。text-align让元素内部文本居中，不代表整个页面被移到屏幕中央。"
+        },
+        "ask": {
+          "en": "Which declaration changes the area behind the words?",
+          "zh": "哪条声明改变文字背后的区域？"
+        },
+        "expected": {
+          "en": "background-color: lightyellow.",
+          "zh": "background-color: lightyellow。"
+        },
+        "if_wrong": {
+          "en": "Have the student point separately to text and background in a hand-drawn box.",
+          "zh": "在手绘方框中分别指出文字与背景。"
+        }
+      },
+      "code": ".info {\n  font-family: Arial, sans-serif;\n  font-size: 20px;\n  color: navy;\n  text-align: center;\n  background-color: lightyellow;\n}",
+      "code_language": "css",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.elements=[]\n def handle_starttag(self,t,a): self.elements.append((t,dict(a)))\np=P();p.feed('<p class=\"info\">Tuesday</p>')\nrules=['.info']\nmatched=[]\nfor tag,attrs in p.elements:\n names=[s for s in rules if (s==tag or (s.startswith('.') and s[1:] in attrs.get('class','').split()) or (s.startswith('#') and s[1:]==attrs.get('id')))]\n matched.append((tag,names))\nassert matched==[('p', ['.info'])]\nprint(matched)",
+          "stdin": [],
+          "stdout": "[('p', ['.info'])]\n"
+        }
+      ],
+      "slide_number": 10
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Write a targeted style",
+        "zh": "写有明确目标的样式"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Write only the requested rule, not a whole page. First identify whether meeting is a class or an ID, then choose the two properties that match the instruction. Punctuation matters, but explain the target and the effect before we check each brace and semicolon.",
+          "zh": "只写所需规则，不写整页。先判断meeting是class还是id，再选对应两个属性。标点重要，但先说明目标与效果，再核对括号和分号。"
+        },
+        "ask": {
+          "en": "Write a CSS rule for the unique element id=\"meeting\": navy text and centred text.",
+          "zh": "为唯一元素id=\"meeting\"写CSS规则：文字海军蓝且文字居中。"
+        },
+        "expected": {
+          "en": "Use #meeting to select the ID. color sets the text colour and text-align centres the text within the element.",
+          "zh": "用#meeting选择id；color设文字色，text-align使元素内文字居中。"
+        },
+        "if_wrong": {
+          "en": "If a dot appears, revisit the unique-ID label; if background-color appears, separate text from background.",
+          "zh": "若写点号，回顾唯一id；若写background-color，区分文字与背景。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q3",
+          "prompt": {
+            "en": "Write a CSS rule for the unique element id=\"meeting\": navy text and centred text.",
+            "zh": "为唯一元素id=\"meeting\"写CSS规则：文字海军蓝且文字居中。"
+          },
+          "hint": {
+            "en": "Use the ID selector prefix, then two property/value declarations.",
+            "zh": "用id前缀，再写两条属性和值声明。"
+          },
+          "answer": {
+            "en": "Use #meeting to select the ID. color sets the text colour and text-align centres the text within the element.",
+            "zh": "用#meeting选择id；color设文字色，text-align使元素内文字居中。"
+          },
+          "code_language": "css",
+          "answer_code": "#meeting {\n  color: navy;\n  text-align: center;\n}"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.elements=[]\n def handle_starttag(self,t,a): self.elements.append((t,dict(a)))\np=P();p.feed('<p id=\"meeting\">Friday</p>')\nrules=['#meeting']\nmatched=[]\nfor tag,attrs in p.elements:\n names=[s for s in rules if (s==tag or (s.startswith('.') and s[1:] in attrs.get('class','').split()) or (s.startswith('#') and s[1:]==attrs.get('id')))]\n matched.append((tag,names))\nassert matched==[('p', ['#meeting'])]\nprint(matched)",
+          "stdin": [],
+          "stdout": "[('p', ['#meeting'])]\n"
+        }
+      ],
+      "slide_number": 11
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "#meeting selects the ID; color and text-align set the requested text appearance.",
+          "zh": "#meeting选择id；color和text-align设置要求的文字外观。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Use #meeting to select the ID. color sets the text colour and text-align centres the text within the element. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。用#meeting选择id；color设文字色，text-align使元素内文字居中。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Use #meeting to select the ID. color sets the text colour and text-align centres the text within the element.",
+          "zh": "用#meeting选择id；color设文字色，text-align使元素内文字居中。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "code": "#meeting {\n  color: navy;\n  text-align: center;\n}",
+      "code_language": "css",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.elements=[]\n def handle_starttag(self,t,a): self.elements.append((t,dict(a)))\np=P();p.feed('<p id=\"meeting\">Friday</p>')\nrules=['#meeting']\nmatched=[]\nfor tag,attrs in p.elements:\n names=[s for s in rules if (s==tag or (s.startswith('.') and s[1:] in attrs.get('class','').split()) or (s.startswith('#') and s[1:]==attrs.get('id')))]\n matched.append((tag,names))\nassert matched==[('p', ['#meeting'])]\nprint(matched)",
+          "stdin": [],
+          "stdout": "[('p', ['#meeting'])]\n"
+        }
+      ],
+      "slide_number": 12
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Paths depend on where you start",
+        "zh": "路径取决于起点"
+      },
+      "body": [
+        {
+          "en": "Relative URLs are resolved from the current document location.",
+          "zh": "相对URL根据当前文档位置解析。"
+        },
+        {
+          "en": "An absolute URL includes a scheme and host, such as https://example.org/info.html.",
+          "zh": "绝对URL包含协议和主机，例如https://example.org/info.html。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Imagine directions starting at your current classroom. A relative path works from the page’s location; it is not a random filename search. If index.html and join.html are in the same folder, join.html is enough. If the image is inside an images folder, include that folder. An absolute URL states its full web location.",
+          "zh": "把相对路径想成从当前教室出发的方向。它从页面位置解析，不是随机搜索文件名。index.html与join.html同文件夹时，join.html即可；图片在images文件夹则需带该文件夹。绝对URL说明完整网页位置。"
+        },
+        "ask": {
+          "en": "Would the same relative path always work after moving the page?",
+          "zh": "移动页面后，同一相对路径一定有效吗？"
+        },
+        "expected": {
+          "en": "No; the base location has changed, so the path may need adjustment.",
+          "zh": "不一定；起点已变，可能需调整路径。"
+        },
+        "if_wrong": {
+          "en": "Draw the current page and target folders before writing a URL.",
+          "zh": "先画当前页与目标文件夹，再写URL。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Current page",
+            "zh": "当前页"
+          },
+          {
+            "en": "Target",
+            "zh": "目标"
+          },
+          {
+            "en": "Relative URL",
+            "zh": "相对URL"
+          }
+        ],
+        "rows": [
+          [
+            "index.html",
+            "join.html",
+            "join.html"
+          ],
+          [
+            "index.html",
+            "images/club.png",
+            "images/club.png"
+          ],
+          [
+            "pages/join.html",
+            "index.html",
+            "../index.html"
+          ]
+        ]
+      },
+      "slide_number": 13
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Repair a missing image",
+        "zh": "修复缺失图片"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Assume the filenames and folder names are exactly as stated, including their spelling. The task is to repair a path, not to resize the picture or change its format. Tell me why the browser looked in the wrong place, then write the corrected element with its existing alternative text.",
+          "zh": "文件名与文件夹名严格按题目拼写。任务是修复路径，不是调整尺寸或格式。先说明浏览器为什么找错地方，再写保留原替代文字的修正元素。"
+        },
+        "ask": {
+          "en": "index.html is in the site root; badge.png is inside images. Repair this image path.",
+          "zh": "index.html在站点根目录，badge.png在images中。修复图片路径。"
+        },
+        "expected": {
+          "en": "Use images/badge.png. The src value points to the image file relative to index.html; alt describes the image when needed.",
+          "zh": "使用images/badge.png。src相对于index.html指向图片文件；alt提供图片文字说明。"
+        },
+        "if_wrong": {
+          "en": "Put the page at the root of a folder sketch and trace down into images.",
+          "zh": "把页面放在文件夹草图根目录，再沿images往下找。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q4",
+          "prompt": {
+            "en": "index.html is in the site root; badge.png is inside images. Repair this image path.",
+            "zh": "index.html在站点根目录，badge.png在images中。修复图片路径。"
+          },
+          "hint": {
+            "en": "Include the folder between the page and the image.",
+            "zh": "包含从页面到图片之间的文件夹。"
+          },
+          "answer": {
+            "en": "Use images/badge.png. The src value points to the image file relative to index.html; alt describes the image when needed.",
+            "zh": "使用images/badge.png。src相对于index.html指向图片文件；alt提供图片文字说明。"
+          },
+          "code": "<img src=\"badge.png\" alt=\"Club badge\">",
+          "code_language": "html",
+          "answer_code": "<img src=\"images/badge.png\" alt=\"Club badge\">"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<img src=\"images/badge.png\" alt=\"Club badge\">')\nassert p.tags==['img']\nassert ('img', {'src': 'images/badge.png', 'alt': 'Club badge'}) in p.attrs\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 14
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Use src=\"images/badge.png\" from the root page.",
+          "zh": "根目录页面应使用src=\"images/badge.png\"。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Use images/badge.png. The src value points to the image file relative to index.html; alt describes the image when needed. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。使用images/badge.png。src相对于index.html指向图片文件；alt提供图片文字说明。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Use images/badge.png. The src value points to the image file relative to index.html; alt describes the image when needed.",
+          "zh": "使用images/badge.png。src相对于index.html指向图片文件；alt提供图片文字说明。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "code": "<img src=\"images/badge.png\" alt=\"Club badge\">",
+      "code_language": "html",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<img src=\"images/badge.png\" alt=\"Club badge\">')\nassert p.tags==['img']\nassert ('img', {'src': 'images/badge.png', 'alt': 'Club badge'}) in p.attrs\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 15
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Repair the naming decision",
+        "zh": "修正命名决定"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The requested appearance is reasonable, but the way the elements are labelled is not. Repair both sides of the relationship: the HTML labels and the CSS selector. A browser may display something despite repeated IDs; that does not make repeating a unique identifier a sound design.",
+          "zh": "外观要求合理，但元素标记方式不合理。要同时修正HTML标签和CSS选择器。浏览器面对重复id仍可能显示内容，但这不代表重复唯一标识是正确设计。"
+        },
+        "ask": {
+          "en": "A page repeats id=\"note\" on three paragraphs so #note can style all three. Repair the labels and selector.",
+          "zh": "页面三个段落重复id=\"note\"，想用#note统一样式。修正标签与选择器。"
+        },
+        "expected": {
+          "en": "Use class=\"note\" on each paragraph and .note as the selector. IDs should be unique within a page; a class can be shared.",
+          "zh": "各段落用class=\"note\"，选择器用.note。同一页id应唯一，class可共用。"
+        },
+        "if_wrong": {
+          "en": "Ask whether the goal is one unique element or a reusable group, then change both HTML and CSS.",
+          "zh": "先问目标是唯一元素还是共用组，再同时改HTML和CSS。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q5",
+          "prompt": {
+            "en": "A page repeats id=\"note\" on three paragraphs so #note can style all three. Repair the labels and selector.",
+            "zh": "页面三个段落重复id=\"note\"，想用#note统一样式。修正标签与选择器。"
+          },
+          "hint": {
+            "en": "A shared style group needs a repeatable label.",
+            "zh": "共用样式组需要可重复标签。"
+          },
+          "answer": {
+            "en": "Use class=\"note\" on each paragraph and .note as the selector. IDs should be unique within a page; a class can be shared.",
+            "zh": "各段落用class=\"note\"，选择器用.note。同一页id应唯一，class可共用。"
+          },
+          "code_language": "html",
+          "answer_code": "<p class=\"note\">One</p>\n<p class=\"note\">Two</p>\n<p class=\"note\">Three</p>\n<style>.note { color: navy; }</style>"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.elements=[]\n def handle_starttag(self,t,a): self.elements.append((t,dict(a)))\np=P();p.feed('<p class=\"note\">One</p><p class=\"note\">Two</p><p class=\"note\">Three</p>')\nrules=['.note']\nmatched=[]\nfor tag,attrs in p.elements:\n names=[s for s in rules if (s==tag or (s.startswith('.') and s[1:] in attrs.get('class','').split()) or (s.startswith('#') and s[1:]==attrs.get('id')))]\n matched.append((tag,names))\nassert matched==[('p', ['.note']), ('p', ['.note']), ('p', ['.note'])]\nprint(matched)",
+          "stdin": [],
+          "stdout": "[('p', ['.note']), ('p', ['.note']), ('p', ['.note'])]\n"
+        }
+      ],
+      "slide_number": 16
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Replace repeated IDs with class=\"note\" and match them using .note.",
+          "zh": "把重复id改为class=\"note\"，用.note匹配。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Use class=\"note\" on each paragraph and .note as the selector. IDs should be unique within a page; a class can be shared. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。各段落用class=\"note\"，选择器用.note。同一页id应唯一，class可共用。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Use class=\"note\" on each paragraph and .note as the selector. IDs should be unique within a page; a class can be shared.",
+          "zh": "各段落用class=\"note\"，选择器用.note。同一页id应唯一，class可共用。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "code": "<p class=\"note\">One</p>\n<p class=\"note\">Two</p>\n<p class=\"note\">Three</p>\n<style>.note { color: navy; }</style>",
+      "code_language": "html",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.elements=[]\n def handle_starttag(self,t,a): self.elements.append((t,dict(a)))\np=P();p.feed('<p class=\"note\">One</p><p class=\"note\">Two</p><p class=\"note\">Three</p>')\nrules=['.note']\nmatched=[]\nfor tag,attrs in p.elements:\n names=[s for s in rules if (s==tag or (s.startswith('.') and s[1:] in attrs.get('class','').split()) or (s.startswith('#') and s[1:]==attrs.get('id')))]\n matched.append((tag,names))\nassert matched==[('p', ['.note']), ('p', ['.note']), ('p', ['.note'])]\nprint(matched)",
+          "stdin": [],
+          "stdout": "[('p', ['.note']), ('p', ['.note']), ('p', ['.note'])]\n"
+        }
+      ],
+      "slide_number": 17
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: style",
+        "zh": "独立检查：样式"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this new example without the previous solution. Read the exact request, make a prediction or plan, and explain your reason before checking. I will record your first response and whether a hint was used; a corrected repeat does not replace independent evidence.",
+          "zh": "不看前题答案，处理这个新例子。读清要求，先预测或规划，并在核对前说明理由。我会保留首次作答及是否用过提示；订正后的重做不能替代独立证据。"
+        },
+        "ask": {
+          "en": "A single element has id=\"opening\". Write CSS for a lightyellow background and 18px text.",
+          "zh": "唯一元素id=\"opening\"。写CSS让背景浅黄、文字18px。"
+        },
+        "expected": {
+          "en": "#opening selects the unique element. background-color sets its background; font-size: 18px sets its text size.",
+          "zh": "#opening选择唯一元素；background-color设置背景；font-size:18px设置字号。"
+        },
+        "if_wrong": {
+          "en": "Record P or R before helping. Change the names, values and target condition for a fresh check after reteaching; do not reuse this revealed answer as independent evidence.",
+          "zh": "帮助前先记 P 或 R。重教后更换名称、数值和目标条件做新题，不把已经揭示的答案当独立证据。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E1",
+          "prompt": {
+            "en": "A single element has id=\"opening\". Write CSS for a lightyellow background and 18px text.",
+            "zh": "唯一元素id=\"opening\"。写CSS让背景浅黄、文字18px。"
+          },
+          "hint": {
+            "en": "Distinguish the ID selector, background property and font-size unit.",
+            "zh": "区分id选择器、背景属性与字号单位。"
+          },
+          "answer": {
+            "en": "#opening selects the unique element. background-color sets its background; font-size: 18px sets its text size.",
+            "zh": "#opening选择唯一元素；background-color设置背景；font-size:18px设置字号。"
+          },
+          "code_language": "css",
+          "answer_code": "#opening {\n  background-color: lightyellow;\n  font-size: 18px;\n}"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.elements=[]\n def handle_starttag(self,t,a): self.elements.append((t,dict(a)))\np=P();p.feed('<p id=\"opening\">Open</p>')\nrules=['#opening']\nmatched=[]\nfor tag,attrs in p.elements:\n names=[s for s in rules if (s==tag or (s.startswith('.') and s[1:] in attrs.get('class','').split()) or (s.startswith('#') and s[1:]==attrs.get('id')))]\n matched.append((tag,names))\nassert matched==[('p', ['#opening'])]\nprint(matched)",
+          "stdin": [],
+          "stdout": "[('p', ['#opening'])]\n"
+        }
+      ],
+      "slide_number": 18
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: path",
+        "zh": "独立检查：路径"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this new example without the previous solution. Read the exact request, make a prediction or plan, and explain your reason before checking. I will record your first response and whether a hint was used; a corrected repeat does not replace independent evidence.",
+          "zh": "不看前题答案，处理这个新例子。读清要求，先预测或规划，并在核对前说明理由。我会保留首次作答及是否用过提示；订正后的重做不能替代独立证据。"
+        },
+        "ask": {
+          "en": "The current file is pages/info.html and the root contains index.html. Write a Home link back to index.html and explain the path.",
+          "zh": "当前文件pages/info.html，根目录有index.html。写返回首页链接并解释路径。"
+        },
+        "expected": {
+          "en": "Use ../index.html: .. moves from pages to the site root, then index.html identifies the destination. Home is the clickable label.",
+          "zh": "使用../index.html：..从pages返回根目录，index.html指定目标；Home是可点文字。"
+        },
+        "if_wrong": {
+          "en": "Record P or R before helping. Change the names, values and target condition for a fresh check after reteaching; do not reuse this revealed answer as independent evidence.",
+          "zh": "帮助前先记 P 或 R。重教后更换名称、数值和目标条件做新题，不把已经揭示的答案当独立证据。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E2",
+          "prompt": {
+            "en": "The current file is pages/info.html and the root contains index.html. Write a Home link back to index.html and explain the path.",
+            "zh": "当前文件pages/info.html，根目录有index.html。写返回首页链接并解释路径。"
+          },
+          "hint": {
+            "en": "The link must first move up one folder.",
+            "zh": "链接须先向上一级目录。"
+          },
+          "answer": {
+            "en": "Use ../index.html: .. moves from pages to the site root, then index.html identifies the destination. Home is the clickable label.",
+            "zh": "使用../index.html：..从pages返回根目录，index.html指定目标；Home是可点文字。"
+          },
+          "code_language": "html",
+          "answer_code": "<a href=\"../index.html\">Home</a>"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<a href=\"../index.html\">Home</a>')\nassert p.tags==['a']\nassert ('a', {'href': '../index.html'}) in p.attrs\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 19
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check selection and destination",
+        "zh": "核对选择与目标"
+      },
+      "body": [
+        {
+          "en": "E1: #opening; background-color: lightyellow; font-size: 18px.",
+          "zh": "E1：#opening；background-color:lightyellow；font-size:18px。"
+        },
+        {
+          "en": "E2: ../index.html moves up one folder, then opens the home page.",
+          "zh": "E2：../index.html先上一级，再打开首页。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Check the two independent ideas separately. The style task needs the right target and properties; the link task needs the right starting folder and destination. Preserve your first answers before correcting syntax. A visually attractive page cannot compensate for a broken link, and a working link does not prove a CSS rule selected the intended element.",
+          "zh": "分别检查两种独立想法。样式任务需要正确目标与属性；链接任务需要正确起点文件夹和目的地。订正语法前保留首次答案。页面好看不能补偿坏链接，链接有效也不能证明CSS选中正确元素。"
+        },
+        "ask": {
+          "en": "Which part of your explanation identifies the target?",
+          "zh": "解释哪部分说明了目标？"
+        },
+        "expected": {
+          "en": "The selector for CSS and the resolved URL for the link.",
+          "zh": "CSS的选择器，以及链接解析后的URL。"
+        },
+        "if_wrong": {
+          "en": "Have the student point to the HTML label and sketch the folder path before editing.",
+          "zh": "编辑前指出HTML标签，并画文件夹路径。"
+        }
+      },
+      "slide_number": 20
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Explain the method",
+        "zh": "说清方法"
+      },
+      "body": [
+        {
+          "en": "Select correctly, declare the appearance, then test the page and its paths.",
+          "zh": "正确选择，声明外观，再测试页面与路径。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Explain one selector and one path to me without reading a model. These are different kinds of targeting: CSS matches elements already in a page, while a link identifies a destination. Next session we will collect evidence about links, displayed media and supplied mouse-event behaviour.",
+          "zh": "不看范例，解释一个选择器与一条路径。这是两种目标定位：CSS匹配当前页元素，链接指明目的地。下课我们会收集链接、媒体显示及给定鼠标事件行为的证据。"
+        },
+        "ask": {
+          "en": "What evidence would show the result meets the requirement?",
+          "zh": "什么证据表明结果满足需求？"
+        },
+        "expected": {
+          "en": "A specific observation or query result compared with a stated expected outcome.",
+          "zh": "把具体观察或查询结果与明确预期对照。"
+        },
+        "if_wrong": {
+          "en": "Replace “it works” with the tested action, expected result and observed result.",
+          "zh": "把“可以用”换成测试操作、预期结果与实际结果。"
+        }
+      },
+      "slide_number": 21
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Short follow-up, if agreed",
+        "zh": "商定后的简短练习"
+      },
+      "body": [
+        {
+          "en": "If agreed: 5 minutes review selectors, 5 style two labelled paragraphs, 5 test a link in each direction.",
+          "zh": "如商定：5分钟复习选择器，5分钟给两段加样式，5分钟测试双向链接。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose these short tasks only if time has been agreed between sessions. Work on a copy, keep your first attempt, and note where you used help. Bring one example and one explanation next time. The aim is a focused follow-up, not finishing every linked website topic in one sitting.",
+          "zh": "只有课间时间已商定才做这些短任务。在副本上练习，保留首次尝试并记录用过帮助的位置。下次带一个例子和一句解释。目标是聚焦巩固，不是一次完成所有关联网页知识点。"
+        },
+        "ask": {
+          "en": "Which small task can you complete and explain next time?",
+          "zh": "下次能完成并解释哪个小任务？"
+        },
+        "expected": {
+          "en": "One agreed task with an artefact or recorded result.",
+          "zh": "一个已商定任务及其作品或记录结果。"
+        },
+        "if_wrong": {
+          "en": "Reduce the task to one example and arrange the remaining practice in the next session.",
+          "zh": "把任务缩小到一个例子，其余练习安排到下次。"
+        }
+      },
+      "slide_number": 22
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: groups and lists",
+        "zh": "支架：分组与列表"
+      },
+      "body": [
+        {
+          "en": "div groups content; ul is unordered, ol ordered, and li marks each list item.",
+          "zh": "div对内容分组；ul无序，ol有序，li标记列表项。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Use a list when the content is a set of items. An ordered list suits steps where order matters; an unordered list suits items without a required sequence. A div groups content without creating a heading or list automatically. These tags complement the page structure rather than replacing clear text.",
+          "zh": "内容是一组项目时用列表。有序列表适合次序重要的步骤，无序列表适合无固定顺序的项目。div只分组，不会自动创建标题或列表。这些标签辅助结构，不替代清楚的文字。"
+        },
+        "ask": {
+          "en": "Would joining steps usually suit ol or ul?",
+          "zh": "加入步骤通常更适合ol还是ul？"
+        },
+        "expected": {
+          "en": "ol when the steps have a meaningful required sequence.",
+          "zh": "步骤顺序有实际要求时用ol。"
+        },
+        "if_wrong": {
+          "en": "Ask whether exchanging two items changes the intended procedure.",
+          "zh": "问交换两项是否改变预期过程。"
+        }
+      },
+      "code": "<div class=\"info\">\n  <ol>\n    <li>Read the times.</li>\n    <li>Visit the club.</li>\n  </ol>\n</div>",
+      "code_language": "html",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<div class=\"info\"><ol><li>Read</li><li>Visit</li></ol></div>')\nassert p.tags==['div', 'ol', 'li', 'li']\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 23
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: link within a page",
+        "zh": "支架：页内链接"
+      },
+      "body": [
+        {
+          "en": "A fragment URL such as #times targets a matching element ID in the same page.",
+          "zh": "#times这样的片段URL指向同页匹配id。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Here the target is not another file. The hash in href introduces a fragment identifying an element in the document. That ID must exist and remain unique. Do not confuse the HTML link’s fragment with CSS notation: #times is also an ID selector in CSS, but it performs a different job there.",
+          "zh": "此处目标不是另一个文件。href中的井号引入片段，标识文档内元素；该id必须存在且唯一。不要混淆HTML片段与CSS写法：CSS中#times也是id选择器，但作用不同。"
+        },
+        "ask": {
+          "en": "What must match for this jump to work?",
+          "zh": "这个跳转需要哪两处相符？"
+        },
+        "expected": {
+          "en": "The fragment times and the target id=\"times\".",
+          "zh": "片段times与目标id=\"times\"。"
+        },
+        "if_wrong": {
+          "en": "Underline href=\"#times\" and id=\"times\" as a pair.",
+          "zh": "把href=\"#times\"与id=\"times\"配对划出。"
+        }
+      },
+      "code": "<a href=\"#times\">Meeting times</a>\n<h2 id=\"times\">Tuesday at four</h2>",
+      "code_language": "html",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<a href=\"#times\">Meeting times</a><h2 id=\"times\">Tuesday at four</h2>')\nassert p.tags==['a', 'h2']\nassert ('a', {'href': '#times'}) in p.attrs\nassert ('h2', {'id': 'times'}) in p.attrs\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 24
+    }
+  ]
+}

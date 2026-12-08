@@ -1,0 +1,1245 @@
+{
+  "id": "18",
+  "number": 18,
+  "route": "core",
+  "title": {
+    "en": "Apply, trace and debug",
+    "zh": "应用、跟踪与调试"
+  },
+  "strapline": {
+    "en": "Explain the cause before changing the code",
+    "zh": "先解释原因，再修改代码"
+  },
+  "date": "2027-04-24",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Locate and explain a defect using requirements and traces",
+      "zh": "依据要求与跟踪定位并解释缺陷"
+    },
+    {
+      "en": "Repair one cause and retest with revealing data",
+      "zh": "修复一个原因，并用有区分力的数据复测"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Assignment, selection, loops, arrays and running totals",
+      "zh": "赋值、选择、循环、数组与累计求和"
+    }
+  ],
+  "website_topics": [
+    "sdd-errors",
+    "exam-trace",
+    "sdd-test-data",
+    "sdd-evaluation"
+  ],
+  "overview": {
+    "en": "Apply familiar constructs to short original debugging tasks. Separate syntax, execution and logic errors; the main skill is evidence-led repair.",
+    "zh": "在原创短调试题中应用熟悉结构。区分语法、执行与逻辑错误；主技能是依据证据修复。"
+  },
+  "slow_route": {
+    "en": "Choose the worked logic case and one matched practice; use supplied repaired syntax examples if basic tracing still needs support.",
+    "zh": "选择示范逻辑案例及一个对应练习；若基础跟踪仍需帮助，使用已给的语法修复示例。"
+  },
+  "fast_route": {
+    "en": "Use text-conversion and zero-iteration support, then a changed independent bug. Do not introduce new algorithms to increase difficulty.",
+    "zh": "使用文本转换与零次重复支持，再做变化独立错误题；不靠新算法增加难度。"
+  },
+  "timing": [
+    {
+      "minutes": "0–8",
+      "activity": {
+        "en": "Retrieve earlier learning",
+        "zh": "提取先前所学"
+      }
+    },
+    {
+      "minutes": "8–20",
+      "activity": {
+        "en": "Explain and practise the first small step",
+        "zh": "讲解并练习第一个小步骤"
+      }
+    },
+    {
+      "minutes": "20–32",
+      "activity": {
+        "en": "Explain and practise the next small step",
+        "zh": "讲解并练习下一个小步骤"
+      }
+    },
+    {
+      "minutes": "32–47",
+      "activity": {
+        "en": "Apply independently and discuss reasoning",
+        "zh": "独立应用并讨论理由"
+      }
+    },
+    {
+      "minutes": "47–55",
+      "activity": {
+        "en": "Complete fresh exit questions",
+        "zh": "完成新的离堂检查题"
+      }
+    },
+    {
+      "minutes": "55–60",
+      "activity": {
+        "en": "Review evidence and agree short follow-up",
+        "zh": "回顾证据并约定简短课后任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Require a stated cause, a minimal relevant repair and a fresh test. A guessed edit that happens to work once is not enough evidence.",
+    "zh": "要求说明原因、作相关最小修复并选择新测试。猜着修改后碰巧运行一次，不构成足够证据。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: about 15 minutes writing a defect record with expected, actual, cause and repair.",
+      "zh": "若已约定：约15分钟记录预期、实际、原因与修复。"
+    },
+    {
+      "en": "Another short session: rerun the original revealing test and a changed boundary case, recording results.",
+      "zh": "另一次短练习：重跑原暴露问题测试及变化边界情况，记录结果。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Software design and development: skills, knowledge and understanding"
+    },
+    {
+      "title": "Python tutorial: control flow",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "section": "if, for and range"
+    },
+    {
+      "title": "Python built-in functions",
+      "url": "https://docs.python.org/3/library/functions.html",
+      "section": "input, int, float, str, len and round as used"
+    }
+  ],
+  "coverage": [
+    "CORE: syntax, execution and logic errors; trace, localisation, minimal repair and regression tests; assignment/selection/array/traversal/total integration",
+    "SUPPORT: string conversion error, zero iterations, precision and limits of evaluation"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Apply, trace and debug",
+        "zh": "应用、跟踪与调试"
+      },
+      "body": [
+        {
+          "en": "Predict → inspect → explain → repair → retest.",
+          "zh": "预测 → 检查 → 解释 → 修复 → 复测。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Today the program will sometimes be deliberately wrong. Our task is to explain what it currently does and why that differs from the requirement. A useful repair changes the cause, not just the visible answer. We will use short programs so the reasoning remains visible.",
+          "zh": "今天程序有时故意写错。任务是解释它实际做什么，以及为何不同于要求。有用修复改变原因，不只是表面答案。使用短程序，让推理保持清楚。"
+        },
+        "ask": {
+          "en": "Should we change code before knowing the expected behaviour?",
+          "zh": "不知道预期行为前应该改代码吗？"
+        },
+        "expected": {
+          "en": "No; first establish the requirement.",
+          "zh": "不应；先明确要求。"
+        },
+        "if_wrong": {
+          "en": "Ask for a concrete expected result before suggesting an edit.",
+          "zh": "建议修改前先要求具体预期结果。"
+        }
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Recall what the symptom tells us",
+        "zh": "回忆症状提供的信息"
+      },
+      "body": [
+        {
+          "en": "An incorrect result can occur without a crash.",
+          "zh": "没有中断也可能得到错误结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Classify using the observed symptom. A wrong divisor may be perfectly legal syntax and may execute successfully. The defect is that its behaviour violates the required formula. Error categories help choose an investigation, but naming the category alone does not identify the exact line or fix.",
+          "zh": "按观察症状分类。错误分母可能语法完全合法，也能执行。缺陷在行为违反所需公式。错误类别帮助选择调查方向，但只说类别不能指出具体行或修复。"
+        },
+        "ask": {
+          "en": "What additional evidence is needed after classification?",
+          "zh": "分类后还需要什么证据？"
+        },
+        "expected": {
+          "en": "The requirement, relevant inputs and a trace of the calculation.",
+          "zh": "要求、相关输入与计算跟踪。"
+        },
+        "if_wrong": {
+          "en": "Do not stop at a vocabulary label.",
+          "zh": "不要停在术语标签上。"
+        }
+      },
+      "questions": [
+        {
+          "id": "18-Q1",
+          "prompt": {
+            "en": "A program runs without stopping but calculates a mean using the wrong divisor. What kind of error is this?",
+            "zh": "程序正常运行，却用错误分母算平均值。这是什么错误？"
+          },
+          "hint": {
+            "en": "Distinguish invalid grammar from incorrect behaviour.",
+            "zh": "区分语法无效与行为错误。"
+          },
+          "answer": {
+            "en": "A logic error: the program executes but implements the wrong calculation.",
+            "zh": "逻辑错误：程序执行了，却实现错误计算。"
+          },
+          "options": [
+            {
+              "en": "Syntax error",
+              "zh": "语法错误"
+            },
+            {
+              "en": "Execution error",
+              "zh": "执行错误"
+            },
+            {
+              "en": "Logic error",
+              "zh": "逻辑错误"
+            }
+          ],
+          "correct": 2
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Legal code can still be wrong",
+        "zh": "合法代码仍可能有错"
+      },
+      "body": [
+        {
+          "en": "Logic error: valid execution, wrong required behaviour.",
+          "zh": "逻辑错误：能执行，却不符合要求行为。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The correct label is logic error, but the explanation is the valuable part: the divisor does not represent the number of values. A specific cause supports a specific repair. The same disciplined approach works for wrong comparison operators and misplaced accumulator resets.",
+          "zh": "正确名称是逻辑错误，但有价值的是解释：分母不代表数值数量。具体原因支持具体修复。同样的方法可用于错误比较运算符及累计变量重置位置。"
+        },
+        "ask": {
+          "en": "What should the divisor represent for a mean?",
+          "zh": "平均值的分母应代表什么？"
+        },
+        "expected": {
+          "en": "The number of values, greater than zero.",
+          "zh": "数值数量，且应大于0。"
+        },
+        "if_wrong": {
+          "en": "Tie the cause back to the mathematical requirement.",
+          "zh": "把原因连接回数学要求。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Debugging is a reasoned investigation",
+        "zh": "调试是有依据的调查"
+      },
+      "body": [
+        {
+          "en": "Professional: debugging locates and corrects program defects.",
+          "zh": "专业说法：调试定位并纠正程序缺陷。"
+        },
+        {
+          "en": "Plainly: find the cause of the mismatch, then test the repair.",
+          "zh": "通俗说法：找到不相符的原因，再测试修复。"
+        },
+        {
+          "en": "Like diagnosing a bicycle fault: inspect the relevant part, not every part at random.",
+          "zh": "像检查自行车故障：检查相关部件，不随机改所有部件。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The bicycle analogy helps explain targeted investigation, but program behaviour is traced through precise statements and data. Start from a reproducible mismatch, locate the first point where actual and required behaviour differ, and explain it. Then change the relevant cause and rerun tests rather than assuming a new version is correct.",
+          "zh": "自行车类比说明有针对性的调查，但程序行为通过精确语句和数据跟踪。从可重现差异开始，找实际与要求首次分歧的位置并解释，再修改相关原因并重测，不假定新版本必然正确。"
+        },
+        "ask": {
+          "en": "Why avoid changing several unrelated lines at once?",
+          "zh": "为什么避免同时改多个无关行？"
+        },
+        "expected": {
+          "en": "It becomes harder to know which change caused the result.",
+          "zh": "更难知道哪个修改造成结果。"
+        },
+        "if_wrong": {
+          "en": "Keep one clear defect hypothesis before editing.",
+          "zh": "编辑前保持一个明确缺陷假设。"
+        }
+      },
+      "visual": {
+        "type": "flow",
+        "headers": [
+          {
+            "en": "Step",
+            "zh": "步骤"
+          },
+          {
+            "en": "Evidence",
+            "zh": "证据"
+          }
+        ],
+        "rows": [
+          [
+            "Reproduce\n重现",
+            "Input and mismatch\n输入与差异"
+          ],
+          [
+            "Locate\n定位",
+            "Trace first divergence\n跟踪首次分歧"
+          ],
+          [
+            "Explain\n解释",
+            "Cause linked to rule\n原因对应规则"
+          ],
+          [
+            "Repair\n修复",
+            "Relevant code change\n相关代码修改"
+          ],
+          [
+            "Retest\n复测",
+            "Old test and changed case\n原测试与变化情况"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Three error categories",
+        "zh": "三类错误"
+      },
+      "body": [
+        {
+          "en": "Syntax: code breaks language grammar.",
+          "zh": "语法：代码违反语言语法。"
+        },
+        {
+          "en": "Execution: a problem occurs while running.",
+          "zh": "执行：运行过程中发生问题。"
+        },
+        {
+          "en": "Logic: it runs but gives unintended behaviour.",
+          "zh": "逻辑：能运行，却产生非预期行为。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use examples rather than treating the labels as interchangeable. A missing required colon is syntax. Accessing a nonexistent list position is an execution error. Resetting a subtotal every iteration can be a logic error. Some defects become visible only for certain inputs, so test data affects what we observe.",
+          "zh": "用例子区分标签，不把它们互换。缺必需冒号是语法；访问不存在列表位置是执行错误；每轮重置小计可能是逻辑错误。有些缺陷只在特定输入下暴露，所以测试数据影响观察结果。"
+        },
+        "ask": {
+          "en": "Which category usually needs requirement comparison to reveal wrong output?",
+          "zh": "哪类通常需要比较要求才能发现输出不对？"
+        },
+        "expected": {
+          "en": "Logic error.",
+          "zh": "逻辑错误。"
+        },
+        "if_wrong": {
+          "en": "Distinguish “program runs” from “program meets requirements”.",
+          "zh": "区分“程序运行”与“程序满足要求”。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Symptom",
+            "zh": "症状"
+          },
+          {
+            "en": "Example",
+            "zh": "例子"
+          },
+          {
+            "en": "Category",
+            "zh": "类别"
+          }
+        ],
+        "rows": [
+          [
+            "Cannot parse\n无法解析",
+            "Missing colon\n缺冒号",
+            "Syntax\n语法"
+          ],
+          [
+            "Fails during run\n运行时失败",
+            "Invalid index\n无效下标",
+            "Execution\n执行"
+          ],
+          [
+            "Wrong outcome\n结果不对",
+            "Wrong threshold\n错误门槛",
+            "Logic\n逻辑"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Repair grammar without changing meaning",
+        "zh": "修复语法，不改变含义"
+      },
+      "body": [
+        {
+          "en": "The faulty snippet is for inspection; use the corrected check.",
+          "zh": "错误片段用于检查；执行校验使用修复版本。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The intended comparison is already correct, so changing greater-than-or-equal would introduce a new defect. Inspect the header grammar and add the missing colon. This demonstrates why a repair should target the diagnosed cause. Syntax repair permits execution but still does not replace behavioural testing.",
+          "zh": "原比较含义已经正确，改变大于或等于反而会引入新错。检查首行语法，补上冒号。这说明修复应针对已诊断原因。语法修复使程序能执行，但不能替代行为测试。"
+        },
+        "ask": {
+          "en": "Should the comparison operator change?",
+          "zh": "比较运算符应该改变吗？"
+        },
+        "expected": {
+          "en": "No.",
+          "zh": "不应。"
+        },
+        "if_wrong": {
+          "en": "Compare the header with a valid if pattern, keeping its condition unchanged.",
+          "zh": "与有效 if 形式比较，保持条件不变。"
+        }
+      },
+      "code": "points = 6\nif points >= 6\n    print(2)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "points = 6\nif points >= 6:\n    print(2)",
+          "stdin": [],
+          "stdout": "2\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "18-Q2",
+          "prompt": {
+            "en": "Repair the syntax error without changing the intended condition.",
+            "zh": "修复语法错误，不改变原条件含义。"
+          },
+          "hint": {
+            "en": "The if header must end with a required punctuation mark.",
+            "zh": "if 首行末尾需要一个标点。"
+          },
+          "answer": {
+            "en": "Add a colon after points >= 6. The repaired program displays 2.",
+            "zh": "在 points >= 6 后加冒号。修复后显示2。"
+          },
+          "code": "points = 6\nif points >= 6\n    print(2)",
+          "code_language": "python",
+          "answer_code": "points = 6\nif points >= 6:\n    print(2)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Fix only the missing colon",
+        "zh": "只修复缺少的冒号"
+      },
+      "body": [
+        {
+          "en": "The corrected header is if points >= 6:.",
+          "zh": "修复首行为 if points >= 6:。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The colon introduces the following indented block. With six points, the unchanged comparison is True and two is displayed. Once syntax is valid, we can test values below, at and above six to check the intended behaviour. Those later tests answer a different question from the syntax repair.",
+          "zh": "冒号引出后面的缩进块。积分为6时，未改的比较为真，显示2。语法有效后，再测试6以下、恰好6、6以上检查行为。这些测试回答的问题不同于语法修复。"
+        },
+        "ask": {
+          "en": "What does the colon introduce?",
+          "zh": "冒号引出什么？"
+        },
+        "expected": {
+          "en": "The following block of instructions.",
+          "zh": "后面的指令块。"
+        },
+        "if_wrong": {
+          "en": "Keep indentation visible while reading the repaired version.",
+          "zh": "阅读修复版本时保留清楚缩进。"
+        }
+      },
+      "code": "points = 6\nif points >= 6:\n    print(2)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "points = 6\nif points >= 6:\n    print(2)",
+          "stdin": [],
+          "stdout": "2\n"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Find a missing qualifying value",
+        "zh": "找出漏掉的合格值"
+      },
+      "body": [
+        {
+          "en": "Use the requirement, not a guess about the author’s intention.",
+          "zh": "依据要求，不猜作者意图。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Trace the three stored values in order. Four should be skipped, seven displayed and five displayed under the stated rule. The original condition skips five as well, so the first divergence occurs at equality. We can explain the cause precisely without replacing the whole loop.",
+          "zh": "按顺序跟踪三个值。按规则应跳过4，显示7和5。原条件也跳过5，所以首次分歧发生在相等处。不替换整个循环也能准确说明原因。"
+        },
+        "ask": {
+          "en": "Which input distinguishes the original and repaired versions?",
+          "zh": "哪个输入区分原版与修复版？"
+        },
+        "expected": {
+          "en": "5.",
+          "zh": "5。"
+        },
+        "if_wrong": {
+          "en": "Evaluate both predicates using exactly 5.",
+          "zh": "用恰好5判断两个条件。"
+        }
+      },
+      "code": "scores = [4, 7, 5]\nfor score in scores:\n    if score > 5:\n        print(score)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [4, 7, 5]\nfor score in scores:\n    if score > 5:\n        print(score)",
+          "stdin": [],
+          "stdout": "7\n"
+        },
+        {
+          "language": "python",
+          "code": "scores = [4, 7, 5]\nfor score in scores:\n    if score >= 5:\n        print(score)",
+          "stdin": [],
+          "stdout": "7\n5\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "18-Q3",
+          "prompt": {
+            "en": "Requirement: display every score at least 5. Give actual output, then repair the condition.",
+            "zh": "要求：显示每个至少5的分数。给实际输出，再修复条件。"
+          },
+          "hint": {
+            "en": "Check the value exactly equal to 5.",
+            "zh": "检查恰好等于5的值。"
+          },
+          "answer": {
+            "en": "Actual output is 7 only. Replace > with >= to display 7 then 5. Equality was wrongly excluded.",
+            "zh": "实际只输出7。把 > 改为 >= 后输出7、5。原程序错误排除相等。"
+          },
+          "code": "scores = [4, 7, 5]\nfor score in scores:\n    if score > 5:\n        print(score)",
+          "code_language": "python",
+          "answer_code": "scores = [4, 7, 5]\nfor score in scores:\n    if score >= 5:\n        print(score)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Preserve the loop, repair the rule",
+        "zh": "保留循环，修复规则"
+      },
+      "body": [
+        {
+          "en": "Output after repair: 7, then 5.",
+          "zh": "修复后输出7，然后5。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The traversal was already correct: it visited all three values. The defect was the selection rule applied to each value. By changing only the comparison, we preserve working behaviour and correct the missing equality case. Retest a below-threshold value too so the repair does not accidentally accept everything.",
+          "zh": "遍历本来正确，访问了三个值。缺陷在对每个值应用的选择规则。只改比较，可以保留有效行为并纠正遗漏相等。也要复测低于门槛的值，避免修复后错误接受所有值。"
+        },
+        "ask": {
+          "en": "Why should 4 still be absent?",
+          "zh": "为什么4仍不应出现？"
+        },
+        "expected": {
+          "en": "It is below the required minimum 5.",
+          "zh": "它低于最低要求5。"
+        },
+        "if_wrong": {
+          "en": "Test both rejection and acceptance, not only the repaired case.",
+          "zh": "同时测试拒绝与接受，不只测试修复情况。"
+        }
+      },
+      "code": "scores = [4, 7, 5]\nfor score in scores:\n    if score >= 5:\n        print(score)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [4, 7, 5]\nfor score in scores:\n    if score >= 5:\n        print(score)",
+          "stdin": [],
+          "stdout": "7\n5\n"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Repair a nonexistent position",
+        "zh": "修复不存在的位置"
+      },
+      "body": [
+        {
+          "en": "Assumption: the list is nonempty.",
+          "zh": "假设：列表非空。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This code has valid grammar but tries to access position three in a three-element list. Valid positions are zero, one and two, so execution fails. The repair subtracts one from the count to obtain the last index, under the explicitly stated nonempty-list assumption.",
+          "zh": "代码语法有效，却要访问三元素列表的位置3。有效位置是0、1、2，因此执行失败。修复把数量减1取得最后下标，前提是明确说明的列表非空。"
+        },
+        "ask": {
+          "en": "Why is this not merely a wrong displayed number?",
+          "zh": "为什么这不只是显示了错误数字？"
+        },
+        "expected": {
+          "en": "The invalid access prevents the requested print from completing.",
+          "zh": "无效访问使所需 print 无法完成。"
+        },
+        "if_wrong": {
+          "en": "Draw exactly three indexed cells before choosing an index.",
+          "zh": "选择下标前画出恰好三个带下标格。"
+        }
+      },
+      "code": "scores = [4, 7, 5]\nprint(scores[len(scores)])",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [4, 7, 5]\nprint(scores[len(scores) - 1])",
+          "stdin": [],
+          "stdout": "5\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "18-Q4",
+          "prompt": {
+            "en": "The requirement is to display the last element of this nonempty list. Repair the invalid access.",
+            "zh": "要求显示这个非空列表的最后元素。修复无效访问。"
+          },
+          "hint": {
+            "en": "Length is a count; Python indices start at 0.",
+            "zh": "长度是数量；Python 下标从0开始。"
+          },
+          "answer": {
+            "en": "Use scores[len(scores) - 1]. Length is 3, so last valid index is 2 and output is 5.",
+            "zh": "使用 scores[len(scores) - 1]。长度3，最后有效下标2，输出5。"
+          },
+          "code": "scores = [4, 7, 5]\nprint(scores[len(scores)])",
+          "code_language": "python",
+          "answer_code": "scores = [4, 7, 5]\nprint(scores[len(scores) - 1])"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Count minus one gives the last index",
+        "zh": "数量减一得到最后下标"
+      },
+      "body": [
+        {
+          "en": "len(scores) = 3; last index = 2.",
+          "zh": "len(scores)＝3；最后下标＝2。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The corrected access reports five. This is an execution-error repair, unlike the earlier logic condition that simply omitted a value. The nonempty assumption matters: an empty list has no last element. A good explanation includes that limit instead of claiming the expression is safe for every possible collection.",
+          "zh": "修复访问报告5。这是执行错误修复，区别于之前只是漏值的逻辑条件。非空假设很重要：空列表没有最后元素。好解释应包含限制，不宣称表达式对任何集合都安全。"
+        },
+        "ask": {
+          "en": "Would this solve an empty-list requirement too?",
+          "zh": "这也解决空列表要求吗？"
+        },
+        "expected": {
+          "en": "No; empty input would need a separate policy and check.",
+          "zh": "不能；空输入需要单独规则与检查。"
+        },
+        "if_wrong": {
+          "en": "Link the repair to its stated precondition.",
+          "zh": "把修复与明确前提连接。"
+        }
+      },
+      "code": "scores = [4, 7, 5]\nprint(scores[len(scores) - 1])",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [4, 7, 5]\nprint(scores[len(scores) - 1])",
+          "stdin": [],
+          "stdout": "5\n"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Combine processing and reporting",
+        "zh": "组合处理与报告"
+      },
+      "body": [
+        {
+          "en": "Add every score; display only qualifying scores; then display total.",
+          "zh": "加入每个分数，只显示合格分数，最后显示总和。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The two jobs inside the loop are deliberately different. Every score contributes to the total, while only scores at least five are displayed there. The final print is outside the loop and reports sixteen once. If we indented accumulation under if, we would change the requirement to summing qualifying scores only.",
+          "zh": "循环内两项工作刻意不同。每个分数都加入总和，只有至少5的分数在那里显示。最后 print 在循环外，只报告一次16。若把累计缩进 if 里，就改成只求合格分数之和，违反要求。"
+        },
+        "ask": {
+          "en": "Should 4 contribute to total even though it is not displayed inside?",
+          "zh": "4虽不在循环内显示，仍应加入总和吗？"
+        },
+        "expected": {
+          "en": "Yes; every score contributes.",
+          "zh": "应；每个分数都贡献。"
+        },
+        "if_wrong": {
+          "en": "Use separate annotations for “add all” and “display selected”.",
+          "zh": "分别标注“全部加入”与“选择显示”。"
+        }
+      },
+      "code": "scores = [4, 7, 5]\ntotal = 0\nfor score in scores:\n    total = total + score\n    if score >= 5:\n        print(score)\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [4, 7, 5]\ntotal = 0\nfor score in scores:\n    total = total + score\n    if score >= 5:\n        print(score)\nprint(total)",
+          "stdin": [],
+          "stdout": "7\n5\n16\n"
+        }
+      ],
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "score",
+            "zh": "score"
+          },
+          {
+            "en": "Add?",
+            "zh": "加入？"
+          },
+          {
+            "en": "Display here?",
+            "zh": "此处显示？"
+          },
+          {
+            "en": "total",
+            "zh": "total"
+          }
+        ],
+        "rows": [
+          [
+            "4",
+            "Yes\n是",
+            "No\n否",
+            "4"
+          ],
+          [
+            "7",
+            "Yes\n是",
+            "Yes\n是",
+            "11"
+          ],
+          [
+            "5",
+            "Yes\n是",
+            "Yes\n是",
+            "16"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Apply the design to changed data",
+        "zh": "将设计用于变化数据"
+      },
+      "body": [
+        {
+          "en": "Keep the two inner jobs separate.",
+          "zh": "区分循环内两项任务。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This application asks the learner to reconstruct a familiar design with a different threshold. Require a prediction before execution. The below-threshold two is a useful test because it must affect total without appearing as a qualifying output. Explain placement, not only the final numbers.",
+          "zh": "应用题要求用不同门槛重建熟悉设计。执行前先预测。低于门槛的2是有用测试，因为它必须影响总和，却不能作为合格输出出现。要解释位置，不只说最后数字。"
+        },
+        "ask": {
+          "en": "What wrong total would result from adding only qualifying values?",
+          "zh": "只加入合格值会得到哪个错误总和？"
+        },
+        "expected": {
+          "en": "14.",
+          "zh": "14。"
+        },
+        "if_wrong": {
+          "en": "Use the missing contribution 2 to locate the wrong indentation.",
+          "zh": "用缺少的贡献2定位错误缩进。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [2, 6, 8]\ntotal = 0\nfor score in scores:\n    total = total + score\n    if score >= 6:\n        print(score)\nprint(total)",
+          "stdin": [],
+          "stdout": "6\n8\n16\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "18-Q5",
+          "prompt": {
+            "en": "For [2, 6, 8], write a program adding every score, displaying scores at least 6, then displaying the total once.",
+            "zh": "对 [2, 6, 8]，编程加入每个分数，显示至少6的分数，再只显示一次总和。"
+          },
+          "hint": {
+            "en": "The add line belongs in the loop but outside the if block.",
+            "zh": "累加行在循环内，但在 if 块外。"
+          },
+          "answer": {
+            "en": "Output 6, 8, 16. All scores are added; only 6 and 8 qualify for the inner display.",
+            "zh": "输出6、8、16。全部分数加入；只有6和8符合内部显示条件。"
+          },
+          "answer_code": "scores = [2, 6, 8]\ntotal = 0\nfor score in scores:\n    total = total + score\n    if score >= 6:\n        print(score)\nprint(total)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Every instruction has a scope",
+        "zh": "每条指令都有作用范围"
+      },
+      "body": [
+        {
+          "en": "Accumulate all; select some for display; report once afterward.",
+          "zh": "全部累计，选择部分显示，最后报告一次。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The model preserves all three requirements through placement. Accumulation is repeated for every score; selection controls only the qualifying display; the final report is outside repetition. A trace should reflect those scopes. Code that looks similar can behave differently when a line moves one indentation level.",
+          "zh": "示范通过位置保留三项要求：累计对每个分数重复；选择只控制合格显示；最后报告在重复之外。跟踪应反映这些范围。某行只移动一层缩进，看似相同代码也会行为不同。"
+        },
+        "ask": {
+          "en": "Which requirement protects the outer final print?",
+          "zh": "哪个要求决定最后 print 在外层？"
+        },
+        "expected": {
+          "en": "Display the total once after all scores.",
+          "zh": "所有分数处理后只显示一次总和。"
+        },
+        "if_wrong": {
+          "en": "Underline “every”, “qualifying” and “once after” in the requirement.",
+          "zh": "在要求中标出“每个”“合格”“之后一次”。"
+        }
+      },
+      "code": "scores = [2, 6, 8]\ntotal = 0\nfor score in scores:\n    total = total + score\n    if score >= 6:\n        print(score)\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [2, 6, 8]\ntotal = 0\nfor score in scores:\n    total = total + score\n    if score >= 6:\n        print(score)\nprint(total)",
+          "stdin": [],
+          "stdout": "6\n8\n16\n"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 1: explain an independent repair",
+        "zh": "离堂检查1：解释独立修复"
+      },
+      "body": [
+        {
+          "en": "Give cause, changed placement and expected result.",
+          "zh": "给原因、修改位置与预期结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The exit uses fresh data for an established mechanism. Record the first explanation before supplying a prompt. The learner should name state loss, not merely say indentation is wrong. A valid repair preserves prior contributions and produces the required total for other data as well.",
+          "zh": "离堂题用新数据检查已学机制。给提示前记录首次解释。应说清状态丢失，不只说缩进错。有效修复保留先前贡献，也能为其他数据求所需总和。"
+        },
+        "ask": {
+          "en": "Why does the original output equal the last value?",
+          "zh": "原输出为什么等于最后值？"
+        },
+        "expected": {
+          "en": "Every iteration resets the previous total to zero.",
+          "zh": "每轮把先前总和重置为0。"
+        },
+        "if_wrong": {
+          "en": "After recording, compare the second iteration before and after repair.",
+          "zh": "记录后比较修复前后第二轮。"
+        }
+      },
+      "code": "values = [7, 2, 4]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [7, 2, 4]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "4\n"
+        },
+        {
+          "language": "python",
+          "code": "values = [7, 2, 4]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "13\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "18-E1",
+          "prompt": {
+            "en": "Independently: identify the cause, repair it and state the correct output. Requirement: total all values.",
+            "zh": "独立完成：指出原因、修复并给正确输出。要求：计算所有值总和。"
+          },
+          "hint": {
+            "en": "After attempting, inspect where initialisation occurs.",
+            "zh": "先尝试，之后再检查初始化位置。"
+          },
+          "answer": {
+            "en": "The total resets inside every iteration. Move total = 0 before the loop; output becomes 13. This is a logic error.",
+            "zh": "total 每轮在内部重置。把 total = 0 移到循环前；输出变13。这是逻辑错误。"
+          },
+          "code": "values = [7, 2, 4]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total)",
+          "code_language": "python",
+          "answer_code": "values = [7, 2, 4]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 2: select regression tests",
+        "zh": "离堂检查2：选择复测数据"
+      },
+      "body": [
+        {
+          "en": "Explain which test would catch the wrong comparison.",
+          "zh": "解释哪个测试能抓住错误比较。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A repair needs retesting. This task asks for a small test set that checks rejection, equality and acceptance after a comparison change. The explanation should identify why equality distinguishes the plausible wrong version. Do not require the exact model numbers if other values serve the same three purposes.",
+          "zh": "修复需要复测。本题要求小测试集，在比较修改后检查拒绝、相等和接受。解释应说明相等为何区分看似合理的错误版本。不要求完全相同数字，只要实现三种目的。"
+        },
+        "ask": {
+          "en": "Which case detects accidental use of strict >?",
+          "zh": "哪个情况发现误用严格大于？"
+        },
+        "expected": {
+          "en": "Exactly 8.",
+          "zh": "恰好8。"
+        },
+        "if_wrong": {
+          "en": "After the attempt, compare predictions for > and >=.",
+          "zh": "作答后比较 > 与 >= 的预测。"
+        }
+      },
+      "questions": [
+        {
+          "id": "18-E2",
+          "prompt": {
+            "en": "Independently: a program should display scores at least 8. Give three test scores and expected display decisions, including the revealing equality case.",
+            "zh": "独立完成：程序应显示至少8的分数。给三个测试分数与显示决定，包括能暴露问题的相等情况。"
+          },
+          "hint": {
+            "en": "Use below, exactly at and above the threshold.",
+            "zh": "使用低于、恰好等于和高于门槛。"
+          },
+          "answer": {
+            "en": "For example 7: do not display; 8: display; 9: display. Score 8 exposes > 8 used instead of >= 8.",
+            "zh": "例如7不显示，8显示，9显示。8能暴露把 >= 8 写成 > 8 的错误。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Review the cause and the test",
+        "zh": "核对原因与测试"
+      },
+      "body": [
+        {
+          "en": "E1: initialise outside; output 13.",
+          "zh": "E1：在外初始化；输出13。"
+        },
+        {
+          "en": "E2: test below, at and above 8; equality is decisive.",
+          "zh": "E2：测8以下、恰好8、8以上；相等最关键。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Both exits should contain reasoning tied to requirements. The first explains why an earlier contribution disappears; the second shows how a test separates correct and wrong behaviour. A complete debugging record connects expected behaviour, observed mismatch, cause, repair and retest. Keep any remaining unsupported step visible.",
+          "zh": "两题都应包含对应要求的理由。第一题解释先前贡献为何消失，第二题显示测试如何区分正误行为。完整调试记录连接预期、观察差异、原因、修复与复测。仍依赖支持的步骤要明确保留。"
+        },
+        "ask": {
+          "en": "Which evidence is missing if someone only shows the edited code?",
+          "zh": "只展示修改代码还缺什么证据？"
+        },
+        "expected": {
+          "en": "The cause explanation and results of relevant retests.",
+          "zh": "原因解释及相关复测结果。"
+        },
+        "if_wrong": {
+          "en": "Request one concrete retest rather than a general claim.",
+          "zh": "要求一个具体复测，不接受笼统声称。"
+        }
+      }
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "A repair is a testable explanation",
+        "zh": "修复是可测试的解释"
+      },
+      "body": [
+        {
+          "en": "Explain why the change should work, then check that prediction.",
+          "zh": "解释修改为何应有效，再检查预测。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Debugging improves when each edit follows a reason. Keep working parts unchanged where possible, correct the identified cause and test the behaviour that originally failed. Add a nearby case to check that the repair did not break another requirement. This is a repeatable method, not a collection of lucky edits.",
+          "zh": "每次修改都有理由，调试才更有效。尽量保留有效部分，纠正已识别原因，测试原失败行为，再加相邻情况检查是否破坏其他要求。这是可重复方法，不是碰巧改对的集合。"
+        },
+        "ask": {
+          "en": "What should be rerun after a fix?",
+          "zh": "修复后应重跑什么？"
+        },
+        "expected": {
+          "en": "The original revealing test and a relevant changed case.",
+          "zh": "原来暴露问题的测试及相关变化情况。"
+        },
+        "if_wrong": {
+          "en": "Do not discard the original failing input once the code changes.",
+          "zh": "代码改后不要丢弃原失败输入。"
+        }
+      }
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Keep one concise defect record",
+        "zh": "保留一份简洁缺陷记录"
+      },
+      "body": [
+        {
+          "en": "If agreed: expected, actual, cause, repair and retest.",
+          "zh": "若已约定：记录预期、实际、原因、修复与复测。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose one short defect rather than a large unfinished program. Record the required behaviour, the input that reveals the mismatch and the relevant line. Explain the repair, then run the old test and a changed case. If the cause is unclear, preserve that uncertainty rather than inventing a confident explanation.",
+          "zh": "选择一个短缺陷，不选大段未完成程序。记录要求行为、暴露差异的输入与相关行。解释修复，再运行旧测试与变化情况。若原因不清，保留不确定性，不编造自信解释。"
+        },
+        "ask": {
+          "en": "How will the record show the repair worked?",
+          "zh": "记录怎样显示修复有效？"
+        },
+        "expected": {
+          "en": "Expected and actual retest results match for the chosen cases.",
+          "zh": "所选复测情况的预期与实际相符。"
+        },
+        "if_wrong": {
+          "en": "Do not generalise limited tests into “all possible cases work”.",
+          "zh": "不要把有限测试推广成“所有可能情况都能用”。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "A text conversion can repair output",
+        "zh": "文本转换可以修复输出"
+      },
+      "body": [
+        {
+          "en": "Strings concatenate with strings; str supplies a text representation.",
+          "zh": "字符串与字符串拼接；str 提供文本表示。"
+        },
+        {
+          "en": "Total: 12 means the total is 12.",
+          "zh": "Total: 12 表示总和为12。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "The faulty version tries to concatenate text with an integer, producing an execution error. Converting total with str supplies text for concatenation while leaving the numeric variable available for arithmetic. This fixes presentation without changing the total. The literal includes the colon and space shown in the final message.",
+          "zh": "错误版本试图把文本与整数拼接，产生执行错误。str 把 total 转成文本用于拼接，同时保留数值变量供算术使用。这修复显示而不改变总和。字面文本包含最后信息中的冒号与空格。"
+        },
+        "ask": {
+          "en": "Does this conversion require replacing numeric total?",
+          "zh": "转换要求把数值 total 替换掉吗？"
+        },
+        "expected": {
+          "en": "No; str(total) returns text used in message.",
+          "zh": "不要求；str(total) 返回用于 message 的文本。"
+        },
+        "if_wrong": {
+          "en": "Keep the numeric source and returned text as distinct values.",
+          "zh": "把数值来源与返回文本分开。"
+        }
+      },
+      "code": "total = 12\nmessage = \"Total: \" + str(total)\nprint(message)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "total = 12\nmessage = \"Total: \" + str(total)\nprint(message)",
+          "stdin": [],
+          "stdout": "Total: 12\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "A zero-iteration test can reveal assumptions",
+        "zh": "零次重复测试揭示假设"
+      },
+      "body": [
+        {
+          "en": "An empty traversal performs no updates.",
+          "zh": "空遍历不执行更新。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "This summing program still has a defined total because initialisation occurs before traversal. With no elements, it displays zero. That does not make an average safe: dividing by the empty count would fail. Use this support to distinguish what the current program guarantees from what an extended program might assume.",
+          "zh": "求和程序仍有定义好的 total，因为初始化在遍历前。没有元素时显示0。但平均值并不因此安全：除以空集合数量会失败。用此支持区分当前程序保证什么，以及扩展程序可能假设什么。"
+        },
+        "ask": {
+          "en": "Would total / len(values) be safe here?",
+          "zh": "这里 total / len(values) 安全吗？"
+        },
+        "expected": {
+          "en": "No; len(values) is zero.",
+          "zh": "不安全；len(values) 为0。"
+        },
+        "if_wrong": {
+          "en": "Test the assumptions of each new operation separately.",
+          "zh": "分别测试每个新操作的假设。"
+        }
+      },
+      "code": "values = []\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = []\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "0\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Do not overclaim from a passing test",
+        "zh": "不要从通过测试过度推断"
+      },
+      "body": [
+        {
+          "en": "A test establishes behaviour for the cases actually checked.",
+          "zh": "测试证明实际检查情况的行为。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "A passing boundary test supports a particular requirement, but it does not prove every input or environment is handled. Evaluation should state the scope of evidence and known limitations. This is not a reason to test endlessly; choose tests that address concrete remaining risks, then make a proportionate judgement.",
+          "zh": "边界测试通过支持某项要求，但不证明所有输入或环境都处理好了。评价应说明证据范围与已知限制。这不是无限测试的理由；选择针对具体剩余风险的测试，再作相称判断。"
+        },
+        "ask": {
+          "en": "What is stronger than “it always works”?",
+          "zh": "什么说法比“永远能用”更可靠？"
+        },
+        "expected": {
+          "en": "It passed named tests for stated requirements, with identified limitations.",
+          "zh": "通过明确要求对应的具体测试，并指出限制。"
+        },
+        "if_wrong": {
+          "en": "Replace absolutes with specific evidence and scope.",
+          "zh": "把绝对化说法换成具体证据和范围。"
+        }
+      }
+    }
+  ]
+}

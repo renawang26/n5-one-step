@@ -1,0 +1,1404 @@
+{
+  "id": "09",
+  "number": 9,
+  "route": "core",
+  "title": {
+    "en": "Binary: build and read a number",
+    "zh": "二进制：搭建并读出数值"
+  },
+  "strapline": {
+    "en": "One clear idea, then your own explanation",
+    "zh": "一个清晰概念，再用自己的话解释"
+  },
+  "date": "2027-02-20",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Convert positive integers between binary and denary",
+      "zh": "在二进制与十进制间转换正整数"
+    },
+    {
+      "en": "Explain the contribution of a bit using its position",
+      "zh": "根据位置解释一个二进制位的贡献"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Add small whole numbers; do not assume binary is already known",
+      "zh": "能把小整数相加；不预设已会二进制"
+    }
+  ],
+  "website_topics": [
+    "sys-binary",
+    "sys-ascii",
+    "sys-floating"
+  ],
+  "overview": {
+    "en": "Use place values to build a number, then verify it by adding the selected weights. ASCII and floating point are separate taught support sections.",
+    "zh": "用位权搭建数值，再把选中的位权相加验证。ASCII与浮点数另设有讲解和练习的支持部分。"
+  },
+  "slow_route": {
+    "en": "Keep to four bits until two fresh conversions are secure. Use support in a later repair slot; record ASCII and floating point as pending until checked.",
+    "zh": "先用四位数，直到两道新转换题独立正确。支持内容可放在后续补缺时段；检查前将ASCII与浮点数记为待学。"
+  },
+  "fast_route": {
+    "en": "Extend to eight bits, then teach and check both support topics. Do not add negative binary or IEEE bit layouts.",
+    "zh": "扩展到八位，再讲解并检查两个支持主题。不添加负数二进制或IEEE位布局。"
+  },
+  "timing": [
+    {
+      "minutes": "0–6",
+      "activity": {
+        "en": "Retrieve earlier learning and choose the route",
+        "zh": "提取旧知识并选择本课路径"
+      }
+    },
+    {
+      "minutes": "6–20",
+      "activity": {
+        "en": "Explain and model the main skill",
+        "zh": "解释并示范核心技能"
+      }
+    },
+    {
+      "minutes": "20–40",
+      "activity": {
+        "en": "Practise, explain, and repair one difficulty",
+        "zh": "练习、解释并修补一个难点"
+      }
+    },
+    {
+      "minutes": "40–52",
+      "activity": {
+        "en": "Try fresh questions independently",
+        "zh": "独立尝试新题"
+      }
+    },
+    {
+      "minutes": "52–60",
+      "activity": {
+        "en": "Review evidence and choose short follow-up work",
+        "zh": "核对证据并选择短小后续练习"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record each first attempt: I = independent, P = prompted, R = revisit. Require two fresh independent successes with reasoning; recheck next session. Repeated answers are practice, not new independent evidence.",
+    "zh": "记录每题首次尝试：I＝独立，P＝提示后完成，R＝需重学。需要两道新题独立正确并能说明理由；下次再查。重复答案属于练习，不是新的独立证据。"
+  },
+  "homework": [
+    {
+      "en": "If agreed, spend about 7 minutes converting 43 to eight bits and checking it: 00101011.",
+      "zh": "如已约定，用约7分钟把43转八位并检查：00101011。"
+    },
+    {
+      "en": "On another occasion, convert 01001011: 75. Keep the selected weights 64 + 8 + 2 + 1.",
+      "zh": "另一次转换01001011：75。写下选中位权64＋8＋2＋1。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification / N5课程规范",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Printed pages 4–10, 13 / 印刷页4–10、13"
+    },
+    {
+      "title": "Computing Science common questions / 计算机科学常见问题",
+      "url": "https://www.sqa.org.uk/files_ccc/cq-computing-science.pdf",
+      "section": "Pages 2, 4–5 / 第2、4–5页"
+    }
+  ],
+  "coverage": [
+    "Positive integer binary/denary conversion",
+    "Place value",
+    "Support: extended ASCII 8-bit versus ASCII 7-bit",
+    "Support: positive real floating point, mantissa and exponent"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Binary: build and read a number",
+        "zh": "二进制：搭建并读出数值"
+      },
+      "body": [
+        {
+          "en": "A 1 selects a weight; a 0 leaves it out.",
+          "zh": "1选中一个位权；0不选它。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Today we will use a small set of weights to write numbers. You do not need to memorise lots of patterns. I will show one method, then you will build and check your own numbers. We will keep the pace slow enough for you to explain each step.",
+          "zh": "今天我们用一小组位权来写数。不需要记住大量图案。我先示范一种方法，然后你自己搭建并检查数值。我们会保持能让你解释每一步的速度。"
+        },
+        "ask": {
+          "en": "What would make a number-writing system useful?",
+          "zh": "一种记数系统怎样才有用？"
+        },
+        "expected": {
+          "en": "It must represent values consistently so another person or computer can interpret them.",
+          "zh": "它应一致地表示数值，让别人或计算机能够理解。"
+        },
+        "if_wrong": {
+          "en": "Start with ordinary numbers such as 12 and 21; their digits have different positions.",
+          "zh": "先看12和21等普通数字；数字所在位置不同。"
+        }
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "The same digit, a different position",
+        "zh": "同一个数字，不同的位置"
+      },
+      "body": [
+        {
+          "en": "In denary, 12 and 21 have different values.",
+          "zh": "十进制中，12和21数值不同。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Before binary, check an idea you already use. In twelve, the one means one ten. In twenty-one, it means one unit. Position changes a digit’s contribution. Binary also has positions, but its column weights double instead of multiplying by ten.",
+          "zh": "学习二进制前，先检查你已经在用的概念。十二中的1表示一个十，二十一中的1表示一个一。位置改变数字的贡献。二进制也有位置，但各列位权翻倍，而不是乘十。"
+        },
+        "ask": {
+          "en": "In 12, what does the digit 1 contribute?",
+          "zh": "12中的数字1贡献多少？"
+        },
+        "expected": {
+          "en": "Ten, because it is in the tens position.",
+          "zh": "10，因为它在十位。"
+        },
+        "if_wrong": {
+          "en": "Write 12 as 10 + 2; separate the digit from its value.",
+          "zh": "把12写成10＋2；区分数字符号与它代表的值。"
+        }
+      },
+      "questions": [
+        {
+          "id": "09-Q1",
+          "prompt": {
+            "en": "In denary 31, what does the digit 3 contribute?",
+            "zh": "十进制31中的3贡献多少？"
+          },
+          "hint": {
+            "en": "Name its column.",
+            "zh": "说出它所在的数位。"
+          },
+          "answer": {
+            "en": "30: it represents three tens.",
+            "zh": "30：它表示三个十。"
+          },
+          "options": [
+            {
+              "en": "3",
+              "zh": "3"
+            },
+            {
+              "en": "30",
+              "zh": "30"
+            },
+            {
+              "en": "31",
+              "zh": "31"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Binary uses two possible digits",
+        "zh": "二进制只使用两个数字"
+      },
+      "body": [
+        {
+          "en": "A bit is a binary digit: 0 or 1.",
+          "zh": "bit是一个二进制位，只能是0或1。"
+        },
+        {
+          "en": "Each position has a weight that is twice its right-hand neighbour.",
+          "zh": "每个位置的位权是右边相邻位置的两倍。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The technical term bit means binary digit. A bit is either zero or one. In this lesson we represent positive integers using positional weights. Read from the right: one, two, four, eight. A one includes that weight and a zero contributes nothing.",
+          "zh": "术语bit表示二进制位。一个位是0或1。本课用位置位权表示正整数。从右边开始读：1、2、4、8。1表示计入该位权，0表示该位贡献为零。"
+        },
+        "ask": {
+          "en": "Which two digits are allowed in binary?",
+          "zh": "二进制允许哪两个数字？"
+        },
+        "expected": {
+          "en": "Only 0 and 1; the symbol 2 is not a binary digit.",
+          "zh": "只有0和1；2不是二进制数字。"
+        },
+        "if_wrong": {
+          "en": "Distinguish a value of two, written 10 in binary, from the forbidden single digit 2.",
+          "zh": "区分数值二与数字符号2；二在二进制中写作10。"
+        }
+      },
+      "visual": {
+        "type": "bits",
+        "headers": [
+          {
+            "en": "Weight",
+            "zh": "位权"
+          },
+          {
+            "en": "8",
+            "zh": "8"
+          },
+          {
+            "en": "4",
+            "zh": "4"
+          },
+          {
+            "en": "2",
+            "zh": "2"
+          },
+          {
+            "en": "1",
+            "zh": "1"
+          }
+        ],
+        "rows": [
+          [
+            "Selected?\n选中？",
+            "1",
+            "0",
+            "1",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "Choose each weight once",
+        "zh": "每种位权最多选一次"
+      },
+      "body": [
+        {
+          "en": "Imagine cards worth 8, 4, 2 and 1 points.",
+          "zh": "想象四张卡分别值8、4、2、1分。"
+        },
+        {
+          "en": "A bit records whether you use that card.",
+          "zh": "一个位记录是否使用那张卡。"
+        },
+        {
+          "en": "The cards explain place value; a computer does not store physical cards.",
+          "zh": "卡片用来解释位权；计算机不存实体卡片。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Imagine four cards with different point values. You may use each card once. To make ten, choose eight and two. The choice pattern is one, zero, one, zero. The analogy helps us track inclusion; the real representation consists of bits, not cards or separate decimal numbers.",
+          "zh": "想象四张分值不同的卡片，每张最多用一次。组成10时，选8和2，选择模式就是1、0、1、0。这个类比帮助记录是否计入；实际表示由位组成，不是卡片或分开的十进制数字。"
+        },
+        "ask": {
+          "en": "Why can you not choose the 8 card twice in four-bit 1010?",
+          "zh": "为什么四位1010里不能把8分卡选两次？"
+        },
+        "expected": {
+          "en": "There is only one position with weight 8, and its bit is only 0 or 1.",
+          "zh": "位权8的位置只有一个，它只能是0或1。"
+        },
+        "if_wrong": {
+          "en": "Point to the single 8 column rather than counting the printed digit 1 twice.",
+          "zh": "指向唯一的8列，不要把出现的两个1都看成8。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Read 1101 from its weights",
+        "zh": "按位权读出1101"
+      },
+      "body": [
+        {
+          "en": "1101 = 8 + 4 + 0 + 1 = 13.",
+          "zh": "1101＝8＋4＋0＋1＝13。"
+        },
+        {
+          "en": "The zero keeps the 2 position in place.",
+          "zh": "0保留了位权2的位置。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Put the weights above the digits before adding anything. The first one contributes eight, the next contributes four, the zero contributes nothing, and the final one contributes one. We get thirteen. We cannot remove the zero from the middle because that would change the positions.",
+          "zh": "先把位权写在数字上方，再相加。第一个1贡献8，第二个贡献4，0贡献0，最后一个1贡献1，合计13。不能删掉中间的0，因为那样会改变位置。"
+        },
+        "ask": {
+          "en": "What does the third digit contribute?",
+          "zh": "第三个数字贡献多少？"
+        },
+        "expected": {
+          "en": "Zero, because the bit in the weight-2 position is 0.",
+          "zh": "0，因为位权2处的位是0。"
+        },
+        "if_wrong": {
+          "en": "Do not add every column label; multiply each weight by its bit first.",
+          "zh": "不要把所有列标题都相加；先用每个权值乘以对应位。"
+        }
+      },
+      "visual": {
+        "type": "bits",
+        "headers": [
+          {
+            "en": "Weight",
+            "zh": "位权"
+          },
+          {
+            "en": "8",
+            "zh": "8"
+          },
+          {
+            "en": "4",
+            "zh": "4"
+          },
+          {
+            "en": "2",
+            "zh": "2"
+          },
+          {
+            "en": "1",
+            "zh": "1"
+          }
+        ],
+        "rows": [
+          [
+            "Bit\n位",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "Contribution\n贡献",
+            "8",
+            "4",
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Your turn: read a pattern",
+        "zh": "你来读出位模式"
+      },
+      "body": [
+        {
+          "en": "Write the weights first. Explain each selected value.",
+          "zh": "先写位权，再解释每个选中的值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Now try a different pattern without copying the worked sum. Write the four weights, select the ones whose bits are one, and add those values. I am interested in the method as well as the answer. If you use a hint, we will mark this as practice.",
+          "zh": "现在用不同的模式练习，不照抄刚才的和。写四个位权，选出对应位为1的权值，再相加。我既看答案，也看方法。如果用了提示，我们就把它记作练习。"
+        },
+        "ask": {
+          "en": "What denary value is 1011?",
+          "zh": "1011的十进制值是多少？"
+        },
+        "expected": {
+          "en": "8 + 2 + 1 = 11.",
+          "zh": "8＋2＋1＝11。"
+        },
+        "if_wrong": {
+          "en": "Keep the zero under 4; it contributes nothing but still occupies a position.",
+          "zh": "把0留在4下面；它虽不贡献数值，但仍占一个位置。"
+        }
+      },
+      "questions": [
+        {
+          "id": "09-Q2",
+          "prompt": {
+            "en": "Convert binary 1011 to denary. Show the addition.",
+            "zh": "把二进制1011转成十进制，写出加法。"
+          },
+          "hint": {
+            "en": "Use weights 8, 4, 2, 1.",
+            "zh": "使用位权8、4、2、1。"
+          },
+          "answer": {
+            "en": "11, because 8 + 0 + 2 + 1 = 11.",
+            "zh": "11，因为8＋0＋2＋1＝11。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check the contribution, not the shape",
+        "zh": "检查贡献，不靠外形猜"
+      },
+      "body": [
+        {
+          "en": "1011 selects 8, 2 and 1: total 11.",
+          "zh": "1011选中8、2、1：合计11。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Check your answer against the selected weights. There are three ones, but the answer is not three: the positions give those ones different values. If you got eleven by guessing, write the addition now. That explanation is what lets you reuse the method on a new number.",
+          "zh": "把答案与选中的位权对照。虽然有三个1，答案却不是3，因为位置赋予它们不同数值。如果刚才猜到了11，现在补写加法。这样的解释才能让你在新题中重用方法。"
+        },
+        "ask": {
+          "en": "Why is counting the ones insufficient?",
+          "zh": "为什么只数1的个数不够？"
+        },
+        "expected": {
+          "en": "The ones occupy positions with different weights.",
+          "zh": "这些1位于权值不同的位置。"
+        },
+        "if_wrong": {
+          "en": "Compare 1000 and 0001: each has one 1, but their values differ.",
+          "zh": "比较1000与0001：都只有一个1，数值却不同。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Build binary from a denary number",
+        "zh": "从十进制搭建二进制"
+      },
+      "body": [
+        {
+          "en": "Starting with the largest weight, choose it if it fits the remainder.",
+          "zh": "从最大位权开始；不超过剩余值就选它。"
+        },
+        {
+          "en": "Subtract chosen weights; write 0 for unchosen positions.",
+          "zh": "减去选中的位权；没选的位置写0。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "To go the other way, keep a remainder. Start at the largest available weight. If it fits, write one and subtract it; otherwise write zero. Continue to the smallest weight. At the end, add the chosen weights again to check that you rebuilt the original value.",
+          "zh": "反向转换时，记录一个剩余值。从最大可用位权开始：放得下就写1并减去，否则写0。一直做到最小位权。最后把选中的位权重新相加，检查是否得到原数。"
+        },
+        "ask": {
+          "en": "What must the remainder be after a successful whole-number conversion?",
+          "zh": "成功转换整数后，剩余值应是多少？"
+        },
+        "expected": {
+          "en": "Zero. Every part of the original number has been represented.",
+          "zh": "0。原数的所有部分都已表示出来。"
+        },
+        "if_wrong": {
+          "en": "If a remainder remains, check whether a weight was skipped or too few positions were provided.",
+          "zh": "如果还有剩余，检查是否跳过位权，或提供的位数太少。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Build 9 in four bits",
+        "zh": "用四位表示9"
+      },
+      "body": [
+        {
+          "en": "9 − 8 = 1; skip 4 and 2; choose 1.",
+          "zh": "9－8＝1；跳过4和2；选1。"
+        },
+        {
+          "en": "9 is 1001 in binary.",
+          "zh": "9的二进制是1001。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "We want nine. Eight fits, leaving one. Four does not fit into one, so write zero. Two also does not fit. One fits exactly, leaving zero. Keep all four positions: one, zero, zero, one. The check is eight plus one, which is nine.",
+          "zh": "我们要表示9。8放得下，剩1；4放不进1，所以写0。2也放不下。1正好放下，剩0。保留四个位置：1、0、0、1。验证为8加1，等于9。"
+        },
+        "ask": {
+          "en": "Why are the middle two bits zero?",
+          "zh": "中间两位为什么是0？"
+        },
+        "expected": {
+          "en": "After selecting 8, the remainder 1 cannot include weights 4 or 2.",
+          "zh": "选8后剩1，不能再计入4或2。"
+        },
+        "if_wrong": {
+          "en": "Do not restart from 9 for each column; carry the updated remainder forward.",
+          "zh": "不要每列都从9重新开始；继续使用更新后的剩余值。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Weight",
+            "zh": "位权"
+          },
+          {
+            "en": "Choose?",
+            "zh": "选择？"
+          },
+          {
+            "en": "Remainder",
+            "zh": "剩余"
+          }
+        ],
+        "rows": [
+          [
+            "8",
+            "1",
+            "1"
+          ],
+          [
+            "4",
+            "0",
+            "1"
+          ],
+          [
+            "2",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Build two small numbers",
+        "zh": "搭建两个小数值"
+      },
+      "body": [
+        {
+          "en": "Keep the positions, even when a bit is zero.",
+          "zh": "即使某位为0，也保留它的位置。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Build six first, then try fourteen. These are separate attempts, so start each with a new remainder. After writing the binary digits, read your result back using the weights. This reverse check often catches a missing zero before you ask someone else to mark it.",
+          "zh": "先表示6，再表示14。这是两个独立尝试，每题重新记录剩余值。写完二进制后，用位权把结果读回来。这样的反向检查常能在请别人批改前发现漏掉的0。"
+        },
+        "ask": {
+          "en": "What are 6 and 14 in four bits?",
+          "zh": "6与14用四位二进制怎样写？"
+        },
+        "expected": {
+          "en": "6 = 0110 and 14 = 1110.",
+          "zh": "6＝0110；14＝1110。"
+        },
+        "if_wrong": {
+          "en": "If 6 became 1100, align the ones with 4 and 2, not 8 and 4.",
+          "zh": "如果把6写成1100，把两个1对齐4与2，而不是8与4。"
+        }
+      },
+      "questions": [
+        {
+          "id": "09-Q3",
+          "prompt": {
+            "en": "Write denary 6 in four bits and check it.",
+            "zh": "把十进制6写成四位二进制并检查。"
+          },
+          "hint": {
+            "en": "Choose 4 and 2.",
+            "zh": "选择4和2。"
+          },
+          "answer": {
+            "en": "0110; 0 + 4 + 2 + 0 = 6.",
+            "zh": "0110；0＋4＋2＋0＝6。"
+          }
+        },
+        {
+          "id": "09-Q4",
+          "prompt": {
+            "en": "Write denary 14 in four bits.",
+            "zh": "把十进制14写成四位二进制。"
+          },
+          "hint": {
+            "en": "Try 8, then use the remainder.",
+            "zh": "先试8，再使用剩余值。"
+          },
+          "answer": {
+            "en": "1110; 8 + 4 + 2 = 14.",
+            "zh": "1110；8＋4＋2＝14。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Continue the doubling pattern",
+        "zh": "继续翻倍的位权模式"
+      },
+      "body": [
+        {
+          "en": "Eight bits use 128, 64, 32, 16, 8, 4, 2, 1.",
+          "zh": "八位的位权为128、64、32、16、8、4、2、1。"
+        },
+        {
+          "en": "A byte contains eight bits.",
+          "zh": "一个byte（字节）包含八个bit。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The method stays the same when we add more positions. Continue doubling toward the left: sixteen, thirty-two, sixty-four, one hundred and twenty-eight. Eight bits make a byte. We will still add only the weights selected by ones; having more columns does not change the rule.",
+          "zh": "增加位置后，方法不变。向左继续翻倍：16、32、64、128。八个位组成一个字节。仍然只相加位为1时选中的位权；列数增加不改变规则。"
+        },
+        "ask": {
+          "en": "What weight comes immediately to the left of 32?",
+          "zh": "32左边紧邻的位权是多少？"
+        },
+        "expected": {
+          "en": "64, because it is twice 32.",
+          "zh": "64，因为它是32的两倍。"
+        },
+        "if_wrong": {
+          "en": "Do not continue 32, 33, 34; place values double, rather than count upward by one.",
+          "zh": "不要接着写32、33、34；位权翻倍，而不是每次加1。"
+        }
+      },
+      "visual": {
+        "type": "bits",
+        "headers": [
+          {
+            "en": "Upper positions",
+            "zh": "较高位置"
+          },
+          {
+            "en": "128",
+            "zh": "128"
+          },
+          {
+            "en": "64",
+            "zh": "64"
+          },
+          {
+            "en": "32",
+            "zh": "32"
+          },
+          {
+            "en": "16",
+            "zh": "16"
+          }
+        ],
+        "rows": [
+          [
+            "Example bits\n示例位",
+            "0",
+            "0",
+            "1",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Build 37 in eight bits",
+        "zh": "用八位表示37"
+      },
+      "body": [
+        {
+          "en": "37 = 32 + 4 + 1.",
+          "zh": "37＝32＋4＋1。"
+        },
+        {
+          "en": "The result is 00100101.",
+          "zh": "结果是00100101。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Thirty-seven includes thirty-two, leaving five. Sixteen and eight are too large for the remainder. Four fits, leaving one; two does not fit; one completes it. Write all eight digits, including the leading zeros. Read the result back as thirty-two plus four plus one.",
+          "zh": "37计入32后剩5。16和8都大于剩余值。4放得下，剩1；2放不下；最后用1补齐。写出全部八位，包括开头的0。把结果读回去就是32加4加1。"
+        },
+        "ask": {
+          "en": "Which three weights have a 1?",
+          "zh": "哪三个位权对应1？"
+        },
+        "expected": {
+          "en": "32, 4 and 1.",
+          "zh": "32、4、1。"
+        },
+        "if_wrong": {
+          "en": "Use a full weight row; do not write the selected values next to each other without zeros.",
+          "zh": "写出完整位权行，不要只把选中的值连起来而省略0。"
+        }
+      },
+      "code": "128 64 32 16 | 8 4 2 1\n  0  0  1  0 | 0 1 0 1",
+      "code_language": "text"
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Eight-bit practice",
+        "zh": "八位数练习"
+      },
+      "body": [
+        {
+          "en": "Show the selected weights beside the answer.",
+          "zh": "在答案旁写出选中的位权。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Try one conversion in each direction. For the binary pattern, mark the weights above it. For the denary value, track a remainder. These two methods should meet in the same place: adding the selected weights gives the denary value. Explain before checking the answer.",
+          "zh": "现在两个方向各做一题。读二进制时，在上方标位权；从十进制转换时，记录剩余值。两种方法最终一致：选中位权之和就是十进制值。先解释，再核对答案。"
+        },
+        "ask": {
+          "en": "Can you verify each result with an addition?",
+          "zh": "能用加法验证每个结果吗？"
+        },
+        "expected": {
+          "en": "00011010 = 16 + 8 + 2 = 26; 25 = 00011001.",
+          "zh": "00011010＝16＋8＋2＝26；25＝00011001。"
+        },
+        "if_wrong": {
+          "en": "If your answer differs, compare position by position rather than rewriting the whole number from memory.",
+          "zh": "若答案不同，逐位比较，不要凭记忆重写整串数。"
+        }
+      },
+      "questions": [
+        {
+          "id": "09-Q5",
+          "prompt": {
+            "en": "Convert 00011010 to denary.",
+            "zh": "把00011010转成十进制。"
+          },
+          "hint": {
+            "en": "The selected weights include 16 and 8.",
+            "zh": "选中的位权包含16和8。"
+          },
+          "answer": {
+            "en": "26: 16 + 8 + 2.",
+            "zh": "26：16＋8＋2。"
+          }
+        },
+        {
+          "id": "09-Q6",
+          "prompt": {
+            "en": "Write 25 in eight bits.",
+            "zh": "把25写成八位二进制。"
+          },
+          "hint": {
+            "en": "25 = 16 + 8 + 1.",
+            "zh": "25＝16＋8＋1。"
+          },
+          "answer": {
+            "en": "00011001. The selected weights are 16, 8 and 1.",
+            "zh": "00011001。选中的位权是16、8、1。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Leading zeros and middle zeros",
+        "zh": "开头的0与中间的0"
+      },
+      "body": [
+        {
+          "en": "00101 and 101 both represent 5.",
+          "zh": "00101和101都表示5。"
+        },
+        {
+          "en": "Deleting a middle zero can change the value.",
+          "zh": "删除中间的0可能改变数值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Leading zeros contribute nothing and do not move the other digits relative to the right-hand unit position. A zero inside the number is different: removing it shifts positions. If a question requests eight bits, include the leading zeros even when a shorter form has the same value.",
+          "zh": "开头的0不贡献数值，也不会改变其他位相对于最右边个位的位置。内部的0不同：删除它会移动位置。如果题目要求八位，即使短写数值相同，也要补上开头的0。"
+        },
+        "ask": {
+          "en": "Does 0101 have the same value as 101?",
+          "zh": "0101和101是否同值？"
+        },
+        "expected": {
+          "en": "Yes, both are 5; the extra leading zero contributes nothing.",
+          "zh": "是，都是5；多出的开头0贡献为零。"
+        },
+        "if_wrong": {
+          "en": "Anchor both numbers at the right. Do not align their left edges when comparing weights.",
+          "zh": "把两个数靠右对齐。比较位权时不要靠左对齐。"
+        }
+      },
+      "questions": [
+        {
+          "id": "09-Q7",
+          "prompt": {
+            "en": "Which has the same value as 00101?",
+            "zh": "哪个数与00101同值？"
+          },
+          "hint": {
+            "en": "Align numbers at the right.",
+            "zh": "将数字靠右对齐。"
+          },
+          "answer": {
+            "en": "101: both represent 4 + 1 = 5.",
+            "zh": "101：两者都表示4＋1＝5。"
+          },
+          "options": [
+            {
+              "en": "101",
+              "zh": "101"
+            },
+            {
+              "en": "110",
+              "zh": "110"
+            },
+            {
+              "en": "1001",
+              "zh": "1001"
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Repair the explanation",
+        "zh": "修正解释"
+      },
+      "body": [
+        {
+          "en": "“1100 is 6 because there are two ones.”",
+          "zh": "“1100是6，因为有两个1。”"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This explanation contains an answer and a reason that do not match place value. Repair both. We are not looking for a longer paragraph; one precise addition is enough. Point to the positions of the ones and tell me what each actually contributes.",
+          "zh": "这段解释的答案和理由都不符合位权。请把两者修正。不需要更长的段落，一个准确的加法就够。指出两个1的位置，并说清每个实际贡献多少。"
+        },
+        "ask": {
+          "en": "What should the explanation say?",
+          "zh": "正确解释应该怎样说？"
+        },
+        "expected": {
+          "en": "1100 represents 8 + 4 = 12. Counting the ones does not give their weighted total.",
+          "zh": "1100表示8＋4＝12。数1的个数不能得到带位权的总值。"
+        },
+        "if_wrong": {
+          "en": "Write weights above the four digits and cover the incorrect sentence while rebuilding it.",
+          "zh": "在四个数字上写位权，先盖住错误句再重新解释。"
+        }
+      },
+      "questions": [
+        {
+          "id": "09-Q8",
+          "prompt": {
+            "en": "Correct the claim: “1100 is 6 because there are two ones.”",
+            "zh": "修正说法：“1100是6，因为有两个1。”"
+          },
+          "hint": {
+            "en": "Use the positions, not just the number of ones.",
+            "zh": "看位置，不只数1的个数。"
+          },
+          "answer": {
+            "en": "It is 12, because the ones select weights 8 and 4.",
+            "zh": "它是12，因为两个1选中位权8和4。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "A method you can repeat",
+        "zh": "能重复使用的方法"
+      },
+      "body": [
+        {
+          "en": "Read: label weights, select, add.",
+          "zh": "读数：标位权、选择、相加。"
+        },
+        {
+          "en": "Build: choose weights, keep zeros, check the sum.",
+          "zh": "写数：选位权、保留0、核对总和。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Tell the method back to me before the fresh check. Reading and building are connected by the same weighted sum. You may draw your own weight row during the check, but I will not choose any bits for you. A correct independent method matters more than speed today.",
+          "zh": "新题检查前，请把方法复述给我。读数与写数由同一个带位权的和连接。检查时可以自己画位权行，但我不替你选择任何位。今天独立使用正确方法比速度更重要。"
+        },
+        "ask": {
+          "en": "How will you check a binary answer without asking me?",
+          "zh": "不问老师时，怎样检查二进制答案？"
+        },
+        "expected": {
+          "en": "Add its selected weights and compare with the original denary number.",
+          "zh": "把选中的位权相加，与原十进制数比较。"
+        },
+        "if_wrong": {
+          "en": "If the method is still unclear, use a four-bit practice question before the independent exit.",
+          "zh": "若方法仍不清楚，先做一道四位练习，再做独立退出题。"
+        }
+      }
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Fresh check A: build 41",
+        "zh": "新题检查A：表示41"
+      },
+      "body": [
+        {
+          "en": "Work independently. Show a check, not just digits.",
+          "zh": "独立完成。写检查过程，不只写数字。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This is a new value. Write forty-one using eight bits and show the sum that checks it. I will stay quiet while you try. If you ask for a clue, that is useful information, but we will record a prompted attempt and use a different value for later independent evidence.",
+          "zh": "这是一个新数值。用八位表示41，并写出验证它的和。你尝试时我保持安静。如果需要提示，这有助于了解难点，但会记为提示后完成，之后用不同数值取得独立证据。"
+        },
+        "ask": {
+          "en": "What is the eight-bit representation of 41?",
+          "zh": "41的八位二进制表示是什么？"
+        },
+        "expected": {
+          "en": "00101001; 32 + 8 + 1 = 41.",
+          "zh": "00101001；32＋8＋1＝41。"
+        },
+        "if_wrong": {
+          "en": "After the first attempt is recorded, return to the remainder method; retest later with 43.",
+          "zh": "记录首次尝试后，回到剩余值方法；之后用43重测。"
+        }
+      },
+      "questions": [
+        {
+          "id": "09-E1",
+          "prompt": {
+            "en": "Write 41 in eight bits and verify it.",
+            "zh": "把41写成八位二进制并验证。"
+          },
+          "hint": {
+            "en": "Use a weight row and subtract chosen weights.",
+            "zh": "写位权行并减去选中的位权。"
+          },
+          "answer": {
+            "en": "00101001; 32 + 8 + 1 = 41.",
+            "zh": "00101001；32＋8＋1＝41。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Fresh check B: read 01010110",
+        "zh": "新题检查B：读01010110"
+      },
+      "body": [
+        {
+          "en": "Explain why each zero contributes nothing.",
+          "zh": "解释每个0为什么贡献为零。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Now convert in the other direction. Do not use the previous answer as a pattern. Start at the right, establish all weights, and add only the selected ones. After this attempt we will compare the two checks and decide whether another small practice step is needed.",
+          "zh": "现在反方向转换，不把上一题答案当成模板。从右边开始，确定所有位权，只相加选中的位权。完成后比较两次检查，再决定是否需要一个小补练步骤。"
+        },
+        "ask": {
+          "en": "What denary number does 01010110 represent?",
+          "zh": "01010110表示哪个十进制数？"
+        },
+        "expected": {
+          "en": "86: 64 + 16 + 4 + 2.",
+          "zh": "86：64＋16＋4＋2。"
+        },
+        "if_wrong": {
+          "en": "After recording, mark the four selected positions; later retest with 01001011 = 75.",
+          "zh": "记录后标出四个选中位置；之后用01001011＝75重测。"
+        }
+      },
+      "questions": [
+        {
+          "id": "09-E2",
+          "prompt": {
+            "en": "Convert 01010110 to denary and show the selected weights.",
+            "zh": "把01010110转成十进制并列出选中位权。"
+          },
+          "hint": {
+            "en": "Start the weights from the rightmost digit.",
+            "zh": "从最右边数字开始写位权。"
+          },
+          "answer": {
+            "en": "86, because 64 + 16 + 4 + 2 = 86.",
+            "zh": "86，因为64＋16＋4＋2＝86。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Two short follow-up tasks",
+        "zh": "两个短小后续任务"
+      },
+      "body": [
+        {
+          "en": "If agreed: two short tasks, about 15 minutes in total.",
+          "zh": "如已约定：两个短任务，共约15分钟。"
+        },
+        {
+          "en": "Task A: 43 into eight bits. Task B: 01001011 into denary.",
+          "zh": "任务A：43转八位二进制。任务B：01001011转十进制。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Keep follow-up work short. On one occasion, build forty-three and check it; on another, read the new binary pattern. Write your first attempt before checking the answers. If these values have already been used for repair today, choose forty-six and binary zero-one-zero-one-one-zero-zero-one instead.",
+          "zh": "后续任务保持短小。一次表示43并检查；另一次读新的二进制模式。先保留首次答案，再核对。如果今天补练已经用了这些数，就改用46和二进制01011001。"
+        },
+        "ask": {
+          "en": "What evidence should you keep?",
+          "zh": "应该保留什么证据？"
+        },
+        "expected": {
+          "en": "The first attempt and the weighted sum, with any help noted. Answers: 43 = 00101011; 01001011 = 75. Alternatives: 46 = 00101110; 01011001 = 89.",
+          "zh": "保留首次答案和带位权的和，并注明帮助。答案：43＝00101011；01001011＝75。替代题：46＝00101110；01011001＝89。"
+        },
+        "if_wrong": {
+          "en": "Use four bits for a shorter repair: 7 = 0111 and 1001 = 9.",
+          "zh": "较短补练用四位：7＝0111，1001＝9。"
+        }
+      }
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Keep the result honest",
+        "zh": "如实记录学习结果"
+      },
+      "body": [
+        {
+          "en": "Independent today does not mean remembered forever.",
+          "zh": "今天独立完成不等于永远记住。"
+        },
+        {
+          "en": "Check again next lesson before adding harder work.",
+          "zh": "增加难度前，下节课再检查。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "We will record exactly what happened: independent, prompted, or still needing another explanation. If the two fresh conversions were successful, the next check will be delayed until another lesson. If not, we keep the same method and reduce the numbers. The support topics are tracked separately, not silently counted as taught.",
+          "zh": "我们准确记录实际情况：独立、提示后完成，或仍需再解释。如果两道新转换题成功，下次检查放到另一节课；否则保留方法并减小数值。支持主题单独追踪，不能默认为已教完。"
+        },
+        "ask": {
+          "en": "Which part will you practise next: reading, building, or explaining?",
+          "zh": "接下来练哪部分：读数、写数还是解释？"
+        },
+        "expected": {
+          "en": "Choose from the actual first-attempt evidence.",
+          "zh": "根据真实首次尝试证据选择。"
+        },
+        "if_wrong": {
+          "en": "Do not label the whole topic mastered because one familiar answer was repeated correctly.",
+          "zh": "不要因为重复答对一个熟悉题，就把整个主题记为掌握。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: characters are encoded",
+        "zh": "支持：字符也需要编码"
+      },
+      "body": [
+        {
+          "en": "ASCII uses 7 bits; extended ASCII uses 8 bits.",
+          "zh": "ASCII使用7位；扩展ASCII使用8位。"
+        },
+        {
+          "en": "A character code maps a character to a numeric pattern.",
+          "zh": "字符编码把字符对应到数值位模式。"
+        },
+        {
+          "en": "An 8-bit code provides 256 possible patterns.",
+          "zh": "8位编码提供256种可能模式。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "A computer must represent letters as well as numbers. Character encoding is an agreed mapping from characters to codes. Standard ASCII uses seven bits; the extended ASCII concept in N5 uses eight. Eight bits allow two hundred and fifty-six patterns. The same bits need a context: a code can represent a character rather than a quantity.",
+          "zh": "计算机既要表示数字，也要表示字母。字符编码是字符与代码之间约定的对应关系。标准ASCII用七位；N5中的扩展ASCII概念用八位。八位提供256种模式。同一串位需要上下文：代码可能代表字符，而不是数量。"
+        },
+        "ask": {
+          "en": "Does the pattern alone tell us whether it is a character or a number?",
+          "zh": "仅凭位模式能知道它是字符还是数字吗？"
+        },
+        "expected": {
+          "en": "No. The program and encoding determine how the bits are interpreted.",
+          "zh": "不能。程序与编码决定这些位如何被解释。"
+        },
+        "if_wrong": {
+          "en": "Use the analogy of a locker label: the number can identify something rather than count it; the actual computer uses an encoding table.",
+          "zh": "类比储物柜标签：数字可以标识某物，不一定用于计数；实际计算机使用编码表。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Character",
+            "zh": "字符"
+          },
+          {
+            "en": "Code in denary",
+            "zh": "十进制代码"
+          },
+          {
+            "en": "8-bit representation",
+            "zh": "八位表示"
+          }
+        ],
+        "rows": [
+          [
+            "C",
+            "67",
+            "01000011"
+          ],
+          [
+            "D",
+            "68",
+            "01000100"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: check a character code",
+        "zh": "支持：检查字符编码"
+      },
+      "body": [
+        {
+          "en": "Use the supplied code table; do not memorise every code.",
+          "zh": "使用给出的编码表，不必背所有代码。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Use the previous table for this question. The stored pattern can be read numerically, but its character meaning comes from the table. This is similar to looking up a seat number on a plan. The analogy ends there: character codes are systematic data representations, not physical seats.",
+          "zh": "这道题使用上一页的表。存储模式可以按数字读取，但字符含义来自编码表。这像在座位图上查座号。类比到此为止：字符代码是系统化的数据表示，不是实体座位。"
+        },
+        "ask": {
+          "en": "Using the table, which character is 01000100?",
+          "zh": "根据表，01000100是哪个字符？"
+        },
+        "expected": {
+          "en": "D. It has code 68.",
+          "zh": "D，代码是68。"
+        },
+        "if_wrong": {
+          "en": "If the answer is simply 68, ask for the character identified by that code as well.",
+          "zh": "如果只回答68，再要求说出该代码标识的字符。"
+        }
+      },
+      "questions": [
+        {
+          "id": "09-S1",
+          "prompt": {
+            "en": "The table maps C to 67 and D to 68. Which character does 01000100 encode?",
+            "zh": "表中C对应67，D对应68。01000100编码哪个字符？"
+          },
+          "hint": {
+            "en": "Convert the pattern or compare it with the table.",
+            "zh": "转换位模式，或与表比较。"
+          },
+          "answer": {
+            "en": "D: the pattern has numeric value 68, which the supplied table maps to D.",
+            "zh": "D：模式数值为68，给定表把它对应到D。"
+          },
+          "options": [
+            {
+              "en": "C",
+              "zh": "C"
+            },
+            {
+              "en": "D",
+              "zh": "D"
+            },
+            {
+              "en": "Both characters",
+              "zh": "两个字符"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: mantissa and exponent",
+        "zh": "支持：尾数与指数"
+      },
+      "body": [
+        {
+          "en": "Floating point represents a real number using a mantissa and an exponent.",
+          "zh": "浮点表示使用尾数与指数表示实数。"
+        },
+        {
+          "en": "Mantissa: significant digits. Exponent: scale.",
+          "zh": "尾数：有效数字。指数：缩放程度。"
+        },
+        {
+          "en": "Decimal illustration: 2.5 × 10² = 250.",
+          "zh": "十进制示意：2.5×10²＝250。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Floating point lets us describe positive real values using significant digits and a scale. The mantissa carries the significant digits; the exponent controls the scale. In this decimal illustration, two-point-five times ten squared is two hundred and fifty. This teaches the roles; it is not a computer’s binary bit layout.",
+          "zh": "浮点表示让我们用有效数字与缩放程度描述正实数。尾数承载有效数字，指数控制缩放。在这个十进制示意中，2.5乘以10的平方得到250。这里讲的是作用，不是计算机中的二进制位布局。"
+        },
+        "ask": {
+          "en": "In 2.5 × 10², which part is the exponent?",
+          "zh": "2.5×10²中，哪部分是指数？"
+        },
+        "expected": {
+          "en": "2. The mantissa is 2.5 in this illustration.",
+          "zh": "2。这个示意中的尾数是2.5。"
+        },
+        "if_wrong": {
+          "en": "Think of an amount plus a scale label, such as thousands; unlike a physical measuring tool, the representation uses stored numeric fields.",
+          "zh": "可类比数值配上“千”等尺度标签；实际表示使用存储的数值字段，不是实体测量工具。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Part",
+            "zh": "部分"
+          },
+          {
+            "en": "Value",
+            "zh": "数值"
+          },
+          {
+            "en": "Role",
+            "zh": "作用"
+          }
+        ],
+        "rows": [
+          [
+            "Mantissa\n尾数",
+            "2.5",
+            "Significant digits\n有效数字"
+          ],
+          [
+            "Exponent\n指数",
+            "2",
+            "Scale by 10² here\n此例按10²缩放"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: explain the scale",
+        "zh": "支持：解释缩放"
+      },
+      "body": [
+        {
+          "en": "Keep the mantissa and base unchanged; change only the exponent.",
+          "zh": "保持尾数与底数不变，只改变指数。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Compare two decimal illustrations, four-point-two times ten to the power one and four-point-two times ten to the power two. The significant digits stay the same, but the scale changes. Name both parts before calculating. We are checking the concept, not teaching an IEEE encoding procedure.",
+          "zh": "比较两个十进制示意：4.2乘10的一次方，以及4.2乘10的二次方。有效数字保持不变，但缩放程度改变。计算前先说出两部分名称。这里检查概念，不学习IEEE编码步骤。"
+        },
+        "ask": {
+          "en": "What changes when the exponent rises from 1 to 2 here?",
+          "zh": "此例指数从1增到2，什么发生变化？"
+        },
+        "expected": {
+          "en": "The value changes from 42 to 420; the mantissa remains 4.2.",
+          "zh": "数值从42变成420；尾数仍是4.2。"
+        },
+        "if_wrong": {
+          "en": "Calculate 10¹ and 10² first; do not add the exponent to the mantissa.",
+          "zh": "先算10¹与10²，不要把指数加到尾数上。"
+        }
+      },
+      "questions": [
+        {
+          "id": "09-S2",
+          "prompt": {
+            "en": "For the decimal illustration 4.2 × 10², name the mantissa and exponent and calculate the value.",
+            "zh": "对于十进制示意4.2×10²，说出尾数、指数并计算数值。"
+          },
+          "hint": {
+            "en": "The raised number is the exponent.",
+            "zh": "右上角的数字是指数。"
+          },
+          "answer": {
+            "en": "Mantissa 4.2, exponent 2, value 420. This is a decimal illustration of roles, not a binary encoding.",
+            "zh": "尾数4.2，指数2，数值420。这是作用的十进制示意，不是二进制编码。"
+          }
+        }
+      ]
+    }
+  ]
+}

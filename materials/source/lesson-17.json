@@ -1,0 +1,1484 @@
+{
+  "id": "17",
+  "number": 17,
+  "route": "core",
+  "title": {
+    "en": "Repair the next missing step",
+    "zh": "修复下一个缺失步骤"
+  },
+  "strapline": {
+    "en": "Choose one route from evidence, then check again",
+    "zh": "依据证据选一路，再次检查"
+  },
+  "date": "2027-04-17",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Repair one identified foundational misconception",
+      "zh": "修复一个已识别的基础误解"
+    },
+    {
+      "en": "Apply the repaired idea independently to changed examples",
+      "zh": "将修复后的理解独立用于变化题"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Checkpoint evidence or recent independent work",
+      "zh": "阶段检查证据或近期独立作答"
+    }
+  ],
+  "website_topics": [
+    "sdd-assignment",
+    "sdd-loops",
+    "sdd-arrays",
+    "sdd-validation",
+    "sdd-running-total"
+  ],
+  "overview": {
+    "en": "A selectable repair lesson, not three compulsory new topics. Choose route A values/output, B loop/index reading, or C preserving progress; use only that route’s two exits.",
+    "zh": "可选分流巩固课，不是三个必学新主题。选择A数值/输出、B循环/下标阅读或C保留进展；只使用所选路线的两道离堂题。"
+  },
+  "slow_route": {
+    "en": "Spend most time on one missing prerequisite and use a changed one-step task. Stop before mixed application if prompts are still needed.",
+    "zh": "把主要时间用于一个缺失前提，再做一步变化题。仍需提示时不进入混合应用。"
+  },
+  "fast_route": {
+    "en": "After two independent changed examples, revisit one delayed problem from the checkpoint or use a support transfer task.",
+    "zh": "两道变化题独立成功后，再做阶段检查旧问题的延迟复测或支持迁移题。"
+  },
+  "timing": [
+    {
+      "minutes": "0–8",
+      "activity": {
+        "en": "Review checkpoint evidence; select ONE route",
+        "zh": "回看检查证据；选择一条路线"
+      }
+    },
+    {
+      "minutes": "8–20",
+      "activity": {
+        "en": "Explain and trace the selected route model",
+        "zh": "讲解并跟踪所选路线示范"
+      }
+    },
+    {
+      "minutes": "20–35",
+      "activity": {
+        "en": "Complete the route practice and targeted repair",
+        "zh": "完成该路练习与针对性修复"
+      }
+    },
+    {
+      "minutes": "35–47",
+      "activity": {
+        "en": "Try a changed example without copying",
+        "zh": "不照抄，尝试变化题"
+      }
+    },
+    {
+      "minutes": "47–55",
+      "activity": {
+        "en": "Use the TWO exits for that route only",
+        "zh": "只做该路线两道离堂题"
+      }
+    },
+    {
+      "minutes": "55–60",
+      "activity": {
+        "en": "Record help and agree delayed follow-up",
+        "zh": "记录帮助，约定延迟复测"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Count the first unassisted attempt and a later changed task separately. Immediate imitation is practice, not proof of durable mastery.",
+    "zh": "分别记录首次无帮助作答与之后变化题。即时模仿属于练习，不是长期掌握的证明。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: about 15 minutes on the selected route after a gap, keeping the first answer.",
+      "zh": "若已约定：间隔后沿所选路线练约15分钟，保留首次答案。"
+    },
+    {
+      "en": "Another short session: explain one repaired misconception using new values rather than copying today’s wording.",
+      "zh": "另一次短练习：用新数值解释一个已修复误解，不照抄今天措辞。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Software design and development: skills, knowledge and understanding"
+    },
+    {
+      "title": "Python tutorial: control flow",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "section": "if, for and range"
+    },
+    {
+      "title": "Python built-in functions",
+      "url": "https://docs.python.org/3/library/functions.html",
+      "section": "input, int, float, str, len and round as used"
+    }
+  ],
+  "coverage": [
+    "CORE SELECTABLE A: assignment, expression, display and current value",
+    "CORE SELECTABLE B: fixed loops, block membership, zero-based access and direct traversal",
+    "CORE SELECTABLE C: accumulator initialisation and validation progress",
+    "SUPPORT: matching support to evidence, delayed transfer and boundary checks"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Repair the next missing step",
+        "zh": "修复下一个缺失步骤"
+      },
+      "body": [
+        {
+          "en": "Choose one main route; the other routes remain available.",
+          "zh": "选择一条主路线；其余路线保留备用。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Today’s plan depends on evidence from the checkpoint, not a judgement about general ability. We will choose one important missing step, explain it precisely and try changed examples. The pack contains several routes so we can choose well; it is not a demand to complete every page in sixty minutes.",
+          "zh": "今天根据阶段检查证据安排，不评价笼统能力。选择一个重要缺失步骤，准确解释，再尝试变化题。材料提供多条路线是为了合理选择，不要求六十分钟做完每一页。"
+        },
+        "ask": {
+          "en": "Which recent error can we describe precisely?",
+          "zh": "能准确描述哪个近期错误？"
+        },
+        "expected": {
+          "en": "A specific issue such as using an old value or including a skipped line.",
+          "zh": "具体问题，例如使用旧值或计入跳过的行。"
+        },
+        "if_wrong": {
+          "en": "Ask for an actual attempted question rather than “everything is difficult”.",
+          "zh": "找一道实际作答题，不用“什么都难”概括。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Choose by the error, not the topic label",
+        "zh": "按错误选择，不按标签选择"
+      },
+      "body": [
+        {
+          "en": "A: values and output. B: visiting and indexing. C: keeping progress.",
+          "zh": "A：数值与输出。B：访问与下标。C：保留进展。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A wrong final answer can have different causes. If the learner confuses calculation with assignment, choose A. If values are secure but the loop visits the wrong things, choose B. If earlier results disappear or a retry never changes input, choose C. Use the smallest route that matches the evidence.",
+          "zh": "同一个错误结果可能有不同原因。混淆计算与赋值选A；数值理解稳但访问对象错选B；早先结果丢失或重试不改变输入选C。选择与证据相符的最小路线。"
+        },
+        "ask": {
+          "en": "Which route targets the observed mechanism?",
+          "zh": "哪条路线针对观察到的机制？"
+        },
+        "expected": {
+          "en": "Choose based on the recorded error, not convenience.",
+          "zh": "按记录的错误选择，不按方便程度。"
+        },
+        "if_wrong": {
+          "en": "If unsure, ask the learner to trace one line aloud before selecting.",
+          "zh": "不确定时先让学生口头跟踪一行。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Evidence",
+            "zh": "证据"
+          },
+          {
+            "en": "Route",
+            "zh": "路线"
+          },
+          {
+            "en": "Main question",
+            "zh": "主要问题"
+          }
+        ],
+        "rows": [
+          [
+            "Uses old values\n使用旧值",
+            "A",
+            "What is stored now?\n现在保存什么？"
+          ],
+          [
+            "Confuses index and element\n混淆下标与元素",
+            "B",
+            "What value is visited?\n访问哪个值？"
+          ],
+          [
+            "Resets or never progresses\n重置或无进展",
+            "C",
+            "What carries forward?\n什么被保留到下一轮？"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Diagnose a specific misconception",
+        "zh": "诊断具体误解"
+      },
+      "body": [
+        {
+          "en": "Use a concrete error to choose a concrete response.",
+          "zh": "用具体错误选择具体应对。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This example demonstrates how to choose a route; it is not a test of the learner’s entire level. The wrong prediction points to an old-value problem, so adding harder loops would not address it. A focused replacement example is a more direct response than repeating unrelated definitions.",
+          "zh": "本例示范怎样选路线，不测试整体水平。错误预测指向旧值问题，增加更难循环不能解决。针对替换的例子比重复无关定义更直接。"
+        },
+        "ask": {
+          "en": "What evidence rules out an array-index problem here?",
+          "zh": "什么证据说明这里不是数组下标问题？"
+        },
+        "expected": {
+          "en": "No array or index appears in the example.",
+          "zh": "例子没有数组或下标。"
+        },
+        "if_wrong": {
+          "en": "Do not infer an unobserved weakness from one mistake.",
+          "zh": "不要从一个错误推断未观察到的弱点。"
+        }
+      },
+      "questions": [
+        {
+          "id": "17-Q0",
+          "prompt": {
+            "en": "A learner predicts 3 from print(score) after score = 3; score = 8. Which repair is most relevant?",
+            "zh": "学生看到 score = 3、score = 8 后，预测 print(score) 显示3。最相关的修复是什么？"
+          },
+          "hint": {
+            "en": "Locate the mechanism behind the answer.",
+            "zh": "找到答案背后的机制。"
+          },
+          "answer": {
+            "en": "Route A: current value and replacement by assignment. The latest assignment stores 8.",
+            "zh": "A路线：当前值及赋值替换。最近赋值保存8。"
+          },
+          "options": [
+            {
+              "en": "A: current value",
+              "zh": "A：当前值"
+            },
+            {
+              "en": "B: array indexing",
+              "zh": "B：数组下标"
+            },
+            {
+              "en": "C: validation range",
+              "zh": "C：验证范围"
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Match help to the missing step",
+        "zh": "让帮助对应缺失步骤"
+      },
+      "body": [
+        {
+          "en": "The latest assignment stores 8; route A fits.",
+          "zh": "最近赋值保存8；适合A路线。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A targeted explanation should change the learner’s model of the operation. Here we need the idea of replacement, not extra practice with unrelated terminology. After explaining, change the numbers and remove the prompt. That new attempt tells us more than asking for the same answer immediately again.",
+          "zh": "针对性解释应改变学生对操作的理解。这里需要替换概念，不是多练无关术语。解释后换数字并移除提示。新尝试比立刻重复问相同答案更有信息。"
+        },
+        "ask": {
+          "en": "Why change the numbers after the model?",
+          "zh": "示范后为什么换数字？"
+        },
+        "expected": {
+          "en": "To check transfer rather than remembered output.",
+          "zh": "检查迁移，而不是记住输出。"
+        },
+        "if_wrong": {
+          "en": "Keep the mechanism the same while changing surface details.",
+          "zh": "保持机制相同，只改变表面数据。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Route A: current value and display",
+        "zh": "A路线：当前值与显示"
+      },
+      "body": [
+        {
+          "en": "Assignment changes storage; print reports a value.",
+          "zh": "赋值改变保存值；print 报告值。"
+        },
+        {
+          "en": "Read → calculate → store.",
+          "zh": "读取 → 计算 → 保存。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use a labelled whiteboard for the current score and a separate output log. Five becomes seven, which is displayed; then one replaces seven and is displayed. The whiteboard is only a model for these numeric bindings, not a literal memory diagram. Keeping storage and output separate is the repair target.",
+          "zh": "用带标签白板表示当前 score，另写输出记录。5变7并显示，再由1替换7并显示。白板只是这些数值对应关系的模型，不是字面内存图。修复目标是分清保存与输出。"
+        },
+        "ask": {
+          "en": "Does changing score to 1 erase the earlier displayed 7?",
+          "zh": "score 改1会抹去先前显示的7吗？"
+        },
+        "expected": {
+          "en": "No.",
+          "zh": "不会。"
+        },
+        "if_wrong": {
+          "en": "Maintain two separate columns instead of overwriting the output history.",
+          "zh": "保留两列，不覆盖输出历史。"
+        }
+      },
+      "code": "score = 5\nscore = score + 2\nprint(score)\nscore = 1\nprint(score)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "score = 5\nscore = score + 2\nprint(score)\nscore = 1\nprint(score)",
+          "stdin": [],
+          "stdout": "7\n1\n"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Route A: store the calculated result",
+        "zh": "A路线：保存计算结果"
+      },
+      "body": [
+        {
+          "en": "Target both storage and display, not just a visible answer.",
+          "zh": "目标同时包括保存值与显示，不只看表面答案。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Ask the learner to identify where the calculated result goes. Replacing the final print with a constant five would hide the symptom without updating energy. The required repair adds an assignment so later instructions can also use five. Explain this before showing the model answer.",
+          "zh": "请学生指出计算结果存到哪里。把最后 print 换成常数5只会掩盖表象，不更新 energy。所需修复是加入赋值，让后续指令也能用5。展示答案前先解释。"
+        },
+        "ask": {
+          "en": "Would print(energy - 3) fix the stored value?",
+          "zh": "print(energy - 3) 能修复保存值吗？"
+        },
+        "expected": {
+          "en": "No.",
+          "zh": "不能。"
+        },
+        "if_wrong": {
+          "en": "After a hint, use a new start value to check the mechanism.",
+          "zh": "提示后用新初值检查机制。"
+        }
+      },
+      "code": "energy = 8\nenergy - 3\nprint(energy)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "energy = 8\nenergy - 3\nprint(energy)",
+          "stdin": [],
+          "stdout": "8\n"
+        },
+        {
+          "language": "python",
+          "code": "energy = 8\nenergy = energy - 3\nprint(energy)",
+          "stdin": [],
+          "stdout": "5\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "17-A1",
+          "prompt": {
+            "en": "Route A: repair one line so the stored energy and displayed result become 5.",
+            "zh": "A路线：改一行，使保存的 energy 与显示结果都变5。"
+          },
+          "hint": {
+            "en": "A calculation needs an assignment destination.",
+            "zh": "计算需要赋值目标。"
+          },
+          "answer": {
+            "en": "Use energy = energy - 3. The original expression computes 5 but leaves energy at 8.",
+            "zh": "使用 energy = energy - 3。原表达式算出5，却让 energy 仍为8。"
+          },
+          "code": "energy = 8\nenergy - 3\nprint(energy)",
+          "code_language": "python",
+          "answer_code": "energy = 8\nenergy = energy - 3\nprint(energy)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Route A: the result has a destination",
+        "zh": "A路线：结果有了保存目标"
+      },
+      "body": [
+        {
+          "en": "The corrected assignment stores 5, then print displays 5.",
+          "zh": "修复赋值保存5，然后 print 显示5。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The operation now has three parts: read eight, calculate five, store five. The next print simply reports the updated value. Ask for the same explanation with a changed starting value before using the route’s exit tasks. Do not count an immediate copy of this line as independent repair.",
+          "zh": "现在操作有三步：读8、算5、存5。下一条 print 只是报告更新值。进入本路线离堂题前，用变化初值要求相同解释。即时照抄这行不算独立修复。"
+        },
+        "ask": {
+          "en": "What changes if energy starts at 10?",
+          "zh": "energy 从10开始会怎样？"
+        },
+        "expected": {
+          "en": "The repaired update stores and displays 7.",
+          "zh": "修复更新保存并显示7。"
+        },
+        "if_wrong": {
+          "en": "Keep subtraction by 3 fixed while changing the initial value.",
+          "zh": "保持减3，改变初值。"
+        }
+      },
+      "code": "energy = 8\nenergy = energy - 3\nprint(energy)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "energy = 8\nenergy = energy - 3\nprint(energy)",
+          "stdin": [],
+          "stdout": "5\n"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Route B: values versus positions",
+        "zh": "B路线：数值与位置"
+      },
+      "body": [
+        {
+          "en": "Direct traversal receives 9, 2, 6.",
+          "zh": "直接遍历得到9、2、6。"
+        },
+        {
+          "en": "Python index 1 selects the second element, 2.",
+          "zh": "Python 下标1选择第二个元素2。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Draw a row of three numbered cells. Indices zero, one and two label positions, while nine, two and six are contents. The direct loop takes contents, not labels. After the loop, an indexed access asks for one position. The diagram is an access model, not a physical implementation claim.",
+          "zh": "画三个编号格。下标0、1、2是位置，9、2、6是内容。直接循环取得内容，不是标签。循环后，带下标访问要求一个位置。图是访问模型，不是物理实现声明。"
+        },
+        "ask": {
+          "en": "What does score receive on the first turn?",
+          "zh": "第一轮 score 得到什么？"
+        },
+        "expected": {
+          "en": "9.",
+          "zh": "9。"
+        },
+        "if_wrong": {
+          "en": "Trace from the element contents to the loop variable.",
+          "zh": "从元素内容跟踪到循环变量。"
+        }
+      },
+      "code": "scores = [9, 2, 6]\nfor score in scores:\n    print(score)\nprint(scores[1])",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [9, 2, 6]\nfor score in scores:\n    print(score)\nprint(scores[1])",
+          "stdin": [],
+          "stdout": "9\n2\n6\n2\n"
+        }
+      ],
+      "visual": {
+        "type": "array",
+        "headers": [
+          {
+            "en": "Python index",
+            "zh": "Python 下标"
+          },
+          {
+            "en": "Value",
+            "zh": "值"
+          }
+        ],
+        "rows": [
+          [
+            "0",
+            "9"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "6"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Route B: trace the source of values",
+        "zh": "B路线：跟踪值的来源"
+      },
+      "body": [
+        {
+          "en": "Record visited value, displayed result, then final access.",
+          "zh": "记录访问值、显示结果，再记录最后访问。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The route B repair is to identify what each expression supplies. The loop visits stored values, the body displays a calculation, and the final line reads a stored element. Use three labelled records if needed. Do not let the similar variable names merge these different roles.",
+          "zh": "B路线修复是识别每个表达式提供什么。循环访问保存值，循环体显示计算，最后一行读取保存元素。需要时用三种带标签记录。不要因变量名相似就混淆角色。"
+        },
+        "ask": {
+          "en": "Which line assigns a new value into values[0]?",
+          "zh": "哪行给 values[0] 赋新值？"
+        },
+        "expected": {
+          "en": "None.",
+          "zh": "没有。"
+        },
+        "if_wrong": {
+          "en": "Compare with an explicit indexed assignment from Lesson 6.",
+          "zh": "与第六课明确的下标赋值比较。"
+        }
+      },
+      "code": "values = [5, 1, 4]\nfor value in values:\n    print(value + 2)\nprint(values[0])",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [5, 1, 4]\nfor value in values:\n    print(value + 2)\nprint(values[0])",
+          "stdin": [],
+          "stdout": "7\n3\n6\n5\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "17-B1",
+          "prompt": {
+            "en": "Route B: give the complete output. Explain why the last value is unchanged.",
+            "zh": "B路线：给完整输出，解释最后的值为什么没变。"
+          },
+          "hint": {
+            "en": "Printing a calculation does not assign into the collection.",
+            "zh": "显示计算不等于给集合赋值。"
+          },
+          "answer": {
+            "en": "7, 3, 6, 5. Each visited value is increased only for display; values[0] remains 5.",
+            "zh": "7、3、6、5。每个访问值只在显示表达式中加2；values[0] 仍为5。"
+          },
+          "code": "values = [5, 1, 4]\nfor value in values:\n    print(value + 2)\nprint(values[0])",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Route B: the collection was only read",
+        "zh": "B路线：集合只被读取"
+      },
+      "body": [
+        {
+          "en": "The final access still returns 5.",
+          "zh": "最后访问仍返回5。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A computed output does not rewrite the source collection. The first three outputs use value plus two; the final output uses values at index zero. Both can differ without contradiction. Before the exits, ask the learner to explain one changed example using the same distinctions rather than repeating this output sequence.",
+          "zh": "计算后的输出不会重写源集合。前三个输出使用 value 加2，最后输出使用 values 下标0。它们不同不矛盾。离堂前让学生用相同区别解释变化例子，不只是重复该输出序列。"
+        },
+        "ask": {
+          "en": "What would an actual element update look like?",
+          "zh": "真正更新元素的写法是什么样？"
+        },
+        "expected": {
+          "en": "For example values[0] = 7.",
+          "zh": "例如 values[0] = 7。"
+        },
+        "if_wrong": {
+          "en": "Point out the assignment target explicitly.",
+          "zh": "明确指出赋值目标。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Route C: preserve progress",
+        "zh": "C路线：保留进展"
+      },
+      "body": [
+        {
+          "en": "A repeated update must keep the state it needs next.",
+          "zh": "重复更新必须保留下一步所需状态。"
+        },
+        {
+          "en": "For a sum, initialise once and carry the total forward.",
+          "zh": "求和时只初始化一次，再传递累计值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Think of a subtotal written on a running receipt. Each new item uses the subtotal already reached; tearing it off and starting again would lose earlier contributions. This is only an accumulation analogy. In the code, total is assigned before the loop and updated inside, giving two, nine and ten.",
+          "zh": "可想成连续收据上的小计。每件新商品使用已有小计；撕掉重来会丢失先前贡献。这只是累计类比。代码在循环前给 total 初值，在内部更新，依次得到2、9、10。"
+        },
+        "ask": {
+          "en": "Which value must survive from the first to second visit?",
+          "zh": "从第一次到第二次访问，哪个值必须保留？"
+        },
+        "expected": {
+          "en": "The total 2.",
+          "zh": "累计值2。"
+        },
+        "if_wrong": {
+          "en": "Separate one-time setup from repeated work.",
+          "zh": "分开一次性准备与重复工作。"
+        }
+      },
+      "code": "values = [2, 7, 1]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [2, 7, 1]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "10\n"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Route C: stop resetting the subtotal",
+        "zh": "C路线：停止重置小计"
+      },
+      "body": [
+        {
+          "en": "Repair placement, not the final output constant.",
+          "zh": "修复位置，不替换最终输出常数。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This task targets a specific state-loss error. Trace what happens just before the second addition: the earlier four disappears. Moving setup before repetition preserves it. The repair must continue to work for changed data, so a constant output of nine is not a valid algorithm repair.",
+          "zh": "本题针对具体状态丢失。跟踪第二次相加之前：先前的4消失。把准备步骤移到重复之前即可保留。修复还要适应变化数据，因此直接输出常数9不算算法修复。"
+        },
+        "ask": {
+          "en": "What would the original output for [8, 1] be?",
+          "zh": "原程序处理 [8, 1] 会输出什么？"
+        },
+        "expected": {
+          "en": "1, the last value.",
+          "zh": "1，即最后值。"
+        },
+        "if_wrong": {
+          "en": "Use two elements to make the lost contribution visible.",
+          "zh": "用两个元素突出丢失贡献。"
+        }
+      },
+      "code": "values = [4, 2, 3]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [4, 2, 3]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "3\n"
+        },
+        {
+          "language": "python",
+          "code": "values = [4, 2, 3]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "9\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "17-C1",
+          "prompt": {
+            "en": "Route C: repair the program to total all values. Explain why it currently displays 3.",
+            "zh": "C路线：修复程序，使其计算所有值的和。解释为何现在显示3。"
+          },
+          "hint": {
+            "en": "Find the statement that erases progress each visit.",
+            "zh": "找出每次访问抹去进展的语句。"
+          },
+          "answer": {
+            "en": "Move total = 0 before the loop. The old version resets on every visit, leaving only the last value 3. Correct output is 9.",
+            "zh": "把 total = 0 移到循环前。原程序每次访问重置，只留下最后值3。正确输出9。"
+          },
+          "code": "values = [4, 2, 3]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total)",
+          "code_language": "python",
+          "answer_code": "values = [4, 2, 3]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Route C: keep the accumulated state",
+        "zh": "C路线：保留累计状态"
+      },
+      "body": [
+        {
+          "en": "Correct totals: 4 → 6 → 9.",
+          "zh": "正确累计值：4 → 6 → 9。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The repaired loop keeps the subtotal between visits. A related progress problem occurs in validation if no new input is read: the condition keeps seeing the same invalid value. These are different algorithms, but both need us to identify which state is preserved and which state must change.",
+          "zh": "修复循环在访问间保留小计。验证若不读取新输入，会出现相关进展问题：条件一直看到同一无效值。这是不同算法，但都要求识别哪种状态保留、哪种必须改变。"
+        },
+        "ask": {
+          "en": "What must change in a retry loop with invalid input?",
+          "zh": "输入无效的重试循环中什么必须改变？"
+        },
+        "expected": {
+          "en": "The input value being checked, through another read.",
+          "zh": "被检查的输入值，通过再次读取改变。"
+        },
+        "if_wrong": {
+          "en": "Keep the total example and retry example distinct while comparing state roles.",
+          "zh": "比较状态作用时仍区分总和例子与重试例子。"
+        }
+      },
+      "code": "values = [4, 2, 3]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [4, 2, 3]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "9\n"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "A exit 1: current value",
+        "zh": "A离堂1：当前值"
+      },
+      "body": [
+        {
+          "en": "Use only if route A was selected.",
+          "zh": "仅在选择A路线时使用。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This is a changed version of the repaired mechanism. Do not point out the assignment or print lines during the first attempt. Ask for output history and final storage separately. A correct unprompted explanation provides stronger evidence than repeating the worked example with its original values.",
+          "zh": "这是已修复机制的变化版本。首次尝试时不要指出赋值或 print 行。分别要求输出历史与最终保存值。无提示的正确解释比重复原示范数字更有证据力。"
+        },
+        "ask": {
+          "en": "Which assignment determines final points?",
+          "zh": "哪次赋值决定最终 points？"
+        },
+        "expected": {
+          "en": "points = 2.",
+          "zh": "points = 2。"
+        },
+        "if_wrong": {
+          "en": "After recording, compare the two records.",
+          "zh": "记录后比较两类记录。"
+        }
+      },
+      "code": "points = 6\npoints = points + 3\nprint(points)\npoints = 2\nprint(points)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "points = 6\npoints = points + 3\nprint(points)\npoints = 2\nprint(points)",
+          "stdin": [],
+          "stdout": "9\n2\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "17-EA1",
+          "prompt": {
+            "en": "Route A exit 1: give output and final points without help.",
+            "zh": "A路线离堂1：无帮助给输出与最终 points。"
+          },
+          "hint": {
+            "en": "After attempting, separate display history and current value.",
+            "zh": "先尝试，之后再区分显示历史与当前值。"
+          },
+          "answer": {
+            "en": "Output 9 then 2; final points is 2.",
+            "zh": "输出先9后2；points 最终为2。"
+          },
+          "code": "points = 6\npoints = points + 3\nprint(points)\npoints = 2\nprint(points)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "A exit 2: independent repair",
+        "zh": "A离堂2：独立修复"
+      },
+      "body": [
+        {
+          "en": "Use only if route A was selected.",
+          "zh": "仅在选择A路线时使用。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The second route A exit checks whether the learner can construct the repair rather than recognise a familiar answer. Ask for the changed line and a reason involving stored state. Keep any hint until after the initial response, then record whether the repair was independent or supported.",
+          "zh": "第二道A离堂题检查能否构建修复，不只是认熟悉答案。要求改后的行及涉及保存状态的理由。首次回答后再提示，并记录修复是独立还是受支持。"
+        },
+        "ask": {
+          "en": "Does the original expression have a storage destination?",
+          "zh": "原表达式有保存目标吗？"
+        },
+        "expected": {
+          "en": "No.",
+          "zh": "没有。"
+        },
+        "if_wrong": {
+          "en": "After recording, ask the learner to name the missing action.",
+          "zh": "记录后让学生说出缺少的动作。"
+        }
+      },
+      "code": "coins = 9\ncoins - 4\nprint(coins)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "coins = 9\ncoins - 4\nprint(coins)",
+          "stdin": [],
+          "stdout": "9\n"
+        },
+        {
+          "language": "python",
+          "code": "coins = 9\ncoins = coins - 4\nprint(coins)",
+          "stdin": [],
+          "stdout": "5\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "17-EA2",
+          "prompt": {
+            "en": "Route A exit 2: repair one line to store and display 5. Explain why the original does not.",
+            "zh": "A路线离堂2：改一行以保存并显示5，解释原程序为何没有做到。"
+          },
+          "hint": {
+            "en": "A result needs to be assigned.",
+            "zh": "结果需要赋值。"
+          },
+          "answer": {
+            "en": "Use coins = coins - 4. The original only evaluates subtraction and leaves coins at 9.",
+            "zh": "使用 coins = coins - 4。原程序仅计算减法，coins 仍为9。"
+          },
+          "code": "coins = 9\ncoins - 4\nprint(coins)",
+          "code_language": "python",
+          "answer_code": "coins = 9\ncoins = coins - 4\nprint(coins)"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "B exit 1: first and last access",
+        "zh": "B离堂1：首尾访问"
+      },
+      "body": [
+        {
+          "en": "Use only if route B was selected.",
+          "zh": "仅在选择B路线时使用。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A fresh collection checks whether zero-based access transfers beyond the earlier diagram. Let the learner draw positions independently if useful. Require an explanation of first and third rather than accepting only two numbers. The question does not ask for traversal or a count of elements.",
+          "zh": "新集合检查从0开始访问能否迁移，不依赖旧图。需要时让学生自主画位置。除两个数字外，要求解释第一与第三。此题不要求遍历，也不问元素数量。"
+        },
+        "ask": {
+          "en": "Why does index 2 mean third here?",
+          "zh": "为什么下标2表示第三个？"
+        },
+        "expected": {
+          "en": "Indices are 0, 1, 2.",
+          "zh": "下标是0、1、2。"
+        },
+        "if_wrong": {
+          "en": "After the first answer, label the three cells.",
+          "zh": "首次回答后再标三个格。"
+        }
+      },
+      "code": "items = [7, 4, 9]\nprint(items[0])\nprint(items[2])",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "items = [7, 4, 9]\nprint(items[0])\nprint(items[2])",
+          "stdin": [],
+          "stdout": "7\n9\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "17-EB1",
+          "prompt": {
+            "en": "Route B exit 1: give both outputs and explain the two indices.",
+            "zh": "B路线离堂1：给两次输出并解释两个下标。"
+          },
+          "hint": {
+            "en": "Python starts indexing at 0.",
+            "zh": "Python 下标从0开始。"
+          },
+          "answer": {
+            "en": "7 then 9. Index 0 is first; index 2 is third.",
+            "zh": "先7后9。下标0是第一个，下标2是第三个。"
+          },
+          "code": "items = [7, 4, 9]\nprint(items[0])\nprint(items[2])",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "B exit 2: traverse then access",
+        "zh": "B离堂2：遍历后访问"
+      },
+      "body": [
+        {
+          "en": "Use only if route B was selected.",
+          "zh": "仅在选择B路线时使用。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This checks the distinction between displayed calculations and stored elements in a changed context. The learner should visit three, eight and one, not indices zero, one and two. The final access tests whether they incorrectly assumed that printing a doubled value changed the list itself.",
+          "zh": "本题在变化情境中检查显示计算与保存元素的区别。应访问3、8、1，而非下标0、1、2。最后访问检查是否误以为显示双倍值改变了列表本身。"
+        },
+        "ask": {
+          "en": "Which source supplies the loop values?",
+          "zh": "哪个来源提供循环值？"
+        },
+        "expected": {
+          "en": "The elements of values.",
+          "zh": "values 的元素。"
+        },
+        "if_wrong": {
+          "en": "After recording, separate visited and displayed columns.",
+          "zh": "记录后把访问与显示分列。"
+        }
+      },
+      "code": "values = [3, 8, 1]\nfor value in values:\n    print(value * 2)\nprint(values[1])",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [3, 8, 1]\nfor value in values:\n    print(value * 2)\nprint(values[1])",
+          "stdin": [],
+          "stdout": "6\n16\n2\n8\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "17-EB2",
+          "prompt": {
+            "en": "Route B exit 2: give complete output and explain the final 8.",
+            "zh": "B路线离堂2：给完整输出，并解释最后的8。"
+          },
+          "hint": {
+            "en": "No indexed assignment changes the list.",
+            "zh": "没有带下标赋值改变列表。"
+          },
+          "answer": {
+            "en": "6, 16, 2, 8. The body prints doubled values; the stored second element remains 8.",
+            "zh": "6、16、2、8。循环体显示双倍值，保存的第二个元素仍为8。"
+          },
+          "code": "values = [3, 8, 1]\nfor value in values:\n    print(value * 2)\nprint(values[1])",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "C exit 1: preserve contributions",
+        "zh": "C离堂1：保留贡献"
+      },
+      "body": [
+        {
+          "en": "Use only if route C was selected.",
+          "zh": "仅在选择C路线时使用。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The numbers change but the state-loss mechanism remains the same. Ask the learner to move the statement and explain what now survives between iterations. A total of thirteen alone is insufficient evidence because it can be obtained by mental addition without understanding the program defect.",
+          "zh": "数字变化，状态丢失机制不变。要求移动语句并解释现在什么能在轮次间保留。只答13不够，因为可以心算得到，却不了解程序缺陷。"
+        },
+        "ask": {
+          "en": "What is preserved after adding the first 5?",
+          "zh": "加入第一个5后，保留什么？"
+        },
+        "expected": {
+          "en": "The subtotal 5 for the next update.",
+          "zh": "为下一次更新保留小计5。"
+        },
+        "if_wrong": {
+          "en": "After recording, trace the old and repaired second iteration.",
+          "zh": "记录后比较原程序与修复程序第二轮。"
+        }
+      },
+      "code": "values = [5, 2, 6]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [5, 2, 6]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "6\n"
+        },
+        {
+          "language": "python",
+          "code": "values = [5, 2, 6]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "13\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "17-EC1",
+          "prompt": {
+            "en": "Route C exit 1: repair the reset and state the correct total.",
+            "zh": "C路线离堂1：修复重置并给正确总和。"
+          },
+          "hint": {
+            "en": "Initialisation should happen once.",
+            "zh": "初始化应发生一次。"
+          },
+          "answer": {
+            "en": "Move total = 0 before the loop. The correct total is 13.",
+            "zh": "将 total = 0 移到循环前。正确总和为13。"
+          },
+          "code": "values = [5, 2, 6]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total)",
+          "code_language": "python",
+          "answer_code": "values = [5, 2, 6]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "C exit 2: progress in validation",
+        "zh": "C离堂2：验证中的进展"
+      },
+      "body": [
+        {
+          "en": "Use only if route C was selected. Assume integer text.",
+          "zh": "仅在选择C路线时使用，假设输入是整数字符串。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This is a transfer check, not another summing problem. The state must change rather than remain unchanged: the new input replaces the invalid value. Explain why a second read matters. If this comparison is too much after the accumulator repair, record it as needing support and revisit later.",
+          "zh": "这是迁移检查，不是另一次求和。这里状态必须改变：新输入替换无效值。解释第二次读取为何重要。若累计修复后此比较仍过难，记录需支持并以后复查。"
+        },
+        "ask": {
+          "en": "What if no new input were read inside the loop?",
+          "zh": "循环内若不再读输入会怎样？"
+        },
+        "expected": {
+          "en": "The invalid 12 would remain, so the condition would stay True.",
+          "zh": "无效12保持不变，条件持续为真。"
+        },
+        "if_wrong": {
+          "en": "After the attempt, mark where the new value enters.",
+          "zh": "作答后标出新值进入的位置。"
+        }
+      },
+      "code": "score = int(input())\nwhile score < 0 or score > 10:\n    score = int(input())\nprint(score)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "score = int(input())\nwhile score < 0 or score > 10:\n    score = int(input())\nprint(score)",
+          "stdin": [
+            "12",
+            "7"
+          ],
+          "stdout": "7\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "17-EC2",
+          "prompt": {
+            "en": "Route C exit 2: for integer-text inputs 12, 7, give output and explain what supplies progress.",
+            "zh": "C路线离堂2：输入整数字符串12、7，给输出并解释什么推动进展。"
+          },
+          "hint": {
+            "en": "The repeated input replaces the value tested next.",
+            "zh": "重复输入替换下次判断的值。"
+          },
+          "answer": {
+            "en": "Output 7. Reading again changes score from invalid 12 to valid 7; then the retry condition is False.",
+            "zh": "输出7。再次读取使 score 从无效12变有效7，随后重试条件为假。"
+          },
+          "code": "score = int(input())\nwhile score < 0 or score > 10:\n    score = int(input())\nprint(score)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Review exits A and B",
+        "zh": "核对A与B离堂题"
+      },
+      "body": [
+        {
+          "en": "Review only the route completed independently.",
+          "zh": "只核对已独立尝试的路线。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this page after the relevant exit attempts, not as a preview. A checks stored state and output history; B checks positions and traversal sources. Different correct numbers are not enough unless the explanation matches the mechanism. Note any prompts used before choosing the next delayed check.",
+          "zh": "相关离堂作答之后才使用本页，不提前展示。A检查保存状态与输出历史；B检查位置与遍历来源。数字正确还不够，解释必须符合机制。选择下一次延迟检查前，记录使用的提示。"
+        },
+        "ask": {
+          "en": "Which explanation shows the repaired idea?",
+          "zh": "哪条解释显示理解已经修复？"
+        },
+        "expected": {
+          "en": "One that identifies assignment, access or visited values accurately.",
+          "zh": "准确指出赋值、访问或访问值的解释。"
+        },
+        "if_wrong": {
+          "en": "Return to the relevant worked route only after preserving first attempts.",
+          "zh": "保留首次作答后才回到对应示范路线。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Task",
+            "zh": "题目"
+          },
+          {
+            "en": "Key result",
+            "zh": "关键结果"
+          }
+        ],
+        "rows": [
+          [
+            "A1",
+            "9, 2; final 2\n9、2；最终2"
+          ],
+          [
+            "A2",
+            "Assign coins - 4; output 5\n赋值 coins - 4；输出5"
+          ],
+          [
+            "B1",
+            "7, 9; indices 0 and 2\n7、9；下标0与2"
+          ],
+          [
+            "B2",
+            "6, 16, 2, 8; list unchanged\n6、16、2、8；列表不变"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Review exits C",
+        "zh": "核对C离堂题"
+      },
+      "body": [
+        {
+          "en": "C1: initialise once; total 13.",
+          "zh": "C1：初始化一次；总和13。"
+        },
+        {
+          "en": "C2: read again; accepted value 7.",
+          "zh": "C2：再次读取；接受值7。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Both C tasks ask us to reason about state across repetitions, but the desired state behaviour differs. The accumulator preserves prior contributions; validation replaces an unsuitable input with a new one. A good explanation names the state and its role rather than repeating “change the variable” for every loop.",
+          "zh": "两道C题都要求推理重复之间的状态，但目标不同。累计变量保留先前贡献；验证以新值替换不合适输入。好解释应指出状态及作用，而不是对每个循环都重复“改变变量”。"
+        },
+        "ask": {
+          "en": "What is preserved in C1 and replaced in C2?",
+          "zh": "C1保留什么，C2替换什么？"
+        },
+        "expected": {
+          "en": "Subtotal in C1; checked input in C2.",
+          "zh": "C1保留小计，C2替换被检查的输入。"
+        },
+        "if_wrong": {
+          "en": "Use different labels for accumulation and retry progress.",
+          "zh": "给累计与重试进展使用不同标签。"
+        }
+      }
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Record the next small action",
+        "zh": "记录下一步小行动"
+      },
+      "body": [
+        {
+          "en": "Independent now; still prompted; recheck later.",
+          "zh": "现在独立；仍需提示；稍后复查。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Finish with an evidence statement rather than a broad grade. For example, the learner independently repaired two missing assignments but still needed an index diagram. That tells us what to revisit. Improvement today is useful; a later changed question will tell us whether the repaired idea is retained.",
+          "zh": "以证据陈述结束，不作笼统等级判断。例如能独立修复两次缺赋值，但仍需下标图。这说明应复查什么。今天改善有价值，稍后变化题才能说明修复理解是否保留。"
+        },
+        "ask": {
+          "en": "What exact action will be rechecked next time?",
+          "zh": "下次具体复查什么操作？"
+        },
+        "expected": {
+          "en": "A named skill from the chosen route.",
+          "zh": "所选路线中的明确技能。"
+        },
+        "if_wrong": {
+          "en": "Avoid “revise everything” as the follow-up plan.",
+          "zh": "不要把“全部复习”作为后续计划。"
+        }
+      }
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "One route, spaced practice",
+        "zh": "一条路线，间隔练习"
+      },
+      "body": [
+        {
+          "en": "If agreed: short changed examples on two different days.",
+          "zh": "若已约定：分两天做简短变化题。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use only the selected route for the first follow-up. Change values or names while preserving the same mechanism, and keep the first attempt. On a later day, explain the repaired idea without looking at the model. Additional routes remain available if new evidence shows they are needed.",
+          "zh": "第一次后续只练所选路线。改变数值或名字，保持相同机制，保留首次答案。另一天不看示范解释修复后的理解。若新证据显示需要，再启用其他路线。"
+        },
+        "ask": {
+          "en": "Why not assign every route immediately?",
+          "zh": "为什么不马上布置全部路线？"
+        },
+        "expected": {
+          "en": "The aim is focused repair without unnecessary overload.",
+          "zh": "目标是针对修复，避免不必要负担。"
+        },
+        "if_wrong": {
+          "en": "Agree workload and target before adding exercises.",
+          "zh": "增加练习前先约定工作量与目标。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Transfer A to a different context",
+        "zh": "把A迁移到不同情境"
+      },
+      "body": [
+        {
+          "en": "A temperature update uses the same assignment mechanism.",
+          "zh": "温度更新使用相同赋值机制。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Change the story while keeping the operation. A temperature of twelve reduced by four becomes eight only if the result is assigned. The new context should not require new syntax. Ask the learner to explain the mechanism in their own words rather than repeat a memorised score sentence.",
+          "zh": "改变情境，保留操作。温度12减4，只有结果赋值后才变8。新情境不需要新语法。让学生用自己的话解释机制，不复述背过的积分句子。"
+        },
+        "ask": {
+          "en": "What is stored after the update?",
+          "zh": "更新后保存什么？"
+        },
+        "expected": {
+          "en": "8.",
+          "zh": "8。"
+        },
+        "if_wrong": {
+          "en": "Use the read-calculate-store sequence if needed, then fade it on another example.",
+          "zh": "需要时使用读取、计算、保存，再在另一例中撤去提示。"
+        }
+      },
+      "code": "temperature = 12\ntemperature = temperature - 4\nprint(temperature)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "temperature = 12\ntemperature = temperature - 4\nprint(temperature)",
+          "stdin": [],
+          "stdout": "8\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Transfer B to text elements",
+        "zh": "把B迁移到文本元素"
+      },
+      "body": [
+        {
+          "en": "Different data type; the same zero-based access rule.",
+          "zh": "数据类型不同，下标从0开始的规则相同。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "The collection now contains short text values rather than numbers. Index zero still selects the first element, and direct traversal still visits contents in order. This transfer checks whether the learner understands positions generally, rather than associating array access only with arithmetic.",
+          "zh": "集合现在保存短文本而非数值。下标0仍选第一个，直接遍历仍按顺序访问内容。迁移检查是否普遍理解位置，而不是只把数组访问与算术联系。"
+        },
+        "ask": {
+          "en": "Which element is at index 1?",
+          "zh": "下标1是哪个元素？"
+        },
+        "expected": {
+          "en": "Gold.",
+          "zh": "Gold。"
+        },
+        "if_wrong": {
+          "en": "Point to the second position before reading its text.",
+          "zh": "读文本前先指第二个位置。"
+        }
+      },
+      "code": "teams = [\"Blue\", \"Gold\"]\nprint(teams[1])",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "teams = [\"Blue\", \"Gold\"]\nprint(teams[1])",
+          "stdin": [],
+          "stdout": "Gold\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Transfer C to a new boundary",
+        "zh": "把C迁移到新边界"
+      },
+      "body": [
+        {
+          "en": "A changed range should be rebuilt from its stated endpoints.",
+          "zh": "新范围应从明确端点重新构建。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Use a new range to check whether the learner has understood the rule rather than memorised zero and ten. Select one valid endpoint and a value just outside. Explain why the retry condition rejects only the latter. This small transfer is enough; a longer program is not automatically a better check.",
+          "zh": "用新范围检查理解规则，而非记住0与10。选择一个有效端点及刚超出的值，解释重试条件为何只拒绝后者。这个小迁移已足够，长程序不自动意味着更好的检查。"
+        },
+        "ask": {
+          "en": "Should an inclusive endpoint trigger retry?",
+          "zh": "包含在内的端点应触发重试吗？"
+        },
+        "expected": {
+          "en": "No.",
+          "zh": "不应。"
+        },
+        "if_wrong": {
+          "en": "Compare > with >= at the actual endpoint.",
+          "zh": "在实际端点比较 > 与 >=。"
+        }
+      },
+      "questions": [
+        {
+          "id": "17-S1",
+          "prompt": {
+            "en": "For inclusive 5–9 validation, name a valid boundary and an invalid neighbouring value.",
+            "zh": "对5至9含端点验证，说一个有效边界及相邻无效值。"
+          },
+          "hint": {
+            "en": "Place the accepted interval on a number line.",
+            "zh": "把允许区间放到数轴上。"
+          },
+          "answer": {
+            "en": "For example 5 is valid and 4 is invalid; or 9 is valid and 10 is invalid.",
+            "zh": "例如5有效、4无效；或9有效、10无效。"
+          }
+        }
+      ]
+    }
+  ]
+}

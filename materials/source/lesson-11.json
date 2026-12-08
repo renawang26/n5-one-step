@@ -1,0 +1,1234 @@
+{
+  "id": "11",
+  "number": 11,
+  "route": "core",
+  "title": {
+    "en": "Inside a computer: roles and transfers",
+    "zh": "计算机内部：职责与传送"
+  },
+  "strapline": {
+    "en": "One clear idea, then your own explanation",
+    "zh": "一个清晰概念，再用自己的话解释"
+  },
+  "date": "2027-03-06",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Explain the roles of ALU, control unit, registers and memory",
+      "zh": "解释ALU、控制单元、寄存器与内存的职责"
+    },
+    {
+      "en": "Distinguish address and data transfers; explain why translation is needed",
+      "zh": "区分地址与数据传送，并解释为什么需要翻译"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Know that programs contain instructions and values can be represented in binary",
+      "zh": "知道程序包含指令，数值可以用二进制表示"
+    }
+  ],
+  "website_topics": [
+    "sys-architecture",
+    "sys-translators"
+  ],
+  "overview": {
+    "en": "Follow one value from an addressed memory location into a calculation. Then connect high-level code with the need for a translator.",
+    "zh": "跟踪一个值从带地址的内存位置进入计算，再联系高级代码与翻译器的作用。"
+  },
+  "slow_route": {
+    "en": "Use one memory read and the three processor roles. Keep translator comparison brief, then revisit it with support and a fresh check.",
+    "zh": "先用一次内存读取和处理器的三个角色。翻译器比较保持简短，随后用支持页与新题重访。"
+  },
+  "fast_route": {
+    "en": "Explain both a read and a write without reversing buses. Use the interpreter support to avoid the claim that Python never compiles.",
+    "zh": "解释读取与写入，不颠倒总线。用解释器支持内容避免“Python从不编译”的错误说法。"
+  },
+  "timing": [
+    {
+      "minutes": "0–6",
+      "activity": {
+        "en": "Retrieve earlier learning and choose the route",
+        "zh": "提取旧知识并选择本课路径"
+      }
+    },
+    {
+      "minutes": "6–20",
+      "activity": {
+        "en": "Explain and model the main skill",
+        "zh": "解释并示范核心技能"
+      }
+    },
+    {
+      "minutes": "20–40",
+      "activity": {
+        "en": "Practise, explain, and repair one difficulty",
+        "zh": "练习、解释并修补一个难点"
+      }
+    },
+    {
+      "minutes": "40–52",
+      "activity": {
+        "en": "Try fresh questions independently",
+        "zh": "独立尝试新题"
+      }
+    },
+    {
+      "minutes": "52–60",
+      "activity": {
+        "en": "Review evidence and choose short follow-up work",
+        "zh": "核对证据并选择短小后续练习"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record each first attempt: I = independent, P = prompted, R = revisit. Require two fresh independent successes with reasoning; recheck next session. Repeated answers are practice, not new independent evidence.",
+    "zh": "记录每题首次尝试：I＝独立，P＝提示后完成，R＝需重学。需要两道新题独立正确并能说明理由；下次再查。重复答案属于练习，不是新的独立证据。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: explain reading address 61 containing 14, then compare ALU calculation with CU coordination. About 15 minutes split across two occasions.",
+      "zh": "如已约定：解释读取地址61中的14，再比较ALU计算与CU协调。约15分钟，分两次。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification / N5课程规范",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Printed pages 4–10, 13 / 印刷页4–10、13"
+    },
+    {
+      "title": "Computing Science common questions / 计算机科学常见问题",
+      "url": "https://www.sqa.org.uk/files_ccc/cq-computing-science.pdf",
+      "section": "Pages 2, 4–5 / 第2、4–5页"
+    },
+    {
+      "title": "Python glossary: bytecode / Python术语表：字节码",
+      "url": "https://docs.python.org/3/glossary.html#term-bytecode",
+      "section": "bytecode entry / bytecode词条"
+    }
+  ],
+  "coverage": [
+    "Processor: ALU, CU, registers",
+    "Memory locations and unique addresses",
+    "Address bus and data bus links",
+    "Need for compiler/interpreter translation to machine code",
+    "Support: read/write distinction; CPython bytecode caveat"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Inside a computer: roles and transfers",
+        "zh": "计算机内部：职责与传送"
+      },
+      "body": [
+        {
+          "en": "Explain what a component does, then link it to the example.",
+          "zh": "先解释部件做什么，再联系具体例子。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "We will follow a value through a simple calculation and name the parts that make it possible. You do not need to memorise an unexplained diagram. Each arrow will mean a particular transfer, and each component will have a particular job that you can describe in a sentence.",
+          "zh": "我们跟踪一个值完成简单计算，并认识完成过程所需的部件。不需要死记没有解释的图。每个箭头都表示一种明确传送，每个部件都有能用一句话描述的职责。"
+        },
+        "ask": {
+          "en": "What might need to move before a calculation can happen?",
+          "zh": "计算前可能需要传送什么？"
+        },
+        "expected": {
+          "en": "The required instructions and data must be available to the processor.",
+          "zh": "处理器必须获得所需指令与数据。"
+        },
+        "if_wrong": {
+          "en": "Start with the numbers needed for a sum, then distinguish where they are stored and processed.",
+          "zh": "先说加法需要哪些数，再区分它们在哪里存储和处理。"
+        }
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Instructions and displayed results",
+        "zh": "指令与显示结果"
+      },
+      "body": [
+        {
+          "en": "A program describes actions; output is a result of execution.",
+          "zh": "程序描述动作；输出是执行产生的结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read this familiar program before we discuss hardware. The stored value changes from six to ten, then ten is displayed. The text is written for a high-level language. The processor ultimately needs machine instructions to perform the work; the printed source text is not itself the displayed answer.",
+          "zh": "谈硬件前先读熟悉的程序。保存的值从6变为10，然后显示10。这些文本使用高级语言书写。处理器最终需要机器指令完成工作；打印出来的源代码文本本身并不是显示答案。"
+        },
+        "ask": {
+          "en": "What is displayed, and which line calculates the new value?",
+          "zh": "显示什么？哪一行计算新值？"
+        },
+        "expected": {
+          "en": "10 is displayed; the second line calculates and assigns 6 + 4.",
+          "zh": "显示10；第二行计算并赋值6＋4。"
+        },
+        "if_wrong": {
+          "en": "Trace values first; avoid assuming every source line is automatically printed.",
+          "zh": "先跟踪值，不要认为每一行源代码都会自动显示。"
+        }
+      },
+      "code": "score = 6\nscore = score + 4\nprint(score)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "score = 6\nscore = score + 4\nprint(score)",
+          "stdin": [],
+          "stdout": "10\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "11-Q1",
+          "prompt": {
+            "en": "What does the program display?",
+            "zh": "程序显示什么？"
+          },
+          "hint": {
+            "en": "Only print produces output here.",
+            "zh": "此处只有print产生输出。"
+          },
+          "answer": {
+            "en": "10. The update stores 6 + 4 before print runs.",
+            "zh": "10。print前更新把6＋4存入变量。"
+          },
+          "options": [
+            {
+              "en": "6",
+              "zh": "6"
+            },
+            {
+              "en": "10",
+              "zh": "10"
+            },
+            {
+              "en": "6 then 10",
+              "zh": "先6后10"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "The processor has different roles",
+        "zh": "处理器内部有不同职责"
+      },
+      "body": [
+        {
+          "en": "The ALU performs arithmetic and logical operations.",
+          "zh": "ALU执行算术与逻辑操作。"
+        },
+        {
+          "en": "The control unit coordinates instruction execution.",
+          "zh": "控制单元协调指令执行。"
+        },
+        {
+          "en": "Registers temporarily hold data or instructions currently in use.",
+          "zh": "寄存器暂存当前使用的数据或指令。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The processor is not a single undifferentiated calculator. For N5, distinguish three roles. The arithmetic and logic unit performs operations. The control unit coordinates execution. Registers provide very small temporary storage within the processor for current work. Naming a component without its function is only half an explanation.",
+          "zh": "处理器不是一个职责完全相同的整体计算器。N5需要区分三个角色：算术逻辑单元执行操作；控制单元协调执行；寄存器在处理器内部为当前工作提供很小的临时存储。只说名称不说功能，只完成了一半解释。"
+        },
+        "ask": {
+          "en": "Which component performs an addition?",
+          "zh": "哪个部件执行加法？"
+        },
+        "expected": {
+          "en": "The ALU.",
+          "zh": "ALU。"
+        },
+        "if_wrong": {
+          "en": "If control unit is chosen, distinguish coordinating the operation from doing the arithmetic.",
+          "zh": "若选控制单元，区分协调操作与实际做算术。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Component",
+            "zh": "部件"
+          },
+          {
+            "en": "Job",
+            "zh": "职责"
+          }
+        ],
+        "rows": [
+          [
+            "ALU\n算术逻辑单元",
+            "Arithmetic and logic\n算术与逻辑"
+          ],
+          [
+            "Control unit\n控制单元",
+            "Coordinates execution\n协调执行"
+          ],
+          [
+            "Registers\n寄存器",
+            "Temporary current values/instructions\n暂存当前值或指令"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "A workbench with a coordinator",
+        "zh": "有协调者的工作台"
+      },
+      "body": [
+        {
+          "en": "Coordinator → control unit; calculator → ALU; small working notes → registers.",
+          "zh": "协调者→控制单元；计算器→ALU；小工作便签→寄存器。"
+        },
+        {
+          "en": "The computer follows instructions; these roles do not imply human understanding.",
+          "zh": "计算机遵循指令；这些角色不代表人的理解能力。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Imagine a workbench. A coordinator organises the steps, a calculator performs the operation, and a small note holds the current result. That maps to the control unit, ALU and registers. The analogy only separates roles; the actual components are electronic and do not think or understand like people.",
+          "zh": "想象一个工作台：协调者组织步骤，计算器执行运算，小便签保存当前结果。这对应控制单元、ALU与寄存器。类比只用于区分职责；实际部件是电子部件，不像人一样思考或理解。"
+        },
+        "ask": {
+          "en": "Which role holds a value while it is being used?",
+          "zh": "哪个角色在使用过程中暂存一个值？"
+        },
+        "expected": {
+          "en": "The working note represents a register.",
+          "zh": "工作便签类比寄存器。"
+        },
+        "if_wrong": {
+          "en": "Do not map the coordinator to every job; return to the three separate functions.",
+          "zh": "不要把所有工作都归给协调者；回到三个不同功能。"
+        }
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Match a job to a component",
+        "zh": "把职责对应到部件"
+      },
+      "body": [
+        {
+          "en": "Use the job described, not the most familiar name.",
+          "zh": "根据描述的职责判断，不靠最熟悉的名称猜。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Here are short situations with one clear role in each. Choose the component, then explain the link. A temporary result belongs in a register during processing, while an arithmetic addition is an ALU operation. Keep your explanations short but include the action that makes the match correct.",
+          "zh": "以下每个短情境都有一个明确角色。选择部件，再解释联系。处理过程中的临时结果放在寄存器中；算术加法由ALU执行。解释保持简短，但要包含说明对应正确的动作。"
+        },
+        "ask": {
+          "en": "Which component temporarily holds an intermediate result?",
+          "zh": "哪个部件暂存中间结果？"
+        },
+        "expected": {
+          "en": "A register.",
+          "zh": "寄存器。"
+        },
+        "if_wrong": {
+          "en": "If memory is offered, acknowledge that memory stores data too, then use the phrase within the processor for this question.",
+          "zh": "若答内存，承认内存也存数据，再强调此题要求处理器内部。"
+        }
+      },
+      "questions": [
+        {
+          "id": "11-Q2",
+          "prompt": {
+            "en": "Which processor component performs 17 + 8?",
+            "zh": "处理器中哪个部件执行17＋8？"
+          },
+          "hint": {
+            "en": "Separate calculation from coordination.",
+            "zh": "区分计算与协调。"
+          },
+          "answer": {
+            "en": "The ALU performs the arithmetic operation.",
+            "zh": "ALU执行算术操作。"
+          },
+          "options": [
+            {
+              "en": "ALU",
+              "zh": "算术逻辑单元"
+            },
+            {
+              "en": "Address bus",
+              "zh": "地址总线"
+            },
+            {
+              "en": "Control unit",
+              "zh": "控制单元"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "id": "11-Q3",
+          "prompt": {
+            "en": "Name the processor component that temporarily holds a value during a calculation.",
+            "zh": "说出在计算过程中暂存数值的处理器部件。"
+          },
+          "hint": {
+            "en": "It is temporary storage inside the processor.",
+            "zh": "它是处理器内部的临时存储。"
+          },
+          "answer": {
+            "en": "A register temporarily holds the current value.",
+            "zh": "寄存器暂存当前数值。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Memory locations have addresses",
+        "zh": "内存位置有地址"
+      },
+      "body": [
+        {
+          "en": "Memory holds instructions and data.",
+          "zh": "内存保存指令与数据。"
+        },
+        {
+          "en": "Each memory location has a unique address.",
+          "zh": "每个内存位置有唯一地址。"
+        },
+        {
+          "en": "An address identifies a location; its contents are separate.",
+          "zh": "地址标识位置；内容是另一回事。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "To retrieve a value, the computer needs to identify where it is stored. A memory address identifies a location, much like a numbered slot identifies a place. The content can change while the address stays the same. Do not confuse the location number with the value found there.",
+          "zh": "读取数值时，计算机需要确定存放位置。内存地址标识位置，像编号格子标识一个地方。地址保持不变时，内容可以变化。不要把位置编号与其中的数值混为一谈。"
+        },
+        "ask": {
+          "en": "At address 24, the contents are 17. Which number is the location identifier?",
+          "zh": "地址24中的内容是17。哪个数标识位置？"
+        },
+        "expected": {
+          "en": "24 is the address; 17 is the stored content.",
+          "zh": "24是地址，17是存储内容。"
+        },
+        "if_wrong": {
+          "en": "Use an envelope number and its letter as an analogy, while noting that memory stores binary information.",
+          "zh": "可用信封编号与信件内容类比，同时指出内存存的是二进制信息。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Address",
+            "zh": "地址"
+          },
+          {
+            "en": "Contents shown in denary",
+            "zh": "以十进制展示的内容"
+          }
+        ],
+        "rows": [
+          [
+            "24",
+            "17"
+          ],
+          [
+            "25",
+            "8"
+          ],
+          [
+            "26",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Keep address and content separate",
+        "zh": "把地址与内容分开"
+      },
+      "body": [
+        {
+          "en": "Read address 24 → retrieve its content, 17.",
+          "zh": "读取地址24→取得内容17。"
+        },
+        {
+          "en": "The address is not added to the data value.",
+          "zh": "不会把地址加到数据值上。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Our table displays addresses and contents in denary to make the example readable. Requesting address twenty-four retrieves seventeen. It does not retrieve twenty-four simply because that was the address. If the content later becomes nineteen, the location can still be called address twenty-four.",
+          "zh": "为便于理解，表中用十进制展示地址与内容。请求地址24会取出17，不会因为地址是24就取出24。如果内容后来变成19，这个位置仍可称为地址24。"
+        },
+        "ask": {
+          "en": "If address 25 contains 8, what is read from address 25?",
+          "zh": "地址25含8，从地址25读出什么？"
+        },
+        "expected": {
+          "en": "8.",
+          "zh": "8。"
+        },
+        "if_wrong": {
+          "en": "Cover the address column after selecting the row, then read the contents column.",
+          "zh": "选中行后盖住地址列，再读内容列。"
+        }
+      },
+      "questions": [
+        {
+          "id": "11-Q4",
+          "prompt": {
+            "en": "Memory address 25 contains 8. Which value is retrieved when address 25 is read?",
+            "zh": "内存地址25中存8。读取地址25取得哪个值？"
+          },
+          "hint": {
+            "en": "Use the content, not the address label.",
+            "zh": "取内容，不取地址标签。"
+          },
+          "answer": {
+            "en": "8. The address selects the location that holds this value.",
+            "zh": "8。地址选择保存该值的位置。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Two buses carry different information",
+        "zh": "两种总线传送不同信息"
+      },
+      "body": [
+        {
+          "en": "The address bus carries the address of a selected memory location.",
+          "zh": "地址总线传送选定内存位置的地址。"
+        },
+        {
+          "en": "The data bus carries data and instructions between processor and memory.",
+          "zh": "数据总线在处理器与内存间传送数据和指令。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A bus is a communication pathway. In our basic processor-memory model, the address bus carries a location identifier from the processor toward memory. The data bus carries the information being transferred and supports transfers in either direction. The two names tell us what travels, not how useful it is.",
+          "zh": "总线是通信通道。在基础处理器—内存模型中，地址总线从处理器向内存传送位置标识；数据总线传送所需信息，支持两个方向的传送。两个名称说明传什么，不是说明重要程度。"
+        },
+        "ask": {
+          "en": "Which bus carries 24 when selecting address 24?",
+          "zh": "选择地址24时，哪个总线传送24？"
+        },
+        "expected": {
+          "en": "The address bus.",
+          "zh": "地址总线。"
+        },
+        "if_wrong": {
+          "en": "Ask whether 24 is choosing a place or carrying that place’s contents.",
+          "zh": "追问24是在选择位置，还是携带位置中的内容。"
+        }
+      },
+      "visual": {
+        "type": "flow",
+        "headers": [
+          {
+            "en": "Transfer",
+            "zh": "传送"
+          },
+          {
+            "en": "Direction in this read",
+            "zh": "本次读取方向"
+          },
+          {
+            "en": "Example",
+            "zh": "示例"
+          }
+        ],
+        "rows": [
+          [
+            "Address bus\n地址总线",
+            "Processor → memory\n处理器→内存",
+            "24"
+          ],
+          [
+            "Data bus\n数据总线",
+            "Memory → processor\n内存→处理器",
+            "17"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Follow one memory read",
+        "zh": "跟踪一次内存读取"
+      },
+      "body": [
+        {
+          "en": "Select address 24; transfer its stored value 17.",
+          "zh": "选择地址24；传送其中存储值17。"
+        },
+        {
+          "en": "A register can hold the value for current processing.",
+          "zh": "寄存器可为当前处理暂存该值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Follow only one read, in order. The processor selects address twenty-four. That address travels on the address bus. Memory provides the content, seventeen, over the data bus. A register can hold the value while it is used. We are explaining information flow, not assigning an exact real-machine instruction sequence.",
+          "zh": "按顺序跟踪一次读取。处理器选择地址24，地址沿地址总线传送。内存通过数据总线提供内容17。寄存器可以在使用时暂存这个值。这里解释信息流，不指定真实机器的精确指令序列。"
+        },
+        "ask": {
+          "en": "Which number travels back from memory in this read?",
+          "zh": "本次读取中从内存返回的是哪个数？"
+        },
+        "expected": {
+          "en": "17 travels over the data bus.",
+          "zh": "17沿数据总线传送。"
+        },
+        "if_wrong": {
+          "en": "Draw two labelled arrows and place one number on each; do not put both on the address bus.",
+          "zh": "画两个标好名称的箭头，每个放一个数；不要都放到地址总线上。"
+        }
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Trace a different transfer",
+        "zh": "跟踪不同的传送"
+      },
+      "body": [
+        {
+          "en": "New memory row: address 40 contains 12.",
+          "zh": "新内存行：地址40包含12。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use a different address and value so we know you are following the roles rather than repeating the previous pair. Say what moves on each bus during the read. Then name the component that can temporarily hold the retrieved data inside the processor.",
+          "zh": "换一个地址和值，检查你是在理解职责，而非复述上一组数字。说出读取时每种总线传什么，再说出处理器内部可以暂存所取数据的部件。"
+        },
+        "ask": {
+          "en": "What travels on the address and data buses?",
+          "zh": "地址总线与数据总线分别传什么？"
+        },
+        "expected": {
+          "en": "Address bus: 40 toward memory. Data bus: 12 from memory to processor. A register can hold 12.",
+          "zh": "地址总线：40传向内存。数据总线：12从内存传向处理器。寄存器可暂存12。"
+        },
+        "if_wrong": {
+          "en": "Start by naming the location and content separately before adding bus names.",
+          "zh": "先分别说位置与内容，再加总线名称。"
+        }
+      },
+      "questions": [
+        {
+          "id": "11-Q5",
+          "prompt": {
+            "en": "Address 40 contains 12. Explain the address-bus and data-bus transfers for reading it.",
+            "zh": "地址40中存12。解释读取时地址总线与数据总线的传送。"
+          },
+          "hint": {
+            "en": "Ask which value chooses the location.",
+            "zh": "想哪一个值用于选择位置。"
+          },
+          "answer": {
+            "en": "The address bus carries 40 to memory; the data bus carries the retrieved 12 from memory to the processor.",
+            "zh": "地址总线把40送到内存；数据总线把读取到的12从内存送到处理器。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Connect the value to a calculation",
+        "zh": "把取得的值用于计算"
+      },
+      "body": [
+        {
+          "en": "The ALU calculates 17 + 8 = 25.",
+          "zh": "ALU计算17＋8＝25。"
+        },
+        {
+          "en": "Registers can hold current operands and results.",
+          "zh": "寄存器可暂存当前操作数与结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Now connect the earlier read to an operation. Once the required values are available, the ALU can add seventeen and eight. Registers can hold working values and the result. The control unit coordinates execution. These are complementary roles; none should be described simply as doing everything.",
+          "zh": "现在把先前读取联系到一次操作。所需数值到位后，ALU可以把17与8相加。寄存器可以暂存工作值及结果，控制单元协调执行。这些角色相互配合，不应把某一个说成包办所有事情。"
+        },
+        "ask": {
+          "en": "Which component calculates, and which coordinates?",
+          "zh": "哪个负责计算，哪个负责协调？"
+        },
+        "expected": {
+          "en": "The ALU calculates; the control unit coordinates.",
+          "zh": "ALU计算；控制单元协调。"
+        },
+        "if_wrong": {
+          "en": "Use verbs beside each component: calculate, coordinate, hold.",
+          "zh": "在部件旁写动词：计算、协调、暂存。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Why high-level code needs translation",
+        "zh": "高级代码为什么需要翻译"
+      },
+      "body": [
+        {
+          "en": "A processor executes machine-code instructions.",
+          "zh": "处理器执行机器码指令。"
+        },
+        {
+          "en": "A translator bridges high-level source code and executable instructions.",
+          "zh": "翻译器连接高级源代码与可执行指令。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The Python-like words and symbols we write are source code in a high-level language. The processor executes machine-code instructions, so translation is needed. Do not confuse storing the letters of a program as character codes with translating what the program means into instructions that carry out its actions.",
+          "zh": "我们写的Python词语和符号属于高级语言源代码。处理器执行机器码指令，因此需要翻译。不要把用字符编码存储程序字母，与把程序含义翻译成执行其动作的指令混为一谈。"
+        },
+        "ask": {
+          "en": "Why is saving source text as binary character codes not enough?",
+          "zh": "为什么把源文本按二进制字符编码保存还不够？"
+        },
+        "expected": {
+          "en": "That stores the text; it does not translate its operations into machine instructions.",
+          "zh": "那只是存储文本，并没有把操作翻译成机器指令。"
+        },
+        "if_wrong": {
+          "en": "Compare storing a recipe’s letters with carrying out its instructions; the analogy explains meaning, not CPU intelligence.",
+          "zh": "可比较保存菜谱文字与执行步骤；类比解释语义，不代表CPU有理解能力。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Compiler and interpreter",
+        "zh": "编译器与解释器"
+      },
+      "body": [
+        {
+          "en": "A compiler translates a program before the translated result runs.",
+          "zh": "编译器在翻译结果运行前翻译程序。"
+        },
+        {
+          "en": "An interpreter carries out a program through interpretation during execution.",
+          "zh": "解释器在执行过程中解释并执行程序。"
+        },
+        {
+          "en": "Real implementations can combine stages.",
+          "zh": "真实实现可以结合多个阶段。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "At N5, explain why translators are needed and distinguish the usual approaches. A compiler translates a program before the translated result is executed. An interpreter executes through interpretation while the program runs. Real systems may combine stages, so avoid the absolute claim that an interpreted language can never involve compilation.",
+          "zh": "N5需要解释为什么要翻译器，并区分通常方法。编译器先翻译程序，再执行翻译结果。解释器在程序运行过程中解释执行。真实系统可能结合阶段，因此避免“解释型语言绝不会涉及编译”的绝对说法。"
+        },
+        "ask": {
+          "en": "What is the shared purpose of these translator approaches?",
+          "zh": "这两种翻译方式的共同目的是什么？"
+        },
+        "expected": {
+          "en": "To enable high-level program instructions to be carried out by the computer.",
+          "zh": "使高级程序指令能由计算机执行。"
+        },
+        "if_wrong": {
+          "en": "Do not say an interpreter turns code into ordinary English; both support execution, not human-language translation.",
+          "zh": "不要说解释器把代码变成普通英语；两者支持程序执行，不是翻译人类语言。"
+        }
+      },
+      "visual": {
+        "type": "flow",
+        "headers": [
+          {
+            "en": "Approach",
+            "zh": "方式"
+          },
+          {
+            "en": "Basic sequence",
+            "zh": "基本顺序"
+          }
+        ],
+        "rows": [
+          [
+            "Compilation\n编译",
+            "Source → translated result → execution\n源代码→翻译结果→执行"
+          ],
+          [
+            "Interpretation\n解释",
+            "Read/interpret instructions during execution\n执行时读取并解释指令"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Choose and explain a translator",
+        "zh": "选择并解释翻译方式"
+      },
+      "body": [
+        {
+          "en": "A whole program is translated to a machine-code executable before it is run.",
+          "zh": "整个程序在运行前被翻译成机器码可执行文件。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use the process described in the question rather than the language name alone. Here, translation produces a machine-code executable before running it. That is a compiler-based route. Your explanation should mention the timing of translation and why machine instructions are needed, rather than saying it makes code better.",
+          "zh": "根据题目描述的过程判断，不仅靠语言名称。这里先翻译生成机器码可执行文件，再运行，属于编译方式。解释应提到翻译的时间与需要机器指令的原因，不要只说它让代码更好。"
+        },
+        "ask": {
+          "en": "Which translator approach is described?",
+          "zh": "描述的是哪种翻译方式？"
+        },
+        "expected": {
+          "en": "A compiler-based approach.",
+          "zh": "基于编译器的方式。"
+        },
+        "if_wrong": {
+          "en": "Focus on translation before execution, not on whether errors can exist.",
+          "zh": "关注先翻译再执行，而不是程序是否可能有错误。"
+        }
+      },
+      "questions": [
+        {
+          "id": "11-Q6",
+          "prompt": {
+            "en": "A program is translated into a machine-code executable before it runs. Which approach is described, and why?",
+            "zh": "程序运行前被翻译成机器码可执行文件。是哪种方式？为什么？"
+          },
+          "hint": {
+            "en": "Notice when translation occurs.",
+            "zh": "注意翻译发生在什么时候。"
+          },
+          "answer": {
+            "en": "Compilation: translation happens before the translated executable is run.",
+            "zh": "编译：翻译发生在生成的可执行文件运行之前。"
+          },
+          "options": [
+            {
+              "en": "Compilation",
+              "zh": "编译"
+            },
+            {
+              "en": "Encryption",
+              "zh": "加密"
+            },
+            {
+              "en": "Bitmap encoding",
+              "zh": "位图编码"
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Repair a hardware explanation",
+        "zh": "修正硬件解释"
+      },
+      "body": [
+        {
+          "en": "“The address bus carries the value 17 because address 24 contains 17.”",
+          "zh": "“地址24里存17，所以地址总线传17。”"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Repair this sentence by keeping the selected location separate from its content. You can draw the two arrows first if that helps. Then write a complete sentence for each bus. This is an explanation task: changing one label without explaining the transfer may leave the same confusion in place.",
+          "zh": "把选中位置与内容分开，修正这句话。可以先画两个箭头，再为每种总线写一个完整句子。这是解释题：只换标签、不说明传送，可能仍保留原来的混淆。"
+        },
+        "ask": {
+          "en": "What does each bus carry for this read?",
+          "zh": "这次读取中各总线传什么？"
+        },
+        "expected": {
+          "en": "Address bus carries 24 to memory; data bus carries 17 back to the processor.",
+          "zh": "地址总线把24送到内存；数据总线把17送回处理器。"
+        },
+        "if_wrong": {
+          "en": "Place address and content under separate headings before writing.",
+          "zh": "先在“地址”“内容”两栏写数，再写解释。"
+        }
+      },
+      "questions": [
+        {
+          "id": "11-Q7",
+          "prompt": {
+            "en": "Correct the bus explanation shown.",
+            "zh": "修正给出的总线解释。"
+          },
+          "hint": {
+            "en": "The address chooses the location; data is retrieved from it.",
+            "zh": "地址选择位置，数据从中取得。"
+          },
+          "answer": {
+            "en": "For this read, 24 travels on the address bus toward memory and 17 on the data bus toward the processor.",
+            "zh": "本次读取中，24沿地址总线传向内存，17沿数据总线传向处理器。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Use a job, a value and a direction",
+        "zh": "说清职责、数值与方向"
+      },
+      "body": [
+        {
+          "en": "Component explanations need a function.",
+          "zh": "部件解释要有功能。"
+        },
+        {
+          "en": "Transfer explanations need what moves and where it goes.",
+          "zh": "传送解释要说传什么、传到哪里。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Before the independent check, choose the right kind of explanation. For a component, give its job. For a bus transfer, state the information and direction. For a translator, connect high-level code to execution. These short patterns organise accurate answers; they are not substitutes for understanding the example.",
+          "zh": "独立检查前，先选择合适的解释方式。解释部件时说职责；解释总线传送时说信息与方向；解释翻译器时联系高级代码与执行。这些短模式组织准确答案，但不能代替对例子的理解。"
+        },
+        "ask": {
+          "en": "What is missing from “the data bus transfers things”?",
+          "zh": "“数据总线传东西”缺少什么？"
+        },
+        "expected": {
+          "en": "What is transferred and between which components.",
+          "zh": "传的是什么，以及在哪些部件之间传。"
+        },
+        "if_wrong": {
+          "en": "Ask the learner to name data or instructions and processor/memory explicitly.",
+          "zh": "请学生明确说数据或指令，以及处理器和内存。"
+        }
+      }
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Fresh check A: a new memory read",
+        "zh": "新题检查A：新的内存读取"
+      },
+      "body": [
+        {
+          "en": "Address 52 contains 9. Explain its retrieval.",
+          "zh": "地址52中存9。解释怎样取出它。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This is a fresh address and value. Explain both bus transfers without looking back at the diagram. Then name the processor component that can hold the retrieved value temporarily. I will record the first explanation before offering any help, so we can distinguish independent understanding from supported correction.",
+          "zh": "这是新的地址和值。不回看图，解释两种总线传送，再说出可以暂存读取值的处理器部件。我先记录第一次解释，再提供帮助，区分独立理解与支持后的修正。"
+        },
+        "ask": {
+          "en": "What travels where, and where can it be held?",
+          "zh": "什么传到哪里，又可以在哪里暂存？"
+        },
+        "expected": {
+          "en": "52 on the address bus toward memory; 9 on the data bus toward processor; a register can hold 9.",
+          "zh": "52沿地址总线到内存；9沿数据总线到处理器；寄存器可暂存9。"
+        },
+        "if_wrong": {
+          "en": "After recording, repair address/content confusion with a new two-column table; retest with address 61 containing 14.",
+          "zh": "记录后用新两列表修补地址与内容混淆；再用地址61存14重测。"
+        }
+      },
+      "questions": [
+        {
+          "id": "11-E1",
+          "prompt": {
+            "en": "Address 52 contains 9. Explain the two bus transfers for a read and name temporary storage inside the processor.",
+            "zh": "地址52存9。解释读取时两种总线传送，并说出处理器内部临时存储。"
+          },
+          "hint": {
+            "en": "Distinguish the location identifier from the stored content.",
+            "zh": "区分位置标识与存储内容。"
+          },
+          "answer": {
+            "en": "The address bus carries 52 to memory. The data bus carries 9 to the processor. A register can hold the value temporarily.",
+            "zh": "地址总线把52传到内存，数据总线把9传到处理器。寄存器可暂存该值。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Fresh check B: explain translation",
+        "zh": "新题检查B：解释翻译"
+      },
+      "body": [
+        {
+          "en": "A learner says: “The CPU directly understands my Python words.”",
+          "zh": "学生说：“CPU直接懂我的Python词语。”"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Correct this claim with a clear reason for translation. You do not need to describe every implementation stage. State what the programmer writes and what the processor executes. Then name a translation approach. This checks understanding of the bridge, not memorisation of a slogan about a particular language.",
+          "zh": "用明确理由修正这个说法。不需要描述每个实现阶段。说清程序员写什么、处理器执行什么，再说出一种翻译方式。这里检查对两者联系的理解，不是背某种语言的口号。"
+        },
+        "ask": {
+          "en": "Why is a translation process needed?",
+          "zh": "为什么需要翻译过程？"
+        },
+        "expected": {
+          "en": "Python source is high-level; the CPU executes machine-code instructions, so the program needs a translation/execution system such as an interpreter or compiler.",
+          "zh": "Python源代码是高级代码；CPU执行机器码指令，因此需要解释器或编译器等翻译执行系统。"
+        },
+        "if_wrong": {
+          "en": "After recording, compare source text with actions; do not claim saving text in binary makes it executable code.",
+          "zh": "记录后比较源文本与动作；不要说把文本存成二进制就变成可执行代码。"
+        }
+      },
+      "questions": [
+        {
+          "id": "11-E2",
+          "prompt": {
+            "en": "Explain why high-level source code needs translation before the CPU can carry out its actions.",
+            "zh": "解释CPU执行高级源代码所述动作前为什么需要翻译。"
+          },
+          "hint": {
+            "en": "Name the kind of instructions a processor executes.",
+            "zh": "说出处理器执行的指令类型。"
+          },
+          "answer": {
+            "en": "The source is written in a high-level language, while a processor executes machine-code instructions. A translator/execution system bridges these forms.",
+            "zh": "源代码用高级语言书写，而处理器执行机器码指令；翻译执行系统连接两种形式。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Two explanations without a diagram",
+        "zh": "不看图写两个解释"
+      },
+      "body": [
+        {
+          "en": "If agreed: about 15 minutes split into two short attempts.",
+          "zh": "如已约定：约15分钟，分两次短练习。"
+        },
+        {
+          "en": "A: address 61 contains 14. B: explain the ALU and control unit difference.",
+          "zh": "A：地址61存14。B：解释ALU与控制单元的区别。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "First explain a new memory read using both buses. On another occasion, explain how the ALU and control unit differ using an addition example. Keep each first attempt, and use the answer only afterwards. If the read example was used during repair, replace it with address seventy containing twenty-two.",
+          "zh": "先用两种总线解释新的内存读取；另一次用加法例子解释ALU与控制单元的区别。保留首次答案，再核对。如果读取例子在补练中用过，改为地址70存22。"
+        },
+        "ask": {
+          "en": "What makes the answers more useful than copied definitions?",
+          "zh": "怎样让答案比照抄定义更有用？"
+        },
+        "expected": {
+          "en": "They apply the roles to given values: address 61 versus content 14; ALU calculates while CU coordinates.",
+          "zh": "把职责应用到给定值：地址61与内容14不同；ALU计算，CU协调。"
+        },
+        "if_wrong": {
+          "en": "Return to a two-column address/content table or three-role processor table before retrying.",
+          "zh": "重试前回到地址/内容两列表或处理器三角色表。"
+        }
+      }
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Record the separate strengths",
+        "zh": "分别记录各项表现"
+      },
+      "body": [
+        {
+          "en": "Processor roles, bus transfers and translation are separate checks.",
+          "zh": "处理器职责、总线传送与翻译需要分别检查。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Do not combine all of today’s results into a single vague label. You may understand the processor roles and still reverse the buses. Record that specific gap so the next lesson can repair it quickly. A corrected answer becomes practice evidence; a later fresh explanation checks independent retention.",
+          "zh": "不要把今天所有结果合成一个模糊标签。你可能理解处理器职责，却仍把总线颠倒。记录具体缺口，下一课才能快速修补。改正后的答案属于练习证据，之后新的解释用于检查独立记忆。"
+        },
+        "ask": {
+          "en": "Which explanation needs another fresh check?",
+          "zh": "哪种解释需要另一道新题检查？"
+        },
+        "expected": {
+          "en": "Choose from the first-attempt evidence, not confidence alone.",
+          "zh": "根据首次尝试证据选择，不只凭自信。"
+        },
+        "if_wrong": {
+          "en": "Mark unattempted translator support as pending rather than automatically complete.",
+          "zh": "未尝试的翻译器支持内容记作待完成，不自动算完成。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: writing to memory",
+        "zh": "支持：写入内存"
+      },
+      "body": [
+        {
+          "en": "A write selects an address and sends new data to that location.",
+          "zh": "写入先选地址，再把新数据送到该位置。"
+        },
+        {
+          "en": "The data bus can carry data from processor to memory.",
+          "zh": "数据总线也可把数据从处理器传向内存。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "A read brought data toward the processor. A write sends data the other way. To store thirty at address sixty, the address bus identifies sixty and the data bus carries thirty toward memory. The data bus is bidirectional overall; a single transfer still has a specific direction.",
+          "zh": "读取把数据带向处理器，写入则反向发送。把30存到地址60时，地址总线标识60，数据总线把30传向内存。数据总线总体支持双向传送，但一次具体传送仍有明确方向。"
+        },
+        "ask": {
+          "en": "Which bus carries the new value 30?",
+          "zh": "哪个总线传送新值30？"
+        },
+        "expected": {
+          "en": "The data bus, from processor to memory.",
+          "zh": "数据总线，从处理器到内存。"
+        },
+        "if_wrong": {
+          "en": "Do not reverse the address bus just because the data direction changes.",
+          "zh": "不要因为数据方向变化就把地址总线反向。"
+        }
+      },
+      "questions": [
+        {
+          "id": "11-S1",
+          "prompt": {
+            "en": "Store 30 at address 60. What information travels on each bus?",
+            "zh": "把30存入地址60。两种总线各传什么？"
+          },
+          "hint": {
+            "en": "The address selects the destination.",
+            "zh": "地址选择目的位置。"
+          },
+          "answer": {
+            "en": "Address bus: 60 toward memory. Data bus: 30 from processor to memory.",
+            "zh": "地址总线：60传向内存。数据总线：30从处理器传向内存。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: Python can include compilation",
+        "zh": "支持：Python也可能包含编译"
+      },
+      "body": [
+        {
+          "en": "Common CPython first compiles source to bytecode, then executes it with its interpreter.",
+          "zh": "常见CPython先把源代码编译为字节码，再由解释器执行。"
+        },
+        {
+          "en": "Bytecode is not the CPU’s native machine code.",
+          "zh": "字节码不是CPU原生机器码。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "If you have heard that Python never compiles, refine that claim. The common CPython implementation compiles source to bytecode, then an interpreter executes that bytecode. This does not make bytecode native CPU machine code. At N5, keep the essential explanation: high-level programs need translation and an execution system.",
+          "zh": "如果听过“Python从不编译”，要修正这个说法。常见CPython实现先把源代码编译为字节码，再由解释器执行。字节码因此并不会变成CPU原生机器码。N5保留核心解释：高级程序需要翻译与执行系统。"
+        },
+        "ask": {
+          "en": "Does an interpreter-based implementation rule out every compilation step?",
+          "zh": "使用解释器的实现是否排除所有编译步骤？"
+        },
+        "expected": {
+          "en": "No. Implementations can combine compilation and interpretation.",
+          "zh": "不是。实现可以结合编译和解释。"
+        },
+        "if_wrong": {
+          "en": "Avoid adding internal bytecode instructions; the purpose is to remove an absolute misconception.",
+          "zh": "不要扩展到具体字节码指令；此处只为修正绝对化误解。"
+        }
+      },
+      "questions": [
+        {
+          "id": "11-S2",
+          "prompt": {
+            "en": "Is “Python can never involve compilation” accurate? Explain briefly.",
+            "zh": "“Python绝不会涉及编译”准确吗？简短解释。"
+          },
+          "hint": {
+            "en": "Think about CPython source, bytecode and interpreter.",
+            "zh": "考虑CPython源代码、字节码与解释器。"
+          },
+          "answer": {
+            "en": "No. CPython commonly compiles source into bytecode, which its interpreter executes; that bytecode is not native CPU machine code.",
+            "zh": "不准确。CPython通常把源代码编译成字节码，再由解释器执行；字节码不是CPU原生机器码。"
+          }
+        }
+      ]
+    }
+  ]
+}

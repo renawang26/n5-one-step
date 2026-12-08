@@ -1,0 +1,1353 @@
+{
+  "id": "08",
+  "number": 8,
+  "route": "core",
+  "title": {
+    "en": "Repeat until input is valid",
+    "zh": "重复直到输入有效"
+  },
+  "strapline": {
+    "en": "Test, retry, and make progress",
+    "zh": "判断、重试，并推动进展"
+  },
+  "date": "2027-02-13",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Trace a conditional loop and explain its termination",
+      "zh": "跟踪条件循环并解释何时结束"
+    },
+    {
+      "en": "Implement integer range validation with boundary tests",
+      "zh": "实现整数范围验证并测试边界"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Boolean conditions, inclusive ranges and variable updates",
+      "zh": "布尔条件、包含端点的范围与变量更新"
+    }
+  ],
+  "website_topics": [
+    "sdd-loops",
+    "sdd-validation",
+    "sdd-test-data"
+  ],
+  "overview": {
+    "en": "Connect a changing while condition to the standard validation algorithm. Numeric examples assume input text can be converted to an integer.",
+    "zh": "将变化的 while 条件连接到标准验证算法。数值例子假设输入文本可转换为整数。"
+  },
+  "slow_route": {
+    "en": "Secure one changing counter example, then one range-validation trace. Postpone the independent writing model if conditions still confuse.",
+    "zh": "先稳固一个变化计数例子，再做一个范围验证跟踪。条件仍混淆时暂缓编写模型。"
+  },
+  "fast_route": {
+    "en": "Use string-length validation support after the core; do not add exception handling or nested loops.",
+    "zh": "核心之后用字符串长度验证支持；不增加异常处理或嵌套循环。"
+  },
+  "timing": [
+    {
+      "minutes": "0–8",
+      "activity": {
+        "en": "Retrieve earlier learning",
+        "zh": "提取先前所学"
+      }
+    },
+    {
+      "minutes": "8–20",
+      "activity": {
+        "en": "Explain and practise the first small step",
+        "zh": "讲解并练习第一个小步骤"
+      }
+    },
+    {
+      "minutes": "20–32",
+      "activity": {
+        "en": "Explain and practise the next small step",
+        "zh": "讲解并练习下一个小步骤"
+      }
+    },
+    {
+      "minutes": "32–47",
+      "activity": {
+        "en": "Apply independently and discuss reasoning",
+        "zh": "独立应用并讨论理由"
+      }
+    },
+    {
+      "minutes": "47–55",
+      "activity": {
+        "en": "Complete fresh exit questions",
+        "zh": "完成新的离堂检查题"
+      }
+    },
+    {
+      "minutes": "55–60",
+      "activity": {
+        "en": "Review evidence and agree short follow-up",
+        "zh": "回顾证据并约定简短课后任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Check the retry condition, progress and valid stopping case independently. An accepted value must satisfy the stated rule, not merely stop the program.",
+    "zh": "独立检查重试条件、进展与有效停止情况。接受值必须符合规则，不只是让程序停下。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: about 15 minutes tracing two input sequences, including an endpoint.",
+      "zh": "若已约定：约15分钟跟踪两组输入序列，包括端点。"
+    },
+    {
+      "en": "Another short session: write a new inclusive range rule and record expected versus actual results.",
+      "zh": "另一次短练习：写新的含端点范围规则，记录预期与实际结果。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Software design and development: skills, knowledge and understanding"
+    },
+    {
+      "title": "Python tutorial: control flow",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "section": "if, for and range"
+    },
+    {
+      "title": "Python built-in functions",
+      "url": "https://docs.python.org/3/library/functions.html",
+      "section": "input, int, float, str, len and round as used"
+    }
+  ],
+  "coverage": [
+    "CORE: while loops, pre-test behaviour, progress/termination, input validation algorithm, invalid-range OR, normal/extreme/exceptional integer tests",
+    "SUPPORT: input conversion assumptions, string length validation, validation versus correctness"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Repeat until input is valid",
+        "zh": "重复直到输入有效"
+      },
+      "body": [
+        {
+          "en": "Repeat while the retry condition is True.",
+          "zh": "重试条件为 True 时重复。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A fixed loop knows its supplied sequence in advance. Today repetition depends on a condition that can change. We first trace a small changing value, then ask again when input is outside an allowed range. We must explain both why repetition starts and why it eventually stops.",
+          "zh": "固定循环预先知道提供的序列。今天重复依赖可变化条件。先跟踪小型变化数值，再在输入超范围时重新询问。我们必须解释为何开始重复，以及为何最终停止。"
+        },
+        "ask": {
+          "en": "What must change if a True retry condition is to become False?",
+          "zh": "若要让为真的重试条件变假，什么必须改变？"
+        },
+        "expected": {
+          "en": "Relevant data used by the condition.",
+          "zh": "条件使用的相关数据。"
+        },
+        "if_wrong": {
+          "en": "Use a changing score rather than describing repetition as magic.",
+          "zh": "用变化分数解释，不把重复当成自动魔法。"
+        }
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Recall an inclusive range",
+        "zh": "回忆包含端点的范围"
+      },
+      "body": [
+        {
+          "en": "Valid values include 0 and 10.",
+          "zh": "有效值包括0与10。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "We need a secure definition of valid before asking for a retry. The value must satisfy the lower and upper limits together. Zero and ten are included. Check an outside value such as eleven to expose the wrong OR connector in a condition intended to accept values inside the range.",
+          "zh": "要求重试前必须明确什么叫有效。值必须同时满足上下限，0与10包括在内。用11等范围外值检查：若接受范围内值的条件误用 OR，就会暴露错误。"
+        },
+        "ask": {
+          "en": "Is 10 valid? Is 11 valid?",
+          "zh": "10有效吗？11呢？"
+        },
+        "expected": {
+          "en": "10 is valid; 11 is invalid.",
+          "zh": "10有效；11无效。"
+        },
+        "if_wrong": {
+          "en": "Mark both endpoints before choosing operators.",
+          "zh": "选运算符前标出两端点。"
+        }
+      },
+      "questions": [
+        {
+          "id": "08-Q1",
+          "prompt": {
+            "en": "Which condition accepts an integer from 0 to 10 inclusive?",
+            "zh": "哪个条件接受0至10的整数，包括两端？"
+          },
+          "hint": {
+            "en": "Both limits must hold.",
+            "zh": "两项限制必须同时满足。"
+          },
+          "answer": {
+            "en": "score >= 0 and score <= 10. Both comparisons must be True.",
+            "zh": "score >= 0 and score <= 10。两个比较都必须为真。"
+          },
+          "options": [
+            {
+              "en": "score >= 0 and score <= 10",
+              "zh": "score >= 0 and score <= 10"
+            },
+            {
+              "en": "score >= 0 or score <= 10",
+              "zh": "score >= 0 or score <= 10"
+            },
+            {
+              "en": "score > 0 and score < 10",
+              "zh": "score > 0 and score < 10"
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Accepting and retrying differ",
+        "zh": "接受与重试不同"
+      },
+      "body": [
+        {
+          "en": "Accept inside the range; retry outside it.",
+          "zh": "范围内接受；范围外重试。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The accepting condition describes values we want to keep. A validation loop commonly uses the opposite kind of condition: when the value is unsuitable, ask again. We will not simply copy the accepting condition after while, because that would repeat for the very values we wanted to accept.",
+          "zh": "接受条件描述要保留的值。验证循环常使用相反方向：值不合适时再问。不能直接把接受条件抄到 while 后面，否则会对本来想接受的值继续重复。"
+        },
+        "ask": {
+          "en": "Should a valid value trigger another request here?",
+          "zh": "这里有效值应该触发再次请求吗？"
+        },
+        "expected": {
+          "en": "No.",
+          "zh": "不应该。"
+        },
+        "if_wrong": {
+          "en": "Label the condition “retry?” before writing it.",
+          "zh": "写之前先把条件标为“需要重试吗”。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "A while loop tests before each turn",
+        "zh": "while 每轮之前判断"
+      },
+      "body": [
+        {
+          "en": "Professional: while executes its block repeatedly while its condition is True.",
+          "zh": "专业说法：while 在条件为真时重复执行代码块。"
+        },
+        {
+          "en": "Plainly: check first; do the block only if yes.",
+          "zh": "通俗说法：先检查，回答是才执行代码块。"
+        },
+        {
+          "en": "The block can run zero times.",
+          "zh": "代码块可能执行零次。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Imagine checking whether a game still has remaining turns before taking another turn. The check happens before the action each time. This models a pre-test loop, not every possible loop design. In Python while, a False first condition means the body is skipped completely and execution continues afterward.",
+          "zh": "想象每次再玩一轮前先检查是否还有剩余轮次。每次动作之前都判断。这类比前测循环，不代表所有循环设计。Python while 首次条件为 False 时会完全跳过循环体，然后继续后面的程序。"
+        },
+        "ask": {
+          "en": "Must a while body execute at least once?",
+          "zh": "while 循环体一定至少执行一次吗？"
+        },
+        "expected": {
+          "en": "No.",
+          "zh": "不一定。"
+        },
+        "if_wrong": {
+          "en": "Use a starting value that already makes the condition False.",
+          "zh": "使用一开始就让条件为假的值。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Follow the changing condition",
+        "zh": "跟踪变化的条件"
+      },
+      "body": [
+        {
+          "en": "3 > 0, 2 > 0, 1 > 0 are True; 0 > 0 is False.",
+          "zh": "3、2、1大于0为真；0大于0为假。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The body displays the current remaining value and then reduces it. Control returns to the condition, which uses the updated value. At zero, the condition becomes False, so the body stops repeating. The final unindented print displays zero once. The update is what makes progress toward stopping.",
+          "zh": "循环体显示当前 remaining 后减1，再回到条件，用更新后的值判断。到0时条件为 False，停止重复。最后未缩进的 print 显示一次0。更新推动程序接近停止。"
+        },
+        "ask": {
+          "en": "Which line makes the next condition different?",
+          "zh": "哪行使下次条件判断不同？"
+        },
+        "expected": {
+          "en": "remaining = remaining - 1.",
+          "zh": "remaining = remaining - 1。"
+        },
+        "if_wrong": {
+          "en": "Trace the arrow back to the condition after the update.",
+          "zh": "更新后沿箭头回到条件。"
+        }
+      },
+      "code": "remaining = 3\nwhile remaining > 0:\n    print(remaining)\n    remaining = remaining - 1\nprint(remaining)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "remaining = 3\nwhile remaining > 0:\n    print(remaining)\n    remaining = remaining - 1\nprint(remaining)",
+          "stdin": [],
+          "stdout": "3\n2\n1\n0\n"
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "headers": [
+          {
+            "en": "Check value",
+            "zh": "判断时的值"
+          },
+          {
+            "en": "remaining > 0",
+            "zh": "remaining > 0"
+          },
+          {
+            "en": "Action",
+            "zh": "动作"
+          }
+        ],
+        "rows": [
+          [
+            "3",
+            "True\n真",
+            "Print 3; reduce\n显示3并减少"
+          ],
+          [
+            "2",
+            "True\n真",
+            "Print 2; reduce\n显示2并减少"
+          ],
+          [
+            "1",
+            "True\n真",
+            "Print 1; reduce\n显示1并减少"
+          ],
+          [
+            "0",
+            "False\n假",
+            "Leave loop\n离开循环"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Check before the body, not midway",
+        "zh": "循环体前判断，不在中途判断"
+      },
+      "body": [
+        {
+          "en": "Follow the order of instructions within the block.",
+          "zh": "按代码块内指令顺序执行。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The update occurs before print in this program. The condition is not continuously watched after every statement; it is checked when execution reaches while again. That is why three can be printed even though three is not less than three. Trace the final successful turn explicitly.",
+          "zh": "本程序先更新再 print。条件不是每条语句之后持续监控，而是执行再次到达 while 时判断。因此即使3不小于3，仍能显示3。请明确跟踪最后一次成功进入的轮次。"
+        },
+        "ask": {
+          "en": "What was count when the final turn began?",
+          "zh": "最后一轮开始时 count 是多少？"
+        },
+        "expected": {
+          "en": "2.",
+          "zh": "2。"
+        },
+        "if_wrong": {
+          "en": "Record condition-time value separately from printed value.",
+          "zh": "把判断时的值与显示值分开记录。"
+        }
+      },
+      "code": "count = 0\nwhile count < 3:\n    count = count + 1\n    print(count)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "count = 0\nwhile count < 3:\n    count = count + 1\n    print(count)",
+          "stdin": [],
+          "stdout": "1\n2\n3\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "08-Q2",
+          "prompt": {
+            "en": "Give the output and explain why 3 is displayed.",
+            "zh": "给输出，并解释为什么显示3。"
+          },
+          "hint": {
+            "en": "The condition is checked before the update.",
+            "zh": "条件在更新之前判断。"
+          },
+          "answer": {
+            "en": "Output 1, 2, 3. When count is 2 the condition is True, then the body updates to 3 and prints it; the next check stops.",
+            "zh": "输出1、2、3。count 为2时条件真，循环体更新到3并显示；下一次判断才停止。"
+          },
+          "code": "count = 0\nwhile count < 3:\n    count = count + 1\n    print(count)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "The next check stops repetition",
+        "zh": "下一次检查才停止"
+      },
+      "body": [
+        {
+          "en": "The last body execution starts at 2 and prints 3.",
+          "zh": "最后一次循环体从2开始，显示3。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A loop follows control flow in order. Entering the body at count two permits both statements in that body to run. After printing three, control returns to the condition and finds it False. Do not imagine an automatic interruption between update and print that is absent from the program.",
+          "zh": "循环按控制流程顺序执行。count 为2时进入循环体，就会执行其中两条语句。显示3后回到条件，才发现为假。不要想象程序在更新与显示之间自动中断；代码没有这种安排。"
+        },
+        "ask": {
+          "en": "How many condition checks occur?",
+          "zh": "共判断条件几次？"
+        },
+        "expected": {
+          "en": "Four: at 0, 1, 2 and 3.",
+          "zh": "四次：0、1、2、3时。"
+        },
+        "if_wrong": {
+          "en": "Include the final failed check when tracing.",
+          "zh": "跟踪时包括最后失败的判断。"
+        }
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Repair missing progress",
+        "zh": "修复缺少的进展"
+      },
+      "body": [
+        {
+          "en": "Trace the faulty version: remaining stays 2.",
+          "zh": "跟踪错误版本：remaining 一直为2。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "We can diagnose this program without executing an endless trace. The condition begins True and no body statement changes its data, so it stays True. Add an update that reaches the stopping case after the required outputs. Placement matters: an update after the whole loop would never be reached.",
+          "zh": "不必真的执行无尽循环就能诊断。条件开始为真，循环体没有语句改变相关数据，所以一直为真。加入更新，使要求的输出之后能到达停止情况。位置重要：整个循环之后的更新永远到不了。"
+        },
+        "ask": {
+          "en": "Why must the update be inside?",
+          "zh": "为什么更新必须在循环内？"
+        },
+        "expected": {
+          "en": "It must change the value before the next condition check.",
+          "zh": "它必须在下一次判断之前改变值。"
+        },
+        "if_wrong": {
+          "en": "Compare the first two hypothetical turns to show no progress.",
+          "zh": "比较假想的前两轮，显示没有进展。"
+        }
+      },
+      "code": "remaining = 2\nwhile remaining > 0:\n    print(remaining)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "remaining = 2\nwhile remaining > 0:\n    print(remaining)\n    remaining = remaining - 1",
+          "stdin": [],
+          "stdout": "2\n1\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "08-Q3",
+          "prompt": {
+            "en": "This loop never changes remaining. Add one statement so it displays 2 then 1 and stops.",
+            "zh": "循环从不改变 remaining。增加一条语句，使它显示2、1后停止。"
+          },
+          "hint": {
+            "en": "The condition needs a relevant value to change.",
+            "zh": "条件需要相关数值发生变化。"
+          },
+          "answer": {
+            "en": "Add remaining = remaining - 1 inside the loop after print. It eventually makes remaining > 0 False.",
+            "zh": "在循环内 print 后加入 remaining = remaining - 1，最终使 remaining > 0 为假。"
+          },
+          "code": "remaining = 2\nwhile remaining > 0:\n    print(remaining)",
+          "code_language": "python",
+          "answer_code": "remaining = 2\nwhile remaining > 0:\n    print(remaining)\n    remaining = remaining - 1"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Progress belongs in the repeated block",
+        "zh": "进展应发生在重复块内"
+      },
+      "body": [
+        {
+          "en": "The update leads 2 → 1 → 0.",
+          "zh": "更新使2 → 1 → 0。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The fixed loop decreases remaining after each display. At zero, the next condition fails and repetition ends. This is one simple termination argument: a value moves toward a stopping condition. Not every while loop uses a counter, but every intended terminating loop needs a reason it can stop.",
+          "zh": "修复后每次显示后减少 remaining。到0时下一次条件失败，重复结束。这是简单的终止理由：值朝停止条件移动。并非每个 while 都用计数器，但期望结束的循环都需要能结束的理由。"
+        },
+        "ask": {
+          "en": "Will printing the value alone help it reach zero?",
+          "zh": "只显示值能让它到0吗？"
+        },
+        "expected": {
+          "en": "No; printing does not update it.",
+          "zh": "不能；显示不更新值。"
+        },
+        "if_wrong": {
+          "en": "Reconnect with the assignment repair from Lesson 3.",
+          "zh": "联系第三课的赋值修复。"
+        }
+      },
+      "code": "remaining = 2\nwhile remaining > 0:\n    print(remaining)\n    remaining = remaining - 1",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "remaining = 2\nwhile remaining > 0:\n    print(remaining)\n    remaining = remaining - 1",
+          "stdin": [],
+          "stdout": "2\n1\n"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Validation checks a stated rule",
+        "zh": "验证检查明确规则"
+      },
+      "body": [
+        {
+          "en": "Professional: validation checks whether input satisfies specified constraints.",
+          "zh": "专业说法：验证检查输入是否满足指定约束。"
+        },
+        {
+          "en": "Plainly: reject unsuitable entries and ask again.",
+          "zh": "通俗说法：拒绝不合要求的输入并重问。"
+        },
+        {
+          "en": "Passing a rule does not prove the information is true.",
+          "zh": "通过规则不证明信息真实。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A form can require a score between zero and ten. Validation checks that rule; it cannot prove that the user earned the score entered. Think of a doorway that checks whether a ticket has the required format, not whether every claim on it is true. Keep suitability and factual accuracy separate.",
+          "zh": "表单可要求分数在0至10之间。验证能检查规则，却不能证明用户确实得到该分数。可类比门口检查票的规定形式，而不是证明票上所有陈述真实。区分符合要求与事实准确。"
+        },
+        "ask": {
+          "en": "Could an invented score of 6 pass this range check?",
+          "zh": "编造的6分能通过范围检查吗？"
+        },
+        "expected": {
+          "en": "Yes; it is in range even if inaccurate.",
+          "zh": "能；即使不真实，也在范围内。"
+        },
+        "if_wrong": {
+          "en": "State exactly what the check can establish.",
+          "zh": "明确说出检查能够证明什么。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Retry below or above the range",
+        "zh": "低于或高于范围时重试"
+      },
+      "body": [
+        {
+          "en": "Invalid: score < 0 or score > 10.",
+          "zh": "无效：score < 0 or score > 10。"
+        },
+        {
+          "en": "Either outside side is enough to require a retry.",
+          "zh": "任意一侧超出就需要重试。"
+        },
+        {
+          "en": "Assume input text can be converted to an integer.",
+          "zh": "假设输入文本可转换为整数。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A number is outside this range if it is below zero or above ten. It cannot be both at once, so AND would be wrong for this retry condition. The endpoints themselves are valid and should stop retrying. For this numeric lesson, all input strings are assumed convertible to integers; letters require separate handling.",
+          "zh": "数值低于0或高于10即在范围外。它不可能同时满足两项，所以重试条件用 AND 会错。端点有效，应停止重试。本数值课假设输入字符串都可转整数；字母需要另外处理。"
+        },
+        "ask": {
+          "en": "Why is AND impossible for these two outside comparisons?",
+          "zh": "为什么两个范围外比较不能用 AND？"
+        },
+        "expected": {
+          "en": "A number cannot be below 0 and above 10 simultaneously.",
+          "zh": "一个数不可能同时小于0且大于10。"
+        },
+        "if_wrong": {
+          "en": "Place one example on each side of the number line.",
+          "zh": "在数轴两侧各放一个例子。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Read, check, retry, accept",
+        "zh": "读取、检查、重试、接受"
+      },
+      "body": [
+        {
+          "en": "Given inputs: -1, then 11, then 6.",
+          "zh": "给定输入依次为-1、11、6。"
+        },
+        {
+          "en": "The program finally displays 6.",
+          "zh": "程序最后显示6。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The first input happens before the loop so the condition has a value to inspect. Negative one is invalid, so the body reads eleven. Eleven is also invalid, so it reads six. Six makes both outside comparisons False, ending repetition. The accepted value is displayed once after the loop.",
+          "zh": "首次输入在循环前，使条件有值可检查。-1无效，循环体读取11；11也无效，再读取6。6使两个范围外比较都为假，停止重复。循环后只显示一次接受值。"
+        },
+        "ask": {
+          "en": "How many input reads occur?",
+          "zh": "发生几次输入读取？"
+        },
+        "expected": {
+          "en": "Three, including the initial read.",
+          "zh": "三次，包括首次读取。"
+        },
+        "if_wrong": {
+          "en": "Count the initial input separately from retries.",
+          "zh": "把首次输入与重试次数分开数。"
+        }
+      },
+      "code": "score = int(input())\nwhile score < 0 or score > 10:\n    score = int(input())\nprint(score)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "score = int(input())\nwhile score < 0 or score > 10:\n    score = int(input())\nprint(score)",
+          "stdin": [
+            "-1",
+            "11",
+            "6"
+          ],
+          "stdout": "6\n"
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "headers": [
+          {
+            "en": "Input",
+            "zh": "输入"
+          },
+          {
+            "en": "Retry?",
+            "zh": "重试？"
+          },
+          {
+            "en": "Reason",
+            "zh": "原因"
+          }
+        ],
+        "rows": [
+          [
+            "-1",
+            "Yes\n是",
+            "Below 0\n低于0"
+          ],
+          [
+            "11",
+            "Yes\n是",
+            "Above 10\n高于10"
+          ],
+          [
+            "6",
+            "No\n否",
+            "Inside range\n在范围内"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Test an accepted endpoint",
+        "zh": "测试可接受的端点"
+      },
+      "body": [
+        {
+          "en": "A valid first input causes zero retries.",
+          "zh": "首次输入有效时重试零次。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The endpoint is important because changing greater than to greater than or equal to would wrongly reject ten. Ask whether the loop body executes, not only what the final display is. With a valid first input, the initial read still happens but there is no repeated read.",
+          "zh": "端点重要，因为把大于改为大于或等于会错误拒绝10。除了最终显示，还要问循环体是否执行。首次输入有效时仍发生首次读取，但没有重复读取。"
+        },
+        "ask": {
+          "en": "How many retries happen for first input 10?",
+          "zh": "首次输入10时重试几次？"
+        },
+        "expected": {
+          "en": "Zero.",
+          "zh": "零次。"
+        },
+        "if_wrong": {
+          "en": "Distinguish input reads from body executions.",
+          "zh": "区分输入读取次数与循环体执行次数。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "score = int(input())\nwhile score < 0 or score > 10:\n    score = int(input())\nprint(score)",
+          "stdin": [
+            "10"
+          ],
+          "stdout": "10\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "08-Q4",
+          "prompt": {
+            "en": "Which input stops retrying immediately in this 0–10 inclusive rule?",
+            "zh": "哪个输入能在0至10含端点规则中立即停止重试？"
+          },
+          "hint": {
+            "en": "The endpoints are valid.",
+            "zh": "端点有效。"
+          },
+          "answer": {
+            "en": "10. It is neither below 0 nor above 10, so the retry condition is False.",
+            "zh": "10。它既不低于0也不高于10，所以重试条件为假。"
+          },
+          "options": [
+            {
+              "en": "-1",
+              "zh": "-1"
+            },
+            {
+              "en": "10",
+              "zh": "10"
+            },
+            {
+              "en": "11",
+              "zh": "11"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "An endpoint can finish immediately",
+        "zh": "端点可以立即结束重试"
+      },
+      "body": [
+        {
+          "en": "Input 10: one read, zero retries, output 10.",
+          "zh": "输入10：读取一次，重试零次，输出10。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Validation does not require the user to make a mistake before succeeding. If the first value is valid, the loop should allow the program to continue. Testing that case checks the pre-test behaviour of while as well as the inclusive boundary rule. Both ideas matter to correct validation.",
+          "zh": "验证并不要求用户先犯错才能成功。首值有效时，循环应让程序继续。测试此情况既检查 while 的前测行为，也检查包含端点的规则。两者都影响正确验证。"
+        },
+        "ask": {
+          "en": "Would a forced second input satisfy this design?",
+          "zh": "强制再次输入符合这个设计吗？"
+        },
+        "expected": {
+          "en": "No; valid first input should be accepted.",
+          "zh": "不符合；首值有效应被接受。"
+        },
+        "if_wrong": {
+          "en": "Return to the condition-before-body diagram.",
+          "zh": "回到先条件后循环体的图。"
+        }
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Write a new validation rule",
+        "zh": "编写新的验证规则"
+      },
+      "body": [
+        {
+          "en": "Assume each entered text can be converted to an integer.",
+          "zh": "假设每次输入文本均可转为整数。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Write the initial read, the retry condition, the repeated read and the final display. The values are different from the worked example, so reconstruct the rule from its endpoints. Explain why another input inside the loop is essential and why twenty must not trigger a retry.",
+          "zh": "写首次读取、重试条件、重复读取与最后显示。数值与示范不同，要根据端点重建规则。解释为什么循环内必须再输入，以及为什么20不应触发重试。"
+        },
+        "ask": {
+          "en": "What happens if the repeated input statement is omitted?",
+          "zh": "省略重复输入会怎样？"
+        },
+        "expected": {
+          "en": "An invalid value remains unchanged, so retry can continue forever.",
+          "zh": "无效值不变，重试可能一直继续。"
+        },
+        "if_wrong": {
+          "en": "Check data progress separately from the Boolean condition.",
+          "zh": "把数据进展与布尔条件分开检查。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "value = int(input())\nwhile value < 10 or value > 20:\n    value = int(input())\nprint(value)",
+          "stdin": [
+            "22",
+            "10"
+          ],
+          "stdout": "10\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "08-Q5",
+          "prompt": {
+            "en": "Write validation accepting integers 10 to 20 inclusive. For inputs 22, 10, state the final output.",
+            "zh": "编写接受10至20整数（含端点）的验证。输入22、10时，最后输出什么？"
+          },
+          "hint": {
+            "en": "Retry below 10 or above 20; read another value inside.",
+            "zh": "低于10或高于20时重试；在循环内再读值。"
+          },
+          "answer": {
+            "en": "Use the two outside comparisons joined by or. Input 22 is rejected, 10 accepted, so output is 10.",
+            "zh": "用 or 连接两个范围外比较。拒绝22，接受10，因此输出10。"
+          },
+          "answer_code": "value = int(input())\nwhile value < 10 or value > 20:\n    value = int(input())\nprint(value)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "The read supplies progress",
+        "zh": "读取新值推动进展"
+      },
+      "body": [
+        {
+          "en": "Retry uses OR; both valid endpoints stop the loop.",
+          "zh": "重试使用 OR；两个有效端点都使循环停止。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Here progress comes from obtaining a different input, not from subtracting one from a counter. The loop may require zero, one or many retries depending on the inputs. It terminates when a valid value is entered; the program cannot guarantee that a user will eventually provide one.",
+          "zh": "这里通过取得新输入推进，不是给计数器减1。根据输入，可能重试零次、一次或多次。输入有效值时结束；程序不能保证用户最终一定提供有效值。"
+        },
+        "ask": {
+          "en": "Is the number of retries known in advance?",
+          "zh": "预先知道重试次数吗？"
+        },
+        "expected": {
+          "en": "No.",
+          "zh": "不知道。"
+        },
+        "if_wrong": {
+          "en": "Compare two different input sequences under the same rule.",
+          "zh": "比较相同规则下两组不同输入序列。"
+        }
+      },
+      "code": "value = int(input())\nwhile value < 10 or value > 20:\n    value = int(input())\nprint(value)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "value = int(input())\nwhile value < 10 or value > 20:\n    value = int(input())\nprint(value)",
+          "stdin": [
+            "22",
+            "10"
+          ],
+          "stdout": "10\n"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 1: count the checks and retries",
+        "zh": "离堂检查1：数读取与重试"
+      },
+      "body": [
+        {
+          "en": "Use the given inputs in their stated order.",
+          "zh": "按给定顺序使用输入。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This independent trace distinguishes input reads from retries and checks the upper endpoint. Let the learner make their own input table. The first two values must be rejected for different reasons, while twenty must be accepted. Record whether the explanation identifies both sides of the range.",
+          "zh": "独立跟踪区分读取与重试，并检查上端点。让学生自主制表。前两个值因不同原因被拒绝，20必须接受。记录解释是否识别范围的两侧。"
+        },
+        "ask": {
+          "en": "Why does 20 stop rather than cause another read?",
+          "zh": "为什么20停止而不再读取？"
+        },
+        "expected": {
+          "en": "The upper endpoint is included in the valid range.",
+          "zh": "有效范围包括上端点。"
+        },
+        "if_wrong": {
+          "en": "After the attempt, evaluate each comparison at 20.",
+          "zh": "作答后分别判断20时的两个比较。"
+        }
+      },
+      "code": "value = int(input())\nwhile value < 10 or value > 20:\n    value = int(input())\nprint(value)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "value = int(input())\nwhile value < 10 or value > 20:\n    value = int(input())\nprint(value)",
+          "stdin": [
+            "9",
+            "21",
+            "20"
+          ],
+          "stdout": "20\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "08-E1",
+          "prompt": {
+            "en": "For the 10–20 inclusive program, inputs are 9, 21, 20. Give total reads, retries and output.",
+            "zh": "对10至20含端点程序，输入9、21、20。给读取总次数、重试次数与输出。"
+          },
+          "hint": {
+            "en": "Keep the first read separate from the repeated reads.",
+            "zh": "区分首次读取与重复读取。"
+          },
+          "answer": {
+            "en": "Three reads, two retries, output 20. The final value is a valid endpoint.",
+            "zh": "读取三次，重试两次，输出20。最后值是有效端点。"
+          },
+          "code": "value = int(input())\nwhile value < 10 or value > 20:\n    value = int(input())\nprint(value)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 2: repair the retry condition",
+        "zh": "离堂检查2：修复重试条件"
+      },
+      "body": [
+        {
+          "en": "Explain the wrong behaviour, not only the new symbol.",
+          "zh": "解释错误行为，不只给新符号。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A connector error can let unsuitable input pass without any retry. Ask for one concrete value and the two comparison results. An answer that merely says OR is correct is incomplete reasoning. Accept either a value below ten or above twenty if its explanation shows why the original AND fails.",
+          "zh": "连接词错误会让不合要求输入直接通过。要求给具体值及两个比较结果。只说 OR 正确，理由不完整。低于10或高于20都可，只要说明原 AND 为什么失效。"
+        },
+        "ask": {
+          "en": "Can a number satisfy both original comparisons?",
+          "zh": "一个数能同时满足原来的两个比较吗？"
+        },
+        "expected": {
+          "en": "No.",
+          "zh": "不能。"
+        },
+        "if_wrong": {
+          "en": "After recording, put the chosen value on a number line.",
+          "zh": "记录后把所选值放在数轴上。"
+        }
+      },
+      "code": "value = int(input())\nwhile value < 10 and value > 20:\n    value = int(input())\nprint(value)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "value = int(input())\nwhile value < 10 and value > 20:\n    value = int(input())\nprint(value)",
+          "stdin": [
+            "9"
+          ],
+          "stdout": "9\n"
+        },
+        {
+          "language": "python",
+          "code": "value = int(input())\nwhile value < 10 or value > 20:\n    value = int(input())\nprint(value)",
+          "stdin": [
+            "9",
+            "10"
+          ],
+          "stdout": "10\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "08-E2",
+          "prompt": {
+            "en": "Repair the connector and give one input exposing the original error.",
+            "zh": "修复连接词，并给一个暴露原错误的输入。"
+          },
+          "hint": {
+            "en": "An invalid value can lie outside on just one side.",
+            "zh": "无效值可能仅在一侧范围外。"
+          },
+          "answer": {
+            "en": "Replace and with or. Input 9 exposes the error: the original condition is False and accepts 9, although it is below 10.",
+            "zh": "把 and 改为 or。输入9暴露错误：原条件为假，会接受9，尽管它低于10。"
+          },
+          "code": "value = int(input())\nwhile value < 10 and value > 20:\n    value = int(input())\nprint(value)",
+          "code_language": "python",
+          "answer_code": "value = int(input())\nwhile value < 10 or value > 20:\n    value = int(input())\nprint(value)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Exit review",
+        "zh": "离堂核对"
+      },
+      "body": [
+        {
+          "en": "E1: three reads, two retries, output 20.",
+          "zh": "E1：读取三次，重试两次，输出20。"
+        },
+        {
+          "en": "E2: use OR; 9 or 21 exposes the old AND.",
+          "zh": "E2：使用 OR；9或21能暴露原 AND。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Check two distinct skills: following repeated input and expressing the invalid range. A learner can trace a correct loop while still writing the wrong condition. Use the exit evidence to decide whether the next repair should focus on control flow, Boolean logic or the range endpoints.",
+          "zh": "检查两种不同技能：跟踪重复输入与表达无效范围。学生可能能跟踪正确循环，却写错条件。根据离堂证据决定修复控制流程、布尔逻辑还是范围端点。"
+        },
+        "ask": {
+          "en": "Which part needs a fresh delayed example?",
+          "zh": "哪部分需要间隔后的新例子？"
+        },
+        "expected": {
+          "en": "The part requiring prompts or containing a misconception.",
+          "zh": "需要提示或仍有误解的部分。"
+        },
+        "if_wrong": {
+          "en": "Do not label the whole topic secure from a corrected answer alone.",
+          "zh": "不要仅凭改正答案就认定整个主题稳固。"
+        }
+      }
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Four parts of validation",
+        "zh": "验证的四个部分"
+      },
+      "body": [
+        {
+          "en": "Read → test invalidity → read again if needed → accept.",
+          "zh": "读取 → 判断无效 → 必要时重读 → 接受。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The pattern is stable across many simple range checks. A first value must exist, the retry condition must describe unsuitable data, the body must obtain another value, and the valid result is used afterward. Keep the input-type assumption visible so the program is not credited with handling cases it never checks.",
+          "zh": "这种模式适用于许多简单范围检查。先有初值，重试条件描述不合适数据，循环体取得新值，然后使用有效结果。明确输入类型假设，不能把未处理的情况也算作已支持。"
+        },
+        "ask": {
+          "en": "Does this program handle arbitrary letters safely?",
+          "zh": "这个程序能安全处理任意字母吗？"
+        },
+        "expected": {
+          "en": "No; integer conversion assumes suitable numeric text.",
+          "zh": "不能；整数转换假设输入文本适合转换。"
+        },
+        "if_wrong": {
+          "en": "Separate range validation from conversion-error handling.",
+          "zh": "区分范围验证与转换错误处理。"
+        }
+      }
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Small validation experiments",
+        "zh": "小型验证实验"
+      },
+      "body": [
+        {
+          "en": "If agreed: two short sessions with recorded predictions.",
+          "zh": "若已约定：两次短练习，记录预测。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "One session can trace a valid first value and an invalid-then-valid sequence. Another can change the accepted range and prepare endpoint tests. Write expected behaviour before running, then record actual behaviour. This creates useful testing evidence instead of relying on a vague statement that the program works.",
+          "zh": "一次跟踪首值有效以及无效后有效的序列。另一次改变接受范围，准备端点测试。运行前写预期，之后记录实际行为。这样形成有用测试证据，而不是笼统说程序能用。"
+        },
+        "ask": {
+          "en": "Which endpoint tests will you include?",
+          "zh": "会包括哪些端点测试？"
+        },
+        "expected": {
+          "en": "Both included endpoints and values just outside them.",
+          "zh": "两个被包括的端点及刚超出端点的值。"
+        },
+        "if_wrong": {
+          "en": "Use a table with input, expected and actual columns.",
+          "zh": "用输入、预期、实际三列表。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Input text needs a chosen conversion",
+        "zh": "输入文本需要选定转换"
+      },
+      "body": [
+        {
+          "en": "input() returns text; int converts suitable integer text.",
+          "zh": "input() 返回文本；int 转换适合的整数文本。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Reading a numeric-looking entry does not automatically make it an integer. input returns a string, and int performs a conversion. Here the supplied input is the text twelve, so adding one after conversion gives thirteen. This support example does not claim to handle invalid text such as a word.",
+          "zh": "读入看似数字的内容，不会自动成为整数。input 返回字符串，int 进行转换。本例给定文本12，转换后加1得到13。这个支持示例不宣称能处理单词等不适合转换的文本。"
+        },
+        "ask": {
+          "en": "What operation does int perform here?",
+          "zh": "这里 int 做什么？"
+        },
+        "expected": {
+          "en": "Converts suitable text into an integer value.",
+          "zh": "把合适文本转换成整数值。"
+        },
+        "if_wrong": {
+          "en": "Label text as string and number as integer.",
+          "zh": "把 text 标为字符串，number 标为整数。"
+        }
+      },
+      "code": "text = input()\nnumber = int(text)\nprint(number + 1)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "text = input()\nnumber = int(text)\nprint(number + 1)",
+          "stdin": [
+            "12"
+          ],
+          "stdout": "13\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Length can validate text",
+        "zh": "长度可以验证文本"
+      },
+      "body": [
+        {
+          "en": "Rule: accept strings with at least 3 characters.",
+          "zh": "规则：接受至少3个字符的字符串。"
+        },
+        {
+          "en": "Example inputs: Li, then Mila.",
+          "zh": "示例输入：Li，然后 Mila。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Validation is not restricted to numeric ranges. len supplies a string’s character count for these simple examples. Li has two characters, so it is rejected; Mila has four, so it is accepted. This rule checks length only, not whether the text is a real name or whether spaces are appropriate.",
+          "zh": "验证不限于数值范围。对这些简单例子，len 给出字符串字符数。Li 有两个字符，被拒绝；Mila 有四个，被接受。本规则只检查长度，不检查是否真实姓名或空格是否合适。"
+        },
+        "ask": {
+          "en": "Would three spaces pass this length-only rule?",
+          "zh": "三个空格会通过只检查长度的规则吗？"
+        },
+        "expected": {
+          "en": "Yes; additional suitability rules would be needed.",
+          "zh": "会；还需要其他适合性规则。"
+        },
+        "if_wrong": {
+          "en": "State the exact constraint instead of claiming all unsuitable text is rejected.",
+          "zh": "说明精确约束，不宣称所有不合适文本都会被拒绝。"
+        }
+      },
+      "code": "name = input()\nwhile len(name) < 3:\n    name = input()\nprint(name)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "name = input()\nwhile len(name) < 3:\n    name = input()\nprint(name)",
+          "stdin": [
+            "Li",
+            "Mila"
+          ],
+          "stdout": "Mila\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Choose tests by their purpose",
+        "zh": "按目的选择测试数据"
+      },
+      "body": [
+        {
+          "en": "Normal: valid typical value. Extreme: valid boundary. Exceptional: invalid value.",
+          "zh": "正常：典型有效值。极端：有效边界。异常：无效值。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "For the inclusive integer range ten to twenty, fifteen is a normal valid test, ten and twenty are valid extreme tests, and nine or twenty-one are exceptional invalid tests. Labels describe the purpose of the chosen data. State expected acceptance or rejection, not just the category name.",
+          "zh": "对10至20的含端点整数范围，15是正常有效测试，10和20是有效极端测试，9或21是异常无效测试。名称说明数据的测试目的。要写预期接受或拒绝，不只写类别名。"
+        },
+        "ask": {
+          "en": "Is 21 a valid extreme value in this rule?",
+          "zh": "本规则中21是有效极端值吗？"
+        },
+        "expected": {
+          "en": "No; it is outside and therefore exceptional invalid data.",
+          "zh": "不是；它在范围外，是异常无效数据。"
+        },
+        "if_wrong": {
+          "en": "Mark the permitted interval before classifying tests.",
+          "zh": "分类前先标出允许区间。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Input",
+            "zh": "输入"
+          },
+          {
+            "en": "Purpose",
+            "zh": "目的"
+          },
+          {
+            "en": "Expected",
+            "zh": "预期"
+          }
+        ],
+        "rows": [
+          [
+            "15",
+            "Normal\n正常",
+            "Accept\n接受"
+          ],
+          [
+            "10",
+            "Extreme\n极端",
+            "Accept\n接受"
+          ],
+          [
+            "20",
+            "Extreme\n极端",
+            "Accept\n接受"
+          ],
+          [
+            "21",
+            "Exceptional\n异常",
+            "Retry\n重试"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1269 @@
+{
+  "id": "07",
+  "number": 7,
+  "route": "core",
+  "title": {
+    "en": "Build a running total",
+    "zh": "建立累计总和"
+  },
+  "strapline": {
+    "en": "Carry the total forward, then calculate an average",
+    "zh": "传递累计值，再计算平均值"
+  },
+  "date": "2027-02-06",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Trace and write the running-total algorithm",
+      "zh": "跟踪并编写累计求和算法"
+    },
+    {
+      "en": "Calculate an average from a nonempty collection",
+      "zh": "根据非空集合计算平均值"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Traverse a Python list and update a variable",
+      "zh": "遍历 Python 列表并更新变量"
+    }
+  ],
+  "website_topics": [
+    "sdd-running-total",
+    "sdd-arrays",
+    "sdd-functions"
+  ],
+  "overview": {
+    "en": "One algorithm: initialise once, add every value, then use the final total. Averaging extends the result using a known nonzero count.",
+    "zh": "一个算法：初始化一次，加入每个值，再使用最终总和。平均值使用已知非零数量扩展结果。"
+  },
+  "slow_route": {
+    "en": "Secure total placement and three updates before introducing average; move rounding and support to later.",
+    "zh": "引入平均值前先稳固 total 位置和三次更新；把舍入与支持留后。"
+  },
+  "fast_route": {
+    "en": "Use negative/zero values and rounding support after independent core work; do not add maximum/minimum algorithms.",
+    "zh": "独立完成核心后使用负数、零和舍入支持；不增加最大最小值算法。"
+  },
+  "timing": [
+    {
+      "minutes": "0–8",
+      "activity": {
+        "en": "Retrieve earlier learning",
+        "zh": "提取先前所学"
+      }
+    },
+    {
+      "minutes": "8–20",
+      "activity": {
+        "en": "Explain and practise the first small step",
+        "zh": "讲解并练习第一个小步骤"
+      }
+    },
+    {
+      "minutes": "20–32",
+      "activity": {
+        "en": "Explain and practise the next small step",
+        "zh": "讲解并练习下一个小步骤"
+      }
+    },
+    {
+      "minutes": "32–47",
+      "activity": {
+        "en": "Apply independently and discuss reasoning",
+        "zh": "独立应用并讨论理由"
+      }
+    },
+    {
+      "minutes": "47–55",
+      "activity": {
+        "en": "Complete fresh exit questions",
+        "zh": "完成新的离堂检查题"
+      }
+    },
+    {
+      "minutes": "55–60",
+      "activity": {
+        "en": "Review evidence and agree short follow-up",
+        "zh": "回顾证据并约定简短课后任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Require a correct trace and a fresh repair explaining why initialisation must be outside. Revisit with different data later.",
+    "zh": "要求正确跟踪并独立修复，解释初始化为何在外。稍后更换数据复查。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: about 15 minutes tracing totals for two short nonempty lists.",
+      "zh": "若已约定：约15分钟跟踪两个短非空列表的总和。"
+    },
+    {
+      "en": "Another short session: repair a reset bug and explain average = total / count.",
+      "zh": "另一次短练习：修复重置错误，解释平均值等于总和除以数量。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Software design and development: skills, knowledge and understanding"
+    },
+    {
+      "title": "Python tutorial: control flow",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "section": "if, for and range"
+    },
+    {
+      "title": "Python built-in functions",
+      "url": "https://docs.python.org/3/library/functions.html",
+      "section": "input, int, float, str, len and round as used"
+    }
+  ],
+  "coverage": [
+    "CORE: running-total standard algorithm, initialisation, traversal, accumulator, average, integer/real result, logic errors",
+    "SUPPORT: zero/negative data, round, empty-data precondition and test evidence"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Build a running total",
+        "zh": "建立累计总和"
+      },
+      "body": [
+        {
+          "en": "Each new value joins the total already collected.",
+          "zh": "每个新值加入已经累计的总和。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Last lesson we visited values one at a time. Today each visit will contribute to one total. The important decisions are where the total starts, how it changes, and when the finished result is used. We will trace these decisions before writing a program independently.",
+          "zh": "上一课逐个访问数值。今天每次访问都对同一个总和作贡献。重点是总和在哪里开始、怎样变化、何时使用最终结果。先跟踪这些决定，再独立编程。"
+        },
+        "ask": {
+          "en": "What does traversal guarantee?",
+          "zh": "遍历保证什么？"
+        },
+        "expected": {
+          "en": "Each element is visited in order.",
+          "zh": "按顺序访问每个元素。"
+        },
+        "if_wrong": {
+          "en": "Recover the three-element traversal before adding an accumulator.",
+          "zh": "加入累计变量前先恢复三元素遍历。"
+        }
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Recall visiting every value",
+        "zh": "回忆访问每个值"
+      },
+      "body": [
+        {
+          "en": "The collection supplies 4, 7, 2.",
+          "zh": "集合提供4、7、2。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Keep the traversal mechanism separate from the new calculation. This loop already visits every score correctly. To calculate a total, we will change the work done on each visit, not the collection order. If the learner supplies indices zero, one and two, repair direct traversal first.",
+          "zh": "把遍历机制与新计算分开。本循环已正确访问每个分数。求总和时改变每次访问所做的工作，而不是集合顺序。若学生答下标0、1、2，先修复直接遍历概念。"
+        },
+        "ask": {
+          "en": "What is score on the second iteration?",
+          "zh": "第二轮 score 是多少？"
+        },
+        "expected": {
+          "en": "7.",
+          "zh": "7。"
+        },
+        "if_wrong": {
+          "en": "Point to the second stored element, not its index.",
+          "zh": "指向第二个保存元素，不是下标。"
+        }
+      },
+      "code": "scores = [4, 7, 2]\nfor score in scores:\n    print(score)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [4, 7, 2]\nfor score in scores:\n    print(score)",
+          "stdin": [],
+          "stdout": "4\n7\n2\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "07-Q1",
+          "prompt": {
+            "en": "Give the visited values and the output.",
+            "zh": "给出访问值与输出。"
+          },
+          "hint": {
+            "en": "The loop variable receives elements directly.",
+            "zh": "循环变量直接得到元素。"
+          },
+          "answer": {
+            "en": "It visits and displays 4, 7, 2, each once in order.",
+            "zh": "依次各访问并显示一次4、7、2。"
+          },
+          "code": "scores = [4, 7, 2]\nfor score in scores:\n    print(score)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Change the task, keep traversal",
+        "zh": "改变任务，保留遍历"
+      },
+      "body": [
+        {
+          "en": "The loop can add each value instead of displaying it.",
+          "zh": "循环可以改为加入各值，而不是显示。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Traversal provides the next value. The body decides what to do with it. Replacing display with an update allows us to reuse the same visiting pattern for a new purpose. We still need a separate variable to remember what has been collected so far between iterations.",
+          "zh": "遍历提供下一个值，循环体决定怎样处理它。把显示换成更新，就能为新用途复用访问模式。但仍需要另一个变量，记住两轮之间已经累计了多少。"
+        },
+        "ask": {
+          "en": "What must survive between iterations?",
+          "zh": "两轮之间必须保留什么？"
+        },
+        "expected": {
+          "en": "The total so far.",
+          "zh": "目前的累计总和。"
+        },
+        "if_wrong": {
+          "en": "Introduce one separate total cell beside the collection.",
+          "zh": "在集合旁画一个独立 total 格。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "An accumulator remembers progress",
+        "zh": "累计变量记住进展"
+      },
+      "body": [
+        {
+          "en": "Professional: an accumulator stores a result built across repeated updates.",
+          "zh": "专业说法：累计变量保存经多次更新建立的结果。"
+        },
+        {
+          "en": "Plainly: keep the sum so far.",
+          "zh": "通俗说法：记住目前加到多少。"
+        },
+        {
+          "en": "Start a sum at 0 before adding its values.",
+          "zh": "加入数值前，总和从0开始。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Imagine a shopping subtotal that grows as each item price is added. The subtotal must carry forward rather than restart for every item. This analogy explains accumulation, but our examples are exact small numbers, not a full payment system. A sum starts at zero because adding zero does not change the first value.",
+          "zh": "想象购物小计，每加入一件商品价格就更新。小计必须继续保留，不能每件商品重新开始。类比解释累计，但这里只用小型精确数值，不是完整支付系统。求和从0开始，因为加0不改变第一个值。"
+        },
+        "ask": {
+          "en": "Why initialise to 0 rather than the first score plus an extra 1?",
+          "zh": "为什么初始化为0，而不是额外加1？"
+        },
+        "expected": {
+          "en": "Zero contributes nothing extra to the sum.",
+          "zh": "0不会额外增加总和。"
+        },
+        "if_wrong": {
+          "en": "Test a one-element collection to expose an unwanted starting amount.",
+          "zh": "用一个元素的集合检查多余起始量。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Initialise, add, then display",
+        "zh": "初始化、累加、显示"
+      },
+      "body": [
+        {
+          "en": "total: 0 → 4 → 11 → 13.",
+          "zh": "total：0 → 4 → 11 → 13。"
+        },
+        {
+          "en": "Initialise once before the loop.",
+          "zh": "循环前只初始化一次。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Before any score is processed, total is zero. The first visit adds four, the second adds seven to the current four, and the third adds two to eleven. Only after traversal ends do we display thirteen. The update reads the old total and current score before storing the new total.",
+          "zh": "处理任何分数之前 total 为0。第一次加4；第二次在当前4上加7；第三次在11上加2。遍历结束后才显示13。更新先读取旧 total 与当前 score，再保存新 total。"
+        },
+        "ask": {
+          "en": "What two values are added on the second visit?",
+          "zh": "第二次访问相加的是哪两个值？"
+        },
+        "expected": {
+          "en": "Current total 4 and current score 7.",
+          "zh": "当前 total 4与当前 score 7。"
+        },
+        "if_wrong": {
+          "en": "Keep score and total in different columns.",
+          "zh": "把 score 与 total 放在不同列。"
+        }
+      },
+      "code": "scores = [4, 7, 2]\ntotal = 0\nfor score in scores:\n    total = total + score\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [4, 7, 2]\ntotal = 0\nfor score in scores:\n    total = total + score\nprint(total)",
+          "stdin": [],
+          "stdout": "13\n"
+        }
+      ],
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Visit",
+            "zh": "访问"
+          },
+          {
+            "en": "score",
+            "zh": "score"
+          },
+          {
+            "en": "total after update",
+            "zh": "更新后 total"
+          }
+        ],
+        "rows": [
+          [
+            "Start\n开始",
+            "-",
+            "0"
+          ],
+          [
+            "1",
+            "4",
+            "4"
+          ],
+          [
+            "2",
+            "7",
+            "11"
+          ],
+          [
+            "3",
+            "2",
+            "13"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Trace the subtotal",
+        "zh": "跟踪累计值"
+      },
+      "body": [
+        {
+          "en": "Record all three updates before the final display.",
+          "zh": "最终显示前记录三次更新。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This is the same algorithm with changed data. Ask for the intermediate totals, because a correct final mental sum does not show whether the program was understood. The learner should explain what total means after each iteration: the sum of values visited so far, not the next value to visit.",
+          "zh": "算法相同，数据改变。要求中间总和，因为心算最后总和正确，不代表理解程序。学生应解释每轮后 total 的含义：目前已访问值的总和，不是下一个访问值。"
+        },
+        "ask": {
+          "en": "After two visits, what does 8 represent?",
+          "zh": "访问两次后，8代表什么？"
+        },
+        "expected": {
+          "en": "The sum of the first two values, 3 and 5.",
+          "zh": "前两个值3与5的和。"
+        },
+        "if_wrong": {
+          "en": "Bracket the visited portion of the collection.",
+          "zh": "用括号标出已访问部分。"
+        }
+      },
+      "code": "values = [3, 5, 4]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [3, 5, 4]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "12\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "07-Q2",
+          "prompt": {
+            "en": "Give total after each update, then the output.",
+            "zh": "给出每次更新后的 total，再给输出。"
+          },
+          "hint": {
+            "en": "Add the current value to the total already stored.",
+            "zh": "将当前值加入已经保存的总和。"
+          },
+          "answer": {
+            "en": "Totals: 3, 8, 12. The output is 12 once.",
+            "zh": "累计值为3、8、12。只输出一次12。"
+          },
+          "code": "values = [3, 5, 4]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "The total describes visited data",
+        "zh": "总和描述已访问数据"
+      },
+      "body": [
+        {
+          "en": "After visit 2, total is 3 + 5 = 8.",
+          "zh": "第2次后，total 为3 + 5 = 8。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "At every stage the accumulator summarises the values already processed. Before the loop that set is empty and total is zero. After the last visit it covers the whole collection. This meaning is more useful than memorising the final answer because it helps locate a wrong update.",
+          "zh": "每个阶段，累计变量概括已处理的值。循环前尚未处理任何值，所以 total 为0。最后访问后，它覆盖整个集合。这个含义比记住最终答案更有用，因为能帮助定位错误更新。"
+        },
+        "ask": {
+          "en": "When does total describe all values?",
+          "zh": "什么时候 total 描述所有值？"
+        },
+        "expected": {
+          "en": "After the last iteration.",
+          "zh": "最后一轮之后。"
+        },
+        "if_wrong": {
+          "en": "Identify the processed portion before checking the arithmetic.",
+          "zh": "核对算术前先指出已处理部分。"
+        }
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Find the reset bug",
+        "zh": "找出重置错误"
+      },
+      "body": [
+        {
+          "en": "Actual output 4 is a clue about the last element.",
+          "zh": "实际输出4提示它只留下最后元素。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The program runs, so this is a logic problem rather than a syntax problem. Each visit resets the accumulated progress before adding one value. Trace the second iteration carefully: the earlier three is erased. Repair the placement, not the data, so the algorithm works for other collections too.",
+          "zh": "程序能运行，因此是逻辑问题，不是语法问题。每次访问先清除累计进展，再加入一个值。仔细跟踪第二轮：之前的3被抹掉。要改位置，不改数据，才能处理其他集合。"
+        },
+        "ask": {
+          "en": "What happens immediately before adding 5?",
+          "zh": "加入5之前立即发生什么？"
+        },
+        "expected": {
+          "en": "total is reset to 0.",
+          "zh": "total 被重置为0。"
+        },
+        "if_wrong": {
+          "en": "Highlight every execution of the initialisation line.",
+          "zh": "标出初始化行每次执行。"
+        }
+      },
+      "code": "values = [3, 5, 4]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [3, 5, 4]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "4\n"
+        },
+        {
+          "language": "python",
+          "code": "values = [3, 5, 4]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "12\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "07-Q3",
+          "prompt": {
+            "en": "The intended sum is 12, but the program displays 4. Repair the reset and explain.",
+            "zh": "想要总和12，程序却显示4。修复重置位置并解释。"
+          },
+          "hint": {
+            "en": "Which line erases earlier progress on every iteration?",
+            "zh": "哪行每轮抹去之前进展？"
+          },
+          "answer": {
+            "en": "Move total = 0 before the loop. Inside, it resets on each visit, so only the last value survives.",
+            "zh": "把 total = 0 移到循环前。在里面会每轮重置，只留下最后一个值。"
+          },
+          "code": "values = [3, 5, 4]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total)",
+          "code_language": "python",
+          "answer_code": "values = [3, 5, 4]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Initialise once, not every visit",
+        "zh": "只初始化一次，不逐次重置"
+      },
+      "body": [
+        {
+          "en": "Place total = 0 outside the loop.",
+          "zh": "把 total = 0 放在循环外。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The corrected program prepares one empty total before processing starts, then preserves it across updates. The body still runs once per value, but it no longer destroys earlier additions. This is a placement error: all statements can be valid Python while their arrangement implements the wrong behaviour.",
+          "zh": "修复程序在处理开始前准备一个空总和，然后在更新间保留它。循环体仍对每个值执行一次，却不再破坏之前的累加。这是位置错误：所有语句都可能是有效 Python，但安排实现了错误行为。"
+        },
+        "ask": {
+          "en": "Which line should execute only once?",
+          "zh": "哪行只应执行一次？"
+        },
+        "expected": {
+          "en": "total = 0.",
+          "zh": "total = 0。"
+        },
+        "if_wrong": {
+          "en": "Match initialise/add/display with before/inside/after positions.",
+          "zh": "把初始化、累加、显示对应到前、内、后。"
+        }
+      },
+      "code": "values = [3, 5, 4]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [3, 5, 4]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "12\n"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Average uses a completed total",
+        "zh": "平均值使用完整总和"
+      },
+      "body": [
+        {
+          "en": "Professional: arithmetic mean = total / number of values.",
+          "zh": "专业说法：算术平均值＝总和除以数值数量。"
+        },
+        {
+          "en": "Plainly: share the total equally across the entries.",
+          "zh": "通俗说法：把总和平均分给各项。"
+        },
+        {
+          "en": "The count must be greater than zero.",
+          "zh": "数量必须大于0。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Imagine sharing the collected points equally across the recorded attempts. The total divided by the number of attempts gives the mean. This is a mathematical summary, not a claim that each attempt really had that score. We require a nonempty collection so division by zero cannot occur.",
+          "zh": "想象把累计积分平均分给记录的各次尝试。总和除以次数得到平均值。这是数学概括，不是说每次实际都得了这个分数。要求集合非空，以免除以0。"
+        },
+        "ask": {
+          "en": "Why must we know the count as well as total?",
+          "zh": "为什么除了总和还必须知道数量？"
+        },
+        "expected": {
+          "en": "The same total shared among different counts gives different means.",
+          "zh": "相同总和分给不同数量会得到不同平均值。"
+        },
+        "if_wrong": {
+          "en": "Compare 12 shared among 3 entries with 12 among 4.",
+          "zh": "比较12分给3项与4项。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Count the values with len",
+        "zh": "用 len 取得数量"
+      },
+      "body": [
+        {
+          "en": "len(scores) is 3.",
+          "zh": "len(scores) 为3。"
+        },
+        {
+          "en": "Python / produces a floating-point result here.",
+          "zh": "这里 Python / 产生浮点结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "len provides the number of elements, not the last index. After the loop, total is thirteen and the count is three, so Python displays a decimal approximation to thirteen divided by three. The average calculation is outside the loop because we want the mean of the complete collection.",
+          "zh": "len 提供元素数量，不是最后下标。循环后 total 为13，数量为3，所以 Python 显示13除以3的小数近似值。平均值计算在循环外，因为我们要整个集合的平均值。"
+        },
+        "ask": {
+          "en": "Should we divide by the last index 2?",
+          "zh": "应该除以最后下标2吗？"
+        },
+        "expected": {
+          "en": "No; there are 3 values.",
+          "zh": "不应；有3个值。"
+        },
+        "if_wrong": {
+          "en": "Draw three entries and count them separately from indices.",
+          "zh": "画三个元素，把计数与下标分开。"
+        }
+      },
+      "code": "scores = [4, 7, 2]\ntotal = 0\nfor score in scores:\n    total = total + score\naverage = total / len(scores)\nprint(average)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [4, 7, 2]\ntotal = 0\nfor score in scores:\n    total = total + score\naverage = total / len(scores)\nprint(average)",
+          "stdin": [],
+          "stdout": "4.333333333333333\n"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "A mean need not be an integer",
+        "zh": "平均值不必是整数"
+      },
+      "body": [
+        {
+          "en": "Retain a fractional result when the requirement needs it.",
+          "zh": "要求需要时应保留小数结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The data values can be integers while their mean is not. Do not discard the fractional part merely because the inputs were whole numbers. Decide the result type from the operation and requirement. Here normal division gives four point five, which is the required arithmetic mean.",
+          "zh": "数据可以是整数，而平均值不是。不要因为输入是整数就丢掉小数部分。结果类型应根据操作与要求决定。这里普通除法得到4.5，才是要求的算术平均值。"
+        },
+        "ask": {
+          "en": "Why would 4 lose information?",
+          "zh": "为什么4会丢失信息？"
+        },
+        "expected": {
+          "en": "It omits the fractional 0.5.",
+          "zh": "它省略了小数部分0.5。"
+        },
+        "if_wrong": {
+          "en": "Use equal sharing to show the remaining two points across four entries.",
+          "zh": "用平均分配说明余下2分分给4项。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "print(18 / 4)",
+          "stdin": [],
+          "stdout": "4.5\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "07-Q4",
+          "prompt": {
+            "en": "A nonempty collection has total 18 and 4 values. What is its mean?",
+            "zh": "非空集合总和18，有4个值。平均值是多少？"
+          },
+          "hint": {
+            "en": "Use the number of values, not the last index.",
+            "zh": "使用数值数量，不是最后下标。"
+          },
+          "answer": {
+            "en": "4.5, calculated as 18 / 4. Integer inputs can produce a fractional mean.",
+            "zh": "4.5，即18 / 4。整数输入也可能产生带小数的平均值。"
+          },
+          "options": [
+            {
+              "en": "4",
+              "zh": "4"
+            },
+            {
+              "en": "4.5",
+              "zh": "4.5"
+            },
+            {
+              "en": "6",
+              "zh": "6"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Choose the operation deliberately",
+        "zh": "有意识地选择操作"
+      },
+      "body": [
+        {
+          "en": "18 / 4 = 4.5.",
+          "zh": "18 / 4 = 4.5。"
+        },
+        {
+          "en": "Rounding is a separate decision, not part of summing.",
+          "zh": "舍入是另一个决定，不是求和本身。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The mean is four point five. We should not silently replace division with a whole-number result. If a task requests rounding, apply that requirement explicitly after obtaining the mean. Today’s core target is the correct total and denominator; optional support demonstrates a rounding function separately.",
+          "zh": "平均值为4.5。不能悄悄把除法替换为整数量结果。若题目要求舍入，应在得到平均值后明确执行。核心目标是正确总和与分母；支持页另行展示舍入函数。"
+        },
+        "ask": {
+          "en": "Where should a rounding requirement be checked?",
+          "zh": "在哪里核查舍入要求？"
+        },
+        "expected": {
+          "en": "In the specification or stated output requirement.",
+          "zh": "在规格或明确的输出要求中。"
+        },
+        "if_wrong": {
+          "en": "Do not add rounding merely to make an answer look simpler.",
+          "zh": "不要只是为了答案更简单而自行舍入。"
+        }
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Build the complete small algorithm",
+        "zh": "构建完整的小算法"
+      },
+      "body": [
+        {
+          "en": "Precondition: the supplied collection is nonempty.",
+          "zh": "前提：给定集合非空。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Plan the three stages before typing: prepare the total, add every score, then report total and mean. Keep the count tied to the collection using len rather than a remembered number. Explain why the average is calculated after traversal and why the total begins at zero.",
+          "zh": "输入代码前先规划三阶段：准备总和、加入每个分数、报告总和与平均值。用 len 让数量与集合对应，而不是记一个数字。解释为什么遍历后计算平均值，以及总和为何从0开始。"
+        },
+        "ask": {
+          "en": "Which stages occur once?",
+          "zh": "哪些阶段只执行一次？"
+        },
+        "expected": {
+          "en": "Initialisation and final reporting.",
+          "zh": "初始化与最后报告。"
+        },
+        "if_wrong": {
+          "en": "Arrange three labelled cards before writing code.",
+          "zh": "写代码前排列三个阶段标签。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [5, 8, 2]\ntotal = 0\nfor score in scores:\n    total = total + score\nprint(total)\nprint(total / len(scores))",
+          "stdin": [],
+          "stdout": "15\n5.0\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "07-Q5",
+          "prompt": {
+            "en": "Write a program for [5, 8, 2] that displays the total and then the mean.",
+            "zh": "为 [5, 8, 2] 编写程序，先显示总和，再显示平均值。"
+          },
+          "hint": {
+            "en": "Initialise once; add each value; divide after traversal.",
+            "zh": "初始化一次；逐个加入；遍历后相除。"
+          },
+          "answer": {
+            "en": "Total 15, mean 5.0 in Python output. Divide by 3 values after finishing the loop.",
+            "zh": "总和15；Python 输出平均值5.0。循环结束后除以3个值。"
+          },
+          "answer_code": "scores = [5, 8, 2]\ntotal = 0\nfor score in scores:\n    total = total + score\nprint(total)\nprint(total / len(scores))"
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "headers": [
+          {
+            "en": "Position",
+            "zh": "位置"
+          },
+          {
+            "en": "Action",
+            "zh": "动作"
+          }
+        ],
+        "rows": [
+          [
+            "Before\n之前",
+            "Initialise total\n初始化总和"
+          ],
+          [
+            "Inside\n内部",
+            "Add current value\n加入当前值"
+          ],
+          [
+            "After\n之后",
+            "Report total and mean\n报告总和与平均值"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check both outputs",
+        "zh": "核对两个输出"
+      },
+      "body": [
+        {
+          "en": "Display 15, then 5.0.",
+          "zh": "先显示15，再显示5.0。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The total is fifteen after adding five, eight and two. There are three values, so the mean is five. Python’s normal division displays this result as 5.0. That textual form does not make the mean a different mathematical quantity from five; it reflects the result representation.",
+          "zh": "加入5、8、2后总和15。有三个值，平均值5。Python 普通除法显示为5.0。这个文本形式不意味着数学量不同于5，而是反映结果表示方式。"
+        },
+        "ask": {
+          "en": "Does 5.0 mean the average is wrong?",
+          "zh": "显示5.0意味着平均值错了吗？"
+        },
+        "expected": {
+          "en": "No; it represents the mean 5.",
+          "zh": "不意味着；它表示平均值5。"
+        },
+        "if_wrong": {
+          "en": "Distinguish numeric value from display formatting.",
+          "zh": "区分数值与显示格式。"
+        }
+      },
+      "code": "scores = [5, 8, 2]\ntotal = 0\nfor score in scores:\n    total = total + score\nprint(total)\nprint(total / len(scores))",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [5, 8, 2]\ntotal = 0\nfor score in scores:\n    total = total + score\nprint(total)\nprint(total / len(scores))",
+          "stdin": [],
+          "stdout": "15\n5.0\n"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 1: trace fresh data",
+        "zh": "离堂检查1：跟踪新数据"
+      },
+      "body": [
+        {
+          "en": "Explain what the middle total represents.",
+          "zh": "解释中间总和代表什么。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use the fresh values to test the algorithm rather than memory of a previous sum. Ask for the middle total as evidence of progress across iterations. Avoid supplying the table or pointing at the initialisation during the first attempt. Record both answer and any help used.",
+          "zh": "用新数值检查算法，不依赖之前总和的记忆。要求中间总和，作为跨轮累计的证据。首次尝试时不提供表格，也不指着初始化提醒。记录答案及帮助。"
+        },
+        "ask": {
+          "en": "What does total 7 include?",
+          "zh": "总和7包括什么？"
+        },
+        "expected": {
+          "en": "The first two values, 6 and 1.",
+          "zh": "前两个值6与1。"
+        },
+        "if_wrong": {
+          "en": "After the attempt, bracket the processed prefix.",
+          "zh": "作答后标出已处理的前段。"
+        }
+      },
+      "code": "values = [6, 1, 5]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [6, 1, 5]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "12\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "07-E1",
+          "prompt": {
+            "en": "Independently: give total after each update and the output.",
+            "zh": "独立完成：给出每次更新后的 total 及输出。"
+          },
+          "hint": {
+            "en": "After trying, use one row per visited value.",
+            "zh": "先尝试；需要时每个访问值写一行。"
+          },
+          "answer": {
+            "en": "Totals are 6, 7, 12; output is 12.",
+            "zh": "累计值为6、7、12；输出12。"
+          },
+          "code": "values = [6, 1, 5]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 2: repair the algorithm",
+        "zh": "离堂检查2：修复算法"
+      },
+      "body": [
+        {
+          "en": "Change placement, not the data.",
+          "zh": "改变位置，不改变数据。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This task combines the established accumulator rule with the mean calculation. The learner must identify the reset, not merely replace the final answer with a constant. Ask why moving the line preserves earlier values. A correct patch without that explanation may still be pattern matching rather than understanding.",
+          "zh": "本题组合累计规则与平均值。学生必须找到重置，而不是直接用常数替换最后答案。追问移动该行为何保留先前值。改对却解释不出，可能仍只是模式匹配。"
+        },
+        "ask": {
+          "en": "Why would printing 4 directly fail as a repair?",
+          "zh": "为什么直接显示4不算修复？"
+        },
+        "expected": {
+          "en": "It would not calculate the mean for changed data.",
+          "zh": "它不能为变化数据计算平均值。"
+        },
+        "if_wrong": {
+          "en": "After recording, change one input mentally to test the proposed repair.",
+          "zh": "记录后在脑中改变一个输入，测试修复是否有效。"
+        }
+      },
+      "code": "values = [2, 6, 4]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total / len(values))",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [2, 6, 4]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total / len(values))",
+          "stdin": [],
+          "stdout": "1.3333333333333333\n"
+        },
+        {
+          "language": "python",
+          "code": "values = [2, 6, 4]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total / len(values))",
+          "stdin": [],
+          "stdout": "4.0\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "07-E2",
+          "prompt": {
+            "en": "Repair the program to calculate the mean of all three values. Explain the changed placement.",
+            "zh": "修复程序，计算三个值的平均值，并解释位置修改。"
+          },
+          "hint": {
+            "en": "Keep earlier additions across iterations.",
+            "zh": "在各轮之间保留之前的累加。"
+          },
+          "answer": {
+            "en": "Move total = 0 before the loop. The repaired total is 12 and mean is 4.0; resetting inside discards earlier values.",
+            "zh": "把 total = 0 移到循环前。修复后总和12，平均值4.0；在里面重置会丢弃先前值。"
+          },
+          "code": "values = [2, 6, 4]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total / len(values))",
+          "code_language": "python",
+          "answer_code": "values = [2, 6, 4]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total / len(values))"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Exit review",
+        "zh": "离堂核对"
+      },
+      "body": [
+        {
+          "en": "E1: 6, 7, 12; output 12.",
+          "zh": "E1：6、7、12；输出12。"
+        },
+        {
+          "en": "E2: initialise before the loop; mean 4.0.",
+          "zh": "E2：循环前初始化；平均值4.0。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The two exits provide different evidence: tracing shows what the current program does, while repair shows how to make it satisfy a requirement. Keep them distinct when recording progress. If initialisation placement remains insecure, return to a two-value example rather than introducing a larger dataset.",
+          "zh": "两题提供不同证据：跟踪说明程序现在做什么，修复说明怎样使它满足要求。记录进度时分开看。若初始化位置仍不稳，回到两个值的例子，不增加数据规模。"
+        },
+        "ask": {
+          "en": "Which skill was independent: tracing, repair, or both?",
+          "zh": "哪项是独立完成：跟踪、修复，还是两者？"
+        },
+        "expected": {
+          "en": "Record the observed level of help for each.",
+          "zh": "分别记录观察到的帮助程度。"
+        },
+        "if_wrong": {
+          "en": "Do not count a corrected second attempt as an untouched first attempt.",
+          "zh": "不要把修正后的第二次作答算作原本独立的首次作答。"
+        }
+      }
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "One total, many contributions",
+        "zh": "一个总和，多次贡献"
+      },
+      "body": [
+        {
+          "en": "Initialise once → add every value → use final total.",
+          "zh": "初始化一次 → 加入每个值 → 使用最终总和。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This is a standard algorithm you can recognise in many contexts: scores, counts or measurements. Variable names and values may change, but the accumulator must preserve progress. An average adds one final operation with a valid count. Meaningful tracing remains more useful than memorising one exact program.",
+          "zh": "这是可用于分数、数量或测量等情境的标准算法。变量名和数据会变，但累计变量必须保留进展。平均值再增加一次使用有效数量的最终操作。理解跟踪比背一段固定程序更有用。"
+        },
+        "ask": {
+          "en": "What must not happen on every visit?",
+          "zh": "每次访问时绝不能发生什么？"
+        },
+        "expected": {
+          "en": "Resetting the running total.",
+          "zh": "重置累计总和。"
+        },
+        "if_wrong": {
+          "en": "Ask the learner to place initialise/add/use on the loop diagram.",
+          "zh": "让学生在循环图上标初始化、加入、使用。"
+        }
+      }
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Short algorithm practice",
+        "zh": "简短算法练习"
+      },
+      "body": [
+        {
+          "en": "If agreed: two short sessions with different data.",
+          "zh": "若已约定：用不同数据做两次短练习。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "First trace totals for two small lists and explain one intermediate result. On another day, repair a reset bug and calculate the mean. Keep datasets small enough to focus on the algorithm rather than arithmetic workload. Note any hints used so the next lesson can recheck the right step.",
+          "zh": "先跟踪两个小列表的总和，并解释一个中间结果。另一天修复重置错误并计算平均值。数据保持小，关注算法而不是算术负担。记录使用的提示，让下课检查合适步骤。"
+        },
+        "ask": {
+          "en": "What makes your explanation transferable to new data?",
+          "zh": "什么使解释能用于新数据？"
+        },
+        "expected": {
+          "en": "It describes initialisation, accumulation and final division rather than specific numbers.",
+          "zh": "描述初始化、累计和最终相除，而非具体数字。"
+        },
+        "if_wrong": {
+          "en": "Replace remembered totals with a description of the process.",
+          "zh": "用过程描述替代记住的总和。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Zero and negative values still contribute",
+        "zh": "零和负数也参与累计"
+      },
+      "body": [
+        {
+          "en": "Adding 0 leaves the total unchanged; adding -2 reduces it by 2.",
+          "zh": "加0不变；加-2使总和减少2。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "A running total need not increase on every iteration. It follows arithmetic for the data supplied. Here five becomes five again after adding zero, then three after adding negative two. The shopping-subtotal analogy has limits; not every dataset contains only positive contributions.",
+          "zh": "累计总和不一定每轮都增加，而是按给定数据计算。这里先得到5，加0仍为5，再加负2得到3。购物小计类比有局限，并非所有数据都只有正贡献。"
+        },
+        "ask": {
+          "en": "Is an unchanged total proof that an iteration was skipped?",
+          "zh": "总和不变就证明跳过了一轮吗？"
+        },
+        "expected": {
+          "en": "No; adding zero also leaves it unchanged.",
+          "zh": "不是；加0也会保持不变。"
+        },
+        "if_wrong": {
+          "en": "Track the visited value as well as the total.",
+          "zh": "同时跟踪访问值与总和。"
+        }
+      },
+      "code": "values = [5, 0, -2]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [5, 0, -2]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "3\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Use a predefined rounding function",
+        "zh": "使用预定义舍入函数"
+      },
+      "body": [
+        {
+          "en": "round(value, 2) rounds to two decimal places.",
+          "zh": "round(value, 2) 舍入到两位小数。"
+        },
+        {
+          "en": "It returns a value; it does not guarantee trailing-zero formatting.",
+          "zh": "它返回数值，不保证补齐末尾零的格式。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "A predefined function supplies an operation already implemented by the language. round receives the value and requested decimal places, then returns a rounded numeric result. We choose a non-tie example here. Python has specific half-way rounding behaviour, so avoid claiming every value ending in five always rounds upward.",
+          "zh": "预定义函数提供语言已实现的操作。round 接收数值与小数位数，返回舍入后的数值。这里选择非中点例子。Python 对恰好中点有特定规则，不要声称所有末尾为5的数都会向上进位。"
+        },
+        "ask": {
+          "en": "Does round change average unless its result is assigned?",
+          "zh": "不赋值时，round 会改变 average 吗？"
+        },
+        "expected": {
+          "en": "No; it returns a result used here by print.",
+          "zh": "不会；它返回结果，这里交给 print。"
+        },
+        "if_wrong": {
+          "en": "Reconnect this with expression versus assignment.",
+          "zh": "联系表达式与赋值的区别。"
+        }
+      },
+      "code": "average = 10 / 3\nprint(round(average, 2))",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "average = 10 / 3\nprint(round(average, 2))",
+          "stdin": [],
+          "stdout": "3.33\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "State the precondition",
+        "zh": "说明前提条件"
+      },
+      "body": [
+        {
+          "en": "A sum of no values can be 0; a mean still needs a nonzero count.",
+          "zh": "没有值的总和可以为0；平均值仍需要非零数量。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Summing and averaging have different requirements. Starting total at zero can describe an empty sum, but division by an empty count is undefined for this task and fails in Python. State the nonempty-data assumption clearly, or design explicit handling instead of pretending every list is safe.",
+          "zh": "求和与平均值有不同要求。总和从0开始可以描述空集合的和，但本题空数量的相除没有定义，在 Python 中也会失败。应明确非空假设，或设计明确处理，不要假装所有列表都安全。"
+        },
+        "ask": {
+          "en": "Does a valid summing step guarantee a valid averaging step?",
+          "zh": "求和步骤有效就保证平均值步骤有效吗？"
+        },
+        "expected": {
+          "en": "No; the count must be checked.",
+          "zh": "不保证；必须检查数量。"
+        },
+        "if_wrong": {
+          "en": "Separate the accumulator result from the denominator.",
+          "zh": "把累计结果与分母分开。"
+        }
+      },
+      "questions": [
+        {
+          "id": "07-S1",
+          "prompt": {
+            "en": "Why does the mean program require a nonempty collection?",
+            "zh": "平均值程序为什么要求非空集合？"
+          },
+          "hint": {
+            "en": "Think about the denominator when there are no values.",
+            "zh": "想想没有值时分母是多少。"
+          },
+          "answer": {
+            "en": "len would be 0, so total / len(values) would divide by zero. The program must reject or separately handle empty data.",
+            "zh": "len 会为0，所以 total / len(values) 会除以0。程序必须拒绝空数据或另外处理。"
+          }
+        }
+      ]
+    }
+  ]
+}

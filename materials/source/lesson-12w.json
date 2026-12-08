@@ -1,0 +1,1226 @@
+{
+  "id": "12w",
+  "number": 12,
+  "route": "wdd",
+  "title": {
+    "en": "Plan a usable small website",
+    "zh": "规划实用的小网站"
+  },
+  "strapline": {
+    "en": "Turn a brief into a wireframe and routes.",
+    "zh": "把需求变成线框图与导航路径。"
+  },
+  "date": "2027-03-13",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Extract testable requirements and plan two linked pages.",
+      "zh": "提取可测试需求，规划两个互相链接的页面。"
+    },
+    {
+      "en": "Map a wireframe to a minimal HTML page with a heading, paragraph and link.",
+      "zh": "把线框图对应到有标题、段落和链接的最小 HTML 页。"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Read a small table and explain a simple condition.",
+      "zh": "能读小表格，并解释简单条件。"
+    }
+  ],
+  "website_topics": [
+    "web-requirements",
+    "web-navigation",
+    "web-prototypes",
+    "web-html",
+    "web-links"
+  ],
+  "coverage": [
+    "requirements: end-user and functional",
+    "wireframes and consistency",
+    "navigation structure",
+    "low-fidelity prototypes",
+    "testable acceptance evidence",
+    "HTML html/head/title/body/h1/p/a and href"
+  ],
+  "overview": {
+    "en": "WDD alternative only. The main skill is planning a two-page club site. Implementation follows in 13w; change the order if school assessment begins earlier.",
+    "zh": "仅为 WDD 替代路线。主技能是规划两页社团网站；13w 再实现。若学校考核更早，应提前安排路线训练。"
+  },
+  "slow_route": {
+    "en": "Keep one worked example and one guided task. Use the first exit task only as a diagnostic; schedule the second fresh check after reteaching, not after revealing its answer.",
+    "zh": "保留一个示范和一个指导任务。第一道离堂题可作诊断；重教后另排第二道新题，不要看答案后仍算独立。"
+  },
+  "fast_route": {
+    "en": "Complete the core first, then choose one support task and explain a new case. Do not rush through both school options.",
+    "zh": "先做核心，再选一个支架任务并解释新情境；不要赶进度把两条学校选项都学一遍。"
+  },
+  "timing": [
+    {
+      "minutes": "0–6",
+      "activity": {
+        "en": "Retrieve and set the goal",
+        "zh": "回顾并明确目标"
+      }
+    },
+    {
+      "minutes": "6–18",
+      "activity": {
+        "en": "Explain and model one small example",
+        "zh": "讲解并示范一个小例子"
+      }
+    },
+    {
+      "minutes": "18–34",
+      "activity": {
+        "en": "Guided practice and feedback",
+        "zh": "指导练习与反馈"
+      }
+    },
+    {
+      "minutes": "34–46",
+      "activity": {
+        "en": "Apply and repair",
+        "zh": "应用与修正"
+      }
+    },
+    {
+      "minutes": "46–56",
+      "activity": {
+        "en": "Two fresh independent checks",
+        "zh": "两道全新独立检查"
+      }
+    },
+    {
+      "minutes": "56–60",
+      "activity": {
+        "en": "Review and choose short follow-up",
+        "zh": "回顾并选简短后续任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record each exit first attempt as I (independent), P (prompted) or R (reteach). Both fresh checks need correct reasoning without hints. A repeat or answer view cannot become I; use a new equivalent case after support.",
+    "zh": "把每道离堂题第一次作答记为 I（独立）、P（提示后）或 R（需重教）。两道新题都须无提示且推理正确。重做或看过答案不能变为 I；帮助后改用等价新题。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: spend about 5 minutes reading web-requirements, 5 drawing a two-page club wireframe, and 5 writing two click tests.",
+      "zh": "如已商定：约5分钟读 web-requirements，5分钟画两页社团线框图，5分钟写两项点击测试。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Web design and development / Database design and development"
+    },
+    {
+      "title": "MDN: HTML and CSS reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "section": "Elements, attributes and links; CSS selectors and declarations"
+    }
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Plan a usable small website",
+        "zh": "规划实用的小网站"
+      },
+      "body": [
+        {
+          "en": "Turn a brief into a wireframe and routes.",
+          "zh": "把需求变成线框图与导航路径。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Today we plan a small website for a repair club. We are choosing the Web option instead of the Database option. The goal is a plan another person can follow, rather than a finished professional website. We will turn the brief into visible decisions and checks.",
+          "zh": "今天为修理社团规划一个小网站。我们选择网页选项，它替代数据库选项。目标是做出别人能理解的设计计划，而不是专业成品网站。我们会把需求转成看得见的决定和检查。"
+        },
+        "ask": {
+          "en": "What would a new visitor need to find first?",
+          "zh": "新访客最先需要找到什么？"
+        },
+        "expected": {
+          "en": "A relevant task, such as the meeting time or how to join.",
+          "zh": "相关任务，例如活动时间或加入方式。"
+        },
+        "if_wrong": {
+          "en": "Name a specific visitor and one question they want answered; avoid starting with favourite colours.",
+          "zh": "先指定一位访客及其想解决的问题，不要从喜欢什么颜色开始。"
+        }
+      },
+      "slide_number": 1
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Recall a user task",
+        "zh": "回顾用户任务"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Before designing pages, recall the difference between receiving information, changing it and showing a result. This example is a calculation, not a web requirement yet. Explain the operation rather than naming the screen where you might see it; a screen can contain different kinds of activity.",
+          "zh": "设计页面前，先回顾接收信息、处理信息和显示结果的区别。此例是计算，还不是网页需求。请解释操作，不要只说它在哪个屏幕上；同一屏幕可能包含不同活动。"
+        },
+        "ask": {
+          "en": "Which category fits, and why?",
+          "zh": "属于哪一类？为什么？"
+        },
+        "expected": {
+          "en": "Processing: multiplication transforms the input into a total. Displaying £12 would be output.",
+          "zh": "处理：乘法把输入变成总金额。显示 £12 才是输出。"
+        },
+        "if_wrong": {
+          "en": "Ask whether the number is merely entered or is being transformed by multiplication.",
+          "zh": "问这个数只是被输入，还是正在经过乘法处理。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q1",
+          "prompt": {
+            "en": "A program receives quantity 3 and calculates 3 × £4. Is the calculation input, processing or output?",
+            "zh": "程序收到数量 3，并计算 3 × £4。这一步是输入、处理还是输出？"
+          },
+          "hint": {
+            "en": "Look at what happens to the received value.",
+            "zh": "看收到的数值被怎样处理。"
+          },
+          "answer": {
+            "en": "Processing: multiplication transforms the input into a total. Displaying £12 would be output.",
+            "zh": "处理：乘法把输入变成总金额。显示 £12 才是输出。"
+          },
+          "options": [
+            {
+              "en": "Input",
+              "zh": "输入"
+            },
+            {
+              "en": "Processing",
+              "zh": "处理"
+            },
+            {
+              "en": "Output",
+              "zh": "输出"
+            }
+          ],
+          "correct": 1
+        }
+      ],
+      "slide_number": 2
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check the operation",
+        "zh": "核对操作"
+      },
+      "body": [
+        {
+          "en": "Processing: multiplication transforms the input into a total.",
+          "zh": "处理：乘法把输入变成总金额。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Processing: multiplication transforms the input into a total. Displaying £12 would be output. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。处理：乘法把输入变成总金额。显示 £12 才是输出。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Processing: multiplication transforms the input into a total. Displaying £12 would be output.",
+          "zh": "处理：乘法把输入变成总金额。显示 £12 才是输出。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 3
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Requirements that can be checked",
+        "zh": "可以检查的需求"
+      },
+      "body": [
+        {
+          "en": "Professional: a requirement states a needed function or quality of the solution.",
+          "zh": "专业：需求说明方案必须具备的功能或质量。"
+        },
+        {
+          "en": "Plain: say what the visitor must be able to do.",
+          "zh": "通俗：说清访客必须能够做什么。"
+        },
+        {
+          "en": "Replace “nice” with observable evidence.",
+          "zh": "把“好看”改成可观察的证据。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A requirement is a condition the solution needs to meet. For our club, a visitor must find the meeting day and open a joining page. A vague wish such as attractive gives us little to test. We can instead agree clear headings, readable text and a consistent menu on both pages.",
+          "zh": "需求是方案需要满足的条件。对这个社团，访客应找到活动日并打开加入页面。“美观”这样的愿望很难测试；可以改为明确标题、易读文字和两页一致的菜单。"
+        },
+        "ask": {
+          "en": "How would you check “find the meeting day”?",
+          "zh": "怎样检查“找到活动日”？"
+        },
+        "expected": {
+          "en": "Open the page and verify the stated day is present and easy to locate under a clear heading.",
+          "zh": "打开页面，核对日期存在并能在清楚标题下找到。"
+        },
+        "if_wrong": {
+          "en": "Ask for an action and an observable result instead of a personal opinion.",
+          "zh": "让学生说出操作和可观察结果，不只表达个人喜好。"
+        }
+      },
+      "slide_number": 4
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Turn the brief into checks",
+        "zh": "把需求变成检查"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read the brief once, then separate its two needs. Avoid adding a payment system or collecting personal details: neither is requested. Write statements that a partner could check using the finished pages. You may use your own wording if the required day and destination remain precise.",
+          "zh": "读一遍需求，再拆成两个需要。不要添加付款或收集个人信息，这些都未被要求。写出同伴能在成品中检查的描述；可以换说法，但日期与目的页面必须明确。"
+        },
+        "ask": {
+          "en": "What must be visible, and what must be clickable?",
+          "zh": "什么必须可见，什么必须可点击？"
+        },
+        "expected": {
+          "en": "The home page must display Tuesday as the meeting day. A Join link must open the joining-instructions page. Each can be checked by viewing or clicking.",
+          "zh": "首页必须显示周二为活动日；Join 链接必须打开加入说明页。分别可用查看和点击检验。"
+        },
+        "if_wrong": {
+          "en": "Underline “Tuesday” and “joining instructions”; turn each into a separate requirement.",
+          "zh": "圈出“周二”和“加入说明”，分别写成需求。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q2",
+          "prompt": {
+            "en": "The brief says: show Tuesday meetings and let visitors open joining instructions. Write two testable requirements.",
+            "zh": "需求写着：显示周二活动，并让访客打开加入说明。写出两条可测试需求。"
+          },
+          "hint": {
+            "en": "Use “The site must…” and name the information or destination.",
+            "zh": "用“网站必须……”说明信息或目标页面。"
+          },
+          "answer": {
+            "en": "The home page must display Tuesday as the meeting day. A Join link must open the joining-instructions page. Each can be checked by viewing or clicking.",
+            "zh": "首页必须显示周二为活动日；Join 链接必须打开加入说明页。分别可用查看和点击检验。"
+          }
+        }
+      ],
+      "slide_number": 5
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Two requirements, two checks",
+        "zh": "两条需求，两种检查"
+      },
+      "body": [
+        {
+          "en": "Show Tuesday on Home; make Join open the joining instructions.",
+          "zh": "首页显示周二；让 Join 打开加入说明。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. The home page must display Tuesday as the meeting day. A Join link must open the joining-instructions page. Each can be checked by viewing or clicking. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。首页必须显示周二为活动日；Join 链接必须打开加入说明页。分别可用查看和点击检验。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "The home page must display Tuesday as the meeting day. A Join link must open the joining-instructions page. Each can be checked by viewing or clicking.",
+          "zh": "首页必须显示周二为活动日；Join 链接必须打开加入说明页。分别可用查看和点击检验。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 6
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "A wireframe is a floor plan",
+        "zh": "线框图像平面图"
+      },
+      "body": [
+        {
+          "en": "Professional: a wireframe shows the planned arrangement of interface elements.",
+          "zh": "专业：线框图表示界面元素的预定布局。"
+        },
+        {
+          "en": "Plain: boxes show where the useful parts will go.",
+          "zh": "通俗：用方框标出有用内容放在哪里。"
+        },
+        {
+          "en": "Like a floor plan, it shows positions; it does not prove the finished site works.",
+          "zh": "像平面图一样表示位置，但不能证明成品能运行。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Imagine arranging a club room before buying furniture. A floor plan gives places to the entrance, noticeboard and tables. Our wireframe does the same for a heading, menu and content. The mapping is about arrangement only: the drawing cannot prove that a real link opens or a video plays.",
+          "zh": "想象买家具前先安排社团房间。平面图标出入口、公告栏和桌子。线框图同样安排标题、菜单和内容。这只是位置上的类比：图本身不能证明真实链接能打开或视频能播放。"
+        },
+        "ask": {
+          "en": "What does the noticeboard correspond to? What does the plan not prove?",
+          "zh": "公告栏对应什么？计划不能证明什么？"
+        },
+        "expected": {
+          "en": "The information region; the plan does not prove working links or media.",
+          "zh": "信息区域；计划不能证明链接或媒体可运行。"
+        },
+        "if_wrong": {
+          "en": "Separate a place reserved for a link from a working link in an implemented page.",
+          "zh": "区分为链接预留的位置与已实现的可用链接。"
+        }
+      },
+      "slide_number": 7
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Place the most useful information",
+        "zh": "安排最有用的信息"
+      },
+      "body": [
+        {
+          "en": "Repair Club: help visitors find when to attend and how to join.",
+          "zh": "修理社团：让访客找到活动时间和加入方法。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Here is a deliberately plain wireframe. The shared menu is directly below the heading. The meeting day appears before a large photo because it answers the visitor’s immediate question. The joining page keeps the same heading and navigation position, so the visitor need not learn a different arrangement.",
+          "zh": "这是刻意保持简洁的线框图。共享菜单紧靠标题下方。活动日期排在大照片之前，因为它先回答访客的主要问题。加入页保持标题与导航位置一致，访客就不需要重新找路。"
+        },
+        "ask": {
+          "en": "Why put the meeting detail before the photo?",
+          "zh": "为什么活动信息先于照片？"
+        },
+        "expected": {
+          "en": "It prioritises the visitor’s task, rather than decorative size.",
+          "zh": "优先满足访客任务，而非装饰大小。"
+        },
+        "if_wrong": {
+          "en": "Ask what the visitor needs to decide before travelling to the club.",
+          "zh": "问访客出发去社团前要先确定什么。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Region",
+            "zh": "区域"
+          },
+          {
+            "en": "Home",
+            "zh": "首页"
+          },
+          {
+            "en": "Join",
+            "zh": "加入页"
+          }
+        ],
+        "rows": [
+          [
+            "Top\n顶部",
+            "Club heading\n社团标题",
+            "Club heading\n社团标题"
+          ],
+          [
+            "Below\n下方",
+            "Home | Join\n首页 | 加入",
+            "Home | Join\n首页 | 加入"
+          ],
+          [
+            "Main\n主体",
+            "Tuesday meeting\n周二活动",
+            "Joining steps\n加入步骤"
+          ],
+          [
+            "Later\n后方",
+            "Club photo\n社团照片",
+            "Contact method\n联系方法"
+          ]
+        ]
+      },
+      "slide_number": 8
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Improve a draft layout",
+        "zh": "改进布局草图"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This draft contains all the information, but presence alone does not make it convenient to use. Choose changes you can justify with the visitor’s task. You do not need to draw artistic pictures. A labelled box and a reason will communicate the design decision accurately.",
+          "zh": "这个草图虽有全部信息，但有信息不等于方便使用。选出能用访客任务解释的改进；不需要画精美图。标记方框并说明原因，就能准确传达设计决定。"
+        },
+        "ask": {
+          "en": "Which two changes reduce searching?",
+          "zh": "哪两项改进能减少寻找？"
+        },
+        "expected": {
+          "en": "Move the meeting information near the top under a clear heading. Keep the menu in the same position on both pages, so visitors can find it predictably.",
+          "zh": "把活动信息放在靠上位置并配清晰标题；两页菜单位置一致，让访客能按预期找到。"
+        },
+        "if_wrong": {
+          "en": "Ask the student to pretend to be a visitor looking for Tuesday’s meeting time.",
+          "zh": "让学生扮演寻找周二活动时间的访客。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q3",
+          "prompt": {
+            "en": "A draft places a large photo first, hides the meeting day at the bottom and moves the menu on the Join page. Give two improvements linked to user needs.",
+            "zh": "草图把大照片放首位、活动日藏底部，并在加入页移动菜单。给出两项与用户需求相关的改进。"
+          },
+          "hint": {
+            "en": "Consider finding important information and recognising navigation.",
+            "zh": "考虑找到重要信息，以及辨认导航。"
+          },
+          "answer": {
+            "en": "Move the meeting information near the top under a clear heading. Keep the menu in the same position on both pages, so visitors can find it predictably.",
+            "zh": "把活动信息放在靠上位置并配清晰标题；两页菜单位置一致，让访客能按预期找到。"
+          }
+        }
+      ],
+      "slide_number": 9
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check your layout reasons",
+        "zh": "核对布局理由"
+      },
+      "body": [
+        {
+          "en": "Move meeting information near the top; keep the menu position consistent.",
+          "zh": "活动信息靠上；菜单位置保持一致。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Move the meeting information near the top under a clear heading. Keep the menu in the same position on both pages, so visitors can find it predictably. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。把活动信息放在靠上位置并配清晰标题；两页菜单位置一致，让访客能按预期找到。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Move the meeting information near the top under a clear heading. Keep the menu in the same position on both pages, so visitors can find it predictably.",
+          "zh": "把活动信息放在靠上位置并配清晰标题；两页菜单位置一致，让访客能按预期找到。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 10
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Navigation is a set of routes",
+        "zh": "导航是一组路径"
+      },
+      "body": [
+        {
+          "en": "A navigation structure identifies pages and how visitors move between them.",
+          "zh": "导航结构标出页面及访客在页面间移动的方式。"
+        },
+        {
+          "en": "A menu label describes the destination; the link must lead there.",
+          "zh": "菜单文字说明目的地，链接必须确实通向那里。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A menu is not just decorative text. It promises a route to another place. For this two-page site, the Home page needs a Join link and the Join page needs a way back. Plan the destinations first; the exact filenames will be used when we implement the links.",
+          "zh": "菜单不仅是装饰文字，还承诺一条通往其他位置的路径。这个两页站点需要从首页到加入页，也需要返回路径。先规划目的地，实现时再把它对应到准确文件名。"
+        },
+        "ask": {
+          "en": "What happens if the joining page has no route back?",
+          "zh": "加入页没有返回路径会怎样？"
+        },
+        "expected": {
+          "en": "The visitor loses a planned navigation route and must use another method such as the browser Back button.",
+          "zh": "访客失去站内规划的返回路径，只能借助浏览器后退等方式。"
+        },
+        "if_wrong": {
+          "en": "Do not count the browser Back button as the site menu requirement being satisfied.",
+          "zh": "不能用浏览器后退按钮来证明网站菜单需求已满足。"
+        }
+      },
+      "slide_number": 11
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Follow the planned route",
+        "zh": "沿规划路径前进"
+      },
+      "body": [
+        {
+          "en": "Each menu item has a label and a target page.",
+          "zh": "每个菜单项都有文字与目标页。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Trace the route with your finger. From index.html, the Join item should open join.html. From join.html, Home should open index.html. This table is a navigation plan, not code. It lets us check both directions without assuming that a link works merely because it looks like a button.",
+          "zh": "用手指追踪路径：index.html 的 Join 应打开 join.html；join.html 的 Home 应打开 index.html。这张表是导航计划，不是代码。它让我们检查双向路径，不能只因链接像按钮就认定可用。"
+        },
+        "ask": {
+          "en": "Which row checks the return journey?",
+          "zh": "哪一行检查返回路径？"
+        },
+        "expected": {
+          "en": "The join.html → Home → index.html row.",
+          "zh": "join.html → Home → index.html 那一行。"
+        },
+        "if_wrong": {
+          "en": "Start on the target page and ask which route takes you back to the beginning.",
+          "zh": "从目的页出发，问哪条路径返回起点。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Start page",
+            "zh": "起点页面"
+          },
+          {
+            "en": "Menu item",
+            "zh": "菜单项"
+          },
+          {
+            "en": "Destination",
+            "zh": "目标"
+          }
+        ],
+        "rows": [
+          [
+            "index.html",
+            "Join\n加入",
+            "join.html"
+          ],
+          [
+            "join.html",
+            "Home\n首页",
+            "index.html"
+          ]
+        ]
+      },
+      "slide_number": 12
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Does the route fulfil the promise?",
+        "zh": "路径兑现承诺了吗"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A link can open a real page and still be wrong. This example deliberately reaches an existing page, so simply checking for an error message is not enough. Match the menu label to the intended destination and name the requirement that the observed behaviour fails.",
+          "zh": "链接即使打开真实页面也可能错误。这个例子刻意通向存在的页面，所以只看是否报错不够。把菜单文字与预期目标对应，指出实际行为违背的需求。"
+        },
+        "ask": {
+          "en": "Is “it opens something” sufficient evidence?",
+          "zh": "“打开了某个页面”足够吗？"
+        },
+        "expected": {
+          "en": "Correct navigation fails: the link destination does not match the joining task. Colour consistency alone cannot fix the wrong target.",
+          "zh": "导航正确性失败：目的地不符合加入任务。只统一颜色无法修复错误目标。"
+        },
+        "if_wrong": {
+          "en": "Ask which information the visitor expected after selecting Join.",
+          "zh": "问访客点 Join 后预期看到什么信息。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q4",
+          "prompt": {
+            "en": "A menu item says Join but opens photos.html. Which requirement fails?",
+            "zh": "菜单写 Join，却打开 photos.html。哪项需求失败？"
+          },
+          "hint": {
+            "en": "Compare the promised destination with the actual destination.",
+            "zh": "对照承诺与实际目的地。"
+          },
+          "answer": {
+            "en": "Correct navigation fails: the link destination does not match the joining task. Colour consistency alone cannot fix the wrong target.",
+            "zh": "导航正确性失败：目的地不符合加入任务。只统一颜色无法修复错误目标。"
+          },
+          "options": [
+            {
+              "en": "The intended navigation route",
+              "zh": "预期导航路径"
+            },
+            {
+              "en": "The image colour depth",
+              "zh": "图像色深"
+            },
+            {
+              "en": "The audio sampling rate",
+              "zh": "音频采样率"
+            }
+          ],
+          "correct": 0
+        }
+      ],
+      "slide_number": 13
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "A working link can be the wrong link",
+        "zh": "能打开也可能链接错误"
+      },
+      "body": [
+        {
+          "en": "The Join label promises joining instructions, so its destination must match.",
+          "zh": "Join 文字承诺加入说明，因此目标必须相符。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Correct navigation fails: the link destination does not match the joining task. Colour consistency alone cannot fix the wrong target. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。导航正确性失败：目的地不符合加入任务。只统一颜色无法修复错误目标。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Correct navigation fails: the link destination does not match the joining task. Colour consistency alone cannot fix the wrong target.",
+          "zh": "导航正确性失败：目的地不符合加入任务。只统一颜色无法修复错误目标。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 14
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Read a minimal HTML page",
+        "zh": "读懂最小 HTML 页面"
+      },
+      "body": [
+        {
+          "en": "HTML marks the structure and meaning of page content.",
+          "zh": "HTML 标记网页内容的结构与含义。"
+        },
+        {
+          "en": "head holds information about the page; body holds displayed page content.",
+          "zh": "head 放网页相关信息；body 放页面显示的内容。"
+        },
+        {
+          "en": "h1 is a heading, p a paragraph, and a a link.",
+          "zh": "h1 是标题，p 是段落，a 是链接。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "We can now connect the drawing to a small real page. HTML gives the content its structure. The title text names the browser tab; the h1 is the visible main heading in the page. The paragraph supplies the meeting time, and the anchor links to join.html. Read each role before attempting to memorise brackets.",
+          "zh": "现在把草图对应到真实小页面。HTML 赋予内容结构。title 文字用于浏览器标签页，h1 是页面中可见的主标题。段落提供活动时间，a 链接到 join.html。先读懂角色，再考虑记忆括号。"
+        },
+        "ask": {
+          "en": "Which text appears as the page heading, and where does Join lead?",
+          "zh": "哪个文字是页面主标题？Join 通向哪里？"
+        },
+        "expected": {
+          "en": "Tuesday repairs is the h1 heading; Join opens join.html. Repair Club is the browser-tab title.",
+          "zh": "Tuesday repairs 是 h1 标题；Join 打开 join.html；Repair Club 是标签页标题。"
+        },
+        "if_wrong": {
+          "en": "Point to the head/body boundary. Do not treat title and h1 as interchangeable elements.",
+          "zh": "指出 head/body 边界，不要把 title 与 h1 当作可互换元素。"
+        }
+      },
+      "code": "<!doctype html>\n<html>\n<head><title>Repair Club</title></head>\n<body>\n<h1>Tuesday repairs</h1>\n<p>Meet at 4 pm.</p>\n<a href=\"join.html\">Join</a>\n</body>\n</html>",
+      "code_language": "html",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<!doctype html>\\n<html>\\n<head><title>Repair Club</title></head>\\n<body>\\n<h1>Tuesday repairs</h1>\\n<p>Meet at 4 pm.</p>\\n<a href=\"join.html\">Join</a>\\n</body>\\n</html>')\nassert p.tags==['html', 'head', 'title', 'body', 'h1', 'p', 'a']\nassert ('a', {'href': 'join.html'}) in p.attrs\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 15
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Match the HTML to the design",
+        "zh": "把 HTML 对应到设计"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This page uses the same small set of elements with different content. Identify the three requested parts without relying on their position in the sketch. Attribute values and visible text have different jobs: read the code carefully. You only need to explain this page, not write a complete website from memory.",
+          "zh": "此页使用相同少量元素，但内容不同。不靠草图位置，找出三个指定部分。属性值与可见文字作用不同，请仔细读代码。现在只需解释此页，不要求凭记忆写整站。"
+        },
+        "ask": {
+          "en": "Which part gives the destination rather than the clickable words?",
+          "zh": "哪部分给出目标，而非可点文字？"
+        },
+        "expected": {
+          "en": "Tab: Art Club. Main heading: Saturday drawing. Destination: join.html. The clickable word Join is the label, not the filename.",
+          "zh": "标签页：Art Club；主标题：Saturday drawing；目标：join.html。可点文字 Join 是标签，不是文件名。"
+        },
+        "if_wrong": {
+          "en": "Cover all but the anchor line and compare the href value with the text between its tags.",
+          "zh": "只露出 a 这一行，对比 href 值与标签之间的文字。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q5",
+          "prompt": {
+            "en": "In this page, name the browser-tab title, the visible main heading and the link destination.",
+            "zh": "在此网页中，指出浏览器标签页标题、可见主标题和链接目的地。"
+          },
+          "hint": {
+            "en": "Separate title, h1 and the href attribute.",
+            "zh": "区分 title、h1 与 href 属性。"
+          },
+          "answer": {
+            "en": "Tab: Art Club. Main heading: Saturday drawing. Destination: join.html. The clickable word Join is the label, not the filename.",
+            "zh": "标签页：Art Club；主标题：Saturday drawing；目标：join.html。可点文字 Join 是标签，不是文件名。"
+          },
+          "code": "<head><title>Art Club</title></head>\n<body>\n<h1>Saturday drawing</h1>\n<p>Bring a pencil.</p>\n<a href=\"join.html\">Join</a>\n</body>",
+          "code_language": "html"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<head><title>Art Club</title></head>\\n<body>\\n<h1>Saturday drawing</h1>\\n<p>Bring a pencil.</p>\\n<a href=\"join.html\">Join</a>\\n</body>')\nassert p.tags==['head', 'title', 'body', 'h1', 'p', 'a']\nassert ('a', {'href': 'join.html'}) in p.attrs\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 16
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check three different jobs",
+        "zh": "核对三种不同作用"
+      },
+      "body": [
+        {
+          "en": "Tab: Art Club. Page heading: Saturday drawing. Link target: join.html.",
+          "zh": "标签页：Art Club；页面主标题：Saturday drawing；链接目标：join.html。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Tab: Art Club. Main heading: Saturday drawing. Destination: join.html. The clickable word Join is the label, not the filename. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。标签页：Art Club；主标题：Saturday drawing；目标：join.html。可点文字 Join 是标签，不是文件名。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Tab: Art Club. Main heading: Saturday drawing. Destination: join.html. The clickable word Join is the label, not the filename.",
+          "zh": "标签页：Art Club；主标题：Saturday drawing；目标：join.html。可点文字 Join 是标签，不是文件名。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 17
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: film club",
+        "zh": "独立检查：电影社团"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This is a fresh club with a different meeting time. Work without opening the earlier examples. Give your requirements and the planned routes before I comment. I will record whether you worked independently or needed a prompt. If we use the hint, this attempt remains prompted even after a correct revision.",
+          "zh": "这是新社团，时间也不同。不要打开前面的例子，先写需求和路径再听反馈。我会记录是否独立完成或需要提示。若用了提示，即使订正正确，这次仍记为提示后完成。"
+        },
+        "ask": {
+          "en": "What must each page provide, and how can visitors move?",
+          "zh": "每页提供什么，访客如何移动？"
+        },
+        "expected": {
+          "en": "Home must show Friday 4 pm; Membership must show joining instructions. Home links to Membership, and Membership links back to Home with consistent menu labels.",
+          "zh": "首页须显示周五下午4点；会员页须显示加入说明。首页链接会员页，会员页返回首页，菜单文字一致。"
+        },
+        "if_wrong": {
+          "en": "Record P or R before support; then use a fresh art-club brief with Saturday at 10 am for a later check.",
+          "zh": "帮助前先记 P 或 R；之后用“艺术社团周六10点”的新需求复查。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E1",
+          "prompt": {
+            "en": "A film club needs a home page showing Friday at 4 pm and a page explaining membership. Give two requirements and a two-page navigation plan.",
+            "zh": "电影社团需要首页显示周五下午4点，另页说明会员加入。写两条需求及两页导航计划。"
+          },
+          "hint": {
+            "en": "Identify one visible fact and a route in each direction.",
+            "zh": "找一项应显示的信息，以及两个方向的路径。"
+          },
+          "answer": {
+            "en": "Home must show Friday 4 pm; Membership must show joining instructions. Home links to Membership, and Membership links back to Home with consistent menu labels.",
+            "zh": "首页须显示周五下午4点；会员页须显示加入说明。首页链接会员页，会员页返回首页，菜单文字一致。"
+          }
+        }
+      ],
+      "slide_number": 18
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: library route",
+        "zh": "独立检查：图书馆路径"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use only the information on this slide. A strength and a weakness can coexist in the same control. Explain both, then describe a repeatable test for the correction. Do not infer that the whole website is complete from this one route; we are checking one stated behaviour.",
+          "zh": "只用本页信息。同一控件可以同时有优点和不足。解释两者，再描述可重复的修正测试。不要由一条路径推断整站已完成；我们只检查一项明确行为。"
+        },
+        "ask": {
+          "en": "What would you do and what would you expect?",
+          "zh": "你会做什么，预期看到什么？"
+        },
+        "expected": {
+          "en": "The label is easy to recognise. Its destination is wrong. After correcting the target, click Events and verify the events page and its event information appear.",
+          "zh": "标签容易辨认，但目的地错误。改正目标后点 Events，核对活动页及活动信息是否显示。"
+        },
+        "if_wrong": {
+          "en": "Keep first evidence. Reteach with a Tickets link before assessing a new Map link example.",
+          "zh": "保留首次证据。用 Tickets 链接重教，再用新的 Map 链接情境评估。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E2",
+          "prompt": {
+            "en": "A library prototype has a clear Events label. Clicking it opens a staff page. State one design strength, one failed requirement and one precise correction test.",
+            "zh": "图书馆原型的 Events 标签很清楚，但点击打开职员页。说出一个设计优点、一个失败需求和一个准确的修正测试。"
+          },
+          "hint": {
+            "en": "Separate the visibility of a label from its destination.",
+            "zh": "区分标签是否清楚与目标是否正确。"
+          },
+          "answer": {
+            "en": "The label is easy to recognise. Its destination is wrong. After correcting the target, click Events and verify the events page and its event information appear.",
+            "zh": "标签容易辨认，但目的地错误。改正目标后点 Events，核对活动页及活动信息是否显示。"
+          }
+        }
+      ],
+      "slide_number": 19
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check the two new designs",
+        "zh": "核对两个新设计"
+      },
+      "body": [
+        {
+          "en": "Film club: meeting information, joining instructions and routes in both directions.",
+          "zh": "电影社团：活动信息、加入说明、双向路径。"
+        },
+        {
+          "en": "Library: clear label, incorrect destination; click again after repairing the target.",
+          "zh": "图书馆：标签清楚但目标错误，修正后再次点击验证。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare your two explanations with these essentials. The first requires both information and navigation; the second separates a visible design strength from a failed destination. Keep any extra sensible detail, but remove claims that the evidence does not support. We will record hints separately from an independent first answer.",
+          "zh": "对照这两题的关键点。第一题同时需要信息和导航；第二题区分可见设计优点与错误目的地。合理补充可保留，但去掉证据不支持的结论。提示与首次独立答案分别记录。"
+        },
+        "ask": {
+          "en": "Which requirement can you now test precisely?",
+          "zh": "哪项需求现在能准确测试？"
+        },
+        "expected": {
+          "en": "A named action with a named expected page or visible fact.",
+          "zh": "指定操作加指定预期页面或信息。"
+        },
+        "if_wrong": {
+          "en": "Rewrite one vague claim as an action and an expected result.",
+          "zh": "把一个含糊结论改写成操作与预期结果。"
+        }
+      },
+      "slide_number": 20
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "A design someone else can follow",
+        "zh": "别人能照着做的设计"
+      },
+      "body": [
+        {
+          "en": "Requirement → layout → navigation → suitable prototype test.",
+          "zh": "需求 → 布局 → 导航 → 合适的原型测试。"
+        },
+        {
+          "en": "Consistency helps visitors recognise familiar controls.",
+          "zh": "一致性帮助访客辨认熟悉的控件。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Explain the chain in your own words. A requirement tells us what is needed; the wireframe allocates space; navigation specifies routes; the prototype gives limited evidence about whether the design works for a task. Next lesson we will translate part of this plan into HTML and CSS, keeping the same user purpose.",
+          "zh": "用自己的话解释这条链。需求说明需要什么，线框图分配位置，导航规定路径，原型提供设计是否支持任务的有限证据。下课把部分计划转成 HTML 和 CSS，并继续围绕同一用户目的。"
+        },
+        "ask": {
+          "en": "What should stay the same when we start coding?",
+          "zh": "开始编码时什么应保持一致？"
+        },
+        "expected": {
+          "en": "The user requirements and planned navigation, unless a justified design revision is recorded.",
+          "zh": "用户需求与规划导航，除非记录了有理由的设计修改。"
+        },
+        "if_wrong": {
+          "en": "Return to the brief rather than treating coding as a new unrelated task.",
+          "zh": "回到需求，不要把编码当成无关新任务。"
+        }
+      },
+      "slide_number": 21
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "A small plan to bring back",
+        "zh": "带回来的一份小计划"
+      },
+      "body": [
+        {
+          "en": "If agreed: spend about 5 minutes reading web-requirements, 5 drawing a two-page club wireframe, and 5 writing two click tests.",
+          "zh": "如已商定：约5分钟读 web-requirements，5分钟画两页社团线框图，5分钟写两项点击测试。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Only agree this follow-up if there is time between sessions. Choose a different club and keep the plan to two pages. Bring the sketch and two expected results, not a polished website. At the next lesson, explain one decision before looking at any examples; that will help us choose the right starting point.",
+          "zh": "只有课间时间允许才安排这项任务。换一个社团，计划只含两页。带回草图与两个预期结果，不必做精美网站。下课开始前先解释一个设计决定，再看示例，以便选择合适起点。"
+        },
+        "ask": {
+          "en": "Which club and user task will you choose?",
+          "zh": "选哪个社团与用户任务？"
+        },
+        "expected": {
+          "en": "A small, specific brief with one visible fact and a navigation goal.",
+          "zh": "小而明确的需求，含一个可见信息与一个导航目标。"
+        },
+        "if_wrong": {
+          "en": "Offer a sports-club brief but leave the layout and expected results to the learner.",
+          "zh": "可以给运动社团情境，但布局与预期结果由学生决定。"
+        }
+      },
+      "slide_number": 22
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: three-page navigation",
+        "zh": "支架：三页导航"
+      },
+      "body": [
+        {
+          "en": "Extend only when the two-page plan is secure.",
+          "zh": "两页规划稳妥后才拓展。"
+        },
+        {
+          "en": "Add Gallery; keep the same menu on all pages.",
+          "zh": "加入 Gallery 画廊页，各页保持相同菜单。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "This extension adds one page without changing the planning method. Decide which pages the menu names, then check every planned route. More pages create more destinations to verify; they do not justify guessing filenames. If the two-page return route is still uncertain, return to that core task instead.",
+          "zh": "此拓展增加一页，方法不变。先确定菜单列出的页面，再核对每条路径。页面增加意味着更多目的地需要检验，不代表可以猜文件名。如果两页返回路径仍不稳，就先回到核心任务。"
+        },
+        "ask": {
+          "en": "How would you avoid a different menu on Gallery?",
+          "zh": "怎样避免画廊页出现不同菜单？"
+        },
+        "expected": {
+          "en": "Reuse the agreed menu labels and positions, then compare each page.",
+          "zh": "复用约定菜单文字和位置，再逐页比较。"
+        },
+        "if_wrong": {
+          "en": "Place the three sketches side by side and mark the shared regions.",
+          "zh": "并排放三张草图，标出共同区域。"
+        }
+      },
+      "slide_number": 23
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: paper-test record",
+        "zh": "支架：纸面测试记录"
+      },
+      "body": [
+        {
+          "en": "Write what the participant actually did before suggesting a redesign.",
+          "zh": "先记参与者实际做了什么，再提出修改。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "A useful observation is more specific than they liked it. Ask someone to find the meeting day on the sketch and record where they looked first. Keep the task the same if comparing two layouts. This is informal design feedback, not proof about all visitors or the correctness of implementation.",
+          "zh": "有用观察比“他们喜欢”更具体。让同伴在草图找活动日，记下先看哪里。比较两种布局时保持任务相同。这是非正式设计反馈，不证明所有访客都如此，也不证明代码正确。"
+        },
+        "ask": {
+          "en": "Which observation would justify moving a heading?",
+          "zh": "哪种观察可以支持移动标题？"
+        },
+        "expected": {
+          "en": "The participant repeatedly searches another region before finding the required information.",
+          "zh": "参与者总先在另一区域寻找，再找到所需信息。"
+        },
+        "if_wrong": {
+          "en": "Ask for a visible action rather than an assumed feeling.",
+          "zh": "要求描述可见动作，而不是猜测感受。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Task",
+            "zh": "任务"
+          },
+          {
+            "en": "Observed",
+            "zh": "观察"
+          },
+          {
+            "en": "Next decision",
+            "zh": "下一步"
+          }
+        ],
+        "rows": [
+          [
+            "Find day\n找日期",
+            "Looked in menu first\n先看菜单",
+            "Make meeting heading clearer\n使活动标题更清楚"
+          ],
+          [
+            "Find Join\n找加入",
+            "Found label immediately\n立即找到标签",
+            "Keep label; test actual link later\n保留标签，之后测真实链接"
+          ]
+        ]
+      },
+      "slide_number": 24
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: prototype evidence",
+        "zh": "支架：原型的证据"
+      },
+      "body": [
+        {
+          "en": "A prototype is an early model used to explore and check a design.",
+          "zh": "原型是用于探索和检查设计的早期模型。"
+        },
+        {
+          "en": "Paper tests where visitors look; a coded prototype can test actual links.",
+          "zh": "纸面测试访客看哪里；代码原型可测试实际链接。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Keep the word prototype precise: it is an early model, not automatically a finished solution. Paper feedback can show that visitors find a menu label. It cannot prove that join.html opens. In a coded prototype, click that link and check the destination. Match each claim to the evidence available.",
+          "zh": "准确理解 prototype：它是早期模型，不会自动等于成品。纸面反馈能显示访客找得到菜单文字，却不能证明 join.html 能打开。代码原型中应实际点击并核对目标；每项结论都应符合证据。"
+        },
+        "ask": {
+          "en": "What can a paper test establish, and what must wait?",
+          "zh": "纸面能证明什么，什么需稍后检查？"
+        },
+        "expected": {
+          "en": "It can reveal findability problems; working destinations need an implemented link test.",
+          "zh": "能发现易找到性问题；实际目的地需要实现后的链接测试。"
+        },
+        "if_wrong": {
+          "en": "Separate a drawn link from a link that the browser can follow.",
+          "zh": "区分画出的链接与浏览器能执行的链接。"
+        }
+      },
+      "slide_number": 25
+    }
+  ]
+}

@@ -1,0 +1,1425 @@
+{
+  "id": "16",
+  "number": 16,
+  "route": "core",
+  "title": {
+    "en": "Checkpoint: find the next useful step",
+    "zh": "阶段检查：找到下一步重点"
+  },
+  "strapline": {
+    "en": "One clear idea, then your own explanation",
+    "zh": "一个清晰概念，再用自己的话解释"
+  },
+  "date": "2027-04-10",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Sample programming, systems and the chosen option without overstating mastery",
+      "zh": "抽查编程、系统及所选方向，不夸大学习结果"
+    },
+    {
+      "en": "Choose a specific repair target from first-attempt evidence",
+      "zh": "根据首次尝试证据选出具体补缺目标"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Bring earlier attempts; confirm the school’s WDD or DDD option",
+      "zh": "带上以前的尝试记录，确认学校选WDD还是DDD"
+    },
+    {
+      "en": "Mark untaught material as pending instead of testing it as mastered",
+      "zh": "未教内容记待学，不按已掌握内容测评"
+    }
+  ],
+  "website_topics": [
+    "sdd-assignment",
+    "sdd-arrays",
+    "sdd-running-total",
+    "sdd-validation",
+    "sys-binary",
+    "sys-architecture"
+  ],
+  "overview": {
+    "en": "A teacher-designed sample across the chosen assessment route, followed by one small repair. It is neither a full official paper nor an official grade.",
+    "zh": "针对所选考试路线的教师自编抽查，随后修补一个小问题。它不是完整官方试卷，也不产生官方等级。"
+  },
+  "slow_route": {
+    "en": "Attempt fewer questions carefully and record the rest as not sampled. Repair one prerequisite before extending the test.",
+    "zh": "减少题数并认真作答，其余记未抽查。先修补一个前置能力，再扩大检查。"
+  },
+  "fast_route": {
+    "en": "Complete the common questions and only the chosen option. Add a delayed fresh variant after a repair, not the other option just to fill time.",
+    "zh": "完成共同题及所选方向；修补后做新的延迟变式，不为填时间做另一个方向。"
+  },
+  "timing": [
+    {
+      "minutes": "0–6",
+      "activity": {
+        "en": "Check scope and what has actually been taught",
+        "zh": "确认范围与实际已教内容"
+      }
+    },
+    {
+      "minutes": "6–22",
+      "activity": {
+        "en": "Independent programming sample",
+        "zh": "独立完成编程抽查"
+      }
+    },
+    {
+      "minutes": "22–32",
+      "activity": {
+        "en": "Independent systems sample",
+        "zh": "独立完成系统抽查"
+      }
+    },
+    {
+      "minutes": "32–42",
+      "activity": {
+        "en": "Only the selected Web OR Database sample",
+        "zh": "只做所选网页或数据库抽查"
+      }
+    },
+    {
+      "minutes": "42–50",
+      "activity": {
+        "en": "Review and repair one specific gap",
+        "zh": "核对并修补一个具体缺口"
+      }
+    },
+    {
+      "minutes": "50–57",
+      "activity": {
+        "en": "Two fresh exit questions",
+        "zh": "两道新的退出题"
+      }
+    },
+    {
+      "minutes": "57–60",
+      "activity": {
+        "en": "Record next-session priorities",
+        "zh": "记录下次重点"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record each first attempt: I = independent, P = prompted, R = revisit. Require two fresh independent successes with reasoning; recheck next session. Repeated answers are practice, not new independent evidence.",
+    "zh": "记录每题首次尝试：I＝独立，P＝提示后完成，R＝需重学。需要两道新题独立正确并能说明理由；下次再查。重复答案属于练习，不是新的独立证据。"
+  },
+  "homework": [
+    {
+      "en": "If agreed, choose one 15-minute repair route: totals [5,3,4] → 12 and [6,2] → 8; or binary 97 → 01100001 and 01100100 → 100. Keep first attempts.",
+      "zh": "如已约定，选一条约15分钟补缺路线：累计[5,3,4]→12与[6,2]→8；或二进制97→01100001与01100100→100。保留首次答案。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification / N5课程规范",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Printed pages 4–10, 13 / 印刷页4–10、13"
+    },
+    {
+      "title": "Computing Science common questions / 计算机科学常见问题",
+      "url": "https://www.sqa.org.uk/files_ccc/cq-computing-science.pdf",
+      "section": "Pages 2, 4–5 / 第2、4–5页"
+    }
+  ],
+  "coverage": [
+    "Checkpoint sampling across SDD and systems",
+    "Chosen option WDD or DDD only",
+    "Algorithm tracing, validation, test data, repair",
+    "Binary, ASCII/float support status, buses and graphic representation",
+    "Independent/prompted/pending evidence and targeted next session"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Checkpoint: find the next useful step",
+        "zh": "阶段检查：找到下一步重点"
+      },
+      "body": [
+        {
+          "en": "This is a sample of learning, not an official exam grade.",
+          "zh": "这是学习抽查，不是官方考试等级。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Today we will find out which skills work without help and which need another small step. The questions are original practice, not an official examination. We will sample programming, systems and your chosen option, then use the evidence to choose a useful repair rather than rush through more topics.",
+          "zh": "今天检查哪些技能能独立使用，哪些还需要一个小步骤。这些题是原创练习，不是官方考试。我们抽查编程、系统及你所选方向，再用证据选择有效补缺，而不是急着增加主题。"
+        },
+        "ask": {
+          "en": "What will we do with an incorrect answer?",
+          "zh": "答错后我们会做什么？"
+        },
+        "expected": {
+          "en": "Use it to identify a specific gap and choose practice.",
+          "zh": "用它发现具体缺口并选练习。"
+        },
+        "if_wrong": {
+          "en": "Explain that an unattempted or untaught item is not evidence of inability; label it accurately.",
+          "zh": "说明未作答或未教的题不能证明能力不足；应准确标注。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Keep first attempts separate from help",
+        "zh": "首次尝试与帮助分开记录"
+      },
+      "body": [
+        {
+          "en": "I: independent. P: prompted. R: revisit.",
+          "zh": "I：独立。P：提示后完成。R：重访。"
+        },
+        {
+          "en": "Not taught or not sampled: mark pending.",
+          "zh": "未教或未抽查：记待完成。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "I will record the first attempt before discussing answers. A hint is allowed for learning, but it changes how we describe that attempt. If a topic has not yet been taught, we will not treat this as a failed mastery test. We will put it on the coverage list for later teaching.",
+          "zh": "讨论答案前，我会记录首次尝试。学习时可以用提示，但要相应改变记录。如果某主题还没教，不把这当成掌握测验失败，而是放入覆盖清单等待后续教学。"
+        },
+        "ask": {
+          "en": "Does correcting an answer after a hint count as independent success?",
+          "zh": "提示后改对能算独立成功吗？"
+        },
+        "expected": {
+          "en": "No. Record prompted practice, then use a fresh later question for independent evidence.",
+          "zh": "不能。记录提示后练习，再用之后的新题取得独立证据。"
+        },
+        "if_wrong": {
+          "en": "Keep both the first and corrected answer rather than replacing the first one silently.",
+          "zh": "保留首次与修正答案，不悄悄覆盖原答案。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Evidence",
+            "zh": "证据"
+          },
+          {
+            "en": "Record",
+            "zh": "记录"
+          },
+          {
+            "en": "Next action",
+            "zh": "下一步"
+          }
+        ],
+        "rows": [
+          [
+            "Unaided correct explanation\n无帮助解释正确",
+            "I",
+            "Delayed fresh check\n延迟新题检查"
+          ],
+          [
+            "Correct after help\n帮助后正确",
+            "P",
+            "New variant later\n之后换新变式"
+          ],
+          [
+            "Still uncertain\n仍不确定",
+            "R",
+            "One small repair\n一个小补缺"
+          ],
+          [
+            "Untaught/not sampled\n未教或未抽查",
+            "Pending\n待完成",
+            "Schedule teaching/check\n安排教学或检查"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Check the coverage list first",
+        "zh": "先检查覆盖清单"
+      },
+      "body": [
+        {
+          "en": "A short checkpoint samples skills; it cannot check every syllabus point.",
+          "zh": "短检查只能抽样，无法查遍每个大纲知识点。"
+        },
+        {
+          "en": "Confirm one option: Web or Database.",
+          "zh": "确认一个方向：网页或数据库。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Before starting, check what has actually been taught. Programming, systems and the chosen option all matter, but today’s short sample cannot verify every detail. Specifically note whether ASCII and floating point support has been completed. Security and energy explanations will be developed in Lesson twenty if they remain pending.",
+          "zh": "开始前检查实际教过什么。编程、系统和所选方向都重要，但短抽查无法验证每个细节。特别标注ASCII与浮点数支持是否已完成；安全与节能解释若仍待学，将在第20课展开。"
+        },
+        "ask": {
+          "en": "Which optional route is the school using?",
+          "zh": "学校使用哪个选修方向？"
+        },
+        "expected": {
+          "en": "Record WDD or DDD; if unknown, do common questions and leave route items pending until confirmed.",
+          "zh": "记录WDD或DDD；若未知，做共同题并将选项题保留待确认。"
+        },
+        "if_wrong": {
+          "en": "Do not require both option packs, and do not invent the school assignment date.",
+          "zh": "不要要求两个方向都做，也不要编造学校assignment日期。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Area",
+            "zh": "领域"
+          },
+          {
+            "en": "Sample today",
+            "zh": "今天抽查"
+          },
+          {
+            "en": "Coverage action",
+            "zh": "覆盖行动"
+          }
+        ],
+        "rows": [
+          [
+            "SDD\n软件开发",
+            "Trace, validation, testing\n跟踪、验证、测试",
+            "Other design/evaluation points stay tracked\n继续追踪其他设计评价点"
+          ],
+          [
+            "Systems\n系统",
+            "Binary, buses, images\n二进制、总线、图像",
+            "Check ASCII/float status\n查ASCII/浮点状态"
+          ],
+          [
+            "Chosen option\n所选方向",
+            "WDD OR DDD\n网页或数据库",
+            "Do not test both as required\n不把两个都列必做"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "A short programming retrieval",
+        "zh": "短编程提取题"
+      },
+      "body": [
+        {
+          "en": "Read every statement before predicting the output.",
+          "zh": "预测输出前读完每条语句。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Begin with a short familiar kind of task. Distinguish the text stored in a variable from its length, and keep the space in the greeting. This is an independent retrieval attempt. After it is recorded, we can use the result to decide whether strings need a small follow-up.",
+          "zh": "先做一类简短熟悉的题。区分变量中的文本与文本长度，并保留问候语中的空格。这是独立提取尝试。记录后再根据结果决定字符串是否需要小补练。"
+        },
+        "ask": {
+          "en": "What are the two output lines?",
+          "zh": "两行输出是什么？"
+        },
+        "expected": {
+          "en": "Hi Mia, then 3.",
+          "zh": "先Hi Mia，再3。"
+        },
+        "if_wrong": {
+          "en": "After recording, identify the space inside \"Hi \" and count the three characters in Mia.",
+          "zh": "记录后，指出\"Hi \"中的空格并数Mia的三个字符。"
+        }
+      },
+      "code": "name = \"Mia\"\nmessage = \"Hi \" + name\nprint(message)\nprint(len(name))",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "name = \"Mia\"\nmessage = \"Hi \" + name\nprint(message)\nprint(len(name))",
+          "stdin": [],
+          "stdout": "Hi Mia\n3\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "16-Q1",
+          "prompt": {
+            "en": "Give the complete output of this program, in order.",
+            "zh": "按顺序写出程序完整输出。"
+          },
+          "hint": {
+            "en": "Concatenation joins text; len counts characters.",
+            "zh": "拼接连接文本，len计数字符。"
+          },
+          "answer": {
+            "en": "Two lines: Hi Mia, then 3. The space is part of \"Hi \".",
+            "zh": "两行：Hi Mia，然后3。空格来自\"Hi \"。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Trace an array and running total",
+        "zh": "跟踪数组与累计总数"
+      },
+      "body": [
+        {
+          "en": "Record total after each addition.",
+          "zh": "记录每次相加后的total。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Follow the array in its given order. The variable score takes one element at a time, and total keeps the accumulated amount. Write the changing total as well as the final output. Do this before running the program so the trace is evidence of your reasoning.",
+          "zh": "按给定顺序遍历数组。score一次取一个元素，total保存累计值。除了最终输出，还要写变化中的总数。先跟踪再运行，使记录反映你的推理。"
+        },
+        "ask": {
+          "en": "What happens to total after each element?",
+          "zh": "每个元素处理后total怎样变化？"
+        },
+        "expected": {
+          "en": "It becomes 3, 9 and 11; the program displays 11.",
+          "zh": "依次为3、9、11；程序显示11。"
+        },
+        "if_wrong": {
+          "en": "After recording, distinguish score, the current element, from total, the accumulated value.",
+          "zh": "记录后，区分当前元素score与累计值total。"
+        }
+      },
+      "code": "scores = [3, 6, 2]\ntotal = 0\nfor score in scores:\n    total = total + score\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [3, 6, 2]\ntotal = 0\nfor score in scores:\n    total = total + score\nprint(total)",
+          "stdin": [],
+          "stdout": "11\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "16-Q2",
+          "prompt": {
+            "en": "Trace total after each loop iteration and state the output.",
+            "zh": "跟踪每次循环后的total并说出输出。"
+          },
+          "hint": {
+            "en": "Start from total = 0 and keep the updated value.",
+            "zh": "从total＝0开始，保留更新后的值。"
+          },
+          "answer": {
+            "en": "Totals: 3, 9, 11. Output: 11, once after the loop.",
+            "zh": "总数依次3、9、11。循环结束后输出一次11。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Review the trace evidence",
+        "zh": "核对跟踪证据"
+      },
+      "body": [
+        {
+          "en": "The final print is outside the loop.",
+          "zh": "最后的print在循环外。"
+        },
+        {
+          "en": "Keep the first attempt before correcting it.",
+          "zh": "改正前保留首次尝试。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the trace row by row only after the attempt is complete. If you printed three results, check the indentation of print. If you got only the last array value, check whether you kept the previous total. Use the particular error to choose a repair, rather than restarting every topic.",
+          "zh": "完成尝试后再逐行比较跟踪表。如果写了三个输出，检查print缩进；如果只得到数组最后一个值，检查是否保留了先前总数。根据具体错误选补缺，不必从头重学所有主题。"
+        },
+        "ask": {
+          "en": "Why is there only one output line?",
+          "zh": "为什么只有一行输出？"
+        },
+        "expected": {
+          "en": "print is outside the loop and executes after all three additions.",
+          "zh": "print在循环外，三次相加完成后才执行。"
+        },
+        "if_wrong": {
+          "en": "Point to the indentation level and contrast a new practice program with print inside the loop.",
+          "zh": "指出缩进层级，再用另一个把print放循环内的练习对比。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Element",
+            "zh": "元素"
+          },
+          {
+            "en": "Old total",
+            "zh": "旧总数"
+          },
+          {
+            "en": "New total",
+            "zh": "新总数"
+          }
+        ],
+        "rows": [
+          [
+            "3",
+            "0",
+            "3"
+          ],
+          [
+            "6",
+            "3",
+            "9"
+          ],
+          [
+            "2",
+            "9",
+            "11"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Design a repeat-until-valid process",
+        "zh": "设计反复验证过程"
+      },
+      "body": [
+        {
+          "en": "Accept whole numbers from 1 to 5 inclusive.",
+          "zh": "接受1至5的整数，包含两端。"
+        },
+        {
+          "en": "Assume inputs are whole numbers for this task.",
+          "zh": "本题假设输入都是整数。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This question is about the algorithm, not handling non-numeric text. Assume each input is a whole number. The process must continue asking while the value lies outside the allowed range. State where the first input occurs and where another input occurs, so the repetition can make progress.",
+          "zh": "本题考算法，不考非数字文本处理。假设每次输入都是整数。数值超出允许范围时必须继续询问。说明首次输入和再次输入在哪里发生，确保循环能够推进。"
+        },
+        "ask": {
+          "en": "Would one if statement guarantee a valid final value?",
+          "zh": "一次if能保证最终有效吗？"
+        },
+        "expected": {
+          "en": "No. The next input may also be invalid, so a conditional loop is required.",
+          "zh": "不能。下一次输入也可能无效，因此需要条件循环。"
+        },
+        "if_wrong": {
+          "en": "Try the sequence 0, 7, 3; a single retry stops too early.",
+          "zh": "试输入0、7、3；只重试一次会过早停止。"
+        }
+      },
+      "questions": [
+        {
+          "id": "16-Q3",
+          "prompt": {
+            "en": "Design an algorithm to accept a whole number from 1 to 5, repeatedly asking until valid. Use clear English steps.",
+            "zh": "设计算法，接受1至5整数，反复询问直到有效。用清楚步骤表达。"
+          },
+          "hint": {
+            "en": "The invalid condition is below 1 OR above 5.",
+            "zh": "无效条件是小于1或大于5。"
+          },
+          "answer": {
+            "en": "Input a value. While value < 1 OR value > 5, show an error and input another value. Once the loop ends, use the valid value.",
+            "zh": "输入一个值。当值＜1或＞5时，显示错误并重新输入。循环结束后使用有效值。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Choose tests that match the rule",
+        "zh": "选择符合规则的测试"
+      },
+      "body": [
+        {
+          "en": "Rule: an integer must be from 1 to 5 inclusive.",
+          "zh": "规则：整数必须在1至5之间，包含两端。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Now test the same requirement. Give a typical valid value, both valid boundaries, and invalid values just outside them. State the expected behaviour for each. A list of numbers without expected outcomes does not show whether you understand what the program should do with them.",
+          "zh": "现在测试同一要求。给出典型有效值、两个有效边界以及刚好在边界外的无效值，并说明各自预期行为。只列数字而不写预期结果，不能体现对程序应如何处理它们的理解。"
+        },
+        "ask": {
+          "en": "Which are valid boundary values?",
+          "zh": "哪些是有效边界值？"
+        },
+        "expected": {
+          "en": "1 and 5 are valid extremes; 0 and 6 are invalid.",
+          "zh": "1和5是有效极端值；0和6无效。"
+        },
+        "if_wrong": {
+          "en": "Do not label every low number invalid; the inclusive rule accepts 1.",
+          "zh": "不要把所有较小数都判无效；包含边界的规则接受1。"
+        }
+      },
+      "questions": [
+        {
+          "id": "16-Q4",
+          "prompt": {
+            "en": "Give one normal, both extreme, and two exceptional integer tests for the range 1–5. State expected behaviour.",
+            "zh": "为1–5范围给一个正常、两个极端、两个异常整数测试，并写预期行为。"
+          },
+          "hint": {
+            "en": "Extreme values are valid endpoints for this rule.",
+            "zh": "本规则的极端值是有效端点。"
+          },
+          "answer": {
+            "en": "Normal 3: accept. Extremes 1 and 5: accept. Exceptional 0 and 6: reject and ask again.",
+            "zh": "正常3：接受。极端1和5：接受。异常0和6：拒绝并重输。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Find where the total is lost",
+        "zh": "找出总数在哪里丢失"
+      },
+      "body": [
+        {
+          "en": "Intended output: the sum of all three values.",
+          "zh": "预期输出：三个值的总和。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This program runs, but it does not keep a running total. Explain what happens before changing it. Locate the assignment that repeatedly discards earlier work. Then move that initialisation to the correct place and preserve the addition inside the loop. A repair needs a reason as well as working code.",
+          "zh": "程序能运行，却没有保留累计总数。先解释，再改。找出反复丢弃先前结果的赋值，把初始化移到正确位置，并保留循环内的相加。修正既要有能工作的代码，也要有理由。"
+        },
+        "ask": {
+          "en": "Why does the program display only 3?",
+          "zh": "程序为什么只显示3？"
+        },
+        "expected": {
+          "en": "total is reset to 0 each iteration, so only the current value remains. Initialise before the loop; correct total is 14.",
+          "zh": "每次循环total都重置为0，只留下当前值。应在循环前初始化；正确总数14。"
+        },
+        "if_wrong": {
+          "en": "After recording, trace two iterations to see the earlier 4 disappear.",
+          "zh": "记录后跟踪前两次循环，观察先前的4消失。"
+        }
+      },
+      "code": "values = [4, 7, 3]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [4, 7, 3]\nfor value in values:\n    total = 0\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "3\n"
+        },
+        {
+          "language": "python",
+          "code": "values = [4, 7, 3]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "14\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "16-Q5",
+          "prompt": {
+            "en": "Explain the error and repair the program so it totals all three values.",
+            "zh": "解释错误并修正程序，使其累计三个值。"
+          },
+          "hint": {
+            "en": "Look at the indentation of total = 0.",
+            "zh": "观察total＝0的缩进。"
+          },
+          "answer": {
+            "en": "This is a logic error: total resets every iteration. Initialise it once before the loop; the corrected output is 14.",
+            "zh": "这是逻辑错误：total每次循环重置。应在循环前只初始化一次；修正后输出14。"
+          },
+          "answer_code": "values = [4, 7, 3]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Systems: read a new binary pattern",
+        "zh": "系统：读新的二进制模式"
+      },
+      "body": [
+        {
+          "en": "Label the weights before adding.",
+          "zh": "先标位权，再相加。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Switch from program state to representation. Convert the new binary pattern and show which weights contribute. This question samples binary conversion only; it does not tell us that ASCII or floating point is secure. Those topics have their own coverage entries and separate questions on the support pages.",
+          "zh": "从程序状态切换到数据表示。转换新的二进制模式，并写出贡献数值的位权。本题只抽查二进制转换，不代表ASCII或浮点数已稳固；这些主题有单独覆盖记录与支持页问题。"
+        },
+        "ask": {
+          "en": "What is 00110100 in denary?",
+          "zh": "00110100的十进制值是多少？"
+        },
+        "expected": {
+          "en": "52: 32 + 16 + 4.",
+          "zh": "52：32＋16＋4。"
+        },
+        "if_wrong": {
+          "en": "After recording, align the rightmost position with weight 1 before retrying.",
+          "zh": "记录后，把最右位与位权1对齐，再练习。"
+        }
+      },
+      "questions": [
+        {
+          "id": "16-Q6",
+          "prompt": {
+            "en": "Convert 00110100 to denary and show the selected weights.",
+            "zh": "把00110100转成十进制并列选中位权。"
+          },
+          "hint": {
+            "en": "Start with weights 128, 64, 32, 16, 8, 4, 2, 1.",
+            "zh": "位权为128、64、32、16、8、4、2、1。"
+          },
+          "answer": {
+            "en": "52; the selected weights are 32, 16 and 4.",
+            "zh": "52；选中位权32、16、4。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Systems: explain, do not just name",
+        "zh": "系统：不只命名，还要解释"
+      },
+      "body": [
+        {
+          "en": "Address 18 holds 7. A logo stores rectangles and lines with attributes.",
+          "zh": "地址18存7。标志存储矩形、线段及属性。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "These are two short explanations. Keep the address separate from its contents in the first. In the second, use the description of stored objects to identify the representation. Neither answer needs a long paragraph, but both need a specific link between the technical term and the given information.",
+          "zh": "这是两个短解释。第一题把地址与内容分开；第二题用存储对象的描述识别表示方式。两题都不需要长段落，但都要把术语与给定信息具体联系起来。"
+        },
+        "ask": {
+          "en": "Which information goes on each bus, and which image representation is described?",
+          "zh": "两种总线各传什么？描述的是哪种图像表示？"
+        },
+        "expected": {
+          "en": "Address bus: 18; data bus returns 7. The logo description is vector.",
+          "zh": "地址总线传18；数据总线返回7。标志描述为矢量图。"
+        },
+        "if_wrong": {
+          "en": "After recording, repair only the confused distinction: address/content or pixel/object.",
+          "zh": "记录后只修补混淆的区别：地址/内容或像素/对象。"
+        }
+      },
+      "questions": [
+        {
+          "id": "16-Q7",
+          "prompt": {
+            "en": "For reading address 18 containing 7, state what each bus carries.",
+            "zh": "读取存7的地址18时，说明各总线传什么。"
+          },
+          "hint": {
+            "en": "Separate the location from its contents.",
+            "zh": "把位置与内容分开。"
+          },
+          "answer": {
+            "en": "Address bus carries 18 toward memory; data bus carries 7 toward the processor.",
+            "zh": "地址总线把18传向内存；数据总线把7传向处理器。"
+          }
+        },
+        {
+          "id": "16-Q8",
+          "prompt": {
+            "en": "A logo is stored as rectangles and lines with coordinates and colours. Which representation is it?",
+            "zh": "标志存为带坐标及颜色的矩形和线段。是哪种表示？"
+          },
+          "hint": {
+            "en": "Identify whether stored items are pixels or objects.",
+            "zh": "判断存储项是像素还是对象。"
+          },
+          "answer": {
+            "en": "Vector: it stores objects with attributes.",
+            "zh": "矢量图：存储对象及属性。"
+          },
+          "options": [
+            {
+              "en": "Vector",
+              "zh": "矢量图"
+            },
+            {
+              "en": "Bitmap pixel grid",
+              "zh": "位图像素网格"
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Web option only: link a stylesheet",
+        "zh": "只选网页：连接样式表"
+      },
+      "body": [
+        {
+          "en": "Use this section only if WDD is the chosen route.",
+          "zh": "仅在所选路线为WDD时使用本部分。"
+        },
+        {
+          "en": "index.html and style.css are in the same folder.",
+          "zh": "index.html与style.css在同一文件夹。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "If your school route is Web design, answer this task. Otherwise skip both Web pages and use the Database pages. The files are in the same folder, so the relative path is just the filename. Explain why one shared external stylesheet helps keep several pages consistent.",
+          "zh": "如果学校选网页设计，就做本题；否则跳过两页网页内容，使用数据库页。两个文件在同一文件夹，相对路径就是文件名。解释共享外部样式表为何有助于多个页面保持一致。"
+        },
+        "ask": {
+          "en": "What belongs in the HTML head to connect style.css?",
+          "zh": "在HTML的head中应写什么来连接style.css？"
+        },
+        "expected": {
+          "en": "A link element with rel=\"stylesheet\" and href=\"style.css\". Shared rules can be changed in one place for linked pages.",
+          "zh": "link元素使用rel=\"stylesheet\"和href=\"style.css\"。共享规则可在一处修改并应用到相连页面。"
+        },
+        "if_wrong": {
+          "en": "If an anchor is used, distinguish a navigation link from the link element for a stylesheet.",
+          "zh": "若用了anchor，区分导航链接与连接样式表的link元素。"
+        }
+      },
+      "questions": [
+        {
+          "id": "16-W1",
+          "prompt": {
+            "en": "Write the HTML element linking style.css from index.html when both share a folder. Explain one benefit of an external stylesheet.",
+            "zh": "index.html与style.css同文件夹，写出连接样式表的HTML元素并解释一个优点。"
+          },
+          "hint": {
+            "en": "Use link, rel and href.",
+            "zh": "使用link、rel、href。"
+          },
+          "answer": {
+            "en": "Use <link rel=\"stylesheet\" href=\"style.css\"> in head. Shared rules support consistent styling and can be updated in one place.",
+            "zh": "在head中使用<link rel=\"stylesheet\" href=\"style.css\">。共享规则帮助保持样式一致，并可集中更新。"
+          },
+          "answer_code": "<link rel=\"stylesheet\" href=\"style.css\">",
+          "code_language": "html"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Web option only: test media and links",
+        "zh": "只选网页：测试媒体与链接"
+      },
+      "body": [
+        {
+          "en": "The image is in images/badge.png, relative to index.html.",
+          "zh": "相对index.html，图片位于images/badge.png。"
+        },
+        {
+          "en": "A page must display the badge and link to help.html.",
+          "zh": "页面必须显示徽章并链接help.html。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Continue only on the Web route. Use the given folder path accurately, then describe a test that observes the requested behaviour. Merely opening a source file does not verify that the image appears or the link leads to the intended page. State an action and its expected result.",
+          "zh": "仅网页路线继续。准确使用给定路径，再描述能观察要求行为的测试。只打开源文件不能证明图片显示或链接到正确页面。要说测试动作与预期结果。"
+        },
+        "ask": {
+          "en": "What would you do to test the navigation link?",
+          "zh": "怎样测试导航链接？"
+        },
+        "expected": {
+          "en": "Open the page, activate the help link and check that help.html is displayed.",
+          "zh": "打开页面，点击帮助链接，检查是否显示help.html。"
+        },
+        "if_wrong": {
+          "en": "If the test says it works, ask what was clicked and which page should appear.",
+          "zh": "若只说“它能工作”，追问点了什么、应该出现哪页。"
+        }
+      },
+      "questions": [
+        {
+          "id": "16-W2",
+          "prompt": {
+            "en": "Write an img element for images/badge.png and describe one test of a link to help.html.",
+            "zh": "为images/badge.png写img元素，并描述对help.html链接的一项测试。"
+          },
+          "hint": {
+            "en": "Use a relative src path and an observable expected result.",
+            "zh": "使用相对src路径与可观察预期结果。"
+          },
+          "answer": {
+            "en": "Example: <img src=\"images/badge.png\" alt=\"Badge\">. Click the help link and confirm help.html opens. Also check that the image displays.",
+            "zh": "示例：<img src=\"images/badge.png\" alt=\"Badge\">。点击帮助链接并确认打开help.html，也检查图片是否显示。"
+          },
+          "answer_code": "<img src=\"images/badge.png\" alt=\"Badge\">",
+          "code_language": "html"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Database option only: join two tables",
+        "zh": "只选数据库：连接两张表"
+      },
+      "body": [
+        {
+          "en": "Use only for DDD. Pupil(pupilID, name, clubID); Club(clubID, name).",
+          "zh": "仅DDD使用。Pupil(pupilID,name,clubID)；Club(clubID,name)。"
+        },
+        {
+          "en": "Show pupil names belonging to Chess, sorted by pupil name.",
+          "zh": "显示参加Chess的学生姓名，按学生姓名排序。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "If your route is Database design, use these two tables and skip the Web tasks. The club identifier links each pupil to one club. The name column exists in both tables, so qualify it with the table name. Plan the join and filter before writing the query.",
+          "zh": "如果选数据库设计，使用这两张表并跳过网页题。clubID把每位学生连接到一个社团。两表都有name列，所以用表名限定。写查询前先计划连接条件与筛选条件。"
+        },
+        "ask": {
+          "en": "Which fields link a pupil to a club?",
+          "zh": "哪些字段连接学生与社团？"
+        },
+        "expected": {
+          "en": "Pupil.clubID and Club.clubID.",
+          "zh": "Pupil.clubID与Club.clubID。"
+        },
+        "if_wrong": {
+          "en": "If names are joined, point to clubID as the key relationship; names are not the linking identifiers here.",
+          "zh": "若按姓名连接，指出关系由clubID建立；此处名称不是连接标识。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Table",
+            "zh": "表"
+          },
+          {
+            "en": "ID",
+            "zh": "编号"
+          },
+          {
+            "en": "name",
+            "zh": "名称"
+          },
+          {
+            "en": "clubID link",
+            "zh": "clubID关联"
+          }
+        ],
+        "rows": [
+          [
+            "Pupil",
+            "1",
+            "Ari",
+            "C1"
+          ],
+          [
+            "Pupil",
+            "2",
+            "Kim",
+            "C2"
+          ],
+          [
+            "Pupil",
+            "3",
+            "Mina",
+            "C1"
+          ],
+          [
+            "Club",
+            "C1",
+            "Chess",
+            "—"
+          ],
+          [
+            "Club",
+            "C2",
+            "Music",
+            "—"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "id": "16-D1",
+          "prompt": {
+            "en": "Write SQL to show pupil names for the Chess club in ascending pupil-name order. Use the supplied tables.",
+            "zh": "用给定表写SQL，按学生姓名升序显示Chess社团学生姓名。"
+          },
+          "hint": {
+            "en": "Join using clubID, filter Club.name, and select Pupil.name.",
+            "zh": "用clubID连接，筛选Club.name，选择Pupil.name。"
+          },
+          "answer": {
+            "en": "The returned names are Ari, then Mina. The join prevents unrelated pupil/club combinations.",
+            "zh": "返回姓名先Ari、后Mina。连接条件排除无关的学生/社团组合。"
+          },
+          "answer_code": "SELECT Pupil.name\nFROM Pupil, Club\nWHERE Pupil.clubID = Club.clubID\nAND Club.name = 'Chess'\nORDER BY Pupil.name;",
+          "code_language": "sql"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Database option only: protect the link",
+        "zh": "只选数据库：维护关联"
+      },
+      "body": [
+        {
+          "en": "Club contains only C1 and C2.",
+          "zh": "Club中只有C1和C2。"
+        },
+        {
+          "en": "A new pupil row requests clubID = C9.",
+          "zh": "新学生行请求clubID＝C9。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This task checks the meaning of referential integrity in a specific situation. The pupil row must not claim a link to a club that does not exist. Explain the missing reference, rather than only saying the data is invalid. Then suggest a correction that respects the actual information.",
+          "zh": "本题在具体情境检查参照完整性。学生行不能声称连接一个不存在的社团。解释缺少哪条引用，而不只是说数据无效；再提出尊重真实信息的修正。"
+        },
+        "ask": {
+          "en": "Why would C9 break the intended relationship?",
+          "zh": "C9为什么破坏预期关联？"
+        },
+        "expected": {
+          "en": "No Club row has primary key C9, so the foreign key would not reference an existing club.",
+          "zh": "Club没有主键C9的行，因此外键无法引用现存社团。"
+        },
+        "if_wrong": {
+          "en": "Do not invent a club row just to silence the error; verify the correct club or create a genuine authorised record.",
+          "zh": "不要为消除错误而编造社团行；核实正确社团，或建立真实且获准的记录。"
+        }
+      },
+      "questions": [
+        {
+          "id": "16-D2",
+          "prompt": {
+            "en": "Explain why Pupil.clubID = C9 would violate referential integrity when Club contains only C1 and C2.",
+            "zh": "Club只有C1、C2时，解释Pupil.clubID＝C9为何违反参照完整性。"
+          },
+          "hint": {
+            "en": "Look for the referenced key in Club.",
+            "zh": "在Club中找被引用的键。"
+          },
+          "answer": {
+            "en": "C9 is not an existing Club key, so the foreign key points to no club. Use the verified existing club ID or add a genuine valid club record first.",
+            "zh": "C9不是现存Club键，外键没有对应社团。应使用核实过的现有社团ID，或先建立真实有效社团记录。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Select a repair using evidence",
+        "zh": "用证据选择补缺"
+      },
+      "body": [
+        {
+          "en": "Choose the earliest missing step that blocks other work.",
+          "zh": "选择最早且妨碍后续任务的缺失步骤。"
+        },
+        {
+          "en": "Do not turn one weak answer into “everything is weak”.",
+          "zh": "不要把一道弱项扩大为“什么都不行”。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Review the recorded first attempts. If a total is lost because assignment is unclear, repair that before adding harder array questions. If code is secure but explanations are vague, practise linking a term to the example. Choose one target that fits the remaining minutes and write the next target down.",
+          "zh": "查看记录的首次尝试。如果因赋值不清而丢失总数，先修赋值，再加更难数组题。如果代码稳但解释模糊，就练术语与例子的联系。选择剩余时间能处理的一个目标，把下一目标记下。"
+        },
+        "ask": {
+          "en": "Which error is a cause rather than just a later symptom?",
+          "zh": "哪个错误是原因，而不只是后续表现？"
+        },
+        "expected": {
+          "en": "For example, resetting total inside the loop causes a wrong final sum.",
+          "zh": "例如循环内重置total导致最终总和错误。"
+        },
+        "if_wrong": {
+          "en": "Use the learner’s actual trace; do not choose the tutor’s favourite topic without evidence.",
+          "zh": "使用学生真实跟踪，不根据教师偏好选题。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Observed gap",
+            "zh": "观察到的缺口"
+          },
+          {
+            "en": "Small repair",
+            "zh": "小补缺"
+          },
+          {
+            "en": "Fresh follow-up",
+            "zh": "新跟进"
+          }
+        ],
+        "rows": [
+          [
+            "Resetting total\n重置总数",
+            "Initialise once\n只初始化一次",
+            "New three-value array\n新的三值数组"
+          ],
+          [
+            "Address/content reversed\n地址内容颠倒",
+            "Two-column table\n两列表",
+            "New address and value\n新地址和值"
+          ],
+          [
+            "Vague explanation\n解释模糊",
+            "Term + example + reason\n术语＋例子＋理由",
+            "New context\n新情境"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "A short repair: preserve the total",
+        "zh": "短补缺：保留累计总数"
+      },
+      "body": [
+        {
+          "en": "Initialise before repetition; update during repetition.",
+          "zh": "重复前初始化；重复时更新。"
+        },
+        {
+          "en": "Use this worked repair only if that gap was observed.",
+          "zh": "只在观察到该缺口时使用此示范补缺。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "If running totals were the gap, use this smaller example. The initial zero appears once, before the loop. After adding one, total is one; after adding four, it is five. Notice that the previous total survives. This is guided repair, so its answer is not counted as independent mastery.",
+          "zh": "如果累计是缺口，就用这个较小示例。初始0只出现一次，在循环前。加1后total为1，加4后为5。注意先前总数被保留。这是引导补缺，答案不计作独立掌握。"
+        },
+        "ask": {
+          "en": "Why must total = 0 be outside this loop?",
+          "zh": "为什么total＝0必须在此循环外？"
+        },
+        "expected": {
+          "en": "So earlier additions are not erased on the next iteration.",
+          "zh": "避免下一次循环抹去之前累加。"
+        },
+        "if_wrong": {
+          "en": "If needed, write the two updates as 0 + 1 and 1 + 4 before returning to code.",
+          "zh": "如有需要，先写两次更新0＋1、1＋4，再回代码。"
+        }
+      },
+      "code": "values = [1, 4]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [1, 4]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "5\n"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Fresh exit A: trace without a model",
+        "zh": "新退出题A：不看示范跟踪"
+      },
+      "body": [
+        {
+          "en": "Close the worked trace before attempting this new array.",
+          "zh": "尝试新数组前，合上示范跟踪。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Now use a new array without the worked trace beside you. Record the total after each iteration and the final output. If the repair was just shown, describe this as an immediate fresh check, then plan another delayed check next time. It is not proof of permanent retention.",
+          "zh": "现在用新数组，旁边不放示范。记录每轮后的总数与最终输出。如果刚看过补缺，应称为即时新题检查，并安排下次延迟检查；它不证明永久记住。"
+        },
+        "ask": {
+          "en": "What totals occur, and what is printed?",
+          "zh": "总数依次是什么？打印什么？"
+        },
+        "expected": {
+          "en": "2, 9, 14; print displays 14 once.",
+          "zh": "2、9、14；print显示一次14。"
+        },
+        "if_wrong": {
+          "en": "Record a prompted result if a trace row must be supplied; retest later with [5,3,4].",
+          "zh": "若必须提供跟踪行提示，就记提示后完成；之后用[5,3,4]重测。"
+        }
+      },
+      "code": "values = [2, 7, 5]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [2, 7, 5]\ntotal = 0\nfor value in values:\n    total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "14\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "16-E1",
+          "prompt": {
+            "en": "Trace this fresh program and give its final output.",
+            "zh": "跟踪这个新程序并写最终输出。"
+          },
+          "hint": {
+            "en": "Keep the accumulated value between iterations.",
+            "zh": "在迭代之间保留累计值。"
+          },
+          "answer": {
+            "en": "Totals are 2, 9 and 14; the final output is 14.",
+            "zh": "总数为2、9、14；最终输出14。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Fresh exit B: represent and explain",
+        "zh": "新退出题B：表示与解释"
+      },
+      "body": [
+        {
+          "en": "Convert 00100110. Explain a 3 × 2 pixel-colour grid.",
+          "zh": "转换00100110，并解释3×2像素颜色网格。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This last check returns to systems with new values. Show the binary weights, then explain what the colour grid stores. Record the two parts separately: getting a number right does not prove an image explanation is secure. Any remaining gap becomes an item for the next teaching plan.",
+          "zh": "最后用新数值回到系统知识。写出二进制位权，再解释颜色网格存什么。两部分分别记录：数字算对不证明图像解释已稳固。剩余缺口进入下一步教学计划。"
+        },
+        "ask": {
+          "en": "What is the denary value, and how is the grid represented?",
+          "zh": "十进制值是什么？网格怎样表示？"
+        },
+        "expected": {
+          "en": "38 = 32 + 4 + 2. The bitmap has six pixel positions with encoded colours.",
+          "zh": "38＝32＋4＋2。位图有六个带编码颜色的像素位置。"
+        },
+        "if_wrong": {
+          "en": "After recording, repair binary and bitmap explanations separately; do not merge them into one mark.",
+          "zh": "记录后分别修补二进制和位图解释，不把它们合成一个分数。"
+        }
+      },
+      "questions": [
+        {
+          "id": "16-E2",
+          "prompt": {
+            "en": "Convert 00100110 to denary. Then explain how a 3 × 2 bitmap stores its image.",
+            "zh": "把00100110转十进制，再解释3×2位图怎样存图像。"
+          },
+          "hint": {
+            "en": "Use selected weights; then mention pixels and colour codes.",
+            "zh": "用选中位权，再提像素与颜色代码。"
+          },
+          "answer": {
+            "en": "38, from 32 + 4 + 2. A 3 × 2 bitmap has six pixel positions with colours represented using binary data.",
+            "zh": "38，来自32＋4＋2。3×2位图有六个像素位置，颜色用二进制数据表示。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "One target, two short attempts",
+        "zh": "一个目标，两次短练习"
+      },
+      "body": [
+        {
+          "en": "If agreed, choose the weakest evidenced skill.",
+          "zh": "如已约定，选择有证据支持的最弱技能。"
+        },
+        {
+          "en": "Do not assign every checkpoint question again.",
+          "zh": "不要把整套检查题再布置一次。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose a small follow-up that matches today’s evidence. For running totals, trace five, three and four, then independently build a new total for six and two. For binary, convert ninety-seven and then read zero-one-one-zero-zero-one-zero-zero. Use only one route unless the learner wants and has time for more.",
+          "zh": "选与今天证据对应的小跟进。累计可先跟踪5、3、4，再独立为6、2累计。二进制可转换97，再读01100100。除非学生愿意且有时间，不要把所有路线都布置。"
+        },
+        "ask": {
+          "en": "What are the answers for the chosen follow-up?",
+          "zh": "所选跟进题的答案是什么？"
+        },
+        "expected": {
+          "en": "Totals: 12 and 8. Binary: 97 = 01100001; 01100100 = 100.",
+          "zh": "累计：12与8。二进制：97＝01100001；01100100＝100。"
+        },
+        "if_wrong": {
+          "en": "If either task was used during repair, replace values rather than treating repetition as fresh evidence.",
+          "zh": "若题目已用于补缺，换数值，不把重复当成新证据。"
+        }
+      }
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Turn evidence into the next lesson",
+        "zh": "把证据变成下一课重点"
+      },
+      "body": [
+        {
+          "en": "Record secure, prompted, revisit and pending separately.",
+          "zh": "分别记录稳固、提示后、重访与待学。"
+        },
+        {
+          "en": "The next lesson repairs a specific need; it does not guarantee a grade.",
+          "zh": "下一课修补具体需求，不保证考试等级。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Finish with a short record of what the learner actually did. List one next teaching target, one delayed recheck and any untested syllabus items. If the school assessment requires the chosen option sooner, reorder its training using the school’s confirmed dates. Do not invent dates or use live assignment solutions.",
+          "zh": "最后简记学生实际做了什么。列一个下次教学目标、一个延迟复查和未测知识点。如果学校评估更早需要所选方向，就按学校确认的日期调整训练顺序；不编日期，也不用正在进行的assignment答案。"
+        },
+        "ask": {
+          "en": "What should Lesson seventeen begin with?",
+          "zh": "第17课应从什么开始？"
+        },
+        "expected": {
+          "en": "The earliest evidenced prerequisite gap or a delayed check of the repaired skill.",
+          "zh": "有证据的最早前置缺口，或对刚修补技能的延迟检查。"
+        },
+        "if_wrong": {
+          "en": "Avoid writing only “revise programming”; name the precise action, such as initialise a total once.",
+          "zh": "不要只写“复习编程”；明确动作，例如总数只初始化一次。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support check: ASCII and floating point",
+        "zh": "支持检查：ASCII与浮点数"
+      },
+      "body": [
+        {
+          "en": "Use only after these topics have been taught. Otherwise teach Lesson 09 support first.",
+          "zh": "只在已教后使用；否则先教第09课支持内容。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "These short questions check topics that may have been deferred. Do not guess a mastery status from a binary-conversion result. Explain the eight-bit extended ASCII idea and identify the mantissa and exponent in the decimal illustration. If either concept is new, return to its actual teaching rather than continue testing.",
+          "zh": "这些短题检查可能延后的主题。不要从二进制转换成绩猜掌握程度。解释八位扩展ASCII概念，并识别十进制示意中的尾数与指数。若任一概念是新的，就回到实际教学，不继续测。"
+        },
+        "ask": {
+          "en": "What does eight-bit extended ASCII provide, and which part is the exponent in 5.2 × 10²?",
+          "zh": "八位扩展ASCII提供什么？5.2×10²中指数是哪部分？"
+        },
+        "expected": {
+          "en": "256 possible bit patterns for character codes; the exponent is 2, the mantissa is 5.2, and the illustrated value is 520.",
+          "zh": "256种可能字符编码模式；指数2，尾数5.2，示意数值520。"
+        },
+        "if_wrong": {
+          "en": "Keep decimal illustration separate from a binary bit layout, and distinguish 7-bit ASCII from 8-bit extended ASCII.",
+          "zh": "区分十进制示意与二进制位布局，也区分7位ASCII与8位扩展ASCII。"
+        }
+      },
+      "questions": [
+        {
+          "id": "16-S1",
+          "prompt": {
+            "en": "How many patterns can an 8-bit extended ASCII code use?",
+            "zh": "8位扩展ASCII代码能有多少种模式？"
+          },
+          "hint": {
+            "en": "There are two possibilities for each of eight positions.",
+            "zh": "八个位置各有两种可能。"
+          },
+          "answer": {
+            "en": "256 patterns. Standard ASCII is 7-bit; extended ASCII uses 8-bit codes.",
+            "zh": "256种模式。标准ASCII为7位；扩展ASCII使用8位代码。"
+          }
+        },
+        {
+          "id": "16-S2",
+          "prompt": {
+            "en": "In the decimal illustration 5.2 × 10², identify the mantissa and exponent.",
+            "zh": "在十进制示意5.2×10²中识别尾数与指数。"
+          },
+          "hint": {
+            "en": "Separate significant digits from scale.",
+            "zh": "区分有效数字与缩放程度。"
+          },
+          "answer": {
+            "en": "Mantissa 5.2; exponent 2. This illustrates 520, not a binary encoding layout.",
+            "zh": "尾数5.2；指数2。示意值520，不是二进制编码布局。"
+          }
+        }
+      ]
+    }
+  ]
+}

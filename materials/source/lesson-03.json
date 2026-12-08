@@ -1,0 +1,1378 @@
+{
+  "id": "03",
+  "number": 3,
+  "route": "core",
+  "title": {
+    "en": "Restart with values and choices",
+    "zh": "重启：数值与选择"
+  },
+  "strapline": {
+    "en": "Recover the steps, then explain them",
+    "zh": "找回步骤，再说清理由"
+  },
+  "date": "2027-01-09",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Track values and complete output independently",
+      "zh": "独立跟踪数值与完整输出"
+    },
+    {
+      "en": "Repair an assignment or a boundary condition",
+      "zh": "修复赋值或边界条件"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Lessons 1–2: assignment, print and if/else",
+      "zh": "第一、二课：赋值、print 和 if/else"
+    }
+  ],
+  "website_topics": [
+    "sdd-assignment",
+    "sdd-selection",
+    "exam-trace"
+  ],
+  "overview": {
+    "en": "A deliberate restart after the break. The core revisits known ideas; data types and text are optional diagnostic support.",
+    "zh": "假期后的有意巩固。核心重温已学知识；数据类型与文本作为可选诊断支持。"
+  },
+  "slow_route": {
+    "en": "If current value or equality is insecure, complete that repair pathway and one fresh exit task; postpone optional support.",
+    "zh": "若当前值或相等判断仍不稳，完成对应修复路径及一道新离堂题；暂缓支持页。"
+  },
+  "fast_route": {
+    "en": "After independent success, explain the two support examples about types and text; do not introduce loops yet.",
+    "zh": "独立完成后再解释数据类型与文本的支持示例；本课不提前引入循环。"
+  },
+  "timing": [
+    {
+      "minutes": "0–8",
+      "activity": {
+        "en": "Retrieve earlier learning",
+        "zh": "提取先前所学"
+      }
+    },
+    {
+      "minutes": "8–20",
+      "activity": {
+        "en": "Explain and practise the first small step",
+        "zh": "讲解并练习第一个小步骤"
+      }
+    },
+    {
+      "minutes": "20–32",
+      "activity": {
+        "en": "Explain and practise the next small step",
+        "zh": "讲解并练习下一个小步骤"
+      }
+    },
+    {
+      "minutes": "32–47",
+      "activity": {
+        "en": "Apply independently and discuss reasoning",
+        "zh": "独立应用并讨论理由"
+      }
+    },
+    {
+      "minutes": "47–55",
+      "activity": {
+        "en": "Complete fresh exit questions",
+        "zh": "完成新的离堂检查题"
+      }
+    },
+    {
+      "minutes": "55–60",
+      "activity": {
+        "en": "Review evidence and agree short follow-up",
+        "zh": "回顾证据并约定简短课后任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record whether tracing, explanation and repair were independent. Recheck a changed example next week before claiming retention.",
+    "zh": "记录跟踪、解释和修复是否独立完成。下周用变化题再检查，才判断是否保持。"
+  },
+  "homework": [
+    {
+      "en": "If agreed, spend about 15 minutes retracing two short programs without the answers.",
+      "zh": "若已约定，花约15分钟不看答案重新跟踪两段短程序。"
+    },
+    {
+      "en": "On another day, spend about 15 minutes writing one reward rule and testing the threshold.",
+      "zh": "另一天花约15分钟编写一个奖励规则，测试恰好达到门槛的情况。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Software design and development: skills, knowledge and understanding"
+    },
+    {
+      "title": "Python tutorial: control flow",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "section": "if, for and range"
+    },
+    {
+      "title": "Python built-in functions",
+      "url": "https://docs.python.org/3/library/functions.html",
+      "section": "input, int, float, str, len and round as used"
+    }
+  ],
+  "coverage": [
+    "CORE: retrieval of assignment, arithmetic update, sequence, selection, indentation and boundaries",
+    "SUPPORT: integer, real, Boolean and string; input conversion and concatenation"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Restart with values and choices",
+        "zh": "重启：数值与选择"
+      },
+      "body": [
+        {
+          "en": "Retrieve, explain, then try a changed example.",
+          "zh": "先回忆、解释，再尝试变化题。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Today is a restart, not a race to remember every word. We will use the same small ideas from the first two lessons in different programs. A correct answer with a prompt helps us learn; a later answer without a prompt tells us what you can now do independently.",
+          "zh": "今天是重新启动，不是比赛谁记得所有术语。我们把前两课的小知识放进不同程序里。有提示后做对有助于学习；之后没有提示也能做对，才说明你现在能独立完成。"
+        },
+        "ask": {
+          "en": "What can a program change, and what can it display?",
+          "zh": "程序能改变什么，又能显示什么？"
+        },
+        "expected": {
+          "en": "Stored values can change; print can display a value.",
+          "zh": "保存的值可以改变；print 可以显示数值。"
+        },
+        "if_wrong": {
+          "en": "Use the score example from Lesson 1; do not demand a memorised definition.",
+          "zh": "回到第一课的积分例子，不要求背诵定义。"
+        }
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "What survived the break?",
+        "zh": "假期后还记得什么"
+      },
+      "body": [
+        {
+          "en": "Try without notes first; explain one line.",
+          "zh": "先不看笔记尝试，并解释其中一行。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read the program from top to bottom, and resist calculating only the last expression. I want two kinds of evidence: what appears on the screen, and what is stored at the end. If you hesitate, mark the line instead of guessing; that tells us which step to rebuild.",
+          "zh": "从上到下阅读程序，不要只算最后一个表达式。我需要两种信息：屏幕显示什么，以及最后保存什么。如果犹豫，就标出那一行而不是猜测；这能帮助我们找到需要重建的步骤。"
+        },
+        "ask": {
+          "en": "Which lines create output?",
+          "zh": "哪些行产生输出？"
+        },
+        "expected": {
+          "en": "The two print lines create 14 and 8.",
+          "zh": "两条 print 语句分别产生14和8。"
+        },
+        "if_wrong": {
+          "en": "Cover later lines; track one assignment before revealing the next.",
+          "zh": "遮住后面的行，每次只跟踪一次赋值。"
+        }
+      },
+      "code": "score = 10\nscore = score + 4\nprint(score)\nscore = 8\nprint(score)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "score = 10\nscore = score + 4\nprint(score)\nscore = 8\nprint(score)",
+          "stdin": [],
+          "stdout": "14\n8\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "03-Q1",
+          "prompt": {
+            "en": "Write the complete output and final score.",
+            "zh": "写出完整输出及 score 最终值。"
+          },
+          "hint": {
+            "en": "Separate stored values from display events.",
+            "zh": "把保存的值与显示动作分开。"
+          },
+          "answer": {
+            "en": "Output: 14 then 8, on separate lines. The final score is 8; the later assignment replaces 14.",
+            "zh": "分两行输出14、8。score 最终为8；后来的赋值替换了14。"
+          },
+          "code": "score = 10\nscore = score + 4\nprint(score)\nscore = 8\nprint(score)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check the two records",
+        "zh": "核对两类记录"
+      },
+      "body": [
+        {
+          "en": "Output is 14, then 8. Final score is 8.",
+          "zh": "输出依次为14、8。score 最终为8。"
+        },
+        {
+          "en": "Printing does not replace the stored value.",
+          "zh": "显示不会替换保存的数值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The first calculation changes score to fourteen, so the first print displays fourteen. The next assignment stores eight. It does not erase what was already displayed, so the output history still contains both numbers. Keep a current-value record and a separate output record when tracing.",
+          "zh": "第一次计算把 score 改成14，所以第一次 print 显示14。之后的赋值保存8，并不会抹去已经显示的内容，因此输出记录仍包含两个数。跟踪时，把当前值记录与输出记录分开。"
+        },
+        "ask": {
+          "en": "Does the first print change score?",
+          "zh": "第一次 print 会改变 score 吗？"
+        },
+        "expected": {
+          "en": "No; the next assignment changes it.",
+          "zh": "不会；是下一条赋值改变了它。"
+        },
+        "if_wrong": {
+          "en": "Point to the assignment symbol on the line that actually changes the value.",
+          "zh": "指出真正改变数值那一行的赋值符号。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "A current value, not a history",
+        "zh": "当前值不等于历史记录"
+      },
+      "body": [
+        {
+          "en": "Professional: assignment binds a name to a value.",
+          "zh": "专业说法：赋值使名字对应一个值。"
+        },
+        {
+          "en": "Plainly: replace the value we use next.",
+          "zh": "通俗说法：替换下一步要用的值。"
+        },
+        {
+          "en": "Whiteboard model: rewrite the number; keep a separate log.",
+          "zh": "白板类比：重写数字，另存过程记录。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "For these integer examples, imagine a labelled whiteboard for score. Rewriting the number helps explain why later statements use the new value. This is a learning model, not a claim that Python literally stores a tiny board. The program keeps a current binding; our trace table supplies the history for reasoning.",
+          "zh": "对这些整数例子，可以把 score 想成带名字的小白板。重写数字有助于说明后面的语句为什么使用新值。这只是学习模型，并不是说 Python 真的保存一块小白板。程序保持当前对应关系；跟踪表帮助我们记录历史。"
+        },
+        "ask": {
+          "en": "Where should we keep the old values during a trace?",
+          "zh": "跟踪时旧值应该记录在哪里？"
+        },
+        "expected": {
+          "en": "In separate rows of the trace table.",
+          "zh": "记录在跟踪表不同的行中。"
+        },
+        "if_wrong": {
+          "en": "Do not stack old values inside the current-value cell.",
+          "zh": "不要把旧值堆在当前值单元格里。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Read, calculate, store",
+        "zh": "读取、计算、保存"
+      },
+      "body": [
+        {
+          "en": "The right side uses the value before this assignment.",
+          "zh": "右侧使用此次赋值前的值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Before the second line, energy is nine. We read nine on the right, calculate nine minus two, then store seven on the left. Reading and storing happen in that order. The final line displays seven. The same name on both sides does not make a permanent equation.",
+          "zh": "第二行之前，energy 为9。先在右边读取9，算出9减2，再在左边保存7。读取与保存按这个顺序发生。最后一行显示7。同一个名字出现在两侧，并不代表永久成立的等式。"
+        },
+        "ask": {
+          "en": "Which value is used on the right?",
+          "zh": "右侧用的是哪个值？"
+        },
+        "expected": {
+          "en": "Nine, the value before the assignment.",
+          "zh": "9，即赋值之前的值。"
+        },
+        "if_wrong": {
+          "en": "Write 9 beside the right-hand energy before calculating.",
+          "zh": "计算前先在右侧 energy 旁写9。"
+        }
+      },
+      "code": "energy = 9\nenergy = energy - 2\nprint(energy)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "energy = 9\nenergy = energy - 2\nprint(energy)",
+          "stdin": [],
+          "stdout": "7\n"
+        }
+      ],
+      "visual": {
+        "type": "flow",
+        "headers": [
+          {
+            "en": "Step",
+            "zh": "步骤"
+          },
+          {
+            "en": "Action",
+            "zh": "操作"
+          }
+        ],
+        "rows": [
+          [
+            "1",
+            "Read 9\n读取9"
+          ],
+          [
+            "2",
+            "Calculate 9 - 2\n计算9减2"
+          ],
+          [
+            "3",
+            "Store 7\n保存7"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Repair the missing update",
+        "zh": "修复缺少的更新"
+      },
+      "body": [
+        {
+          "en": "Intended output: 7. Actual output: 4.",
+          "zh": "预期输出7；实际输出4。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This program is valid Python, so looking only for a syntax error will not help. Compare the required behaviour with the effect of each line. We are allowed one line change. Explain what the changed line does with the calculation result, rather than saying only that the answer is now correct.",
+          "zh": "这段程序是有效的 Python，所以只找语法错误没有帮助。把要求的行为与每行作用比较。我们只能改一行。请说明修改后的语句怎样处理计算结果，不要只说现在答案对了。"
+        },
+        "ask": {
+          "en": "Where does the calculated seven go in the original?",
+          "zh": "原程序算出的7去了哪里？"
+        },
+        "expected": {
+          "en": "It is not assigned back to energy.",
+          "zh": "没有赋回 energy。"
+        },
+        "if_wrong": {
+          "en": "Ask the learner to find a left-hand destination for the result.",
+          "zh": "请学生找到结果应该保存到的左侧目标。"
+        }
+      },
+      "code": "energy = 4\nenergy + 3\nprint(energy)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "energy = 4\nenergy + 3\nprint(energy)",
+          "stdin": [],
+          "stdout": "4\n"
+        },
+        {
+          "language": "python",
+          "code": "energy = 4\nenergy = energy + 3\nprint(energy)",
+          "stdin": [],
+          "stdout": "7\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "03-Q2",
+          "prompt": {
+            "en": "The intended output is 7. Change one line and explain why.",
+            "zh": "想要输出7。只改一行，并解释原因。"
+          },
+          "hint": {
+            "en": "Does the calculation store its result?",
+            "zh": "这次计算是否保存了结果？"
+          },
+          "answer": {
+            "en": "Replace energy + 3 with energy = energy + 3. The original calculates a value without updating energy; the repaired program stores and displays 7.",
+            "zh": "把 energy + 3 改为 energy = energy + 3。原程序计算结果却没有更新 energy；修复后保存并显示7。"
+          },
+          "code": "energy = 4\nenergy + 3\nprint(energy)",
+          "code_language": "python",
+          "answer_code": "energy = 4\nenergy = energy + 3\nprint(energy)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Store the result back",
+        "zh": "把结果保存回去"
+      },
+      "body": [
+        {
+          "en": "An expression can calculate without updating a variable.",
+          "zh": "表达式可以计算，却不更新变量。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The repair adds assignment around the existing calculation. Energy still begins at four. The second line now calculates seven and binds energy to that result, so print displays seven. This distinction will matter again inside loops, where a missing assignment can prevent progress. We are fixing the mechanism, not memorising seven.",
+          "zh": "修复的方法是在原计算外加上赋值。energy 仍从4开始；第二行现在算出7，并使 energy 对应这个结果，所以 print 显示7。以后在循环中，缺少赋值也可能导致无法推进。我们修复的是机制，不是背住数字7。"
+        },
+        "ask": {
+          "en": "Would adding print(energy + 3) update energy?",
+          "zh": "增加 print(energy + 3) 会更新 energy 吗？"
+        },
+        "expected": {
+          "en": "No; it would display a calculation without changing energy.",
+          "zh": "不会；它只显示计算结果，不改变 energy。"
+        },
+        "if_wrong": {
+          "en": "Distinguish a correct display from a correct stored value.",
+          "zh": "区分显示正确与保存的值正确。"
+        }
+      },
+      "code": "energy = 4\nenergy = energy + 3\nprint(energy)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "energy = 4\nenergy = energy + 3\nprint(energy)",
+          "stdin": [],
+          "stdout": "7\n"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Set it or test it?",
+        "zh": "设置它，还是判断它"
+      },
+      "body": [
+        {
+          "en": "Python = assigns; Python == compares equality.",
+          "zh": "Python 中 = 赋值，== 比较是否相等。"
+        },
+        {
+          "en": "A comparison produces True or False.",
+          "zh": "比较产生 True 或 False。"
+        },
+        {
+          "en": "Analogy: change a scoreboard, or check its score.",
+          "zh": "类比：修改记分牌，或检查牌上的分数。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Changing a scoreboard and checking whether it shows ten are different jobs. The analogy explains the distinction, but Python needs precise symbols. A single equals sign assigns a value; two equals signs compare values. A comparison alone does not change the stored number, even when its result is True.",
+          "zh": "修改记分牌与检查它是否显示10是两种不同的工作。这个类比说明区别，但 Python 必须使用准确符号。一个等号赋值，两个等号比较数值。单独比较不会改变保存的数，即使比较结果为 True。"
+        },
+        "ask": {
+          "en": "What is the result type of a comparison?",
+          "zh": "比较结果是什么类型？"
+        },
+        "expected": {
+          "en": "A Boolean: True or False.",
+          "zh": "布尔值：True 或 False。"
+        },
+        "if_wrong": {
+          "en": "Use separate actions: point to the board to check; rewrite it to assign.",
+          "zh": "分别演示两种动作：指着牌检查，与重写数字赋值。"
+        }
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Choose the action",
+        "zh": "选择正确操作"
+      },
+      "body": [
+        {
+          "en": "After choosing, state whether lives changes.",
+          "zh": "选择后说明 lives 是否改变。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read the word checks carefully. The task does not ask us to make lives become two. After selecting a statement, give both the comparison result and the stored value. Those two answers let us distinguish a Boolean result from the number that was already in the variable.",
+          "zh": "认真看“检查”这个词。题目并没有要求把 lives 变成2。选出语句后，同时给出比较结果与保存的值。这两个答案帮助我们区分布尔结果和变量中原有的数。"
+        },
+        "ask": {
+          "en": "Is False the new lives value?",
+          "zh": "False 是 lives 的新值吗？"
+        },
+        "expected": {
+          "en": "No; lives remains 3.",
+          "zh": "不是；lives 仍为3。"
+        },
+        "if_wrong": {
+          "en": "Ask which statement would be needed to replace lives explicitly.",
+          "zh": "追问要明确替换 lives，需要哪种语句。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "lives = 3\nprint(lives == 2)\nprint(lives)",
+          "stdin": [],
+          "stdout": "False\n3\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "03-Q3",
+          "prompt": {
+            "en": "lives is 3. Which expression checks whether it equals 2?",
+            "zh": "lives 为3。哪个表达式检查它是否等于2？"
+          },
+          "hint": {
+            "en": "Choose the comparison, not the assignment.",
+            "zh": "选择比较，不是赋值。"
+          },
+          "answer": {
+            "en": "lives == 2 compares. It is False and leaves lives at 3.",
+            "zh": "lives == 2 用于比较，结果为 False，lives 仍为3。"
+          },
+          "options": [
+            {
+              "en": "lives = 2",
+              "zh": "lives = 2"
+            },
+            {
+              "en": "lives == 2",
+              "zh": "lives == 2"
+            },
+            {
+              "en": "lives + 2",
+              "zh": "lives + 2"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "A result is not a replacement",
+        "zh": "判断结果不是替换值"
+      },
+      "body": [
+        {
+          "en": "The comparison is False; lives stays 3.",
+          "zh": "比较结果为 False；lives 仍为3。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The values three and two are different, so the comparison result is False. That result answers the question we asked. It does not replace lives. If we used a single equals sign, we would have performed a different action and changed lives to two instead of checking it.",
+          "zh": "3与2不同，所以比较结果为 False。这个结果回答了我们提出的问题，却没有替换 lives。如果使用单个等号，就执行了另一种操作：把 lives 改成2，而不是检查它。"
+        },
+        "ask": {
+          "en": "What would lives = 2 do?",
+          "zh": "lives = 2 会做什么？"
+        },
+        "expected": {
+          "en": "Assign 2 to lives.",
+          "zh": "把2赋给 lives。"
+        },
+        "if_wrong": {
+          "en": "Keep the examples separate; do not run the assignment before discussing the comparison.",
+          "zh": "分开讨论两个例子，不要先赋值再讨论原比较。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Choose once, then continue",
+        "zh": "选择一次，再继续"
+      },
+      "body": [
+        {
+          "en": "The condition includes exactly 12.",
+          "zh": "条件包括恰好12。"
+        },
+        {
+          "en": "The final print is outside both branches.",
+          "zh": "最后的 print 在两条分支之外。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "At twelve points, the condition is True because greater than or equal to includes equality. We execute the indented true branch and skip the else branch. Then we reach the shared final instruction. Nothing assigned a new points value, so its final display is still twelve, after the reward five.",
+          "zh": "积分为12时，条件为 True，因为大于或等于包括相等。执行缩进的真分支，跳过 else 分支，然后到达共同的最后一条指令。没有语句给 points 赋新值，因此先显示奖励5，再显示仍为12的积分。"
+        },
+        "ask": {
+          "en": "Why does the last print still run?",
+          "zh": "为什么最后的 print 仍会执行？"
+        },
+        "expected": {
+          "en": "It is outside the complete if/else structure.",
+          "zh": "它在整个 if/else 结构之外。"
+        },
+        "if_wrong": {
+          "en": "Trace the indentation edge down to the shared line.",
+          "zh": "沿缩进边界向下找到共同执行的行。"
+        }
+      },
+      "code": "points = 12\nif points >= 12:\n    print(5)\nelse:\n    print(0)\nprint(points)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "points = 12\nif points >= 12:\n    print(5)\nelse:\n    print(0)\nprint(points)",
+          "stdin": [],
+          "stdout": "5\n12\n"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Track the boundary case",
+        "zh": "跟踪边界情况"
+      },
+      "body": [
+        {
+          "en": "Write output on separate lines.",
+          "zh": "按不同行写出输出。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This task deliberately uses the exact threshold again, but the operator has changed. Do not reuse the previous answer automatically. Decide whether the condition is True, identify the branch, and then continue below the selection. A complete output answer must include the shared instruction.",
+          "zh": "这道题再次使用恰好达到门槛的数，但运算符变了。不要自动沿用上一题答案。先判断条件真假，指出分支，再继续执行选择结构之后的语句。完整输出必须包括共同指令。"
+        },
+        "ask": {
+          "en": "Which symbol makes equality fail here?",
+          "zh": "这里哪个符号让相等时不满足条件？"
+        },
+        "expected": {
+          "en": "The strict greater-than symbol >.",
+          "zh": "严格大于符号 >。"
+        },
+        "if_wrong": {
+          "en": "Compare > and >= with the same pair of values before retracing.",
+          "zh": "先用同一对数比较 > 与 >=，再重新跟踪。"
+        }
+      },
+      "code": "coins = 4\nif coins > 4:\n    print(9)\nelse:\n    print(2)\nprint(6)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "coins = 4\nif coins > 4:\n    print(9)\nelse:\n    print(2)\nprint(6)",
+          "stdin": [],
+          "stdout": "2\n6\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "03-Q4",
+          "prompt": {
+            "en": "Give the complete output and name the chosen branch.",
+            "zh": "写出完整输出，并指出选择的分支。"
+          },
+          "hint": {
+            "en": "Is 4 strictly greater than 4?",
+            "zh": "4是否严格大于4？"
+          },
+          "answer": {
+            "en": "4 > 4 is False. The else branch prints 2; the shared instruction then prints 6.",
+            "zh": "4 > 4 为 False。else 分支显示2，然后共同指令显示6。"
+          },
+          "code": "coins = 4\nif coins > 4:\n    print(9)\nelse:\n    print(2)\nprint(6)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "The shared line still matters",
+        "zh": "共同执行的行仍然重要"
+      },
+      "body": [
+        {
+          "en": "False → else → 2; then the shared print gives 6.",
+          "zh": "False → else → 2；然后共同 print 显示6。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Four is equal to four, not greater than four, so the else branch is selected. The nine is never displayed in this execution. After the branch, print six is reached regardless of the branch chosen. If you wrote only two, your boundary reasoning was correct but the trace stopped too early.",
+          "zh": "4等于4，并不大于4，所以选择 else 分支。这次执行不会显示9。分支之后，不论选过哪一条，都会到达显示6的语句。如果只写2，说明边界判断正确，但跟踪提前停止了。"
+        },
+        "ask": {
+          "en": "What is the difference between a branch output and the complete output?",
+          "zh": "分支输出与完整输出有什么区别？"
+        },
+        "expected": {
+          "en": "Complete output includes instructions after the branch.",
+          "zh": "完整输出还包括分支之后的指令。"
+        },
+        "if_wrong": {
+          "en": "Place a check beside every executed print line.",
+          "zh": "在每一条实际执行的 print 旁打勾。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Use a trace as evidence",
+        "zh": "用跟踪记录作为证据"
+      },
+      "body": [
+        {
+          "en": "Record each executed assignment and each output event.",
+          "zh": "记录每次执行的赋值和每次输出。"
+        },
+        {
+          "en": "A skipped line has no effect in that run.",
+          "zh": "某次运行中被跳过的行不产生作用。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A trace is a structured record of execution, not a list of everything printed in the code. Think of following a route on a map: roads you do not take do not move you. The limit is that a program follows exact conditions, not personal preference. Record only executed actions while keeping line order.",
+          "zh": "跟踪是有结构的执行记录，不是把代码里所有 print 都抄出来。可以想成沿地图走路线：没走的路不会改变位置。类比的限度在于程序依据精确条件，不是个人喜好。按顺序只记录真正执行的动作。"
+        },
+        "ask": {
+          "en": "Should a skipped assignment change the table?",
+          "zh": "跳过的赋值应该改变表中数值吗？"
+        },
+        "expected": {
+          "en": "No; keep the previous current value.",
+          "zh": "不应该；保持先前的当前值。"
+        },
+        "if_wrong": {
+          "en": "Write skipped beside the line, rather than inventing a new value.",
+          "zh": "在该行旁写“跳过”，不要编出新值。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Record",
+            "zh": "记录"
+          },
+          {
+            "en": "Include",
+            "zh": "应包括"
+          }
+        ],
+        "rows": [
+          [
+            "Current value\n当前值",
+            "After executed assignment\n执行赋值之后"
+          ],
+          [
+            "Output\n输出",
+            "After executed print\n执行 print 之后"
+          ],
+          [
+            "Skipped branch\n跳过的分支",
+            "No action\n没有操作"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Write one complete rule",
+        "zh": "写出一个完整规则"
+      },
+      "body": [
+        {
+          "en": "Then predict the outputs for 5, 6 and 7.",
+          "zh": "然后预测5、6、7时的输出。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Now move from reading to writing. You have the starting value and a precise rule. Build a condition that includes six, put one print in each branch, and explain why the two branches are aligned as shown. Once written, test a value below, at and above the threshold before running anything.",
+          "zh": "现在从阅读转向编写。题目给了初值和精确规则。写出包括6的条件，在每条分支放一条 print，并解释 if 与 else 为什么对齐。写完后，运行之前先预测门槛下、恰好门槛及门槛上的结果。"
+        },
+        "ask": {
+          "en": "Which test best checks the word “at least”?",
+          "zh": "哪个测试最能检查“至少”？"
+        },
+        "expected": {
+          "en": "Exactly 6.",
+          "zh": "恰好6。"
+        },
+        "if_wrong": {
+          "en": "State the rule in ordinary words for 6 before selecting the operator.",
+          "zh": "选运算符前先用普通语言说出6应该得到什么结果。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "tokens = 6\nif tokens >= 6:\n    print(3)\nelse:\n    print(0)",
+          "stdin": [],
+          "stdout": "3\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "03-Q5",
+          "prompt": {
+            "en": "Start with tokens = 6. Display 3 for at least 6 tokens, otherwise 0. Write the complete selection.",
+            "zh": "从 tokens = 6 开始。至少6个代币显示3，否则显示0。写出完整选择结构。"
+          },
+          "hint": {
+            "en": "“At least” includes equality; indent branch instructions.",
+            "zh": "“至少”包括相等；分支指令要缩进。"
+          },
+          "answer": {
+            "en": "Use >=. For tokens 5, 6 and 7, the outputs are 0, 3 and 3.",
+            "zh": "使用 >=。tokens 为5、6、7时，输出依次为0、3、3。"
+          },
+          "answer_code": "tokens = 6\nif tokens >= 6:\n    print(3)\nelse:\n    print(0)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Include the exact threshold",
+        "zh": "包括恰好达到门槛"
+      },
+      "body": [
+        {
+          "en": "Tests 5, 6, 7 should produce 0, 3, 3.",
+          "zh": "测试5、6、7应得到0、3、3。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This is one valid solution. A logically equivalent reversed condition with swapped outputs can also satisfy the requirement. Judge the program by the rule and its behaviour, not by whether every line matches mine. However, using greater than alone would exclude six and fail the key threshold case.",
+          "zh": "这是一种正确解法。反向条件配合交换输出，也可能满足要求。应根据规则与行为判断程序，而不是要求每行都与示范相同。不过，只用大于会排除6，在关键边界情况失败。"
+        },
+        "ask": {
+          "en": "Would tokens > 6 satisfy the rule?",
+          "zh": "tokens > 6 满足规则吗？"
+        },
+        "expected": {
+          "en": "No; it would display 0 at 6.",
+          "zh": "不满足；为6时会显示0。"
+        },
+        "if_wrong": {
+          "en": "Run the equality case mentally before changing any other line.",
+          "zh": "修改其他行之前先在脑中执行相等情况。"
+        }
+      },
+      "code": "tokens = 6\nif tokens >= 6:\n    print(3)\nelse:\n    print(0)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "tokens = 6\nif tokens >= 6:\n    print(3)\nelse:\n    print(0)",
+          "stdin": [],
+          "stdout": "3\n"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 1: trace without help",
+        "zh": "离堂检查1：独立跟踪"
+      },
+      "body": [
+        {
+          "en": "Try before opening any hint or answer.",
+          "zh": "先尝试，再看提示或答案。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This is a fresh example with the same underlying skill. Give the learner quiet thinking time and do not point at the print lines. Record any assistance actually used. If the answer is wrong, keep the first attempt, discuss it afterward, and use another changed example next week to check retention.",
+          "zh": "这是使用相同技能的新例子。给学生安静思考时间，不要指着 print 提醒。记录实际使用的帮助。若答案有误，保留第一次作答，之后再讨论；下周用另一道变化题检查是否保持。"
+        },
+        "ask": {
+          "en": "What is displayed, in order, and what remains stored?",
+          "zh": "依次显示什么，最后保存什么？"
+        },
+        "expected": {
+          "en": "5 then 9; final 9.",
+          "zh": "先5后9；最终9。"
+        },
+        "if_wrong": {
+          "en": "After the attempt, separate display history from final storage.",
+          "zh": "作答后再区分显示历史与最终保存值。"
+        }
+      },
+      "code": "stars = 7\nstars = stars - 2\nprint(stars)\nstars = 9\nprint(stars)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "stars = 7\nstars = stars - 2\nprint(stars)\nstars = 9\nprint(stars)",
+          "stdin": [],
+          "stdout": "5\n9\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "03-E1",
+          "prompt": {
+            "en": "Independently: give the complete output and final stars value.",
+            "zh": "独立完成：写出完整输出及 stars 最终值。"
+          },
+          "hint": {
+            "en": "Use a current-value record only after your first attempt.",
+            "zh": "首次尝试后，若需要再使用当前值记录。"
+          },
+          "answer": {
+            "en": "Output is 5 then 9; final stars is 9. The assignment of 9 replaces 5 after the first print.",
+            "zh": "输出依次为5、9；stars 最终为9。第一次显示后，赋值9替换了5。"
+          },
+          "code": "stars = 7\nstars = stars - 2\nprint(stars)\nstars = 9\nprint(stars)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 2: repair and justify",
+        "zh": "离堂检查2：修复并说明"
+      },
+      "body": [
+        {
+          "en": "Name the change and explain one test value.",
+          "zh": "指出修改，并解释一个测试值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The second exit task asks for reasoning, not just a replacement symbol. Let the learner identify a value that makes the wrong and right programs behave differently. A correct operator without a reason is useful evidence, but it does not yet show secure understanding of inclusive boundaries.",
+          "zh": "第二道离堂题需要理由，不只是换符号。让学生找一个能使错误程序与正确程序表现不同的值。运算符正确却说不出理由仍是有用证据，但还不能证明理解了包含相等的边界。"
+        },
+        "ask": {
+          "en": "Why is your test more revealing than 16?",
+          "zh": "为什么你的测试比16更能暴露问题？"
+        },
+        "expected": {
+          "en": "At 16 both versions display 4; at 15 they differ.",
+          "zh": "为16时两种版本都显示4；为15时结果不同。"
+        },
+        "if_wrong": {
+          "en": "After recording the attempt, compare results at 14, 15 and 16.",
+          "zh": "记录首次作答后，再比较14、15、16的结果。"
+        }
+      },
+      "code": "points = 15\nif points > 15:\n    print(4)\nelse:\n    print(0)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "points = 15\nif points > 15:\n    print(4)\nelse:\n    print(0)",
+          "stdin": [],
+          "stdout": "0\n"
+        },
+        {
+          "language": "python",
+          "code": "points = 15\nif points >= 15:\n    print(4)\nelse:\n    print(0)",
+          "stdin": [],
+          "stdout": "4\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "03-E2",
+          "prompt": {
+            "en": "The rule says at least 15 points earns 4. Repair the condition and explain a revealing test.",
+            "zh": "规则要求至少15分得到4。修复条件，并解释一个能暴露错误的测试。"
+          },
+          "hint": {
+            "en": "Use the exact threshold only after trying independently.",
+            "zh": "先独立尝试；需要提示时再考虑恰好达到门槛。"
+          },
+          "answer": {
+            "en": "Use points >= 15. At 15, the original displays 0 but the rule requires 4, so 15 reveals the error.",
+            "zh": "使用 points >= 15。为15时原程序显示0，但规则要求4，因此15能暴露错误。"
+          },
+          "code": "points = 15\nif points > 15:\n    print(4)\nelse:\n    print(0)",
+          "code_language": "python",
+          "answer_code": "points = 15\nif points >= 15:\n    print(4)\nelse:\n    print(0)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Exit review: evidence, not a grade",
+        "zh": "离堂核对：证据而非等级"
+      },
+      "body": [
+        {
+          "en": "E1: output 5, 9; final value 9.",
+          "zh": "E1：输出5、9；最终值9。"
+        },
+        {
+          "en": "E2: use >=; exactly 15 reveals the difference.",
+          "zh": "E2：使用 >=；恰好15能显示区别。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Review both tasks after the independent attempts are complete. Notice whether a mistake came from the current value, the order of execution, or the threshold. That classification tells us what to practise next. One successful attempt is encouraging evidence; it is not an official mark or a guarantee of examination readiness.",
+          "zh": "完成独立尝试后再核对两题。留意错误来自当前值、执行顺序还是门槛判断。分类能帮助决定下一步练什么。一次成功是积极证据，但不是官方分数，也不是考试准备充分的保证。"
+        },
+        "ask": {
+          "en": "Which step will you deliberately check next time?",
+          "zh": "下次会有意识地检查哪一步？"
+        },
+        "expected": {
+          "en": "A specific action such as checking equality or recording each print.",
+          "zh": "具体动作，例如检查相等情况或记录每次 print。"
+        },
+        "if_wrong": {
+          "en": "Replace “be more careful” with one observable checking action.",
+          "zh": "把“更仔细”换成一个可以观察的检查动作。"
+        }
+      }
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Choose the next small target",
+        "zh": "选择下一个小目标"
+      },
+      "body": [
+        {
+          "en": "Secure: independent trace and boundary explanation.",
+          "zh": "较稳：能独立跟踪并解释边界。"
+        },
+        {
+          "en": "Repair: choose the one step that still needs prompts.",
+          "zh": "需巩固：选择仍依赖提示的那一步。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "We will not treat every error as a reason to start the whole course again. Choose the smallest missing step. If values are secure but boundaries are not, keep the tracing success and practise equality cases. If both are secure, next week can combine conditions without abandoning these earlier skills.",
+          "zh": "我们不会因为每个错误就重头学整门课。选择最小的缺失步骤。如果数值跟踪稳但边界不稳，保留已有成功，练习相等情况。如果两者都稳，下周可以组合条件，同时继续复习这些技能。"
+        },
+        "ask": {
+          "en": "Can you name one thing you now do without help?",
+          "zh": "能说出一件现在不需要帮助也能做的事吗？"
+        },
+        "expected": {
+          "en": "Name a demonstrated action from this lesson.",
+          "zh": "说出本课实际展示过的操作。"
+        },
+        "if_wrong": {
+          "en": "Refer to a completed example instead of making a general ability judgement.",
+          "zh": "引用完成的具体例子，不作笼统能力判断。"
+        }
+      }
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Two short follow-ups",
+        "zh": "两项简短课后练习"
+      },
+      "body": [
+        {
+          "en": "If agreed: two 15-minute sessions on different days.",
+          "zh": "若已约定：分两天各练约15分钟。"
+        },
+        {
+          "en": "Keep the first attempt; then check and explain.",
+          "zh": "保留首次作答，再核对并解释。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The useful part of homework is returning to the idea after a gap. In the first short session, change the numbers in a trace and predict the output. In the second, write a new at-least rule and test its threshold. Agree the workload first; these are suggested small tasks, not an assumed commitment.",
+          "zh": "作业的价值在于间隔一段时间后再次提取。第一次短练习改变跟踪题的数字并预测输出；第二次写一个新的“至少”规则并测试边界。先约定工作量；这些是建议的小任务，不是假定已经同意的安排。"
+        },
+        "ask": {
+          "en": "How will you tell whether help was used?",
+          "zh": "怎样记录是否使用了帮助？"
+        },
+        "expected": {
+          "en": "Keep the first answer and note any hint or model consulted.",
+          "zh": "保留首次答案，并记录看过的提示或示范。"
+        },
+        "if_wrong": {
+          "en": "Do not rewrite the first attempt so it appears independent afterward.",
+          "zh": "不要修改第一次记录，使它事后看起来像独立完成。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Types describe kinds of value",
+        "zh": "类型说明值的种类"
+      },
+      "body": [
+        {
+          "en": "Integer: whole number. Real: value that may have a fractional part.",
+          "zh": "整数：整数量值。实数：可能有小数部分的数值。"
+        },
+        {
+          "en": "String: text. Boolean: True or False.",
+          "zh": "字符串：文本。布尔值：True 或 False。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "A data type describes a kind of value and helps us choose suitable operations. Think of choosing a shelf category in a shop: it helps decide how an item is handled, but does not tell its exact value. Python uses int, float, str and bool for these examples; float approximates real-number values rather than storing every real exactly.",
+          "zh": "数据类型说明值的种类，帮助选择合适操作。可以类比商店货架分类：分类帮助决定如何处理商品，但不告诉我们具体值。Python 在这些例子中使用 int、float、str、bool；float 近似表示实数值，并非每个实数都能精确保存。"
+        },
+        "ask": {
+          "en": "Which type suits a temperature of 18.5?",
+          "zh": "18.5度的温度适合哪种类型？"
+        },
+        "expected": {
+          "en": "A real value; represented here with Python float.",
+          "zh": "实数值；这里用 Python float 表示。"
+        },
+        "if_wrong": {
+          "en": "Distinguish a numeric value 18.5 from the text \"18.5\".",
+          "zh": "区分数值18.5与文本 \"18.5\"。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Example",
+            "zh": "例子"
+          },
+          {
+            "en": "Type",
+            "zh": "类型"
+          }
+        ],
+        "rows": [
+          [
+            "12",
+            "Integer\n整数"
+          ],
+          [
+            "18.5",
+            "Real\n实数"
+          ],
+          [
+            "\"Blue\"",
+            "String\n字符串"
+          ],
+          [
+            "True",
+            "Boolean\n布尔值"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Join text with concatenation",
+        "zh": "用拼接连接文本"
+      },
+      "body": [
+        {
+          "en": "Concatenation joins strings in order.",
+          "zh": "拼接按顺序连接字符串。"
+        },
+        {
+          "en": "\" team\" includes its leading space.",
+          "zh": "\" team\" 开头包含一个空格。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Here plus joins text rather than adding numbers. Imagine joining two printed labels edge to edge: a gap appears only if one label includes it. The analogy does not mean strings are physical strips. Read the characters inside quotation marks exactly, including the leading space before team.",
+          "zh": "这里加号连接文本，而不是把数字相加。可以想成把两张印好的标签边缘接起来：只有某张标签本来留空，接起来才有间隔。字符串并非实体纸条。请准确阅读引号中的字符，包括 team 前的空格。"
+        },
+        "ask": {
+          "en": "Where does the visible space come from?",
+          "zh": "显示出来的空格来自哪里？"
+        },
+        "expected": {
+          "en": "The beginning of \" team\".",
+          "zh": "来自 \" team\" 的开头。"
+        },
+        "if_wrong": {
+          "en": "Put a box around the characters inside each pair of quotes.",
+          "zh": "分别框出每对引号内部的字符。"
+        }
+      },
+      "code": "team = \"Blue\"\nmessage = team + \" team\"\nprint(message)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "team = \"Blue\"\nmessage = team + \" team\"\nprint(message)",
+          "stdin": [],
+          "stdout": "Blue team\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "03-S1",
+          "prompt": {
+            "en": "Predict the text output, including its space.",
+            "zh": "预测文本输出，包括其中的空格。"
+          },
+          "hint": {
+            "en": "The space belongs to the second string.",
+            "zh": "空格属于第二个字符串。"
+          },
+          "answer": {
+            "en": "Blue team. Concatenation joins the strings; it does not add a space automatically.",
+            "zh": "Blue team。拼接连接字符串，不会自动添加空格。"
+          },
+          "code": "team = \"Blue\"\nmessage = team + \" team\"\nprint(message)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Text digits and numeric values",
+        "zh": "数字文本与数值"
+      },
+      "body": [
+        {
+          "en": "Conversion changes the representation used for operations.",
+          "zh": "转换改变运算时使用的表示。"
+        },
+        {
+          "en": "For this example, text is a valid whole-number string.",
+          "zh": "本例假设文本是有效的整数字符串。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "The characters one and two form text until we convert them. int creates an integer value suitable for arithmetic, so the first output is fifteen. Joining the original text with the text three gives one-two-three instead. This example assumes valid integer text; arbitrary input may fail conversion and needs separate handling.",
+          "zh": "字符1和2在转换之前构成文本。int 创建适合算术的整数值，所以第一个输出是15。把原文本与文本3拼接，会得到123。本例假设文本可转换为整数；任意输入可能转换失败，需要另行处理。"
+        },
+        "ask": {
+          "en": "Why are the two outputs different?",
+          "zh": "为什么两个输出不同？"
+        },
+        "expected": {
+          "en": "One operation adds integers; the other concatenates strings.",
+          "zh": "一种操作将整数相加，另一种拼接字符串。"
+        },
+        "if_wrong": {
+          "en": "Label the values as text or integer before interpreting plus.",
+          "zh": "解释加号前，先标明值是文本还是整数。"
+        }
+      },
+      "code": "text = \"12\"\nnumber = int(text)\nprint(number + 3)\nprint(text + \"3\")",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "text = \"12\"\nnumber = int(text)\nprint(number + 3)\nprint(text + \"3\")",
+          "stdin": [],
+          "stdout": "15\n123\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "A precise repair route",
+        "zh": "明确的巩固路线"
+      },
+      "body": [
+        {
+          "en": "Value confusion: redo Q2 with 8 and 2.",
+          "zh": "当前值混淆：把Q2改成8和2重做。"
+        },
+        {
+          "en": "Boundary confusion: redo Q5 with a threshold of 10.",
+          "zh": "边界混淆：把Q5门槛改为10重做。"
+        },
+        {
+          "en": "Check again later without reusing the same numbers.",
+          "zh": "稍后换数字，在没有提示时再检查。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Choose one route from the evidence, not from a general impression. For the value route, start at eight, calculate plus two without assignment, then repair it to store ten. For the boundary route, display three at ten or more and zero below ten. Test nine, ten and eleven and explain why ten matters.",
+          "zh": "根据证据而不是笼统印象选择一条路线。数值路线从8开始，先只计算加2不赋值，再修复为保存10。边界路线要求10或以上显示3，低于10显示0；测试9、10、11，并解释10为何关键。"
+        },
+        "ask": {
+          "en": "Which route matches an error in your first attempt?",
+          "zh": "哪条路线对应你首次作答的错误？"
+        },
+        "expected": {
+          "en": "Choose the route supported by the recorded misconception.",
+          "zh": "选择与记录中的误解相符的路线。"
+        },
+        "if_wrong": {
+          "en": "If both are weak, repair current values before adding more conditional complexity.",
+          "zh": "若两者都不稳，先巩固当前值，再增加条件复杂度。"
+        }
+      }
+    }
+  ]
+}

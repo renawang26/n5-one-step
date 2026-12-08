@@ -1,0 +1,1191 @@
+{
+  "id": "20",
+  "number": 20,
+  "route": "core",
+  "title": {
+    "en": "Systems: explain protection and energy",
+    "zh": "系统：解释保护与能耗"
+  },
+  "strapline": {
+    "en": "One clear idea, then your own explanation",
+    "zh": "一个清晰概念，再用自己的话解释"
+  },
+  "date": "2027-05-08",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Distinguish firewall traffic control from encryption confidentiality",
+      "zh": "区分防火墙流量控制与加密保密性"
+    },
+    {
+      "en": "Justify a practical energy-saving setting in its stated context",
+      "zh": "结合情境说明实际节能设置的理由"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Know that data can move between computer systems",
+      "zh": "知道数据可以在计算机系统间传送"
+    },
+    {
+      "en": "Retrieve processor and data-representation ideas; repair gaps separately",
+      "zh": "提取处理器与数据表示概念，分别修补缺口"
+    }
+  ],
+  "website_topics": [
+    "sys-security",
+    "sys-energy",
+    "sys-architecture"
+  ],
+  "overview": {
+    "en": "Build short explanations that name a mechanism, link it to a situation and state its effect. Teach security and energy explicitly before testing them.",
+    "zh": "构建说明机制、联系情境、指出效果的短解释。先实际讲解安全与节能，再检查。"
+  },
+  "slow_route": {
+    "en": "Teach firewall versus encryption first and check them separately. Use one active-use energy example; revisit idle settings next time if necessary.",
+    "zh": "先教防火墙与加密并分别检查，再用一个使用中的节能例子；必要时下次重访空闲设置。"
+  },
+  "fast_route": {
+    "en": "Compare two protections in one scenario, then use the optional simple power comparison. Do not imply any protection makes a system invulnerable.",
+    "zh": "在同一情境比较两种保护，再用可选功率比较；不暗示任何保护能使系统绝对安全。"
+  },
+  "timing": [
+    {
+      "minutes": "0–6",
+      "activity": {
+        "en": "Retrieve earlier learning and choose the route",
+        "zh": "提取旧知识并选择本课路径"
+      }
+    },
+    {
+      "minutes": "6–20",
+      "activity": {
+        "en": "Explain and model the main skill",
+        "zh": "解释并示范核心技能"
+      }
+    },
+    {
+      "minutes": "20–40",
+      "activity": {
+        "en": "Practise, explain, and repair one difficulty",
+        "zh": "练习、解释并修补一个难点"
+      }
+    },
+    {
+      "minutes": "40–52",
+      "activity": {
+        "en": "Try fresh questions independently",
+        "zh": "独立尝试新题"
+      }
+    },
+    {
+      "minutes": "52–60",
+      "activity": {
+        "en": "Review evidence and choose short follow-up work",
+        "zh": "核对证据并选择短小后续练习"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record each first attempt: I = independent, P = prompted, R = revisit. Require two fresh independent successes with reasoning; recheck next session. Repeated answers are practice, not new independent evidence.",
+    "zh": "记录每题首次尝试：I＝独立，P＝提示后完成，R＝需重学。需要两道新题独立正确并能说明理由；下次再查。重复答案属于练习，不是新的独立证据。"
+  },
+  "homework": [
+    {
+      "en": "If agreed, spend about 15 minutes across two short attempts: explain an office firewall blocking service C; explain sleep/power-down during a long unused period. Include mechanism and context.",
+      "zh": "如已约定，分两次共约15分钟：解释办公室防火墙阻止服务C；解释长时间无人使用时睡眠或关机。写明机制与情境。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification / N5课程规范",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Printed pages 4–10, 13 / 印刷页4–10、13"
+    },
+    {
+      "title": "Computing Science common questions / 计算机科学常见问题",
+      "url": "https://www.sqa.org.uk/files_ccc/cq-computing-science.pdf",
+      "section": "Pages 2, 4–5 / 第2、4–5页"
+    }
+  ],
+  "coverage": [
+    "Firewall role: monitor/filter network traffic according to rules",
+    "Encryption in electronic communication",
+    "Energy use, environmental implications, monitor/power-down/standby settings",
+    "Contextual systems explanations",
+    "Support: simple stated power data; delayed ASCII/float checks"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Systems: explain protection and energy",
+        "zh": "系统：解释保护与能耗"
+      },
+      "body": [
+        {
+          "en": "Name the mechanism, link the situation, explain the effect.",
+          "zh": "说清机制，联系情境，解释效果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Today we will practise explanations that do more than name a device or setting. We will learn how a firewall and encryption help in different ways, then choose energy-saving actions that fit a real situation. Each explanation should connect a technical idea to the particular problem described.",
+          "zh": "今天练习不止说出设备或设置名称的解释。我们学习防火墙与加密各怎样帮助，再选择符合实际情境的节能措施。每个解释都要把技术概念联系到题目描述的具体问题。"
+        },
+        "ask": {
+          "en": "What makes “it makes things safer” incomplete?",
+          "zh": "“它让东西更安全”为什么不完整？"
+        },
+        "expected": {
+          "en": "It does not explain the mechanism or the particular risk addressed.",
+          "zh": "它没有解释机制或针对哪种具体风险。"
+        },
+        "if_wrong": {
+          "en": "Ask what changes and why that change helps in this situation.",
+          "zh": "追问改变了什么，以及这个改变在此情境为何有用。"
+        }
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Retrieve a systems distinction",
+        "zh": "提取一个系统概念区别"
+      },
+      "body": [
+        {
+          "en": "Address 91 contains 6. Read the stored value.",
+          "zh": "地址91中存6。读取该值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Begin with a quick delayed check from the architecture lesson. State which number identifies the location and which is its content. Then name the bus carrying the retrieved value. This is separate from today’s new security ideas, so record any gap for a short targeted repair.",
+          "zh": "先做硬件课的快速延迟检查。说明哪个数标识位置，哪个是内容，再说哪个总线传读取值。这与今天新安全概念分开，发现缺口就单独记录，安排短补缺。"
+        },
+        "ask": {
+          "en": "Which bus brings 6 to the processor?",
+          "zh": "哪个总线把6带到处理器？"
+        },
+        "expected": {
+          "en": "The data bus; 91 identifies the selected memory location.",
+          "zh": "数据总线；91标识选中的内存位置。"
+        },
+        "if_wrong": {
+          "en": "Draw two headings, address and content, before naming the buses.",
+          "zh": "先画地址和内容两个标题，再说总线。"
+        }
+      },
+      "questions": [
+        {
+          "id": "20-Q1",
+          "prompt": {
+            "en": "When address 91 containing 6 is read, which bus carries 6 to the processor?",
+            "zh": "读取内容为6的地址91时，哪个总线把6传到处理器？"
+          },
+          "hint": {
+            "en": "6 is the retrieved content.",
+            "zh": "6是读取的内容。"
+          },
+          "answer": {
+            "en": "The data bus. The address bus carries the location identifier 91 toward memory.",
+            "zh": "数据总线。地址总线把位置标识91传向内存。"
+          },
+          "options": [
+            {
+              "en": "Data bus",
+              "zh": "数据总线"
+            },
+            {
+              "en": "Address bus",
+              "zh": "地址总线"
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Different risks need different mechanisms",
+        "zh": "不同风险需要不同机制"
+      },
+      "body": [
+        {
+          "en": "One issue: unwanted network communication reaches a system.",
+          "zh": "一种问题：不需要的网络通信进入系统。"
+        },
+        {
+          "en": "Another: an intercepted message is readable.",
+          "zh": "另一种：被截获的信息能被读懂。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Separate two situations before naming a protection. In the first, we want to control which network communication is allowed. In the second, we want a message’s contents to be unreadable without the appropriate key. These are related security aims, but they require different explanations.",
+          "zh": "说保护方法前先分开两个情境。第一种要控制允许哪些网络通信；第二种要让没有适当密钥的人读不懂消息内容。两者都与安全相关，但解释机制不同。"
+        },
+        "ask": {
+          "en": "Is stopping a connection the same as making its contents unreadable?",
+          "zh": "阻止连接与让内容不可读是同一回事吗？"
+        },
+        "expected": {
+          "en": "No. One controls traffic; the other protects the meaning of the data.",
+          "zh": "不是。一个控制通信流量，另一个保护数据含义。"
+        },
+        "if_wrong": {
+          "en": "Use separate cards labelled allowed traffic and readable contents.",
+          "zh": "用两张卡分别标“允许的流量”“可读的内容”。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "A firewall filters network traffic",
+        "zh": "防火墙过滤网络流量"
+      },
+      "body": [
+        {
+          "en": "A firewall monitors and filters network traffic using rules.",
+          "zh": "防火墙依规则监测并过滤网络流量。"
+        },
+        {
+          "en": "It can allow permitted traffic and block disallowed traffic.",
+          "zh": "它可以允许获准流量并阻止不被允许的流量。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A firewall applies rules to network traffic. Some communication is allowed and some is blocked according to those rules. In plain language, it controls which traffic may pass. Do not claim that it encrypts every message or guarantees that every allowed connection is harmless; its role is traffic filtering.",
+          "zh": "防火墙对网络流量应用规则，按规则允许一些通信并阻止另一些。通俗地说，它控制哪些流量可以通过。不要说它会加密所有消息，或保证所有获准连接都无害；它的职责是流量过滤。"
+        },
+        "ask": {
+          "en": "What determines whether this firewall allows traffic?",
+          "zh": "什么决定该防火墙是否允许流量？"
+        },
+        "expected": {
+          "en": "Its configured rules.",
+          "zh": "配置的规则。"
+        },
+        "if_wrong": {
+          "en": "Replace “stops all bad things” with a specific rule-based traffic explanation.",
+          "zh": "把“阻止所有坏东西”改成具体的按规则过滤解释。"
+        }
+      }
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "A gatekeeper checks the rules",
+        "zh": "门卫按规则检查"
+      },
+      "body": [
+        {
+          "en": "Entry rules resemble firewall rules; people passing resemble traffic.",
+          "zh": "进出规则类似防火墙规则，经过的人类似流量。"
+        },
+        {
+          "en": "The analogy does not mean the firewall understands every message.",
+          "zh": "类比不表示防火墙理解每条消息。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Imagine a gatekeeper applying a visitor list. The list represents rules and entry represents permitted traffic. The gatekeeper analogy helps distinguish permission from secrecy: allowing a sealed envelope through does not explain how it was sealed. Real firewalls use technical rules, and their exact capabilities depend on configuration and implementation.",
+          "zh": "想象门卫依访客名单放行。名单代表规则，进入代表获准流量。门卫类比有助区分许可与保密：放行密封信封，不等于解释信封如何加密封装。真实防火墙使用技术规则，具体能力取决于配置与实现。"
+        },
+        "ask": {
+          "en": "Which part represents the firewall rule?",
+          "zh": "哪部分对应防火墙规则？"
+        },
+        "expected": {
+          "en": "The visitor list or entry condition.",
+          "zh": "访客名单或进入条件。"
+        },
+        "if_wrong": {
+          "en": "Do not add a claim that the gatekeeper can read or fix every item that passes.",
+          "zh": "不要添加“门卫能读懂或修复所有经过物品”的说法。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Apply a supplied traffic rule",
+        "zh": "应用给定流量规则"
+      },
+      "body": [
+        {
+          "en": "Teaching example: allow service A; block service B.",
+          "zh": "教学示例：允许服务A，阻止服务B。"
+        },
+        {
+          "en": "The rule is supplied for this exercise, not a recommended real configuration.",
+          "zh": "规则仅供本练习，不是真实配置建议。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use only the two supplied rules. A request for service A is allowed; a request for service B is blocked. Explain the decision using the matching rule. This simplified table teaches traffic filtering without asking us to configure a real network or assume a service is always safe.",
+          "zh": "只使用给出的两条规则。服务A请求被允许，服务B请求被阻止。用对应规则解释决定。这个简化表用于教流量过滤，不要求配置真实网络，也不假定某服务永远安全。"
+        },
+        "ask": {
+          "en": "Why is the service B request blocked?",
+          "zh": "服务B请求为什么被阻止？"
+        },
+        "expected": {
+          "en": "It matches the supplied rule that blocks service B.",
+          "zh": "它符合阻止服务B的给定规则。"
+        },
+        "if_wrong": {
+          "en": "Do not say its contents were encrypted by the firewall; no encryption action is described.",
+          "zh": "不要说防火墙把其内容加密；此处没描述加密操作。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Request",
+            "zh": "请求"
+          },
+          {
+            "en": "Rule",
+            "zh": "规则"
+          },
+          {
+            "en": "Result",
+            "zh": "结果"
+          }
+        ],
+        "rows": [
+          [
+            "Service A\n服务A",
+            "Allow A\n允许A",
+            "Allowed\n允许"
+          ],
+          [
+            "Service B\n服务B",
+            "Block B\n阻止B",
+            "Blocked\n阻止"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Explain the firewall’s role",
+        "zh": "解释防火墙职责"
+      },
+      "body": [
+        {
+          "en": "A school blocks an unwanted incoming service using a firewall rule.",
+          "zh": "学校用防火墙规则阻止不需要的传入服务。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use the school situation to write a short explanation. Name the traffic being controlled and the rule-based action. Avoid a memorised sentence that could refer to any security tool. If you mention encryption, check whether the question actually describes making a message’s contents unreadable.",
+          "zh": "用学校情境写短解释。说出被控制的流量与按规则执行的动作，避免可以套在任何安全工具上的背诵句。如果提到加密，检查题目是否描述让消息内容不可读。"
+        },
+        "ask": {
+          "en": "How does the firewall help here?",
+          "zh": "防火墙在此怎样帮助？"
+        },
+        "expected": {
+          "en": "It filters incoming network traffic and blocks requests matching the disallowed service rule.",
+          "zh": "过滤传入网络流量，阻止符合被禁服务规则的请求。"
+        },
+        "if_wrong": {
+          "en": "Prompt with “what traffic?” and “which action?” after recording the first attempt.",
+          "zh": "记录首次尝试后，再提示“什么流量？”“什么动作？”。"
+        }
+      },
+      "questions": [
+        {
+          "id": "20-Q2",
+          "prompt": {
+            "en": "Explain how a firewall helps when a rule blocks an unwanted incoming service.",
+            "zh": "解释规则阻止不需要的传入服务时，防火墙怎样帮助。"
+          },
+          "hint": {
+            "en": "State the traffic filtering action.",
+            "zh": "说出流量过滤动作。"
+          },
+          "answer": {
+            "en": "It checks network traffic against rules and blocks the disallowed service requests, reducing unwanted access through that route.",
+            "zh": "把网络流量与规则对照，阻止被禁服务请求，减少通过该途径的不需要访问。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Encryption protects message contents",
+        "zh": "加密保护消息内容"
+      },
+      "body": [
+        {
+          "en": "Encryption transforms readable data into an encrypted form using a key.",
+          "zh": "加密使用密钥把可读数据转换为加密形式。"
+        },
+        {
+          "en": "The intended recipient uses the appropriate key to recover readable data.",
+          "zh": "预期接收方使用适当密钥恢复可读数据。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Encryption changes readable data into an encrypted form. The appropriate key is needed to recover the readable message. In electronic communication, this helps protect confidentiality if data is intercepted. It does not necessarily stop interception itself, and we should not describe any protection as an absolute guarantee against every attack.",
+          "zh": "加密把可读数据变成加密形式，恢复可读消息需要适当密钥。在电子通信中，即使数据被截获，它也帮助保护保密性。加密不一定阻止截获本身，也不能把任何保护说成对所有攻击的绝对保证。"
+        },
+        "ask": {
+          "en": "What is protected if an encrypted message is intercepted?",
+          "zh": "加密消息被截获时，保护的是哪方面？"
+        },
+        "expected": {
+          "en": "Its readable contents: an interceptor without the appropriate key cannot readily recover the original meaning.",
+          "zh": "可读内容：没有适当密钥的截获者不能轻易恢复原意。"
+        },
+        "if_wrong": {
+          "en": "Do not say encryption prevents the packet from arriving at another device; distinguish access from intelligibility.",
+          "zh": "不要说加密阻止数据包到达其他设备；区分接触数据与读懂数据。"
+        }
+      }
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "A locked message container",
+        "zh": "上锁的消息容器"
+      },
+      "body": [
+        {
+          "en": "The locked container resembles encrypted data; the key enables recovery.",
+          "zh": "上锁容器类似加密数据，密钥帮助恢复内容。"
+        },
+        {
+          "en": "A real encryption key is data, not a metal key.",
+          "zh": "真实加密密钥是数据，不是金属钥匙。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Imagine a message inside a locked container. Someone may intercept the container without being able to read the message inside. That captures the difference between possessing data and understanding it. The limit is important: encryption uses mathematical transformations and digital keys, not a physical box, and protection depends on proper use.",
+          "zh": "想象消息装在上锁容器中。有人可能截获容器，却读不到里面的消息。这体现拿到数据与理解数据的区别。类比有边界：加密使用数学变换与数字密钥，不是实体箱子，而且效果取决于正确使用。"
+        },
+        "ask": {
+          "en": "Does a locked container analogy promise interception is impossible?",
+          "zh": "上锁容器类比是否保证无法截获？"
+        },
+        "expected": {
+          "en": "No. It illustrates making the contents inaccessible without the appropriate key.",
+          "zh": "不保证。它说明没有适当密钥时难以获得内容。"
+        },
+        "if_wrong": {
+          "en": "Point separately to the container being taken and the message being read.",
+          "zh": "分别指出“容器被拿到”和“消息被读懂”。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Match protection to the concern",
+        "zh": "把保护对应到担忧"
+      },
+      "body": [
+        {
+          "en": "Concern A: disallowed network access. Concern B: readable data intercepted in transit.",
+          "zh": "担忧A：不被允许的网络访问。担忧B：传输中截获的数据可读。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The two concerns may happen in the same organisation, but the explanations remain different. A firewall filters traffic according to rules. Encryption protects the readability of message contents without the appropriate key. They can complement each other; choosing one does not mean the other has no role elsewhere.",
+          "zh": "两种担忧可能发生在同一机构，但解释机制不同。防火墙按规则过滤流量，加密保护消息内容，使没有适当密钥者难以读懂。两者可以配合；为一种担忧选择一个，不代表另一个在其他地方没有作用。"
+        },
+        "ask": {
+          "en": "Which concern is most directly addressed by encryption?",
+          "zh": "加密最直接针对哪种担忧？"
+        },
+        "expected": {
+          "en": "B: protecting the contents of intercepted communication.",
+          "zh": "B：保护被截获通信的内容。"
+        },
+        "if_wrong": {
+          "en": "Avoid saying both do the same thing because both are security measures.",
+          "zh": "不要因为都属于安全措施就说两者做同样事情。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Concern",
+            "zh": "担忧"
+          },
+          {
+            "en": "Mechanism",
+            "zh": "机制"
+          },
+          {
+            "en": "Effect",
+            "zh": "作用"
+          }
+        ],
+        "rows": [
+          [
+            "Disallowed traffic\n被禁流量",
+            "Firewall rules\n防火墙规则",
+            "Filter/block traffic\n过滤阻止流量"
+          ],
+          [
+            "Readable intercepted data\n截获数据可读",
+            "Encryption with keys\n使用密钥加密",
+            "Protect confidentiality\n保护保密性"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Two security situations",
+        "zh": "两个安全情境"
+      },
+      "body": [
+        {
+          "en": "Choose a mechanism and explain its relevant effect.",
+          "zh": "选择机制并解释相关作用。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Answer the two situations separately. First decide whether the problem concerns communication being allowed or its contents being readable. Then name the protection and explain one relevant effect. We will record each first answer, because one correct choice should not hide confusion about the other mechanism.",
+          "zh": "分别回答两个情境。先判断问题关注通信是否获准，还是内容能否读懂，再说保护方法和一个相关作用。分别记录首次答案，因为一个选择正确不应掩盖对另一个机制的混淆。"
+        },
+        "ask": {
+          "en": "Which mechanism fits each concern?",
+          "zh": "每种担忧适合哪种机制？"
+        },
+        "expected": {
+          "en": "An unreadable intercepted message calls for encryption; blocked prohibited traffic calls for firewall rules.",
+          "zh": "使截获消息不可读对应加密；阻止被禁流量对应防火墙规则。"
+        },
+        "if_wrong": {
+          "en": "Ask the learner to underline “intercepted contents” or “disallowed traffic” before retrying.",
+          "zh": "重试前让学生划出“截获内容”或“被禁流量”。"
+        }
+      },
+      "questions": [
+        {
+          "id": "20-Q3",
+          "prompt": {
+            "en": "A clinic sends a report electronically and wants intercepted contents to be unreadable without the key. Which mechanism fits?",
+            "zh": "诊所电子发送报告，希望截获内容在无密钥时不可读。适合哪种机制？"
+          },
+          "hint": {
+            "en": "Focus on the contents, not traffic permission.",
+            "zh": "关注内容，而非流量许可。"
+          },
+          "answer": {
+            "en": "Encryption. It transforms the report into encrypted data recoverable with the appropriate key.",
+            "zh": "加密。把报告变为加密数据，用适当密钥恢复。"
+          },
+          "options": [
+            {
+              "en": "Encryption",
+              "zh": "加密"
+            },
+            {
+              "en": "Screen brightness",
+              "zh": "屏幕亮度"
+            },
+            {
+              "en": "Address bus",
+              "zh": "地址总线"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "id": "20-Q4",
+          "prompt": {
+            "en": "A network rule refuses requests for a prohibited service. Is that filtering or encryption? Explain.",
+            "zh": "网络规则拒绝被禁服务请求。这是过滤还是加密？解释。"
+          },
+          "hint": {
+            "en": "Ask whether traffic is blocked or contents transformed.",
+            "zh": "判断是阻止流量还是变换内容。"
+          },
+          "answer": {
+            "en": "Filtering, as performed by a firewall; the rule controls traffic rather than transforming message contents.",
+            "zh": "过滤，可由防火墙执行；规则控制流量，不是变换消息内容。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Computer use requires energy",
+        "zh": "使用计算机需要能源"
+      },
+      "body": [
+        {
+          "en": "Computers and displays consume electrical energy.",
+          "zh": "计算机与显示器消耗电能。"
+        },
+        {
+          "en": "Reducing unnecessary use can reduce environmental impacts of electricity generation.",
+          "zh": "减少不必要用电可降低发电带来的环境影响。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Energy use is not only about the computer box. Displays and other equipment also use electricity. Reducing unnecessary consumption can reduce environmental impacts associated with generating that electricity. We should explain the practical change and its effect without inventing a fixed carbon saving or assuming all electricity is generated in the same way.",
+          "zh": "能耗不只来自主机，显示器和其他设备也用电。减少不必要消耗可以降低发电相关环境影响。要说明实际改变及作用，不编造固定减碳量，也不假设所有电力都以同一种方式产生。"
+        },
+        "ask": {
+          "en": "What link connects a power-saving setting to environmental impact?",
+          "zh": "节能设置与环境影响之间有什么联系？"
+        },
+        "expected": {
+          "en": "Less unnecessary electricity use can reduce the generation needed and its associated impacts.",
+          "zh": "减少不必要用电可以降低所需发电及其相关影响。"
+        },
+        "if_wrong": {
+          "en": "Do not answer only “it is eco-friendly”; explain the reduced energy use.",
+          "zh": "不要只说“环保”；解释减少了用电。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Match the setting to the situation",
+        "zh": "把设置对应到情境"
+      },
+      "body": [
+        {
+          "en": "While working: use a suitable lower monitor brightness.",
+          "zh": "工作时：使用适当较低的显示器亮度。"
+        },
+        {
+          "en": "During a long idle period: use configured sleep or power-down settings.",
+          "zh": "长时间空闲：使用配置好的睡眠或关机设置。"
+        },
+        {
+          "en": "Standby still uses some energy.",
+          "zh": "待机仍消耗一些能源。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A setting must fit the time described. While a learner is actively reading, switching the computer off prevents the task; a comfortable lower display brightness may reduce power use. During a long idle period, sleep or power-down settings can reduce unnecessary consumption. Standby is not the same as zero energy.",
+          "zh": "设置必须符合描述的时间。学生正在阅读时，关机会妨碍任务；舒适且较低的屏幕亮度可能减少功耗。长时间空闲时，睡眠或关机设置可减少不必要消耗。待机不等于零能耗。"
+        },
+        "ask": {
+          "en": "Which suggestion fits active use rather than a closed room overnight?",
+          "zh": "哪个建议适合正在使用，而不是教室夜间关闭？"
+        },
+        "expected": {
+          "en": "A suitable lower monitor brightness, while preserving readability.",
+          "zh": "适当降低显示器亮度，同时保持可读。"
+        },
+        "if_wrong": {
+          "en": "Underline the time condition; do not reuse an overnight answer for active use.",
+          "zh": "划出时间条件，不把夜间措施照搬到正在使用的情境。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Situation",
+            "zh": "情境"
+          },
+          {
+            "en": "Possible action",
+            "zh": "可用措施"
+          },
+          {
+            "en": "Reason",
+            "zh": "理由"
+          }
+        ],
+        "rows": [
+          [
+            "Actively reading\n正在阅读",
+            "Suitable lower brightness\n适当降低亮度",
+            "Less display power\n降低显示功耗"
+          ],
+          [
+            "Long idle period\n长时间空闲",
+            "Sleep/power-down policy\n睡眠或关机策略",
+            "Avoid unnecessary use\n减少不必要消耗"
+          ],
+          [
+            "Standby\n待机",
+            "Still uses some power\n仍有功耗",
+            "Not zero energy\n并非零能耗"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Explain a useful energy setting",
+        "zh": "解释有用的节能设置"
+      },
+      "body": [
+        {
+          "en": "A class is actively working on readable documents.",
+          "zh": "班级正在电脑上阅读可读文档。"
+        },
+        {
+          "en": "Later, the room is empty for two hours.",
+          "zh": "之后教室空置两小时。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Give one action for each period and explain why it fits. The active-use action must let the class continue working. The idle-period action should reduce unnecessary consumption while following the school’s settings. We are checking contextual reasoning, not making a universal rule that every machine should always be shut down immediately.",
+          "zh": "为两个时段各给一个措施并说明适配原因。使用中的措施必须让班级继续工作；空闲期措施应依学校设置减少不必要消耗。这里检查情境推理，不制定所有机器都应立刻关机的普遍规则。"
+        },
+        "ask": {
+          "en": "What could be changed during the lesson and during the idle period?",
+          "zh": "上课时与空闲期分别可改什么？"
+        },
+        "expected": {
+          "en": "Suitable lower brightness while working; sleep or power-down settings for the empty period.",
+          "zh": "工作时适当降低亮度；空置时使用睡眠或关机设置。"
+        },
+        "if_wrong": {
+          "en": "If the suggestion stops the lesson, move it to the idle-period answer and choose an active-use setting.",
+          "zh": "若建议会中断课程，把它移到空闲期答案，并另选使用中设置。"
+        }
+      },
+      "questions": [
+        {
+          "id": "20-Q5",
+          "prompt": {
+            "en": "Choose the best action while the class is actively reading on screen.",
+            "zh": "班级正在屏幕阅读时，选择最合适措施。"
+          },
+          "hint": {
+            "en": "The task must continue and text must remain readable.",
+            "zh": "任务需继续，文字也要可读。"
+          },
+          "answer": {
+            "en": "Use suitable lower brightness: it can reduce display power while keeping the task possible.",
+            "zh": "使用适当较低亮度：在维持任务的同时可降低显示功耗。"
+          },
+          "options": [
+            {
+              "en": "Switch off every computer immediately",
+              "zh": "立即关掉所有计算机"
+            },
+            {
+              "en": "Use suitable lower monitor brightness",
+              "zh": "适当降低显示器亮度"
+            },
+            {
+              "en": "Assume standby uses no energy",
+              "zh": "认为待机没有能耗"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "id": "20-Q6",
+          "prompt": {
+            "en": "Explain one energy-saving setting for a room of computers left unused for two hours.",
+            "zh": "为两小时无人使用的电脑教室解释一种节能设置。"
+          },
+          "hint": {
+            "en": "Consider an idle-state setting.",
+            "zh": "考虑空闲状态设置。"
+          },
+          "answer": {
+            "en": "Configure sleep or power-down during the idle period, following school policy, to reduce electricity used while no work is happening.",
+            "zh": "按学校策略设置空闲时睡眠或关机，减少没有工作发生时的用电。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Build an explanation with a causal link",
+        "zh": "解释要有因果联系"
+      },
+      "body": [
+        {
+          "en": "Action → what changes → why it helps here.",
+          "zh": "措施→发生什么改变→此处为什么有帮助。"
+        },
+        {
+          "en": "This is a writing aid, not an official marking formula.",
+          "zh": "这是写作辅助，不是官方评分公式。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use a simple causal link when your first answer is too vague. Lowering appropriate display brightness can reduce display power while the learner keeps reading. Encryption changes readable data into a protected form so interception does not readily reveal the report. These examples explain mechanisms, not just positive outcomes.",
+          "zh": "初答太模糊时，用一个简单因果联系。适当降低屏幕亮度可降低显示功耗，同时让学生继续阅读。加密把可读数据变成受保护形式，使截获不轻易暴露报告。例子说明机制，而不只说好结果。"
+        },
+        "ask": {
+          "en": "How can “a firewall keeps data safe” become more precise?",
+          "zh": "“防火墙保护数据安全”怎样更准确？"
+        },
+        "expected": {
+          "en": "It filters network traffic against rules, blocking disallowed requests in the stated situation.",
+          "zh": "它按规则过滤网络流量，在给定情境阻止被禁请求。"
+        },
+        "if_wrong": {
+          "en": "Ask for one mechanism and one relevant consequence, not extra unrelated terminology.",
+          "zh": "要求一个机制与一个相关后果，不增加无关术语。"
+        }
+      }
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Fresh exit A: protect a transfer",
+        "zh": "新退出题A：保护传输"
+      },
+      "body": [
+        {
+          "en": "A charity sends confidential records; interception must not reveal readable contents.",
+          "zh": "慈善机构传送保密记录，希望截获不会暴露可读内容。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This is a new context. Choose the relevant mechanism and explain its effect without borrowing the clinic answer. Mention the key where it matters. Your first explanation is recorded before any prompt. Do not promise that the transmission cannot be intercepted or that the system becomes completely secure.",
+          "zh": "这是新情境。选择相关机制并解释作用，不借用诊所答案。在相关处提到密钥。任何提示前先记录首次解释。不要保证传输无法被截获，也不要说系统因此绝对安全。"
+        },
+        "ask": {
+          "en": "Which mechanism addresses this exact concern?",
+          "zh": "哪种机制针对这个确切担忧？"
+        },
+        "expected": {
+          "en": "Encryption transforms the records so the appropriate key is needed to recover readable contents.",
+          "zh": "加密变换记录，使恢复可读内容需要适当密钥。"
+        },
+        "if_wrong": {
+          "en": "After recording, return to possession versus readability; retest later with a different transfer scenario.",
+          "zh": "记录后回到“拿到”与“读懂”的区别，之后换传输情境重测。"
+        }
+      },
+      "questions": [
+        {
+          "id": "20-E1",
+          "prompt": {
+            "en": "Recommend a mechanism to protect confidential records from being readable if intercepted during electronic transmission. Explain how it helps.",
+            "zh": "推荐一种机制，防止电子传输的保密记录被截获后直接读懂，并解释作用。"
+          },
+          "hint": {
+            "en": "Focus on confidentiality of contents.",
+            "zh": "关注内容保密性。"
+          },
+          "answer": {
+            "en": "Use encryption: it transforms readable records into encrypted data, requiring the appropriate key to recover the readable contents. It does not itself make interception impossible.",
+            "zh": "使用加密：把可读记录变成加密数据，需适当密钥恢复可读内容。加密本身不保证无法截获。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Fresh exit B: save energy while working",
+        "zh": "新退出题B：工作时节能"
+      },
+      "body": [
+        {
+          "en": "A pupil must keep reading a long on-screen report.",
+          "zh": "学生必须继续阅读较长的屏幕报告。"
+        },
+        {
+          "en": "The display is brighter than needed for comfortable reading.",
+          "zh": "显示器亮度高于舒适阅读所需。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose an action that fits this precise situation. The pupil must continue reading, so the action cannot simply remove the working computer. Explain the setting change and the energy effect, while retaining readability. We will then compare this with the earlier idle-period example to check that the contexts stay distinct.",
+          "zh": "选择符合这个具体情境的措施。学生必须继续阅读，不能简单移除正在工作的计算机。说明设置变化、能耗作用，并保留可读性。然后与先前空闲期例子比较，检查是否区分情境。"
+        },
+        "ask": {
+          "en": "What change fits the task, and why?",
+          "zh": "什么改变符合任务？为什么？"
+        },
+        "expected": {
+          "en": "Reduce monitor brightness to a suitable readable level to reduce display power use during work.",
+          "zh": "把显示器亮度降低到适当可读水平，减少工作中的显示功耗。"
+        },
+        "if_wrong": {
+          "en": "After recording, underline must keep reading; move shutdown advice to a different idle scenario.",
+          "zh": "记录后划出“必须继续阅读”，把关机建议留给另一种空闲情境。"
+        }
+      },
+      "questions": [
+        {
+          "id": "20-E2",
+          "prompt": {
+            "en": "Suggest and explain one setting change that reduces energy use while this pupil continues reading.",
+            "zh": "提出并解释一个设置变化，让学生继续阅读时减少能耗。"
+          },
+          "hint": {
+            "en": "The display is brighter than needed.",
+            "zh": "显示器比需要的更亮。"
+          },
+          "answer": {
+            "en": "Lower monitor brightness to a comfortable readable level. This can reduce display power without stopping the reading task.",
+            "zh": "降低显示器亮度至舒适可读水平，可减少显示功耗而不中断阅读。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Two short explanations, two mechanisms",
+        "zh": "两个短解释，两种机制"
+      },
+      "body": [
+        {
+          "en": "If agreed: explain a blocked network service, then an idle computer setting.",
+          "zh": "如已约定：解释阻止网络服务，再解释空闲电脑设置。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "For follow-up, use two new situations. First, an office firewall blocks service C according to its rules. Second, a computer remains unused during a long meeting. Explain the action and effect in each case. Keep each answer to two useful sentences and note any help you used.",
+          "zh": "后续使用两个新情境：办公室防火墙按规则阻止服务C；一台电脑在长会议期间无人使用。分别解释动作与效果。每题写两句有用的话，并注明所用帮助。"
+        },
+        "ask": {
+          "en": "What should the two explanations include?",
+          "zh": "两个解释应包含什么？"
+        },
+        "expected": {
+          "en": "Rule-based traffic blocking; and sleep/power-down reducing unnecessary electricity during idle time.",
+          "zh": "按规则阻止流量；睡眠或关机减少空闲时不必要用电。"
+        },
+        "if_wrong": {
+          "en": "Do not swap in encryption for blocked traffic or zero-energy claims for standby.",
+          "zh": "不要把阻止流量写成加密，也不要把待机写成零能耗。"
+        }
+      }
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Keep the distinctions clear",
+        "zh": "保持概念区别清楚"
+      },
+      "body": [
+        {
+          "en": "Firewall: traffic rules. Encryption: readable contents and keys.",
+          "zh": "防火墙：流量规则。加密：可读内容与密钥。"
+        },
+        {
+          "en": "Energy: choose a setting that fits active or idle use.",
+          "zh": "节能：选择符合使用或空闲状态的设置。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Finish by explaining the three ideas without looking at the definitions. Record security and energy results separately. If one mechanism is still confused, choose a short contrasting example next time rather than repeating a whole chapter. Any unsampled systems topic remains on the coverage list for the final review.",
+          "zh": "最后不看定义解释三个概念，分别记录安全与节能结果。如果一种机制仍混淆，下次选一个短对比例子，不必重读整章。未抽查系统主题继续留在最后复习覆盖清单。"
+        },
+        "ask": {
+          "en": "Which word helps you distinguish each explanation?",
+          "zh": "哪个关键词帮助区分各解释？"
+        },
+        "expected": {
+          "en": "Rules for firewall; key and readable contents for encryption; use situation and power for energy.",
+          "zh": "防火墙看规则；加密看密钥与可读内容；节能看使用情境与功耗。"
+        },
+        "if_wrong": {
+          "en": "A keyword alone is insufficient; ask for a sentence linking it to the example.",
+          "zh": "关键词本身不够；要求用句子联系例子。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: compare stated power values",
+        "zh": "支持：比较给定功率"
+      },
+      "body": [
+        {
+          "en": "Illustrative monitor data: setting A uses 40 W; setting B uses 25 W.",
+          "zh": "示意显示器数据：设置A用40W，B用25W。"
+        },
+        {
+          "en": "Both are readable in this example. No universal saving is claimed.",
+          "zh": "本例两者均可读，不声称普遍节能量。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "This optional calculation uses values supplied for a fictional comparison. At the lower readable setting, each monitor uses fifteen watts less power. We are not using these numbers as product specifications. If ten monitors run for one hour at that difference, the energy saving in this model is one hundred and fifty watt-hours.",
+          "zh": "这个可选计算使用虚构比较给出的数值。较低且可读设置让每台显示器功率少15瓦。这些数不是产品规格。如果十台显示器按此差值运行一小时，模型中的节能量为150瓦时。"
+        },
+        "ask": {
+          "en": "What is the power difference for one monitor?",
+          "zh": "一台显示器功率差多少？"
+        },
+        "expected": {
+          "en": "15 W, from 40 − 25.",
+          "zh": "15W，由40－25得到。"
+        },
+        "if_wrong": {
+          "en": "Keep power in watts separate from energy in watt-hours. The basic lesson does not require this calculation.",
+          "zh": "区分瓦特功率与瓦时能量；基础课不要求此计算。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Setting",
+            "zh": "设置"
+          },
+          {
+            "en": "Power per monitor",
+            "zh": "每台功率"
+          },
+          {
+            "en": "Readable here?",
+            "zh": "本例可读？"
+          }
+        ],
+        "rows": [
+          [
+            "A",
+            "40 W",
+            "Yes\n是"
+          ],
+          [
+            "B",
+            "25 W",
+            "Yes\n是"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "id": "20-S1",
+          "prompt": {
+            "en": "Using the supplied example, how much less power does one monitor use at B than A?",
+            "zh": "按给定示例，一台显示器用B比A少多少功率？"
+          },
+          "hint": {
+            "en": "Subtract the two stated values.",
+            "zh": "把给出的数相减。"
+          },
+          "answer": {
+            "en": "15 W less. This is a power difference for the supplied example, not a universal measurement.",
+            "zh": "少15W。这是给定例子的功率差，不是普遍测量结果。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: two delayed representation checks",
+        "zh": "支持：两项表示法延迟检查"
+      },
+      "body": [
+        {
+          "en": "Check these only if previously taught; otherwise use Lesson 09 support.",
+          "zh": "仅在先前已教时检查，否则使用第09课支持。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Return briefly to representation if the coverage record shows it needs a delayed check. Ask about extended ASCII and the roles in a floating-point illustration separately. A successful energy explanation cannot stand in for either. If a concept is still untaught, use the actual teaching section before asking for independent evidence.",
+          "zh": "如果覆盖记录需要延迟检查，就简短回到数据表示。分别问扩展ASCII，以及浮点示意中的角色。能解释节能不能代替这些能力。若概念还未教，先使用实际讲解部分，再要求独立证据。"
+        },
+        "ask": {
+          "en": "How many bits in the N5 extended ASCII code, and what does an exponent control?",
+          "zh": "N5扩展ASCII代码几位？指数控制什么？"
+        },
+        "expected": {
+          "en": "8 bits; the exponent controls scale in floating-point representation.",
+          "zh": "8位；指数控制浮点表示的缩放程度。"
+        },
+        "if_wrong": {
+          "en": "Do not confuse 8 bits with 8 possible characters, or exponent with the significant digits.",
+          "zh": "不要把8位与8种字符混淆，也不要把指数与有效数字混淆。"
+        }
+      },
+      "questions": [
+        {
+          "id": "20-S2",
+          "prompt": {
+            "en": "Explain the difference between mantissa and exponent in a floating-point representation.",
+            "zh": "解释浮点表示中尾数与指数的区别。"
+          },
+          "hint": {
+            "en": "One provides significant digits, the other scale.",
+            "zh": "一个提供有效数字，一个提供缩放程度。"
+          },
+          "answer": {
+            "en": "The mantissa carries significant digits; the exponent determines the scale.",
+            "zh": "尾数承载有效数字；指数决定缩放程度。"
+          }
+        },
+        {
+          "id": "20-S3",
+          "prompt": {
+            "en": "Does 8-bit extended ASCII have only eight possible codes? Explain.",
+            "zh": "8位扩展ASCII是否只有八种可能代码？解释。"
+          },
+          "hint": {
+            "en": "Each of eight positions has two possible bit values.",
+            "zh": "八个位置各有两种位值。"
+          },
+          "answer": {
+            "en": "No. Eight bits allow 256 patterns; 8 is the number of bits per code, not the number of possible codes.",
+            "zh": "不是。八位允许256种模式；8是每个代码的位数，不是代码总数。"
+          }
+        }
+      ]
+    }
+  ]
+}

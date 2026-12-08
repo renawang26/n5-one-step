@@ -1,0 +1,1179 @@
+{
+  "id": "12d",
+  "number": 12,
+  "route": "ddd",
+  "title": {
+    "en": "Connect two tables with keys",
+    "zh": "用键连接两个表"
+  },
+  "strapline": {
+    "en": "Store each kind of thing once, then link it.",
+    "zh": "分别保存两类事物，再把它们关联。"
+  },
+  "date": "2027-03-13",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Identify fields, records, primary keys and foreign keys.",
+      "zh": "识别字段、记录、主键与外键。"
+    },
+    {
+      "en": "Explain a one-to-many relationship and reject an invalid reference.",
+      "zh": "解释一对多关系，并拒绝无效引用。"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Read a small table and explain a simple condition.",
+      "zh": "能读小表格，并解释简单条件。"
+    }
+  ],
+  "website_topics": [
+    "db-tables",
+    "db-keys",
+    "db-validation"
+  ],
+  "coverage": [
+    "entity/record/field",
+    "two entities one-to-many",
+    "primary and foreign keys",
+    "referential integrity",
+    "data dictionary/types/validation support"
+  ],
+  "overview": {
+    "en": "DDD alternative to 12w. The main skill is designing a two-table relationship. SQL querying follows in 13d; use fictional records only and move route teaching earlier if required by school assessment.",
+    "zh": "12w的DDD替代课。主技能是设计两表关联；13d再做SQL查询。只用虚构记录；如学校考核要求，应提前安排。"
+  },
+  "slow_route": {
+    "en": "Keep one worked example and one guided task. Use the first exit task only as a diagnostic; schedule the second fresh check after reteaching, not after revealing its answer.",
+    "zh": "保留一个示范和一个指导任务。第一道离堂题可作诊断；重教后另排第二道新题，不要看答案后仍算独立。"
+  },
+  "fast_route": {
+    "en": "Complete the core first, then choose one support task and explain a new case. Do not rush through both school options.",
+    "zh": "先做核心，再选一个支架任务并解释新情境；不要赶进度把两条学校选项都学一遍。"
+  },
+  "timing": [
+    {
+      "minutes": "0–6",
+      "activity": {
+        "en": "Retrieve and set the goal",
+        "zh": "回顾并明确目标"
+      }
+    },
+    {
+      "minutes": "6–18",
+      "activity": {
+        "en": "Explain and model one small example",
+        "zh": "讲解并示范一个小例子"
+      }
+    },
+    {
+      "minutes": "18–34",
+      "activity": {
+        "en": "Guided practice and feedback",
+        "zh": "指导练习与反馈"
+      }
+    },
+    {
+      "minutes": "34–46",
+      "activity": {
+        "en": "Apply and repair",
+        "zh": "应用与修正"
+      }
+    },
+    {
+      "minutes": "46–56",
+      "activity": {
+        "en": "Two fresh independent checks",
+        "zh": "两道全新独立检查"
+      }
+    },
+    {
+      "minutes": "56–60",
+      "activity": {
+        "en": "Review and choose short follow-up",
+        "zh": "回顾并选简短后续任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record each exit first attempt as I (independent), P (prompted) or R (reteach). Both fresh checks need correct reasoning without hints. A repeat or answer view cannot become I; use a new equivalent case after support.",
+    "zh": "把每道离堂题第一次作答记为 I（独立）、P（提示后）或 R（需重教）。两道新题都须无提示且推理正确。重做或看过答案不能变为 I；帮助后改用等价新题。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: 5 minutes review db-keys, 5 draw a two-table relationship, 5 identify one rejected foreign-key value.",
+      "zh": "如商定：5分钟复习db-keys，5分钟画两表关系，5分钟找一个会被拒的外键值。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Web design and development / Database design and development"
+    }
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Connect two tables with keys",
+        "zh": "用键连接两个表"
+      },
+      "body": [
+        {
+          "en": "Store each kind of thing once, then link it.",
+          "zh": "分别保存两类事物，再把它们关联。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Today we organise a fictional club database. We choose this Database route instead of the Web route. The useful idea is to store clubs and members as different kinds of records, then connect them with keys. We will explain what each identifier does before we use SQL next lesson.",
+          "zh": "今天整理虚构社团数据库。数据库路线替代网页路线。关键想法是把社团与成员作为不同记录保存，再用键连接。先解释每个标识的作用，下课再用SQL。"
+        },
+        "ask": {
+          "en": "What does the user need to achieve in this task?",
+          "zh": "用户需要在本任务完成什么？"
+        },
+        "expected": {
+          "en": "Identify fields, records, primary keys and foreign keys.",
+          "zh": "识别字段、记录、主键与外键。"
+        },
+        "if_wrong": {
+          "en": "Return to the stated task before choosing implementation details.",
+          "zh": "先回到指定任务，再选择实现细节。"
+        }
+      },
+      "slide_number": 1
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Read a row and a column",
+        "zh": "读一行与一列"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "We begin with a small table rather than terminology alone. Each column has a job and each row describes one member. Read across a row to gather values about one person. Read down a column to compare the same kind of value across several members; those two directions answer different questions.",
+          "zh": "先从小表开始，不只背术语。每列有一种作用，每行描述一位成员。横读一行得到一个人的多个值，纵读一列比较多人同一种值，两种方向回答不同问题。"
+        },
+        "ask": {
+          "en": "A table has columns memberID, memberName and age. Which is one complete record?",
+          "zh": "表有memberID、memberName、age三列。哪项是一条完整记录？"
+        },
+        "expected": {
+          "en": "M7, Noor, 15 is a record: values for one member across the three fields. age is a field name.",
+          "zh": "M7、Noor、15是一条记录，包含一位成员的三个字段值；age是字段名。"
+        },
+        "if_wrong": {
+          "en": "Draw one row containing the three values and put age above its column.",
+          "zh": "画包含三个值的一行，把age写在对应列上方。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q1",
+          "prompt": {
+            "en": "A table has columns memberID, memberName and age. Which is one complete record?",
+            "zh": "表有memberID、memberName、age三列。哪项是一条完整记录？"
+          },
+          "hint": {
+            "en": "A record supplies the fields for one member.",
+            "zh": "记录提供一位成员的各字段。"
+          },
+          "answer": {
+            "en": "M7, Noor, 15 is a record: values for one member across the three fields. age is a field name.",
+            "zh": "M7、Noor、15是一条记录，包含一位成员的三个字段值；age是字段名。"
+          },
+          "options": [
+            {
+              "en": "age",
+              "zh": "age"
+            },
+            {
+              "en": "M7, Noor, 15",
+              "zh": "M7、Noor、15"
+            },
+            {
+              "en": "All ages together",
+              "zh": "全部年龄"
+            }
+          ],
+          "correct": 1
+        }
+      ],
+      "slide_number": 2
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "A record is one member’s row; a field is one named attribute.",
+          "zh": "记录是一位成员的一行；字段是一种命名属性。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. M7, Noor, 15 is a record: values for one member across the three fields. age is a field name. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。M7、Noor、15是一条记录，包含一位成员的三个字段值；age是字段名。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "M7, Noor, 15 is a record: values for one member across the three fields. age is a field name.",
+          "zh": "M7、Noor、15是一条记录，包含一位成员的三个字段值；age是字段名。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 3
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Entities need separate tables",
+        "zh": "不同实体分别成表"
+      },
+      "body": [
+        {
+          "en": "An entity is a kind of thing about which data is stored.",
+          "zh": "实体是数据库保存信息的一类事物。"
+        },
+        {
+          "en": "A table contains records; each record contains fields.",
+          "zh": "表包含记录，记录包含字段。"
+        },
+        {
+          "en": "Store Club details separately from Member details.",
+          "zh": "把Club信息与Member信息分开保存。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A club and a member are different entity types. If we repeat the club name and meeting details in every member row, a change may need many edits and some copies may disagree. Separate tables let us store club facts with the club and connect a member to the relevant club through its identifier.",
+          "zh": "社团与成员是两类实体。若每个成员行都重复社团名称和活动信息，修改时需改多处，副本还可能不一致。分表能把社团事实存于社团表，再通过标识把成员与社团关联。"
+        },
+        "ask": {
+          "en": "Where should a club’s name be stored?",
+          "zh": "社团名称应存在哪里？"
+        },
+        "expected": {
+          "en": "In the Club record, rather than repeated as the identifying link in every Member row.",
+          "zh": "Club记录里，而不是在每个Member行反复用名称作连接。"
+        },
+        "if_wrong": {
+          "en": "Separate facts about the club from facts about one member.",
+          "zh": "区分社团事实与单个成员事实。"
+        }
+      },
+      "slide_number": 4
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "A key is a reliable reference",
+        "zh": "键是可靠引用"
+      },
+      "body": [
+        {
+          "en": "A primary key uniquely identifies a record and must not be empty.",
+          "zh": "主键唯一标识记录，不能空缺。"
+        },
+        {
+          "en": "Like a ticket number, it distinguishes records with the same name.",
+          "zh": "像票号一样，能区分同名记录。"
+        },
+        {
+          "en": "A database key is an identifier, not a password or encryption key.",
+          "zh": "数据库键是标识，不是密码或加密密钥。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Two people can share a name, just as two passengers can travel to the same destination. A unique ticket number distinguishes their tickets. A primary key plays that identification role for records. The analogy stops at identification: the key is not necessarily secret and does not by itself protect access to the data.",
+          "zh": "两人可同名，就像两名旅客能去同一目的地。唯一票号区分各自票。主键对记录起标识作用。类比只到标识为止：键不一定保密，也不会自动保护数据访问。"
+        },
+        "ask": {
+          "en": "Why is a member’s first name a weak primary key?",
+          "zh": "为何成员名字不适合作主键？"
+        },
+        "expected": {
+          "en": "Names can repeat; a chosen unique memberID is more reliable.",
+          "zh": "名字可能重复；唯一memberID更可靠。"
+        },
+        "if_wrong": {
+          "en": "Add two fictional members called Sam and ask how to tell their records apart.",
+          "zh": "加两位名为Sam的虚构成员，问如何区分记录。"
+        }
+      },
+      "slide_number": 5
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Identify clubs without ambiguity",
+        "zh": "无歧义地标识社团"
+      },
+      "body": [
+        {
+          "en": "clubID is the primary key of Club.",
+          "zh": "clubID是Club的主键。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read the two records and point to their identifiers. C1 and C2 are unique within this table. The club name is useful to people, but we deliberately link using the stable ID. If a name changes, the identifier can remain the same, so related member records still refer to the intended club.",
+          "zh": "读两条记录并指出标识。C1与C2在此表唯一，名称方便人阅读，但我们刻意用稳定ID关联。名称改变时标识可不变，成员记录仍指向同一社团。"
+        },
+        "ask": {
+          "en": "If Repair becomes Repair Club, must C1 change?",
+          "zh": "Repair改名Repair Club，C1必须改吗？"
+        },
+        "expected": {
+          "en": "No; the identifier can remain C1 while the descriptive name changes.",
+          "zh": "不必；描述名称改变，标识可保留C1。"
+        },
+        "if_wrong": {
+          "en": "Separate identity from the label that humans read.",
+          "zh": "区分身份标识与供人阅读的名称。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "clubID (PK)",
+            "zh": "clubID（主键）"
+          },
+          {
+            "en": "clubName",
+            "zh": "clubName（名称）"
+          }
+        ],
+        "rows": [
+          [
+            "C1",
+            "Repair\n修理"
+          ],
+          [
+            "C2",
+            "Film\n电影"
+          ]
+        ]
+      },
+      "slide_number": 6
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Choose a dependable primary key",
+        "zh": "选择可靠主键"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A key is chosen according to the required uniqueness, not because it looks important. The question supplies a guarantee for the identifier. Explain why ordinary descriptive fields are unsuitable here. If a database does not enforce the intended uniqueness, that would be an implementation issue to correct.",
+          "zh": "选键依据唯一性要求，不是看起来重要。题目给出标识唯一保证，请解释普通描述字段为何不适合。若数据库没实现所需唯一约束，那是必须修正的实现问题。"
+        },
+        "ask": {
+          "en": "Two members may both be called Sam. Which field is the safest primary key if the system guarantees it is unique and non-empty?",
+          "zh": "两位成员可能都叫Sam。系统保证哪个字段唯一且非空时，最适合作主键？"
+        },
+        "expected": {
+          "en": "memberID, because it is guaranteed to identify one record uniquely and is not empty. Names and ages can repeat.",
+          "zh": "memberID，因为保证唯一标识一条记录且非空；姓名与年龄均可重复。"
+        },
+        "if_wrong": {
+          "en": "Construct a pair of same-name, same-age members and see which field still separates them.",
+          "zh": "构造同名同龄两人，检查哪个字段仍能区分。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q2",
+          "prompt": {
+            "en": "Two members may both be called Sam. Which field is the safest primary key if the system guarantees it is unique and non-empty?",
+            "zh": "两位成员可能都叫Sam。系统保证哪个字段唯一且非空时，最适合作主键？"
+          },
+          "hint": {
+            "en": "Choose the identifier, not a possibly repeated description.",
+            "zh": "选标识，而非可能重复的描述。"
+          },
+          "answer": {
+            "en": "memberID, because it is guaranteed to identify one record uniquely and is not empty. Names and ages can repeat.",
+            "zh": "memberID，因为保证唯一标识一条记录且非空；姓名与年龄均可重复。"
+          },
+          "options": [
+            {
+              "en": "memberName",
+              "zh": "memberName"
+            },
+            {
+              "en": "age",
+              "zh": "age"
+            },
+            {
+              "en": "memberID",
+              "zh": "memberID"
+            }
+          ],
+          "correct": 2
+        }
+      ],
+      "slide_number": 7
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "memberID is suitable because it is unique and non-empty.",
+          "zh": "memberID唯一且非空，因此合适。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. memberID, because it is guaranteed to identify one record uniquely and is not empty. Names and ages can repeat. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。memberID，因为保证唯一标识一条记录且非空；姓名与年龄均可重复。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "memberID, because it is guaranteed to identify one record uniquely and is not empty. Names and ages can repeat.",
+          "zh": "memberID，因为保证唯一标识一条记录且非空；姓名与年龄均可重复。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 8
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "A foreign key points to a record",
+        "zh": "外键指向另一表记录"
+      },
+      "body": [
+        {
+          "en": "A foreign key stores a value referring to a key in a related table.",
+          "zh": "外键保存引用关联表键值的值。"
+        },
+        {
+          "en": "Member.clubID refers to Club.clubID.",
+          "zh": "Member.clubID引用Club.clubID。"
+        },
+        {
+          "en": "Several members may store the same clubID.",
+          "zh": "多位成员可保存相同clubID。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Now add the link without copying the whole club record. Each member stores the identifier of their club. In this stated system, every member belongs to exactly one club, while a club can have many members. Member.clubID is therefore a foreign key; it may repeat because several members can join the same club.",
+          "zh": "现在加入连接，不复制整条社团记录。每位成员保存所属社团ID。本系统明确每人恰属一个社团，社团可有多成员。因此Member.clubID是外键，可以重复，因为多人可加入同一社团。"
+        },
+        "ask": {
+          "en": "Why can C1 repeat in Member but not as Club’s primary key?",
+          "zh": "为何C1可在Member重复，却不能作Club主键重复？"
+        },
+        "expected": {
+          "en": "Different members can refer to the same club, but each Club key must identify one club record.",
+          "zh": "不同成员可引用同一社团，但每个Club主键只标识一条社团记录。"
+        },
+        "if_wrong": {
+          "en": "Place two member cards pointing to a single C1 club card.",
+          "zh": "让两张成员卡都指向一张C1社团卡。"
+        }
+      },
+      "slide_number": 9
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Read the one-to-many relationship",
+        "zh": "读懂一对多关系"
+      },
+      "body": [
+        {
+          "en": "One Club record can be referenced by several Member records.",
+          "zh": "一条Club记录可被多条Member记录引用。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Trace M1 and M2 through their clubID values to C1. They are two distinct member records because their memberID values differ. The repeated C1 value does not duplicate the club record; it links both people to that record. M3 points to C2, so that member belongs to the Film club.",
+          "zh": "沿clubID把M1和M2追到C1。memberID不同，所以仍是两条成员记录。重复C1不是重复社团记录，而是两人都引用那一条。M3指向C2，因此属于电影社团。"
+        },
+        "ask": {
+          "en": "Which members belong to C1?",
+          "zh": "哪些成员属于C1？"
+        },
+        "expected": {
+          "en": "M1 and M2.",
+          "zh": "M1与M2。"
+        },
+        "if_wrong": {
+          "en": "Read the foreign-key column, not the order of the rows.",
+          "zh": "读外键列，不按行顺序猜。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "memberID (PK)",
+            "zh": "memberID（主键）"
+          },
+          {
+            "en": "memberName",
+            "zh": "memberName（姓名）"
+          },
+          {
+            "en": "clubID (FK)",
+            "zh": "clubID（外键）"
+          }
+        ],
+        "rows": [
+          [
+            "M1",
+            "Ari",
+            "C1"
+          ],
+          [
+            "M2",
+            "Bo",
+            "C1"
+          ],
+          [
+            "M3",
+            "Chen",
+            "C2"
+          ]
+        ]
+      },
+      "slide_number": 10
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Place the reference",
+        "zh": "放置引用"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use the relationship stated in the question, rather than guessing that every real club works this way. Our model intentionally allows one club per member. Explain the location of the foreign key and why repeated foreign-key values are acceptable, while the primary key of Member remains unique.",
+          "zh": "使用题目声明的关系，不猜所有真实社团都如此。模型刻意规定每人一个社团。解释外键放哪里、为何允许重复，同时Member主键仍唯一。"
+        },
+        "ask": {
+          "en": "Each member joins exactly one club; a club can have many members. Where should the foreign key go, and can its values repeat?",
+          "zh": "每位成员恰属一个社团，社团可有多个成员。外键放哪里，值能否重复？"
+        },
+        "expected": {
+          "en": "Put clubID in Member as a foreign key to Club.clubID. Its values can repeat because several members may refer to one club.",
+          "zh": "在Member放clubID，外键引用Club.clubID。可重复，因为多成员可能引用同一社团。"
+        },
+        "if_wrong": {
+          "en": "Draw one Club box and three Member boxes; place a club reference on each Member.",
+          "zh": "画一个Club框与三个Member框，在每个Member放社团引用。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q3",
+          "prompt": {
+            "en": "Each member joins exactly one club; a club can have many members. Where should the foreign key go, and can its values repeat?",
+            "zh": "每位成员恰属一个社团，社团可有多个成员。外键放哪里，值能否重复？"
+          },
+          "hint": {
+            "en": "Put the reference on the many side.",
+            "zh": "把引用放在“多”的一侧。"
+          },
+          "answer": {
+            "en": "Put clubID in Member as a foreign key to Club.clubID. Its values can repeat because several members may refer to one club.",
+            "zh": "在Member放clubID，外键引用Club.clubID。可重复，因为多成员可能引用同一社团。"
+          }
+        }
+      ],
+      "slide_number": 11
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Member.clubID is the foreign key; it may repeat across different members.",
+          "zh": "Member.clubID是外键，可在不同成员中重复。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Put clubID in Member as a foreign key to Club.clubID. Its values can repeat because several members may refer to one club. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。在Member放clubID，外键引用Club.clubID。可重复，因为多成员可能引用同一社团。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Put clubID in Member as a foreign key to Club.clubID. Its values can repeat because several members may refer to one club.",
+          "zh": "在Member放clubID，外键引用Club.clubID。可重复，因为多成员可能引用同一社团。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 12
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Keep references valid",
+        "zh": "保持引用有效"
+      },
+      "body": [
+        {
+          "en": "Referential integrity keeps foreign-key references consistent with the related table.",
+          "zh": "参照完整性使外键引用与关联表保持一致。"
+        },
+        {
+          "en": "Here a required member clubID must match an existing Club.clubID.",
+          "zh": "本例必填的成员clubID必须匹配已有Club.clubID。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A member pointing to C9 would be an orphan reference if no C9 club exists. Our required foreign key must identify an existing club. Referential integrity is about that relationship, not whether the club name is spelled correctly. For deletion, follow the stated database rule; do not assume related records automatically disappear.",
+          "zh": "若没有C9社团，成员指向C9就是失去目标的引用。这里必填外键须指已有社团。参照完整性关注关系，不检查社团名称拼写。删除时按数据库声明规则，不能假设关联记录自动消失。"
+        },
+        "ask": {
+          "en": "Does a valid C1 reference prove the member truly joined that club?",
+          "zh": "有效C1引用能证明成员真实加入吗？"
+        },
+        "expected": {
+          "en": "No; it proves the referenced club exists, not the truth of the reported membership.",
+          "zh": "不能；只证明引用的社团存在，不证明成员关系事实真实。"
+        },
+        "if_wrong": {
+          "en": "Separate structural validity from accuracy of real-world data.",
+          "zh": "区分结构有效与现实数据准确。"
+        }
+      },
+      "slide_number": 13
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Spot an orphan reference",
+        "zh": "识别无目标引用"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The type may be correct while the reference is invalid. C8 is text like the existing keys, but the relevant club record is absent. Choose what the constraint should do, then explain a sensible correction. Never invent a club solely to make a validation message disappear.",
+          "zh": "类型正确，引用仍可能无效。C8与其他键一样是文字，但缺少相应社团记录。选择约束应怎样处理，再说明合理修正。不要只为消除错误提示而编造社团。"
+        },
+        "ask": {
+          "en": "Club contains only C1 and C2. A new member has clubID C8. What should happen when the required foreign key is enforced?",
+          "zh": "Club仅有C1与C2。新成员clubID为C8，强制执行必填外键时应怎样？"
+        },
+        "expected": {
+          "en": "Reject the reference because C8 has no matching Club record. Correct the clubID or create a genuine missing club record through the proper process.",
+          "zh": "拒绝引用，因为C8无匹配Club记录。应更正clubID，或按流程创建确实缺失的社团记录。"
+        },
+        "if_wrong": {
+          "en": "List the allowed parent keys and compare the new value directly.",
+          "zh": "列出父表已有键，直接比较新值。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q4",
+          "prompt": {
+            "en": "Club contains only C1 and C2. A new member has clubID C8. What should happen when the required foreign key is enforced?",
+            "zh": "Club仅有C1与C2。新成员clubID为C8，强制执行必填外键时应怎样？"
+          },
+          "hint": {
+            "en": "Look for the parent record with the same key.",
+            "zh": "找相同键的父记录。"
+          },
+          "answer": {
+            "en": "Reject the reference because C8 has no matching Club record. Correct the clubID or create a genuine missing club record through the proper process.",
+            "zh": "拒绝引用，因为C8无匹配Club记录。应更正clubID，或按流程创建确实缺失的社团记录。"
+          },
+          "options": [
+            {
+              "en": "Accept because C8 is text",
+              "zh": "接受，因为C8是文字"
+            },
+            {
+              "en": "Reject the missing reference",
+              "zh": "拒绝缺失引用"
+            },
+            {
+              "en": "Rename C1 automatically",
+              "zh": "自动重命名C1"
+            }
+          ],
+          "correct": 1
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys=ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\")\ntry:\n c.execute(\"INSERT INTO Member VALUES('M9','Eli',14,'C8')\")\nexcept sqlite3.IntegrityError:\n print('Rejected missing club')\nelse:\n raise AssertionError('Missing club accepted')",
+          "stdin": [],
+          "stdout": "Rejected missing club\n"
+        }
+      ],
+      "slide_number": 14
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Reject C8 because no matching parent club exists.",
+          "zh": "拒绝C8，因为父表没有匹配社团。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Reject the reference because C8 has no matching Club record. Correct the clubID or create a genuine missing club record through the proper process. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。拒绝引用，因为C8无匹配Club记录。应更正clubID，或按流程创建确实缺失的社团记录。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Reject the reference because C8 has no matching Club record. Correct the clubID or create a genuine missing club record through the proper process.",
+          "zh": "拒绝引用，因为C8无匹配Club记录。应更正clubID，或按流程创建确实缺失的社团记录。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 15
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Think before removing the parent",
+        "zh": "删除父记录前先思考"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The question gives the deletion rule explicitly. We are not asking you to invent a policy or assume a cascade. Follow the two member references and explain why removing their parent leaves an inconsistency. A sensible correction depends on the real task and must preserve accurate records.",
+          "zh": "题目明确给出删除规则，不要求自行发明策略或假设级联。追踪两个成员引用，说明删除父记录为何留下不一致。合理处理依实际任务决定，并须保持记录准确。"
+        },
+        "ask": {
+          "en": "Why can deleting Club C1 cause a relationship problem when M1 and M2 refer to it? Assume deletion must be rejected if members still reference the club.",
+          "zh": "M1、M2引用C1时，删除C1为何造成关系问题？假定仍有成员引用时必须拒绝删除。"
+        },
+        "expected": {
+          "en": "M1 and M2 would refer to a missing club. Under the stated rule, reject deletion until those references are properly resolved; do not assume automatic cascading.",
+          "zh": "M1、M2会引用不存在社团。按给定规则，应在正确处理引用前拒绝删除，不能假设自动级联。"
+        },
+        "if_wrong": {
+          "en": "Remove the C1 card physically and ask where the two arrows now end.",
+          "zh": "移走C1卡片，问两支箭头现在指向哪里。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q5",
+          "prompt": {
+            "en": "Why can deleting Club C1 cause a relationship problem when M1 and M2 refer to it? Assume deletion must be rejected if members still reference the club.",
+            "zh": "M1、M2引用C1时，删除C1为何造成关系问题？假定仍有成员引用时必须拒绝删除。"
+          },
+          "hint": {
+            "en": "Trace the existing references before deleting their target.",
+            "zh": "删除目标前追踪现有引用。"
+          },
+          "answer": {
+            "en": "M1 and M2 would refer to a missing club. Under the stated rule, reject deletion until those references are properly resolved; do not assume automatic cascading.",
+            "zh": "M1、M2会引用不存在社团。按给定规则，应在正确处理引用前拒绝删除，不能假设自动级联。"
+          }
+        }
+      ],
+      "slide_number": 16
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Reject deletion while the stated references remain unresolved.",
+          "zh": "按声明规则，引用未处理前拒绝删除。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. M1 and M2 would refer to a missing club. Under the stated rule, reject deletion until those references are properly resolved; do not assume automatic cascading. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。M1、M2会引用不存在社团。按给定规则，应在正确处理引用前拒绝删除，不能假设自动级联。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "M1 and M2 would refer to a missing club. Under the stated rule, reject deletion until those references are properly resolved; do not assume automatic cascading.",
+          "zh": "M1、M2会引用不存在社团。按给定规则，应在正确处理引用前拒绝删除，不能假设自动级联。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 17
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: workshops",
+        "zh": "独立检查：工作坊"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this new example without the previous solution. Read the exact request, make a prediction or plan, and explain your reason before checking. I will record your first response and whether a hint was used; a corrected repeat does not replace independent evidence.",
+          "zh": "不看前题答案，处理这个新例子。读清要求，先预测或规划，并在核对前说明理由。我会保留首次作答及是否用过提示；订正后的重做不能替代独立证据。"
+        },
+        "ask": {
+          "en": "Each booking belongs to one workshop; a workshop has many bookings. Workshop has workshopID and title. Booking has bookingID, attendee and workshopID. Name both primary keys and the foreign key.",
+          "zh": "每项预订属于一场工作坊，一场可有多预订。Workshop有workshopID和title；Booking有bookingID、attendee、workshopID。指出两主键与外键。"
+        },
+        "expected": {
+          "en": "Workshop PK: workshopID. Booking PK: bookingID. Booking.workshopID is the FK referencing Workshop.workshopID; it can repeat across bookings.",
+          "zh": "Workshop主键workshopID；Booking主键bookingID；Booking.workshopID是引用Workshop.workshopID的外键，可在预订间重复。"
+        },
+        "if_wrong": {
+          "en": "Record P or R before helping. Change the names, values and target condition for a fresh check after reteaching; do not reuse this revealed answer as independent evidence.",
+          "zh": "帮助前先记 P 或 R。重教后更换名称、数值和目标条件做新题，不把已经揭示的答案当独立证据。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E1",
+          "prompt": {
+            "en": "Each booking belongs to one workshop; a workshop has many bookings. Workshop has workshopID and title. Booking has bookingID, attendee and workshopID. Name both primary keys and the foreign key.",
+            "zh": "每项预订属于一场工作坊，一场可有多预订。Workshop有workshopID和title；Booking有bookingID、attendee、workshopID。指出两主键与外键。"
+          },
+          "hint": {
+            "en": "Identify each table’s own record, then locate the reference.",
+            "zh": "先找各表自己的标识，再找引用。"
+          },
+          "answer": {
+            "en": "Workshop PK: workshopID. Booking PK: bookingID. Booking.workshopID is the FK referencing Workshop.workshopID; it can repeat across bookings.",
+            "zh": "Workshop主键workshopID；Booking主键bookingID；Booking.workshopID是引用Workshop.workshopID的外键，可在预订间重复。"
+          }
+        }
+      ],
+      "slide_number": 18
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: staff tasks",
+        "zh": "独立检查：职员任务"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this new example without the previous solution. Read the exact request, make a prediction or plan, and explain your reason before checking. I will record your first response and whether a hint was used; a corrected repeat does not replace independent evidence.",
+          "zh": "不看前题答案，处理这个新例子。读清要求，先预测或规划，并在核对前说明理由。我会保留首次作答及是否用过提示；订正后的重做不能替代独立证据。"
+        },
+        "ask": {
+          "en": "Staff contains S1 and S2. Task T7 stores staffID S9; every task must refer to an existing staff record. Is this valid? Explain the exact failure.",
+          "zh": "Staff有S1、S2。Task T7保存staffID S9；每任务必须引用现有职员记录。这有效吗？准确解释失败。"
+        },
+        "expected": {
+          "en": "Invalid: S9 has no matching Staff record, so the required foreign-key reference breaks referential integrity. T7 being unique does not repair that missing reference.",
+          "zh": "无效：Staff无S9，因此必填外键引用违反参照完整性；T7唯一不能修复目标缺失。"
+        },
+        "if_wrong": {
+          "en": "Record P or R before helping. Change the names, values and target condition for a fresh check after reteaching; do not reuse this revealed answer as independent evidence.",
+          "zh": "帮助前先记 P 或 R。重教后更换名称、数值和目标条件做新题，不把已经揭示的答案当独立证据。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E2",
+          "prompt": {
+            "en": "Staff contains S1 and S2. Task T7 stores staffID S9; every task must refer to an existing staff record. Is this valid? Explain the exact failure.",
+            "zh": "Staff有S1、S2。Task T7保存staffID S9；每任务必须引用现有职员记录。这有效吗？准确解释失败。"
+          },
+          "hint": {
+            "en": "Compare the referenced identifier with the parent keys.",
+            "zh": "将引用标识与父表键对照。"
+          },
+          "answer": {
+            "en": "Invalid: S9 has no matching Staff record, so the required foreign-key reference breaks referential integrity. T7 being unique does not repair that missing reference.",
+            "zh": "无效：Staff无S9，因此必填外键引用违反参照完整性；T7唯一不能修复目标缺失。"
+          }
+        }
+      ],
+      "slide_number": 19
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check identity and references",
+        "zh": "核对身份与引用"
+      },
+      "body": [
+        {
+          "en": "E1: workshopID identifies workshops; bookingID identifies bookings; Booking.workshopID links them.",
+          "zh": "E1：workshopID标识工作坊；bookingID标识预订；Booking.workshopID连接两者。"
+        },
+        {
+          "en": "E2: S9 is absent from Staff, so the required reference fails.",
+          "zh": "E2：Staff没有S9，必填引用失败。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A primary key answers which record this is; a foreign key answers which related record it refers to. Your two exit answers should make that distinction clear. In the staff task, a valid-looking identifier does not guarantee a matching parent. Record independence separately from whether a corrected explanation now sounds complete.",
+          "zh": "主键回答本记录是谁，外键回答它引用哪条关联记录。两道离堂题应清楚体现此区别。职员题中，标识看似合理不保证父表匹配。独立性与订正后解释是否完整应分别记录。"
+        },
+        "ask": {
+          "en": "Can a unique taskID make an absent staffID valid?",
+          "zh": "唯一taskID能让缺失staffID有效吗？"
+        },
+        "expected": {
+          "en": "No; uniqueness and reference validity are different constraints.",
+          "zh": "不能；唯一性与引用有效是不同约束。"
+        },
+        "if_wrong": {
+          "en": "Rebuild one parent row and one child row, then test each key’s job separately.",
+          "zh": "重画一条父记录与子记录，分别检查各键作用。"
+        }
+      },
+      "slide_number": 20
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Explain the method",
+        "zh": "说清方法"
+      },
+      "body": [
+        {
+          "en": "Separate entities, identify records, place the reference, check the relationship.",
+          "zh": "区分实体、标识记录、放置引用、检查关系。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Explain the design using one member and one club. You should be able to name their keys and trace the reference without needing SQL. Next time, queries will use those same fields to retrieve useful information. Keep the data dictionary available so that the type and purpose of each field remain consistent.",
+          "zh": "用一位成员和一个社团解释设计。无需SQL，也应能命名键并追踪引用。下次查询会使用相同字段提取信息。保留数据字典，使各字段类型与用途一致。"
+        },
+        "ask": {
+          "en": "What evidence would show the result meets the requirement?",
+          "zh": "什么证据表明结果满足需求？"
+        },
+        "expected": {
+          "en": "A specific observation or query result compared with a stated expected outcome.",
+          "zh": "把具体观察或查询结果与明确预期对照。"
+        },
+        "if_wrong": {
+          "en": "Replace “it works” with the tested action, expected result and observed result.",
+          "zh": "把“可以用”换成测试操作、预期结果与实际结果。"
+        }
+      },
+      "slide_number": 21
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Short follow-up, if agreed",
+        "zh": "商定后的简短练习"
+      },
+      "body": [
+        {
+          "en": "If agreed: 5 minutes review db-keys, 5 draw a two-table relationship, 5 identify one rejected foreign-key value.",
+          "zh": "如商定：5分钟复习db-keys，5分钟画两表关系，5分钟找一个会被拒的外键值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose these short tasks only if time has been agreed between sessions. Work on a copy, keep your first attempt, and note where you used help. Bring one example and one explanation next time. The aim is a focused follow-up, not finishing every linked website topic in one sitting.",
+          "zh": "只有课间时间已商定才做这些短任务。在副本上练习，保留首次尝试并记录用过帮助的位置。下次带一个例子和一句解释。目标是聚焦巩固，不是一次完成所有关联网页知识点。"
+        },
+        "ask": {
+          "en": "Which small task can you complete and explain next time?",
+          "zh": "下次能完成并解释哪个小任务？"
+        },
+        "expected": {
+          "en": "One agreed task with an artefact or recorded result.",
+          "zh": "一个已商定任务及其作品或记录结果。"
+        },
+        "if_wrong": {
+          "en": "Reduce the task to one example and arrange the remaining practice in the next session.",
+          "zh": "把任务缩小到一个例子，其余练习安排到下次。"
+        }
+      },
+      "slide_number": 22
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: a data dictionary",
+        "zh": "支架：数据字典"
+      },
+      "body": [
+        {
+          "en": "A data dictionary specifies field names, types, sizes and relevant constraints.",
+          "zh": "数据字典说明字段名、类型、大小及相关约束。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "The dictionary describes the design, not the records themselves. It tells the implementer what each field should hold and which restrictions apply. A text identifier can contain letters and digits without being a value for arithmetic. Keep the permitted age range as a stated classroom assumption rather than a rule about all clubs.",
+          "zh": "字典描述设计，不是记录本身。它告诉实现者字段保存什么及有何限制。文字标识可含数字字母，但不必用于运算。允许年龄范围只是本题假定，不是所有社团规则。"
+        },
+        "ask": {
+          "en": "Why is memberID text while age is integer?",
+          "zh": "为何memberID是文字，age是整数？"
+        },
+        "expected": {
+          "en": "The ID contains a code; age stores whole years for comparison.",
+          "zh": "ID保存编码；age保存整岁供比较。"
+        },
+        "if_wrong": {
+          "en": "Ask whether arithmetic on the identifier would have a meaningful purpose.",
+          "zh": "问对标识做算术是否有意义。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Field",
+            "zh": "字段"
+          },
+          {
+            "en": "Type",
+            "zh": "类型"
+          },
+          {
+            "en": "Rule",
+            "zh": "规则"
+          }
+        ],
+        "rows": [
+          [
+            "memberID",
+            "Text\n文字",
+            "Required, unique\n必填、唯一"
+          ],
+          [
+            "memberName",
+            "Text\n文字",
+            "Required\n必填"
+          ],
+          [
+            "age",
+            "Integer\n整数",
+            "12–18 inclusive\n含12与18"
+          ],
+          [
+            "clubID",
+            "Text\n文字",
+            "Required, existing Club key\n必填，匹配Club键"
+          ]
+        ]
+      },
+      "slide_number": 23
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: validation is not truth",
+        "zh": "支架：验证不等于真实"
+      },
+      "body": [
+        {
+          "en": "Validation checks compliance with stated rules, not factual truth.",
+          "zh": "验证检查是否符合规则，不保证事实真实。"
+        },
+        {
+          "en": "For an inclusive 12–18 range, 12 and 18 pass; 11 and 19 fail.",
+          "zh": "包含端点的12–18范围，12、18通过，11、19失败。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "An age of fifteen can pass the range rule even if someone mistyped their real age. The check establishes that the value is allowable under the rule; it cannot establish real-world truth. Use boundary tests to verify the rule itself, and a separate accurate-entry process to reduce factual mistakes.",
+          "zh": "十五岁可通过范围规则，但也可能是误录年龄。验证只证明值符合允许规则，不证明现实真实。用边界数据验证规则，再用准确录入流程减少事实错误。"
+        },
+        "ask": {
+          "en": "Does a passed range check prove the recorded birthday is correct?",
+          "zh": "范围检查通过能证明生日录对吗？"
+        },
+        "expected": {
+          "en": "No; validation and accuracy are different claims.",
+          "zh": "不能；验证与准确是不同结论。"
+        },
+        "if_wrong": {
+          "en": "Offer a plausible but wrong age that still lies inside the allowed range.",
+          "zh": "举一个在范围内但事实上错误的年龄。"
+        }
+      },
+      "slide_number": 24
+    }
+  ]
+}

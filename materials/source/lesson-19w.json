@@ -1,0 +1,1219 @@
+{
+  "id": "19w",
+  "number": 19,
+  "route": "wdd",
+  "title": {
+    "en": "Build and justify a small web solution",
+    "zh": "制作并说明小型网页方案"
+  },
+  "strapline": {
+    "en": "Connect the brief, code, media and test evidence.",
+    "zh": "连接需求、代码、媒体与测试证据。"
+  },
+  "date": "2027-05-01",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Implement and repair a two-page plan using HTML and CSS.",
+      "zh": "用HTML与CSS实现并修正两页计划。"
+    },
+    {
+      "en": "Evaluate fitness for purpose using specific test evidence.",
+      "zh": "用具体测试证据评价是否满足用途。"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Read a small table and explain a simple condition.",
+      "zh": "能读小表格，并解释简单条件。"
+    }
+  ],
+  "website_topics": [
+    "web-requirements",
+    "web-html",
+    "web-css-selectors",
+    "web-links",
+    "web-image-formats",
+    "web-copyright",
+    "web-testing"
+  ],
+  "coverage": [
+    "requirements to wireframe to code",
+    "HTML headings/paragraphs/links/images",
+    "external CSS/class/id",
+    "media format and rights",
+    "navigation/UI/consistency tests",
+    "fitness for purpose evaluation",
+    "onmouseover/onmouseout retrieval support"
+  ],
+  "overview": {
+    "en": "WDD alternative to 19d. This is a fictional guided application, not a school assessment solution. Reuse the scaffolds from 12w–14w; choose repair support when a prerequisite is still weak.",
+    "zh": "19d的WDD替代课。虚构指导应用，不是学校考核答案。复用12w–14w支架；前置知识不稳时选修复任务。"
+  },
+  "slow_route": {
+    "en": "Keep one worked example and one guided task. Use the first exit task only as a diagnostic; schedule the second fresh check after reteaching, not after revealing its answer.",
+    "zh": "保留一个示范和一个指导任务。第一道离堂题可作诊断；重教后另排第二道新题，不要看答案后仍算独立。"
+  },
+  "fast_route": {
+    "en": "Complete the core first, then choose one support task and explain a new case. Do not rush through both school options.",
+    "zh": "先做核心，再选一个支架任务并解释新情境；不要赶进度把两条学校选项都学一遍。"
+  },
+  "timing": [
+    {
+      "minutes": "0–6",
+      "activity": {
+        "en": "Retrieve and set the goal",
+        "zh": "回顾并明确目标"
+      }
+    },
+    {
+      "minutes": "6–18",
+      "activity": {
+        "en": "Explain and model one small example",
+        "zh": "讲解并示范一个小例子"
+      }
+    },
+    {
+      "minutes": "18–34",
+      "activity": {
+        "en": "Guided practice and feedback",
+        "zh": "指导练习与反馈"
+      }
+    },
+    {
+      "minutes": "34–46",
+      "activity": {
+        "en": "Apply and repair",
+        "zh": "应用与修正"
+      }
+    },
+    {
+      "minutes": "46–56",
+      "activity": {
+        "en": "Two fresh independent checks",
+        "zh": "两道全新独立检查"
+      }
+    },
+    {
+      "minutes": "56–60",
+      "activity": {
+        "en": "Review and choose short follow-up",
+        "zh": "回顾并选简短后续任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record each exit first attempt as I (independent), P (prompted) or R (reteach). Both fresh checks need correct reasoning without hints. A repeat or answer view cannot become I; use a new equivalent case after support.",
+    "zh": "把每道离堂题第一次作答记为 I（独立）、P（提示后）或 R（需重教）。两道新题都须无提示且推理正确。重做或看过答案不能变为 I；帮助后改用等价新题。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: 5 minutes refine the small site, 5 run two tests, 5 write one evidenced strength and one limitation.",
+      "zh": "如商定：5分钟完善小站，5分钟做两测试，5分钟写一项有据优点与局限。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Web design and development / Database design and development"
+    },
+    {
+      "title": "MDN: HTML and CSS reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "section": "Elements, attributes and links; CSS selectors and declarations"
+    },
+    {
+      "title": "UK Intellectual Property Office: digital images, photographs and the internet",
+      "url": "https://www.gov.uk/government/publications/copyright-notice-digital-images-photographs-and-the-internet/copyright-notice-digital-images-photographs-and-the-internet",
+      "section": "Permission, licences, acknowledgement and permitted uses; educational overview"
+    }
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Build and justify a small web solution",
+        "zh": "制作并说明小型网页方案"
+      },
+      "body": [
+        {
+          "en": "Connect the brief, code, media and test evidence.",
+          "zh": "连接需求、代码、媒体与测试证据。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Today we connect the parts we have practised into a small club-site task. We will implement a short plan and justify our choices with evidence. Use the supplied scaffold where needed rather than pretending every skill is already independent. This fictional task is practice; it is not a live school assignment to submit.",
+          "zh": "今天把练过的部分连成小型社团网站任务，实现简短计划并用证据解释选择。需要时用给定支架，不假装每项技能已独立。此虚构任务是练习，不是可提交的学校实时作业。"
+        },
+        "ask": {
+          "en": "What does the user need to achieve in this task?",
+          "zh": "用户需要在本任务完成什么？"
+        },
+        "expected": {
+          "en": "Implement and repair a two-page plan using HTML and CSS.",
+          "zh": "用HTML与CSS实现并修正两页计划。"
+        },
+        "if_wrong": {
+          "en": "Return to the stated task before choosing implementation details.",
+          "zh": "先回到指定任务，再选择实现细节。"
+        }
+      },
+      "slide_number": 1
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Retrieve one targeted rule",
+        "zh": "回顾有目标的规则"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Start with a small selector check before adding a whole page. Explain why your choice matches the shared label and what the alternative hash form would mean. If this is still uncertain, use the selector support page before taking on the full application; that is a focused repair, not a failure to finish quickly.",
+          "zh": "整页之前先做小选择器检查。解释为何匹配共用标签，以及井号形式含义。若仍不确定，先用选择器支架再做应用。这是有目标的补救，不是没赶快做完的失败。"
+        },
+        "ask": {
+          "en": "A CSS rule is meant for two paragraphs with class=\"notice\". Which selector should it use?",
+          "zh": "CSS规则要作用于两个class=\"notice\"段落，应使用哪个选择器？"
+        },
+        "expected": {
+          "en": ".notice selects both labelled paragraphs. #notice would target an ID instead.",
+          "zh": ".notice选择两个带该类段落；#notice会寻找id。"
+        },
+        "if_wrong": {
+          "en": "Write class=\"notice\" beside .notice and compare it with id=\"notice\" beside #notice.",
+          "zh": "把class=\"notice\"与.notice配对，再与id和#notice对比。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q1",
+          "prompt": {
+            "en": "A CSS rule is meant for two paragraphs with class=\"notice\". Which selector should it use?",
+            "zh": "CSS规则要作用于两个class=\"notice\"段落，应使用哪个选择器？"
+          },
+          "hint": {
+            "en": "This is a reusable class, not a unique ID.",
+            "zh": "这是可复用class，不是唯一id。"
+          },
+          "answer": {
+            "en": ".notice selects both labelled paragraphs. #notice would target an ID instead.",
+            "zh": ".notice选择两个带该类段落；#notice会寻找id。"
+          },
+          "options": [
+            {
+              "en": ".notice",
+              "zh": ".notice"
+            },
+            {
+              "en": "#notice",
+              "zh": "#notice"
+            },
+            {
+              "en": "notice",
+              "zh": "notice"
+            }
+          ],
+          "correct": 0
+        }
+      ],
+      "slide_number": 2
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": ".notice matches the repeated class.",
+          "zh": ".notice匹配重复的class。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. .notice selects both labelled paragraphs. #notice would target an ID instead. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。.notice选择两个带该类段落；#notice会寻找id。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": ".notice selects both labelled paragraphs. #notice would target an ID instead.",
+          "zh": ".notice选择两个带该类段落；#notice会寻找id。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 3
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "A small brief with clear success",
+        "zh": "明确成功标准的小需求"
+      },
+      "body": [
+        {
+          "en": "Create Home and Join pages for a board-game club.",
+          "zh": "为桌游社团创建首页与加入页。"
+        },
+        {
+          "en": "Show Thursday at 4 pm; use the same Home/Join menu on both pages.",
+          "zh": "显示周四下午4点，两页用相同Home/Join菜单。"
+        },
+        {
+          "en": "Use a shared stylesheet; make notice text navy.",
+          "zh": "共用样式表，让notice文字为海军蓝。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read the brief as a set of checkable requirements. We need two pages, one meeting fact, consistent routes and one shared style. Do not add payment, sign-in or personal-data collection because none is requested. This limited scope gives us time to connect implementation and testing rather than starting an unfinished large project.",
+          "zh": "把需求读成可检查项目：两页、活动信息、一致路径和一个共享样式。未要求付款、登录或个人信息收集，就不要添加。限制范围让我们有时间连接实现和测试，而不是开始大型未完项目。"
+        },
+        "ask": {
+          "en": "Which requirement needs a test on both pages?",
+          "zh": "哪项需求需要检查两页？"
+        },
+        "expected": {
+          "en": "The consistent menu and its working routes; the shared stylesheet link should also be checked on each page.",
+          "zh": "一致菜单及路径；也应逐页核对共享样式表链接。"
+        },
+        "if_wrong": {
+          "en": "Mark each requirement as one-page or both-page evidence.",
+          "zh": "把需求标为单页或双页证据。"
+        }
+      },
+      "slide_number": 4
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "Keep the plan and the evidence together",
+        "zh": "把计划与证据放在一起"
+      },
+      "body": [
+        {
+          "en": "Like a packing list: every required item needs a matching check.",
+          "zh": "像装包清单：每项要求都需对应检查。"
+        },
+        {
+          "en": "A tick without looking inside the bag is weak evidence.",
+          "zh": "没看包里就打勾，证据不足。"
+        },
+        {
+          "en": "A website also needs behaviour tests, beyond checking visible items.",
+          "zh": "网站还需行为测试，不只检查物品是否可见。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A packing list prevents a trip from depending on memory alone. For our website, each requirement gets a corresponding implementation and a test. But a web link is not just an item sitting in a bag: it must lead to the right place. Use the analogy for completeness, then add behaviour evidence where needed.",
+          "zh": "装包清单让旅行不只靠记忆。网站每项需求都对应实现与测试。但链接不只是包里的物品，还必须通向正确位置。用类比检查完整性，再为行为补证据。"
+        },
+        "ask": {
+          "en": "What extra check does a visible Join link need?",
+          "zh": "看得见Join链接，还需什么检查？"
+        },
+        "expected": {
+          "en": "Click it and verify the joining page, not merely its appearance.",
+          "zh": "点击并核对加入页，不只看外观。"
+        },
+        "if_wrong": {
+          "en": "Return to the difference between a label and a working destination.",
+          "zh": "回顾文字标签与实际目的地的区别。"
+        }
+      },
+      "slide_number": 5
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Map each requirement to a test",
+        "zh": "把每项需求映射到测试"
+      },
+      "body": [
+        {
+          "en": "Keep this compact plan beside the files while working.",
+          "zh": "制作时把这份简表放在文件旁。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This table is our working plan, not a result log. It names where each requirement will be implemented and what we will check later. Leave actual results empty until testing. Keeping the requirement, implementation and expected evidence connected makes it easier to explain both successful decisions and defects.",
+          "zh": "这张是工作计划，不是结果记录。它标出每项需求在哪里实现、之后检查什么。测试前不填写实际结果。连接需求、实现与预期证据，便于解释成功决定和缺陷。"
+        },
+        "ask": {
+          "en": "Which row connects the style file to visible evidence?",
+          "zh": "哪行把样式文件与可见证据对应？"
+        },
+        "expected": {
+          "en": "The shared notice style row.",
+          "zh": "共用notice样式那行。"
+        },
+        "if_wrong": {
+          "en": "Ask where the rule is written and which element should show its effect.",
+          "zh": "问规则写在哪、哪个元素应显示效果。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Requirement",
+            "zh": "需求"
+          },
+          {
+            "en": "Implementation",
+            "zh": "实现"
+          },
+          {
+            "en": "Expected check",
+            "zh": "预期检查"
+          }
+        ],
+        "rows": [
+          [
+            "Meeting fact\n活动信息",
+            "Home paragraph\n首页段落",
+            "Thursday 4 pm visible\n周四4点可见"
+          ],
+          [
+            "Two-way route\n双向路径",
+            "Menus on both pages\n两页菜单",
+            "Correct page after click\n点击后页面正确"
+          ],
+          [
+            "Shared notice style\n共用提示样式",
+            "styles.css + class\n样式表与class",
+            "Navy text on both pages\n两页提示均海军蓝"
+          ]
+        ]
+      },
+      "slide_number": 6
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Implement the planned navigation",
+        "zh": "实现规划的导航"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The folder layout is deliberately simple: both pages are siblings. Write the two anchors, then identify which text will be clickable and which attribute determines the destination. Repeating the same menu is a consistency decision. It still needs a test from each page because a copied mistake can occur twice.",
+          "zh": "文件布局刻意简单，两页同级。写两个a，再指出可点文字与决定目标的属性。重复相同菜单是一致性决定，但每页仍需测试，因为错误也可能复制两次。"
+        },
+        "ask": {
+          "en": "The two pages sit together with styles.css. Write the shared Home/Join menu using links to index.html and join.html.",
+          "zh": "两页与styles.css同目录。用index.html与join.html写两页共用Home/Join菜单。"
+        },
+        "expected": {
+          "en": "Use two anchors with href=\"index.html\" and href=\"join.html\". Reuse the same labels on both pages and click-test each target.",
+          "zh": "用href=\"index.html\"与href=\"join.html\"两个a；两页共用相同文字并逐个点击测试。"
+        },
+        "if_wrong": {
+          "en": "Start with one complete anchor before duplicating and changing its target and label.",
+          "zh": "先写完整一个a，再复制并改目标与文字。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q2",
+          "prompt": {
+            "en": "The two pages sit together with styles.css. Write the shared Home/Join menu using links to index.html and join.html.",
+            "zh": "两页与styles.css同目录。用index.html与join.html写两页共用Home/Join菜单。"
+          },
+          "hint": {
+            "en": "Each anchor needs a destination and visible label.",
+            "zh": "每个a需要目的地与可见文字。"
+          },
+          "answer": {
+            "en": "Use two anchors with href=\"index.html\" and href=\"join.html\". Reuse the same labels on both pages and click-test each target.",
+            "zh": "用href=\"index.html\"与href=\"join.html\"两个a；两页共用相同文字并逐个点击测试。"
+          },
+          "code_language": "html",
+          "answer_code": "<a href=\"index.html\">Home</a>\n<a href=\"join.html\">Join</a>"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<a href=\"index.html\">Home</a>\\n<a href=\"join.html\">Join</a>')\nassert p.tags==['a', 'a']\nassert ('a', {'href': 'index.html'}) in p.attrs\nassert ('a', {'href': 'join.html'}) in p.attrs\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 7
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Use the same Home and Join anchors on both pages.",
+          "zh": "两页使用相同Home与Join链接。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Use two anchors with href=\"index.html\" and href=\"join.html\". Reuse the same labels on both pages and click-test each target. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。用href=\"index.html\"与href=\"join.html\"两个a；两页共用相同文字并逐个点击测试。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Use two anchors with href=\"index.html\" and href=\"join.html\". Reuse the same labels on both pages and click-test each target.",
+          "zh": "用href=\"index.html\"与href=\"join.html\"两个a；两页共用相同文字并逐个点击测试。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "code": "<a href=\"index.html\">Home</a>\n<a href=\"join.html\">Join</a>",
+      "code_language": "html",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<a href=\"index.html\">Home</a>\\n<a href=\"join.html\">Join</a>')\nassert p.tags==['a', 'a']\nassert ('a', {'href': 'index.html'}) in p.attrs\nassert ('a', {'href': 'join.html'}) in p.attrs\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 8
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Build a small page from the scaffold",
+        "zh": "从支架搭建小页"
+      },
+      "body": [
+        {
+          "en": "head links the stylesheet; body contains the visible content.",
+          "zh": "head链接样式表，body包含可见内容。"
+        },
+        {
+          "en": "class=\"notice\" connects the paragraph to the shared CSS rule.",
+          "zh": "class=\"notice\"让段落匹配共享CSS规则。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Do not memorise the whole page at once. Locate the stylesheet link in head, then the visible heading, menu and notice in body. The attribute class does not itself mean navy: its value connects the paragraph to a rule in styles.css. Keep those responsibilities separate when you diagnose a missing style.",
+          "zh": "不要一次背整页。先找head中的样式表链接，再找body的标题、菜单和提示。class本身不表示海军蓝，而是使段落对应styles.css的规则。排查样式缺失时保持作用区分。"
+        },
+        "ask": {
+          "en": "What two things must match for the notice style to apply?",
+          "zh": "提示样式应用需要哪两处匹配？"
+        },
+        "expected": {
+          "en": "The paragraph class value and the CSS class selector, with the stylesheet correctly linked.",
+          "zh": "段落class值与CSS类选择器匹配，且样式表链接正确。"
+        },
+        "if_wrong": {
+          "en": "Check the file link first, then the selector/attribute pair.",
+          "zh": "先查文件链接，再查选择器与属性配对。"
+        }
+      },
+      "slide_number": 9
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Read the home-page scaffold",
+        "zh": "读取首页支架"
+      },
+      "body": [
+        {
+          "en": "Save this scaffold as index.html; it assumes styles.css is beside it.",
+          "zh": "保存为index.html，假定styles.css在旁边。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use the scaffold as a worked example and explain each part before changing it. The visible paragraph contains the exact meeting fact from the brief. The title and h1 happen to contain the same words, but they still have different roles. The shared menu includes a home link even on Home so both pages can keep the same arrangement.",
+          "zh": "把支架当示范，修改前解释各部分。可见段落包含需求中准确活动信息。title与h1碰巧同文字，但作用仍不同。首页也放Home链接，方便两页保持相同布局。"
+        },
+        "ask": {
+          "en": "Which line supplies the meeting requirement?",
+          "zh": "哪行满足活动信息需求？"
+        },
+        "expected": {
+          "en": "The notice paragraph showing Thursday at 4 pm.",
+          "zh": "显示Thursday at 4 pm的notice段落。"
+        },
+        "if_wrong": {
+          "en": "Trace each brief item to one specific element rather than judging the whole file at a glance.",
+          "zh": "把每项需求对应到具体元素，不凭整体扫一眼。"
+        }
+      },
+      "code": "<!doctype html>\n<html>\n<head><title>Board-game club</title>\n<link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<h1>Board-game club</h1>\n<a href=\"index.html\">Home</a>\n<a href=\"join.html\">Join</a>\n<p class=\"notice\">Thursday at 4 pm.</p>\n</body>\n</html>",
+      "code_language": "html",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<!doctype html>\\n<html>\\n<head><title>Board-game club</title>\\n<link rel=\"stylesheet\" href=\"styles.css\"></head>\\n<body>\\n<h1>Board-game club</h1>\\n<a href=\"index.html\">Home</a>\\n<a href=\"join.html\">Join</a>\\n<p class=\"notice\">Thursday at 4 pm.</p>\\n</body>\\n</html>')\nassert p.tags==['html', 'head', 'title', 'link', 'body', 'h1', 'a', 'a', 'p']\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 10
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Repair a style that misses its target",
+        "zh": "修复未选中目标的样式"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Assume the stylesheet file has loaded; the defect is now in matching the selector to the HTML label. Explain the mismatch before editing. Changing the colour value would not fix a rule that selects no intended element. Keep the repair as small as possible so its effect is easy to verify.",
+          "zh": "假定样式表已加载；错误在选择器与HTML标签匹配。编辑前先解释不匹配。改颜色值无法修复未选中目标的规则。尽量小幅修正，方便验证效果。"
+        },
+        "ask": {
+          "en": "The shared file contains #notice { color: navy; }, but the paragraph has class=\"notice\". Repair the selector and explain the mismatch.",
+          "zh": "共享文件写#notice { color: navy; }，段落却是class=\"notice\"。修复选择器并解释不匹配。"
+        },
+        "expected": {
+          "en": "Use .notice { color: navy; }. #notice selects an ID, while the given paragraph carries a class.",
+          "zh": "改为.notice { color: navy; }。#notice选id，而给定段落使用class。"
+        },
+        "if_wrong": {
+          "en": "Pair class=\"notice\" with the prefix used for class selectors.",
+          "zh": "把class=\"notice\"与类选择器前缀配对。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q3",
+          "prompt": {
+            "en": "The shared file contains #notice { color: navy; }, but the paragraph has class=\"notice\". Repair the selector and explain the mismatch.",
+            "zh": "共享文件写#notice { color: navy; }，段落却是class=\"notice\"。修复选择器并解释不匹配。"
+          },
+          "hint": {
+            "en": "Check whether the HTML uses id or class.",
+            "zh": "核对HTML用id还是class。"
+          },
+          "answer": {
+            "en": "Use .notice { color: navy; }. #notice selects an ID, while the given paragraph carries a class.",
+            "zh": "改为.notice { color: navy; }。#notice选id，而给定段落使用class。"
+          },
+          "code_language": "css",
+          "answer_code": ".notice {\n  color: navy;\n}"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.elements=[]\n def handle_starttag(self,t,a): self.elements.append((t,dict(a)))\np=P();p.feed('<p class=\"notice\">Thursday</p>')\nrules=['.notice']\nmatched=[]\nfor tag,attrs in p.elements:\n names=[s for s in rules if (s==tag or (s.startswith('.') and s[1:] in attrs.get('class','').split()) or (s.startswith('#') and s[1:]==attrs.get('id')))]\n matched.append((tag,names))\nassert matched==[('p', ['.notice'])]\nprint(matched)",
+          "stdin": [],
+          "stdout": "[('p', ['.notice'])]\n"
+        }
+      ],
+      "slide_number": 11
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Use .notice, because the element has a class rather than an ID.",
+          "zh": "使用.notice，因为元素带class而非id。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Use .notice { color: navy; }. #notice selects an ID, while the given paragraph carries a class. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。改为.notice { color: navy; }。#notice选id，而给定段落使用class。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Use .notice { color: navy; }. #notice selects an ID, while the given paragraph carries a class.",
+          "zh": "改为.notice { color: navy; }。#notice选id，而给定段落使用class。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "code": ".notice {\n  color: navy;\n}",
+      "code_language": "css",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.elements=[]\n def handle_starttag(self,t,a): self.elements.append((t,dict(a)))\np=P();p.feed('<p class=\"notice\">Thursday</p>')\nrules=['.notice']\nmatched=[]\nfor tag,attrs in p.elements:\n names=[s for s in rules if (s==tag or (s.startswith('.') and s[1:] in attrs.get('class','').split()) or (s.startswith('#') and s[1:]==attrs.get('id')))]\n matched.append((tag,names))\nassert matched==[('p', ['.notice'])]\nprint(matched)",
+          "stdin": [],
+          "stdout": "[('p', ['.notice'])]\n"
+        }
+      ],
+      "slide_number": 12
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Choose media for the task",
+        "zh": "为任务选择媒体"
+      },
+      "body": [
+        {
+          "en": "A transparent club badge needs a format supporting transparency.",
+          "zh": "透明社团徽章需要支持透明的格式。"
+        },
+        {
+          "en": "Compare acceptable appearance and actual file size after export.",
+          "zh": "导出后比较合格外观与实际文件大小。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose media properties from the requirement, not from a memorised ranking of formats. A transparent logo suggests PNG as a suitable starting point. A photograph may suit JPEG, and a simple animated image may suit GIF. None of those choices removes the need to check quality, file size and whether the planned reuse is permitted.",
+          "zh": "从需求选择媒体特性，不背固定格式排名。透明标志适合先考虑PNG；照片可能适合JPEG，简单动画可能适合GIF。选择格式后仍需检查质量、大小与复用许可。"
+        },
+        "ask": {
+          "en": "What would be lost by choosing JPEG for a transparent badge?",
+          "zh": "透明徽章选JPEG会缺什么？"
+        },
+        "expected": {
+          "en": "JPEG does not preserve transparency; a background would be needed or introduced.",
+          "zh": "JPEG不保留透明，需要或会出现背景。"
+        },
+        "if_wrong": {
+          "en": "Separate image content needs from an unsupported claim that one format is always smaller.",
+          "zh": "区分内容需求与“某格式永远更小”的无依据说法。"
+        }
+      },
+      "slide_number": 13
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Justify the media choice",
+        "zh": "说明媒体选择理由"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Give the format and the reason tied to this static badge. Do not choose animation merely because a format supports it; that feature is not requested. After export, inspect the file on the intended page and record its size. A suitable starting choice still needs evidence from the actual asset.",
+          "zh": "说格式及与静态徽章相连的理由。不要仅因支持动画就选它，题目不需要动画。导出后在目标页面检查实际文件并记大小。合适起点仍需实际素材证据。"
+        },
+        "ask": {
+          "en": "A static badge needs transparent edges and crisp lettering. Which is the best starting format among JPEG, PNG and GIF, and what should you check after export?",
+          "zh": "静态徽章需透明边缘与清晰文字。JPEG、PNG、GIF中首选哪种，导出后还检查什么？"
+        },
+        "expected": {
+          "en": "PNG is a suitable starting choice: lossless compression and transparency. Check the edge appearance, readable lettering and actual file size rather than assuming it is smallest.",
+          "zh": "PNG适合作起点：无损并支持透明。检查边缘、文字可读性及实际大小，不假定它最小。"
+        },
+        "if_wrong": {
+          "en": "Underline static, transparent and crisp; map each to a relevant property.",
+          "zh": "圈出静态、透明、清晰，分别对应相关特性。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q4",
+          "prompt": {
+            "en": "A static badge needs transparent edges and crisp lettering. Which is the best starting format among JPEG, PNG and GIF, and what should you check after export?",
+            "zh": "静态徽章需透明边缘与清晰文字。JPEG、PNG、GIF中首选哪种，导出后还检查什么？"
+          },
+          "hint": {
+            "en": "Choose support for transparency and lossless detail, then verify the actual file.",
+            "zh": "考虑透明与无损细节，再核对实际文件。"
+          },
+          "answer": {
+            "en": "PNG is a suitable starting choice: lossless compression and transparency. Check the edge appearance, readable lettering and actual file size rather than assuming it is smallest.",
+            "zh": "PNG适合作起点：无损并支持透明。检查边缘、文字可读性及实际大小，不假定它最小。"
+          },
+          "options": [
+            {
+              "en": "JPEG",
+              "zh": "JPEG"
+            },
+            {
+              "en": "PNG",
+              "zh": "PNG"
+            },
+            {
+              "en": "GIF only because it animates",
+              "zh": "仅因支持动画而选GIF"
+            }
+          ],
+          "correct": 1
+        }
+      ],
+      "slide_number": 14
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Start with PNG; verify transparency, readable detail and file size.",
+          "zh": "先选PNG，再验证透明、可读细节与大小。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. PNG is a suitable starting choice: lossless compression and transparency. Check the edge appearance, readable lettering and actual file size rather than assuming it is smallest. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。PNG适合作起点：无损并支持透明。检查边缘、文字可读性及实际大小，不假定它最小。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "PNG is a suitable starting choice: lossless compression and transparency. Check the edge appearance, readable lettering and actual file size rather than assuming it is smallest.",
+          "zh": "PNG适合作起点：无损并支持透明。检查边缘、文字可读性及实际大小，不假定它最小。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 15
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Evaluate with both strengths and limits",
+        "zh": "评价优点与局限"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Do not turn two positive observations into an overall claim that the website is finished. Keep the strength about appearance and the strength about one direction, then state the failed return route. The next action should repair that specific defect and repeat a test that would show the intended current page.",
+          "zh": "不要把两项优点扩大为“整站完成”。保留外观与单向路径优点，再说明返回失败。下一步应修复具体缺陷，重测并确认是当前目标页。"
+        },
+        "ask": {
+          "en": "A tester reports: Home→Join opens correctly; Join→Home opens an old page; both menus look identical. Write a balanced evaluation and the next correction test.",
+          "zh": "测试：首页到加入页正确；加入页返回首页却到旧页；两菜单外观相同。写有依据评价及下一修正测试。"
+        },
+        "expected": {
+          "en": "Menu appearance is consistent and one direction works, but return navigation fails. Correct the Join page’s Home target, then repeat that route and verify the current home-page content.",
+          "zh": "菜单外观一致且去程有效，但返回导航失败。修正加入页Home目标，再重复路径核对当前首页内容。"
+        },
+        "if_wrong": {
+          "en": "Use three sentences: supported strength, observed failure, targeted correction and retest.",
+          "zh": "用三句：证据支持的优点、观察失败、针对修正与重测。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q5",
+          "prompt": {
+            "en": "A tester reports: Home→Join opens correctly; Join→Home opens an old page; both menus look identical. Write a balanced evaluation and the next correction test.",
+            "zh": "测试：首页到加入页正确；加入页返回首页却到旧页；两菜单外观相同。写有依据评价及下一修正测试。"
+          },
+          "hint": {
+            "en": "State one met requirement and one unmet behaviour.",
+            "zh": "指出一项已满足需求和一项未满足行为。"
+          },
+          "answer": {
+            "en": "Menu appearance is consistent and one direction works, but return navigation fails. Correct the Join page’s Home target, then repeat that route and verify the current home-page content.",
+            "zh": "菜单外观一致且去程有效，但返回导航失败。修正加入页Home目标，再重复路径核对当前首页内容。"
+          }
+        }
+      ],
+      "slide_number": 16
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Keep the strengths; repair and retest the failed return route.",
+          "zh": "保留优点判断；修复并重测返回路径。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Menu appearance is consistent and one direction works, but return navigation fails. Correct the Join page’s Home target, then repeat that route and verify the current home-page content. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。菜单外观一致且去程有效，但返回导航失败。修正加入页Home目标，再重复路径核对当前首页内容。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Menu appearance is consistent and one direction works, but return navigation fails. Correct the Join page’s Home target, then repeat that route and verify the current home-page content.",
+          "zh": "菜单外观一致且去程有效，但返回导航失败。修正加入页Home目标，再重复路径核对当前首页内容。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 17
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: a new style",
+        "zh": "独立检查：新样式"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this new example without the previous solution. Read the exact request, make a prediction or plan, and explain your reason before checking. I will record your first response and whether a hint was used; a corrected repeat does not replace independent evidence.",
+          "zh": "不看前题答案，处理这个新例子。读清要求，先预测或规划，并在核对前说明理由。我会保留首次作答及是否用过提示；订正后的重做不能替代独立证据。"
+        },
+        "ask": {
+          "en": "A library page uses class=\"alert\" on two paragraphs. Write a shared CSS rule for darkred text and explain why #alert is unsuitable.",
+          "zh": "图书馆页两个段落用class=\"alert\"。写文字暗红的共享CSS，并解释#alert为何不合。"
+        },
+        "expected": {
+          "en": "Use .alert { color: darkred; }. The paragraphs have a class; #alert would match an ID instead.",
+          "zh": "用.alert { color: darkred; }。段落带class，#alert却匹配id。"
+        },
+        "if_wrong": {
+          "en": "Record P or R before helping. Change the names, values and target condition for a fresh check after reteaching; do not reuse this revealed answer as independent evidence.",
+          "zh": "帮助前先记 P 或 R。重教后更换名称、数值和目标条件做新题，不把已经揭示的答案当独立证据。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E1",
+          "prompt": {
+            "en": "A library page uses class=\"alert\" on two paragraphs. Write a shared CSS rule for darkred text and explain why #alert is unsuitable.",
+            "zh": "图书馆页两个段落用class=\"alert\"。写文字暗红的共享CSS，并解释#alert为何不合。"
+          },
+          "hint": {
+            "en": "Choose the selector matching the given attribute.",
+            "zh": "选择匹配给定属性的选择器。"
+          },
+          "answer": {
+            "en": "Use .alert { color: darkred; }. The paragraphs have a class; #alert would match an ID instead.",
+            "zh": "用.alert { color: darkred; }。段落带class，#alert却匹配id。"
+          },
+          "code_language": "css",
+          "answer_code": ".alert {\n  color: darkred;\n}"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.elements=[]\n def handle_starttag(self,t,a): self.elements.append((t,dict(a)))\np=P();p.feed('<p class=\"alert\">A</p><p class=\"alert\">B</p>')\nrules=['.alert']\nmatched=[]\nfor tag,attrs in p.elements:\n names=[s for s in rules if (s==tag or (s.startswith('.') and s[1:] in attrs.get('class','').split()) or (s.startswith('#') and s[1:]==attrs.get('id')))]\n matched.append((tag,names))\nassert matched==[('p', ['.alert']), ('p', ['.alert'])]\nprint(matched)",
+          "stdin": [],
+          "stdout": "[('p', ['.alert']), ('p', ['.alert'])]\n"
+        }
+      ],
+      "slide_number": 18
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: museum evidence",
+        "zh": "独立检查：博物馆证据"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this new example without the previous solution. Read the exact request, make a prediction or plan, and explain your reason before checking. I will record your first response and whether a hint was used; a corrected repeat does not replace independent evidence.",
+          "zh": "不看前题答案，处理这个新例子。读清要求，先预测或规划，并在核对前说明理由。我会保留首次作答及是否用过提示；订正后的重做不能替代独立证据。"
+        },
+        "ask": {
+          "en": "A museum brief requires an audible introduction and a link to booking.html. Controls are visible but playback was not tried; the Book link opens booking.html. Evaluate only what the evidence supports and name one next test.",
+          "zh": "博物馆要求可听介绍及booking.html链接。控件可见但没试播放，Book链接能打开booking.html。只按证据评价并给下一测试。"
+        },
+        "expected": {
+          "en": "The booking route has passed its stated destination check. Playback remains untested despite visible controls. Press Play and verify the intended introduction is audible, then record the result.",
+          "zh": "订票路径通过指定目标检查。控件虽可见，播放仍未测试。按Play核对预期介绍可听，再记录结果。"
+        },
+        "if_wrong": {
+          "en": "Record P or R before helping. Change the names, values and target condition for a fresh check after reteaching; do not reuse this revealed answer as independent evidence.",
+          "zh": "帮助前先记 P 或 R。重教后更换名称、数值和目标条件做新题，不把已经揭示的答案当独立证据。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E2",
+          "prompt": {
+            "en": "A museum brief requires an audible introduction and a link to booking.html. Controls are visible but playback was not tried; the Book link opens booking.html. Evaluate only what the evidence supports and name one next test.",
+            "zh": "博物馆要求可听介绍及booking.html链接。控件可见但没试播放，Book链接能打开booking.html。只按证据评价并给下一测试。"
+          },
+          "hint": {
+            "en": "Separate tested navigation from untested playback.",
+            "zh": "区分已测导航与未测播放。"
+          },
+          "answer": {
+            "en": "The booking route has passed its stated destination check. Playback remains untested despite visible controls. Press Play and verify the intended introduction is audible, then record the result.",
+            "zh": "订票路径通过指定目标检查。控件虽可见，播放仍未测试。按Play核对预期介绍可听，再记录结果。"
+          }
+        }
+      ],
+      "slide_number": 19
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check repair and evaluation separately",
+        "zh": "分别核对修复与评价"
+      },
+      "body": [
+        {
+          "en": "E1: .alert selects both class-labelled paragraphs; color: darkred sets the text colour.",
+          "zh": "E1：.alert选两个带class段落；color:darkred设文字色。"
+        },
+        {
+          "en": "E2: booking route tested; audio playback still needs a test.",
+          "zh": "E2：订票路径已测；音频播放仍需测试。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The first answer should connect selector syntax to the actual HTML attribute. The second should avoid claiming more than the observations justify. Keep this distinction when planning the next session: a student may read CSS accurately but need more practice writing a cautious, evidence-based evaluation, or the other way round.",
+          "zh": "第一题要把选择器语法与实际HTML属性对应，第二题不超出观察证据作结论。规划下次时保留此区别：学生可能准确读CSS，却仍需练有据评价，也可能反过来。"
+        },
+        "ask": {
+          "en": "Which skill needs the next fresh check?",
+          "zh": "哪技能还需下一道新检查？"
+        },
+        "expected": {
+          "en": "Choose from selector targeting or evidence-based evaluation according to the recorded first attempts.",
+          "zh": "按首次作答记录选择选择器定位或证据评价。"
+        },
+        "if_wrong": {
+          "en": "Use a new class name or a new video requirement, not the revealed exit item.",
+          "zh": "换新class名或视频需求，不重用已揭示题。"
+        }
+      },
+      "slide_number": 20
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Explain the method",
+        "zh": "说清方法"
+      },
+      "body": [
+        {
+          "en": "A useful solution links a requirement to code, a test and an honest evaluation.",
+          "zh": "有用方案把需求对应到代码、测试和诚实评价。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Explain one complete chain from the brief to the implementation and the evidence. Then state one remaining limitation rather than pretending a small exercise covers every website concern. If the core was difficult, choose the matching repair task. If it was independent, extend one feature and test its effect on both pages.",
+          "zh": "从需求到实现再到证据，解释一条完整链。再说一项仍存在的局限，不假装小练习涵盖网站所有问题。核心困难时选对应修复；若已独立，可拓展一功能并测试两页影响。"
+        },
+        "ask": {
+          "en": "What evidence would show the result meets the requirement?",
+          "zh": "什么证据表明结果满足需求？"
+        },
+        "expected": {
+          "en": "A specific observation or query result compared with a stated expected outcome.",
+          "zh": "把具体观察或查询结果与明确预期对照。"
+        },
+        "if_wrong": {
+          "en": "Replace “it works” with the tested action, expected result and observed result.",
+          "zh": "把“可以用”换成测试操作、预期结果与实际结果。"
+        }
+      },
+      "slide_number": 21
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Short follow-up, if agreed",
+        "zh": "商定后的简短练习"
+      },
+      "body": [
+        {
+          "en": "If agreed: 5 minutes refine the small site, 5 run two tests, 5 write one evidenced strength and one limitation.",
+          "zh": "如商定：5分钟完善小站，5分钟做两测试，5分钟写一项有据优点与局限。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose these short tasks only if time has been agreed between sessions. Work on a copy, keep your first attempt, and note where you used help. Bring one example and one explanation next time. The aim is a focused follow-up, not finishing every linked website topic in one sitting.",
+          "zh": "只有课间时间已商定才做这些短任务。在副本上练习，保留首次尝试并记录用过帮助的位置。下次带一个例子和一句解释。目标是聚焦巩固，不是一次完成所有关联网页知识点。"
+        },
+        "ask": {
+          "en": "Which small task can you complete and explain next time?",
+          "zh": "下次能完成并解释哪个小任务？"
+        },
+        "expected": {
+          "en": "One agreed task with an artefact or recorded result.",
+          "zh": "一个已商定任务及其作品或记录结果。"
+        },
+        "if_wrong": {
+          "en": "Reduce the task to one example and arrange the remaining practice in the next session.",
+          "zh": "把任务缩小到一个例子，其余练习安排到下次。"
+        }
+      },
+      "slide_number": 22
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: complete the Join scaffold",
+        "zh": "支架：完成加入页"
+      },
+      "body": [
+        {
+          "en": "Use the same stylesheet and menu, then add joining instructions.",
+          "zh": "用相同样式表与菜单，再加加入说明。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "This support page removes the burden of writing the outer structure from memory. Read it beside the home scaffold and identify what is shared and what changes. The menu and stylesheet remain the same, while the main heading and instructions suit the Join task. Check both directions once the files are saved together.",
+          "zh": "支架减少凭记忆写外围结构的负担。与首页并读，找共用与变化部分。菜单和样式表相同，主标题与说明服务加入任务。文件同存后检查双向路径。"
+        },
+        "ask": {
+          "en": "Which parts should remain consistent with Home?",
+          "zh": "哪些部分应与首页一致？"
+        },
+        "expected": {
+          "en": "The shared stylesheet and the Home/Join navigation.",
+          "zh": "共享样式表与Home/Join导航。"
+        },
+        "if_wrong": {
+          "en": "Compare one shared region at a time rather than copying all page text unchanged.",
+          "zh": "逐区比较共用区域，不把全部页面文字照搬。"
+        }
+      },
+      "code": "<!doctype html>\n<html>\n<head><title>Join the club</title>\n<link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<h1>Join the club</h1>\n<a href=\"index.html\">Home</a>\n<a href=\"join.html\">Join</a>\n<p class=\"notice\">Visit on Thursday.</p>\n</body>\n</html>",
+      "code_language": "html",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<html><head><title>Join</title><link rel=\"stylesheet\" href=\"styles.css\"></head><body><h1>Join</h1><a href=\"index.html\">Home</a><a href=\"join.html\">Join</a><p class=\"notice\">Visit</p></body></html>')\nassert p.tags==['html', 'head', 'title', 'link', 'body', 'h1', 'a', 'a', 'p']\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 23
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: media and reuse record",
+        "zh": "支架：媒体与复用记录"
+      },
+      "body": [
+        {
+          "en": "Record the source, reuse permission and required credit before publication.",
+          "zh": "发布前记录来源、复用许可与所需署名。"
+        },
+        {
+          "en": "If no suitable permission is established, use a suitable original asset instead.",
+          "zh": "没有合适许可时，改用合适原创素材。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "A media record joins the technical and ownership decisions. Note the chosen format and its purpose, then record where permission comes from. A search-engine result is not a licence. For this fictional practice, an original simple badge is sufficient; artistic complexity is not a requirement, and another person’s work should not be copied without a suitable basis.",
+          "zh": "媒体记录把技术与权利决定相连：记格式和目的，再记许可来源。搜索结果不是许可证。此虚构练习用原创简单徽章即可，不要求复杂艺术效果，也不应没有合适依据复制他人作品。"
+        },
+        "ask": {
+          "en": "What is missing from a record saying only “found online”?",
+          "zh": "只写“网上找到”缺什么？"
+        },
+        "expected": {
+          "en": "A source and a suitable permission/licence basis, with any required attribution.",
+          "zh": "来源、适用许可依据及要求的署名。"
+        },
+        "if_wrong": {
+          "en": "Ask who created the asset and what terms allow this intended reuse.",
+          "zh": "问谁创作、哪些条款允许此次用途。"
+        }
+      },
+      "slide_number": 24
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: identify a supplied event",
+        "zh": "支架：识别给定事件"
+      },
+      "body": [
+        {
+          "en": "Read the event name and effect separately; do not infer that leaving always restores the original.",
+          "zh": "分别读取事件与效果；不要推断移开总恢复原状。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Use this as a retrieval task only if the core application is secure. Ask the student to describe when each supplied instruction runs and what colour results. The scope remains recognising and describing onmouseover and onmouseout. Keep the instructions supplied; there is no new requirement here to write a general JavaScript application.",
+          "zh": "仅在核心应用稳妥后用作回顾。让学生描述给定指令何时运行及结果颜色。范围仍是识别描述onmouseover与onmouseout。指令已给出，不增加编写通用JavaScript应用的要求。"
+        },
+        "ask": {
+          "en": "What colour follows moving on, then moving away?",
+          "zh": "移入再移开后分别是什么颜色？"
+        },
+        "expected": {
+          "en": "Navy, then black, according to the given handlers.",
+          "zh": "按给定处理，先海军蓝再黑。"
+        },
+        "if_wrong": {
+          "en": "Point to each assigned value instead of guessing from the event name.",
+          "zh": "指出各赋值，不从事件名猜。"
+        }
+      },
+      "code": "<p onmouseover=\"this.style.color='navy'\"\n onmouseout=\"this.style.color='black'\">\n Club times\n</p>",
+      "code_language": "html",
+      "checks": [
+        {
+          "language": "python",
+          "code": "from html.parser import HTMLParser\nclass P(HTMLParser):\n def __init__(self): super().__init__(); self.tags=[]; self.attrs=[]\n def handle_starttag(self,t,a): self.tags.append(t); self.attrs.append((t,dict(a)))\np=P(); p.feed('<p onmouseover=\"this.style.color=\\'navy\\'\" onmouseout=\"this.style.color=\\'black\\'\">Club times</p>')\nassert p.tags==['p']\nprint('Structure checked')",
+          "stdin": [],
+          "stdout": "Structure checked\n"
+        }
+      ],
+      "slide_number": 25
+    }
+  ]
+}

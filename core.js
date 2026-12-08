@@ -7,7 +7,7 @@
   const SCHEMA = 1;
   const MODULES = ['sdd', 'sys', 'wdd', 'ddd', 'exam'];
   function freshProgress() {
-    return {schemaVersion: SCHEMA, resetAt: 0, settings: {chinese: true, language: 'both', route: 'wdd'}, lessons: {}, updatedAt: 0};
+    return {schemaVersion: SCHEMA, resetAt: 0, settings: {chinese: true, language: 'both', route: 'wdd'}, lessons: {}, classroom: {}, updatedAt: 0};
   }
   function coreQuestions(lesson) { return lesson.questions.slice(0, Number.isInteger(lesson.coreQuestionCount) && lesson.coreQuestionCount > 0 ? lesson.coreQuestionCount : lesson.questions.length); }
   function extensionQuestions(lesson) { return lesson.questions.slice(coreQuestions(lesson).length); }
@@ -147,6 +147,20 @@
     const time = v => Number.isFinite(v) && v >= 0 ? Math.min(v, Date.now() + 86400000) : 0;
     clean.updatedAt = time(raw.updatedAt);
     clean.resetAt = time(raw.resetAt);
+    if(raw.classroom && typeof raw.classroom==='object' && !Array.isArray(raw.classroom)){
+      for(const [id,item] of Object.entries(raw.classroom).slice(0,60)){
+        if(!/^(0[1-9]|1[0-9]|2[0-2])[wd]?$/.test(id)||!item||typeof item!=='object'||Array.isArray(item))continue;
+        const entry={visitedAt:time(item.visitedAt),updatedAt:time(item.updatedAt),lastSlide:Math.max(0,Math.min(200,Number.isInteger(item.lastSlide)?item.lastSlide:0)),answers:{}};
+        for(const [qid,a] of Object.entries(item.answers||{}).slice(0,80)){
+          if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(qid)||!a||typeof a!=='object'||Array.isArray(a))continue;
+          entry.answers[qid]={response:typeof a.response==='string'?a.response.slice(0,2000):'',firstResponse:typeof a.firstResponse==='string'?a.firstResponse.slice(0,2000):'',
+            attempts:Math.max(0,Math.min(100000,Number.isInteger(a.attempts)?a.attempts:0)),firstAt:time(a.firstAt),lastAt:time(a.lastAt),
+            firstAssisted:a.firstAssisted===true,helpSeen:a.helpSeen===true,revealed:a.revealed===true,
+            firstCorrect:typeof a.firstCorrect==='boolean'?a.firstCorrect:null,correct:typeof a.correct==='boolean'?a.correct:null};
+        }
+        clean.classroom[id]=entry;
+      }
+    }
     for (const lesson of lessons) {
       if (!Object.prototype.hasOwnProperty.call(raw.lessons, lesson.id)) continue;
       const incoming = raw.lessons[lesson.id];
@@ -182,7 +196,20 @@
     const hasCurrentActivity = Object.values(result.lessons).some(entry =>
       entry.visitedAt || entry.learnedAt || entry.completedAt || entry.note || Object.keys(entry.questions).length
     );
-    if (!hasCurrentActivity) result.settings = {...incoming.settings};
+    if (!hasCurrentActivity && !Object.keys(result.classroom).length) result.settings = {...incoming.settings};
+    for(const [id,next] of Object.entries(incoming.classroom)){
+      if(!result.classroom[id]){result.classroom[id]=next;continue;}
+      const target=result.classroom[id];
+      if(next.updatedAt>target.updatedAt)target.lastSlide=next.lastSlide;
+      target.updatedAt=Math.max(target.updatedAt,next.updatedAt);target.visitedAt=Math.max(target.visitedAt,next.visitedAt);
+      for(const [qid,b] of Object.entries(next.answers)){
+        const a=target.answers[qid];if(!a){target.answers[qid]=b;continue;}
+        const latest=b.lastAt>a.lastAt?b:a;
+        let first=a.firstAt&&b.firstAt?(a.firstAt<=b.firstAt?a:b):(a.firstAt?a:b);
+        if(a.firstAt&&a.firstAt===b.firstAt)first={...first,firstAssisted:a.firstAssisted||b.firstAssisted,firstCorrect:a.firstCorrect===true&&b.firstCorrect===true?true:(a.firstCorrect===false||b.firstCorrect===false?false:null)};
+        target.answers[qid]={...latest,attempts:Math.max(a.attempts,b.attempts),firstAt:first.firstAt,firstResponse:first.firstResponse,firstAssisted:first.firstAssisted,firstCorrect:first.firstCorrect,helpSeen:a.helpSeen||b.helpSeen,revealed:a.revealed||b.revealed};
+      }
+    }
     for (const lesson of lessons) {
       const next = incoming.lessons[lesson.id];
       if (!next) continue;

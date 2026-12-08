@@ -1,0 +1,1161 @@
+{
+  "id": "10",
+  "number": 10,
+  "route": "core",
+  "title": {
+    "en": "Images: pixels and objects",
+    "zh": "图像：像素与对象"
+  },
+  "strapline": {
+    "en": "One clear idea, then your own explanation",
+    "zh": "一个清晰概念，再用自己的话解释"
+  },
+  "date": "2027-02-27",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Explain how a bitmap and a vector graphic are represented",
+      "zh": "解释位图与矢量图怎样表示"
+    },
+    {
+      "en": "Use details from an image description to justify an answer",
+      "zh": "根据图像描述中的细节说明判断"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Recognise that binary patterns can encode data",
+      "zh": "知道二进制模式可以编码数据"
+    }
+  ],
+  "website_topics": [
+    "sys-bitmap",
+    "sys-vector"
+  ],
+  "overview": {
+    "en": "Compare a pixel grid with stored objects. Connect every technical term to an example and a short explanation.",
+    "zh": "比较像素网格与存储的对象。每个术语都配例子和简短解释。"
+  },
+  "slow_route": {
+    "en": "Stay with pixel versus object representation. Use two colours first; revisit resolution and optional colour-depth calculations later.",
+    "zh": "先稳住像素与对象的区别。先用两种颜色；分辨率与可选色深计算可稍后重访。"
+  },
+  "fast_route": {
+    "en": "Explain attributes of more than one object and why enlarging a bitmap does not restore missing detail. Use support only after fresh checks.",
+    "zh": "解释多个对象的属性，以及放大位图为何不能恢复缺失细节。新题检查后再使用支持页。"
+  },
+  "timing": [
+    {
+      "minutes": "0–6",
+      "activity": {
+        "en": "Retrieve earlier learning and choose the route",
+        "zh": "提取旧知识并选择本课路径"
+      }
+    },
+    {
+      "minutes": "6–20",
+      "activity": {
+        "en": "Explain and model the main skill",
+        "zh": "解释并示范核心技能"
+      }
+    },
+    {
+      "minutes": "20–40",
+      "activity": {
+        "en": "Practise, explain, and repair one difficulty",
+        "zh": "练习、解释并修补一个难点"
+      }
+    },
+    {
+      "minutes": "40–52",
+      "activity": {
+        "en": "Try fresh questions independently",
+        "zh": "独立尝试新题"
+      }
+    },
+    {
+      "minutes": "52–60",
+      "activity": {
+        "en": "Review evidence and choose short follow-up work",
+        "zh": "核对证据并选择短小后续练习"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record each first attempt: I = independent, P = prompted, R = revisit. Require two fresh independent successes with reasoning; recheck next session. Repeated answers are practice, not new independent evidence.",
+    "zh": "记录每题首次尝试：I＝独立，P＝提示后完成，R＝需重学。需要两道新题独立正确并能说明理由；下次再查。重复答案属于练习，不是新的独立证据。"
+  },
+  "homework": [
+    {
+      "en": "If agreed, explain A: an 8 × 2 colour grid is a bitmap with 16 pixels; B: three ellipses with coordinates and fills form a vector description. About 15 minutes total.",
+      "zh": "如已约定，解释A：8×2颜色网格是含16像素的位图；B：三个带坐标与填充色的椭圆构成矢量描述。共约15分钟。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification / N5课程规范",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Printed pages 4–10, 13 / 印刷页4–10、13"
+    },
+    {
+      "title": "Computing Science common questions / 计算机科学常见问题",
+      "url": "https://www.sqa.org.uk/files_ccc/cq-computing-science.pdf",
+      "section": "Pages 2, 4–5 / 第2、4–5页"
+    }
+  ],
+  "coverage": [
+    "Bitmap pixels encoded in binary",
+    "Vector rectangle/ellipse/line/polygon and coordinates/fill/line colour",
+    "Comparison with accurate scaling explanation",
+    "Support: resolution and colour-depth relationships; simple raw-data calculation"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Images: pixels and objects",
+        "zh": "图像：像素与对象"
+      },
+      "body": [
+        {
+          "en": "Two ways to describe what appears on a screen.",
+          "zh": "用两种方法描述屏幕上显示的图像。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Today we will compare two ways of representing an image. One records a grid of small picture elements. The other records objects and their attributes. Your goal is to explain the stored information, rather than guess the representation from how attractive an image looks.",
+          "zh": "今天比较两种图像表示方法。一种记录许多小图像元素组成的网格，另一种记录对象及其属性。目标是解释存储的信息，而不是根据图像好不好看来猜表示方式。"
+        },
+        "ask": {
+          "en": "What might a computer need to store about an image?",
+          "zh": "计算机需要存储图像的哪些信息？"
+        },
+        "expected": {
+          "en": "Information about colours and positions, represented in a defined way.",
+          "zh": "以规定方式表示颜色与位置等信息。"
+        },
+        "if_wrong": {
+          "en": "Accept a sensible starting idea, then distinguish pixel positions from object attributes during the lesson.",
+          "zh": "先接纳合理想法，再在本课中区分像素位置与对象属性。"
+        }
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "One pattern needs an interpretation",
+        "zh": "位模式需要解释规则"
+      },
+      "body": [
+        {
+          "en": "01000011 can be a number or a character code, depending on context.",
+          "zh": "01000011可表示数字或字符代码，取决于上下文。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Recall that bits do not carry a visible label saying what they mean. A program interprets them using a format or encoding. Image data also needs an interpretation. For our first small example, a supplied key will tell us which colour each two-bit pattern represents.",
+          "zh": "回忆：位本身没有可见标签说明其含义。程序依照格式或编码解释它们。图像数据同样需要解释规则。第一个小例子中，我们用给定图例规定每种两位模式对应什么颜色。"
+        },
+        "ask": {
+          "en": "Why do we need a key for our colour codes?",
+          "zh": "为什么颜色代码需要图例？"
+        },
+        "expected": {
+          "en": "To know which colour a pattern represents; bits alone do not specify the agreed mapping.",
+          "zh": "要知道某模式表示什么颜色；单靠位无法确定约定的对应关系。"
+        },
+        "if_wrong": {
+          "en": "Do not assume 1 always means black: the mapping is supplied by the example or format.",
+          "zh": "不要认为1永远表示黑色；对应关系由示例或格式提供。"
+        }
+      },
+      "questions": [
+        {
+          "id": "10-Q1",
+          "prompt": {
+            "en": "A key says 00 = white and 01 = blue. What does 01 represent here?",
+            "zh": "图例规定00＝白色、01＝蓝色。此处01表示什么？"
+          },
+          "hint": {
+            "en": "Use the supplied key.",
+            "zh": "使用给出的图例。"
+          },
+          "answer": {
+            "en": "Blue. The meaning comes from the given mapping.",
+            "zh": "蓝色。含义来自给定对应关系。"
+          },
+          "options": [
+            {
+              "en": "Blue",
+              "zh": "蓝色"
+            },
+            {
+              "en": "Always the number one",
+              "zh": "一定是数字一"
+            },
+            {
+              "en": "White",
+              "zh": "白色"
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Bitmap: a grid of pixels",
+        "zh": "位图：像素网格"
+      },
+      "body": [
+        {
+          "en": "A bitmap represents an image using a grid of pixels.",
+          "zh": "位图用像素网格表示图像。"
+        },
+        {
+          "en": "The colour of each pixel is represented using binary data.",
+          "zh": "每个像素的颜色用二进制数据表示。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The professional term pixel means picture element. A bitmap is represented as a grid of pixels, with binary data describing their colours. In plain language, we record the colour at each small position. A pixel is not a complete shape such as a circle or tree.",
+          "zh": "专业术语pixel指图像元素。位图表示为像素网格，二进制数据描述像素颜色。通俗地说，就是记录每个小位置的颜色。一个像素不是圆或树这样的完整形状。"
+        },
+        "ask": {
+          "en": "What two ideas must appear in a bitmap explanation?",
+          "zh": "解释位图时必须说出哪两个概念？"
+        },
+        "expected": {
+          "en": "A grid of pixels and binary representation of their colours.",
+          "zh": "像素网格，以及像素颜色的二进制表示。"
+        },
+        "if_wrong": {
+          "en": "“Made from little squares” is a start; add what information is represented for each pixel.",
+          "zh": "“由小方块组成”是起点；再补充每个像素表示的信息。"
+        }
+      }
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "A mosaic helps, with a limit",
+        "zh": "马赛克类比及其边界"
+      },
+      "body": [
+        {
+          "en": "Each mosaic tile suggests one pixel position.",
+          "zh": "每块马赛克砖可类比一个像素位置。"
+        },
+        {
+          "en": "Tile colour suggests the stored pixel colour.",
+          "zh": "砖块颜色可类比存储的像素颜色。"
+        },
+        {
+          "en": "Real bitmap data is binary; it contains no physical tiles.",
+          "zh": "真实位图数据是二进制，不包含实体砖块。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Imagine a mosaic where each tile has one colour. The arrangement helps you see how many small coloured positions form an image. The limit matters: a bitmap stores encoded data, not tiny physical tiles. Also, editing one pixel does not mean the computer understands the object pictured there.",
+          "zh": "想象每块砖只有一种颜色的马赛克。排列方式帮助理解许多小颜色位置怎样形成图像。类比有限：位图存储编码数据，不存实体小砖。而且修改一个像素不表示计算机理解了图中物体。"
+        },
+        "ask": {
+          "en": "Which part of the mosaic corresponds to one pixel?",
+          "zh": "马赛克的哪部分对应一个像素？"
+        },
+        "expected": {
+          "en": "One tile position and its colour.",
+          "zh": "一块砖的位置及颜色。"
+        },
+        "if_wrong": {
+          "en": "Do not map an entire pictured object to one pixel. Point to one small grid position.",
+          "zh": "不要把图中整个物体类比为一个像素；指出一个小网格位置。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Decode a tiny image",
+        "zh": "解码一幅小图"
+      },
+      "body": [
+        {
+          "en": "Key: 00 = white, 01 = blue, 10 = yellow.",
+          "zh": "图例：00＝白，01＝蓝，10＝黄。"
+        },
+        {
+          "en": "Read the rows from left to right, top to bottom.",
+          "zh": "按从左到右、从上到下的行顺序读。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Here is a deliberately tiny image so we can inspect every position. Use the key rather than guessing from the digits. The middle row begins with blue and ends with blue. Its two central positions are yellow. Each entry describes one pixel colour in this model.",
+          "zh": "这里故意使用很小的图像，便于检查每个位置。使用图例，不根据数字猜颜色。中间一行以蓝色开始、以蓝色结束，中间两个位置是黄色。这个模型中的每个条目描述一个像素的颜色。"
+        },
+        "ask": {
+          "en": "What colours appear in the middle row?",
+          "zh": "中间一行有哪些颜色？"
+        },
+        "expected": {
+          "en": "Blue, yellow, yellow, blue.",
+          "zh": "蓝、黄、黄、蓝。"
+        },
+        "if_wrong": {
+          "en": "Treat each two-digit group as one code; do not turn 10 into two separate pixels.",
+          "zh": "把每组两位数当作一个代码，不要把10拆成两个像素。"
+        }
+      },
+      "visual": {
+        "type": "grid",
+        "headers": [
+          {
+            "en": "Column 1",
+            "zh": "第1列"
+          },
+          {
+            "en": "Column 2",
+            "zh": "第2列"
+          },
+          {
+            "en": "Column 3",
+            "zh": "第3列"
+          },
+          {
+            "en": "Column 4",
+            "zh": "第4列"
+          }
+        ],
+        "rows": [
+          [
+            "00",
+            "01",
+            "01",
+            "00"
+          ],
+          [
+            "01",
+            "10",
+            "10",
+            "01"
+          ],
+          [
+            "00",
+            "01",
+            "01",
+            "00"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Read and change one pixel",
+        "zh": "读出并修改一个像素"
+      },
+      "body": [
+        {
+          "en": "Use the same key and grid. Count positions carefully.",
+          "zh": "使用同一图例和网格，仔细数位置。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Work with two different requests. First identify a colour at a specified position. Then choose the code needed to change one position to white. The rest of the grid remains as recorded. This is a small example of changing pixel data rather than changing a stored shape description.",
+          "zh": "完成两个不同要求。先找出指定位置的颜色，再选择把一个位置改成白色所需的代码。其余网格保持记录中的样子。这是修改像素数据的小例子，而不是修改一个存储的形状描述。"
+        },
+        "ask": {
+          "en": "How do you find row 2, column 3?",
+          "zh": "怎样找到第2行第3列？"
+        },
+        "expected": {
+          "en": "Move to the second row, then its third entry; the code is 10, yellow.",
+          "zh": "到第二行，再找第三项；代码10表示黄色。"
+        },
+        "if_wrong": {
+          "en": "If row and column are swapped, trace the row horizontally before counting along it.",
+          "zh": "如果把行列混了，先横着指一整行，再沿它数列。"
+        }
+      },
+      "questions": [
+        {
+          "id": "10-Q2",
+          "prompt": {
+            "en": "In the displayed grid, what colour is row 2, column 3?",
+            "zh": "给定网格中，第2行第3列是什么颜色？"
+          },
+          "hint": {
+            "en": "Locate the row first, then the column.",
+            "zh": "先找行，再找列。"
+          },
+          "answer": {
+            "en": "Yellow: that entry is 10.",
+            "zh": "黄色：该项为10。"
+          }
+        },
+        {
+          "id": "10-Q3",
+          "prompt": {
+            "en": "Which code changes row 1, column 2 to white?",
+            "zh": "把第1行第2列改成白色应使用哪个代码？"
+          },
+          "hint": {
+            "en": "Look up white in the key.",
+            "zh": "在图例里查白色。"
+          },
+          "answer": {
+            "en": "00. Replace only that pixel code.",
+            "zh": "00。只替换该像素代码。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Resolution describes the pixel grid",
+        "zh": "分辨率描述像素网格"
+      },
+      "body": [
+        {
+          "en": "For this lesson, dimensions are given as width × height in pixels.",
+          "zh": "本课以像素宽×高给出尺寸。"
+        },
+        {
+          "en": "A 4 × 3 grid has 12 pixel positions.",
+          "zh": "4×3网格有12个像素位置。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "When we describe this bitmap as four by three pixels, there are four positions across each row and three rows. That gives twelve positions in total. More pixel positions can represent finer detail when the image is captured or created with it; enlarging existing data does not invent missing detail.",
+          "zh": "把这幅位图描述为4乘3像素时，每行有4个位置，共3行，所以总共12个位置。若采集或制作时包含细节，更多像素位置可表示更细致内容；把现有数据放大不会凭空创造缺失细节。"
+        },
+        "ask": {
+          "en": "How many pixels are in a 6 × 4 grid?",
+          "zh": "6×4网格有多少像素？"
+        },
+        "expected": {
+          "en": "24, from 6 × 4.",
+          "zh": "24个，因为6×4＝24。"
+        },
+        "if_wrong": {
+          "en": "Do not add width and height; count rows of equal length.",
+          "zh": "不要把宽高相加；应数每行同样长度的多行。"
+        }
+      },
+      "questions": [
+        {
+          "id": "10-Q4",
+          "prompt": {
+            "en": "A bitmap is 6 pixels wide and 4 pixels high. How many pixels are there?",
+            "zh": "一幅位图宽6像素、高4像素，共有多少像素？"
+          },
+          "hint": {
+            "en": "Multiply width by height.",
+            "zh": "宽乘高。"
+          },
+          "answer": {
+            "en": "24 pixels: 6 × 4.",
+            "zh": "24个像素：6×4。"
+          },
+          "options": [
+            {
+              "en": "10",
+              "zh": "10"
+            },
+            {
+              "en": "24",
+              "zh": "24"
+            },
+            {
+              "en": "64",
+              "zh": "64"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Enlarging does not recover detail",
+        "zh": "放大不能恢复缺失细节"
+      },
+      "body": [
+        {
+          "en": "Existing pixel information is enlarged or interpolated.",
+          "zh": "现有像素信息被放大或插值。"
+        },
+        {
+          "en": "It does not reveal detail that was never recorded.",
+          "zh": "它不会显出从未记录的细节。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Suppose our tiny grid is stretched to fill a poster. You can make each recorded colour cover more screen area, or software can estimate intermediate colours. Neither operation recovers the original scene’s unrecorded detail. Avoid saying that every enlarged bitmap must have identical visible blocks; the method can vary.",
+          "zh": "假设把小网格拉大到海报大小。可以让每个已记录颜色覆盖更大屏幕区域，也可由软件估算中间颜色。这都不能恢复原场景里没有记录的细节。不要说所有放大位图必定出现相同方块，因为具体方法可能不同。"
+        },
+        "ask": {
+          "en": "Does enlarging a small bitmap automatically reveal a missing letter?",
+          "zh": "放大小位图会自动显出缺失字母吗？"
+        },
+        "expected": {
+          "en": "No. Enlarging alone does not recover information that was not stored.",
+          "zh": "不会。仅放大无法恢复未存储的信息。"
+        },
+        "if_wrong": {
+          "en": "Compare spreading twelve coloured tiles farther apart with adding genuinely new observations.",
+          "zh": "比较把十二块彩色砖铺得更大与真正增加新观察信息。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Vector graphics store objects",
+        "zh": "矢量图存储对象"
+      },
+      "body": [
+        {
+          "en": "A vector graphic represents objects using attributes.",
+          "zh": "矢量图用对象及属性表示图像。"
+        },
+        {
+          "en": "Objects include rectangles, ellipses, lines and polygons.",
+          "zh": "对象包括矩形、椭圆、线段和多边形。"
+        },
+        {
+          "en": "Attributes include coordinates, fill colour and line colour.",
+          "zh": "属性包括坐标、填充色与线条颜色。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A vector representation records objects and information that describes them. For example, a rectangle has a position and dimensions, as well as a fill and outline colour. The screen still uses pixels to display the result, but the stored vector description is based on objects rather than a fixed pixel-colour grid.",
+          "zh": "矢量表示记录对象和描述它们的信息。例如矩形有位置、尺寸、填充色和轮廓色。屏幕显示结果时仍使用像素，但存储的矢量描述基于对象，而不是固定像素颜色网格。"
+        },
+        "ask": {
+          "en": "Does a vector graphic contain no pixels anywhere in the display process?",
+          "zh": "矢量图在显示过程中是否完全没有像素？"
+        },
+        "expected": {
+          "en": "No. It is displayed on a pixel screen, but its stored representation is object based.",
+          "zh": "不是。它显示在像素屏幕上，但存储表示基于对象。"
+        },
+        "if_wrong": {
+          "en": "Separate the stored description from the device used to show it.",
+          "zh": "把存储描述与显示设备分开理解。"
+        }
+      }
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "A drawing recipe, not a photograph",
+        "zh": "绘图说明，不是照片"
+      },
+      "body": [
+        {
+          "en": "“Draw a blue rectangle here” resembles an object description.",
+          "zh": "“在这里画一个蓝矩形”类似对象描述。"
+        },
+        {
+          "en": "Changing an attribute changes that object.",
+          "zh": "修改属性会改变相应对象。"
+        },
+        {
+          "en": "The renderer follows precise data, not a human’s interpretation.",
+          "zh": "渲染器遵循精确数据，不靠人的理解猜测。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Think of a precise drawing recipe that names shapes and their attributes. The object type is the instruction to draw a rectangle or ellipse; coordinates place it, and colours describe its appearance. The limit is that a real vector file uses exact structured data, not a vague instruction such as draw something nice.",
+          "zh": "可以想象精确的绘图说明，写明形状及属性。对象类型指定画矩形还是椭圆，坐标定位，颜色描述外观。类比的边界是：真实矢量文件使用准确结构化数据，而不是“画好看一点”之类模糊指示。"
+        },
+        "ask": {
+          "en": "What would a vague drawing recipe be missing?",
+          "zh": "模糊绘图说明缺少什么？"
+        },
+        "expected": {
+          "en": "Precise object types, positions, dimensions or colours.",
+          "zh": "准确的对象类型、位置、尺寸或颜色。"
+        },
+        "if_wrong": {
+          "en": "Ask which exact attribute a computer could change without guessing.",
+          "zh": "追问计算机不靠猜测就能改动哪个明确属性。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Read an object record",
+        "zh": "读懂对象记录"
+      },
+      "body": [
+        {
+          "en": "The table describes two stored objects.",
+          "zh": "表格描述两个存储对象。"
+        },
+        {
+          "en": "Coordinates use the example’s agreed position convention.",
+          "zh": "坐标使用本例约定的位置规则。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read each row as one object, not one pixel. The rectangle’s position is two, one, and its width and height are four and two. It has blue fill and black outline. If we change its fill to yellow, we change that rectangle attribute; we do not rewrite the ellipse’s colour.",
+          "zh": "每一行读作一个对象，而不是一个像素。矩形位置为2、1，宽4、高2，蓝色填充、黑色轮廓。如果把填充改成黄色，就是修改该矩形的属性，不会改写椭圆的颜色。"
+        },
+        "ask": {
+          "en": "Which value controls the rectangle’s inside colour?",
+          "zh": "哪个值控制矩形内部颜色？"
+        },
+        "expected": {
+          "en": "The fill attribute, currently blue.",
+          "zh": "填充色属性，目前为蓝色。"
+        },
+        "if_wrong": {
+          "en": "Do not confuse line colour with fill: an outline and an interior can have different colours.",
+          "zh": "不要混淆线色与填充色：轮廓和内部可以颜色不同。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Object",
+            "zh": "对象"
+          },
+          {
+            "en": "Position",
+            "zh": "位置"
+          },
+          {
+            "en": "Size",
+            "zh": "尺寸"
+          },
+          {
+            "en": "Fill",
+            "zh": "填充"
+          },
+          {
+            "en": "Line",
+            "zh": "线色"
+          }
+        ],
+        "rows": [
+          [
+            "Rectangle\n矩形",
+            "(2,1)",
+            "4 × 2",
+            "Blue\n蓝",
+            "Black\n黑"
+          ],
+          [
+            "Ellipse\n椭圆",
+            "(7,3)",
+            "2 × 2",
+            "Yellow\n黄",
+            "Green\n绿"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Change one attribute",
+        "zh": "修改一个属性"
+      },
+      "body": [
+        {
+          "en": "Use the object table. State the attribute and new value.",
+          "zh": "使用对象表，说出属性及其新值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Now describe two edits precisely. A colour edit should name which colour attribute changes. A movement edit should name the position. We are learning to distinguish information about an object from the object’s identity. A rectangle remains a rectangle when we change its fill.",
+          "zh": "现在准确描述两个修改。改颜色时要说出修改哪种颜色属性，移动时要说位置属性。我们要区分对象的信息与对象类型。矩形改了填充色后仍然是矩形。"
+        },
+        "ask": {
+          "en": "How do you make only the rectangle’s inside yellow?",
+          "zh": "怎样只把矩形内部变黄？"
+        },
+        "expected": {
+          "en": "Change the rectangle’s fill to yellow; retain its line colour and other attributes.",
+          "zh": "把矩形填充色改为黄，保留线色和其他属性。"
+        },
+        "if_wrong": {
+          "en": "If the answer says change colour, ask whether the outline or interior is intended.",
+          "zh": "如果只说改颜色，追问是轮廓还是内部。"
+        }
+      },
+      "questions": [
+        {
+          "id": "10-Q5",
+          "prompt": {
+            "en": "Using the table, make the rectangle’s inside yellow while keeping its black outline. Which attribute changes?",
+            "zh": "根据表，把矩形内部变黄并保留黑色轮廓。改哪个属性？"
+          },
+          "hint": {
+            "en": "Distinguish fill from line colour.",
+            "zh": "区分填充色与线色。"
+          },
+          "answer": {
+            "en": "Change fill colour from blue to yellow. Line colour remains black.",
+            "zh": "把填充色从蓝改为黄；线色仍为黑。"
+          }
+        },
+        {
+          "id": "10-Q6",
+          "prompt": {
+            "en": "Move the ellipse from (7,3) to (9,3) without recolouring it. Which attribute changes?",
+            "zh": "把椭圆从(7,3)移到(9,3)，不改色。改哪个属性？"
+          },
+          "hint": {
+            "en": "Look for the attribute that places an object.",
+            "zh": "找出定位对象的属性。"
+          },
+          "answer": {
+            "en": "Its position coordinates change to (9,3); fill and line colours remain unchanged.",
+            "zh": "位置坐标改为(9,3)；填充色和线色不变。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Compare the stored information",
+        "zh": "比较存储的信息"
+      },
+      "body": [
+        {
+          "en": "Bitmap: colours at pixel positions.",
+          "zh": "位图：像素位置上的颜色。"
+        },
+        {
+          "en": "Vector: objects and attributes that describe them.",
+          "zh": "矢量图：对象及描述对象的属性。"
+        },
+        {
+          "en": "Choose an explanation that matches the representation.",
+          "zh": "选择符合表示方式的解释。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this comparison to build a complete exam explanation. It is not enough to say that one image is better. State what is stored. Bitmaps record pixel information; vectors describe objects and attributes. A photograph can suit bitmap storage, while a simple scalable logo can suit a vector description.",
+          "zh": "用这个比较构成完整的考试解释。只说一种图像更好不够，要说清存储什么。位图记录像素信息，矢量图描述对象及属性。照片可以适合位图，简单且需缩放的标志可以适合矢量描述。"
+        },
+        "ask": {
+          "en": "Which description directly explains a vector representation?",
+          "zh": "哪个描述直接解释矢量表示？"
+        },
+        "expected": {
+          "en": "Stored shapes with attributes such as coordinates and colours.",
+          "zh": "存储形状及坐标、颜色等属性。"
+        },
+        "if_wrong": {
+          "en": "“It looks smooth” is an observation; add the stored-object reason behind scaling.",
+          "zh": "“看起来光滑”是观察；补上基于存储对象的缩放原因。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Representation",
+            "zh": "表示"
+          },
+          {
+            "en": "Stored description",
+            "zh": "存储描述"
+          },
+          {
+            "en": "Possible use",
+            "zh": "可能用途"
+          }
+        ],
+        "rows": [
+          [
+            "Bitmap\n位图",
+            "Pixel colour data\n像素颜色数据",
+            "Photograph\n照片"
+          ],
+          [
+            "Vector\n矢量",
+            "Objects and attributes\n对象与属性",
+            "Simple logo\n简单标志"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Repair an overclaim",
+        "zh": "修正过度概括"
+      },
+      "body": [
+        {
+          "en": "“Every vector file is smaller than every bitmap.”",
+          "zh": "“所有矢量文件都比所有位图小。”"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This statement makes a promise that the representation alone cannot guarantee. A simple object description may be compact, but file size also depends on complexity and format. Repair the claim without losing the useful distinction. Explain what each representation stores, then qualify any comparison of file size.",
+          "zh": "这句话作出了表示方式本身无法保证的承诺。简单对象描述可能紧凑，但文件大小还取决于复杂度与格式。修正说法，同时保留有用区别。先解释各自存什么，再为文件大小比较加上条件。"
+        },
+        "ask": {
+          "en": "Why is the word every too strong?",
+          "zh": "为什么“所有”过强？"
+        },
+        "expected": {
+          "en": "Complexity, pixel count, colour depth and format can affect file size.",
+          "zh": "复杂度、像素数量、色深与格式会影响文件大小。"
+        },
+        "if_wrong": {
+          "en": "Compare a simple icon with a very complex drawing; avoid a universal size rule.",
+          "zh": "比较简单图标与极复杂绘图，避免一概而论的大小规则。"
+        }
+      },
+      "questions": [
+        {
+          "id": "10-Q7",
+          "prompt": {
+            "en": "Repair: “A vector graphic always has a smaller file size.”",
+            "zh": "修正：“矢量图的文件一定更小。”"
+          },
+          "hint": {
+            "en": "Think about the number and complexity of objects.",
+            "zh": "考虑对象数量与复杂度。"
+          },
+          "answer": {
+            "en": "A simple vector description can be compact, but size depends on content and format; it is not always smaller.",
+            "zh": "简单矢量描述可以很紧凑，但大小取决于内容与格式，不一定更小。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Fresh check A: explain a bitmap",
+        "zh": "新题检查A：解释位图"
+      },
+      "body": [
+        {
+          "en": "A weather icon is stored as a 5 × 4 grid with a colour code for each position.",
+          "zh": "天气图标存为5×4网格，每个位置有颜色代码。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use the new description to identify the representation and justify it. Include the grid and the colour information, rather than merely naming an example use. Work without the comparison table first. After recording the answer, we can decide whether the technical words need another explanation.",
+          "zh": "根据新描述识别表示方式并说明理由。要提到网格与颜色信息，不只是说一种用途。先不看比较表独立作答。记录后，再判断是否需要重新解释术语。"
+        },
+        "ask": {
+          "en": "Which representation is described, and why?",
+          "zh": "描述的是哪种表示方式？为什么？"
+        },
+        "expected": {
+          "en": "Bitmap: there are pixel positions with encoded colours; 5 × 4 gives 20 pixels.",
+          "zh": "位图：有像素位置及编码颜色；5×4得到20个像素。"
+        },
+        "if_wrong": {
+          "en": "After recording, return to the mosaic analogy; later retest with a 3 × 7 grid.",
+          "zh": "记录后回到马赛克类比；以后用3×7网格重测。"
+        }
+      },
+      "questions": [
+        {
+          "id": "10-E1",
+          "prompt": {
+            "en": "An icon is stored as a 5 × 4 grid, with binary colour data for each position. Name the representation and explain.",
+            "zh": "图标存为5×4网格，每个位置有二进制颜色数据。说出表示方式并解释。"
+          },
+          "hint": {
+            "en": "Consider what one stored position describes.",
+            "zh": "考虑一个存储位置描述什么。"
+          },
+          "answer": {
+            "en": "Bitmap. Each of its 20 pixel positions has encoded colour information.",
+            "zh": "位图。20个像素位置各有编码颜色信息。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Fresh check B: explain a vector",
+        "zh": "新题检查B：解释矢量图"
+      },
+      "body": [
+        {
+          "en": "A sign is described by a polygon and two lines, each with coordinates and line colour.",
+          "zh": "标牌由一个多边形和两条线描述，各有坐标与线色。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This time the stored information describes shapes. Identify the representation and name two attributes from the question as evidence. Do not copy a generic sentence about being good quality. Your explanation should connect directly to what the sign’s description contains.",
+          "zh": "这次存储信息描述形状。识别表示方式，并从题中指出两个属性作为证据。不要照抄“质量好”的泛泛句子。解释应直接联系标牌描述包含的内容。"
+        },
+        "ask": {
+          "en": "Which representation fits the stored description?",
+          "zh": "哪种表示方式符合该存储描述？"
+        },
+        "expected": {
+          "en": "Vector: objects are stored with coordinates and line colour.",
+          "zh": "矢量图：存储对象及坐标、线色属性。"
+        },
+        "if_wrong": {
+          "en": "If the answer is bitmap because a screen has pixels, separate storage from display again.",
+          "zh": "若因屏幕有像素而答位图，再次区分存储与显示。"
+        }
+      },
+      "questions": [
+        {
+          "id": "10-E2",
+          "prompt": {
+            "en": "A sign is stored as a polygon and two lines with coordinates and line colours. Identify the representation and give two supporting details.",
+            "zh": "标牌存为一个多边形与两条线，带坐标及线色。识别表示方式并给出两个支持细节。"
+          },
+          "hint": {
+            "en": "Look for objects and their attributes.",
+            "zh": "找对象及属性。"
+          },
+          "answer": {
+            "en": "Vector; it describes objects, with position coordinates and line colours rather than a stored grid of pixel colours.",
+            "zh": "矢量图；它描述对象及位置坐标、线色，而不是存储像素颜色网格。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Explain two new descriptions",
+        "zh": "解释两个新描述"
+      },
+      "body": [
+        {
+          "en": "If agreed: one short explanation on each of two occasions.",
+          "zh": "如已约定：分两次各做一个简短解释。"
+        },
+        {
+          "en": "A: 8 × 2 colour grid. B: three ellipses with coordinates and fills.",
+          "zh": "A：8×2颜色网格。B：三个带坐标和填充色的椭圆。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "For follow-up, explain each description in two sentences. First name the representation, then use its stored information as evidence. Keep the first attempt. If the main distinction is still uncertain, draw one pixel grid and one object record before writing, and record that this was supported practice.",
+          "zh": "后续任务中，每个描述用两句话解释：先说表示方式，再用存储信息作为证据。保留首次答案。如果核心区别还不稳，就先画一个像素网格和一条对象记录，再写答案，并注明是有支持的练习。"
+        },
+        "ask": {
+          "en": "What makes the explanation specific?",
+          "zh": "什么使解释具体？"
+        },
+        "expected": {
+          "en": "A: bitmap, 16 pixel colours. B: vector, ellipse objects with position and fill attributes.",
+          "zh": "A：位图，16个像素的颜色。B：矢量图，椭圆对象及位置、填充色属性。"
+        },
+        "if_wrong": {
+          "en": "Replace vague “better quality” claims with the actual stored information.",
+          "zh": "把含糊的“质量更好”改成实际存储的信息。"
+        }
+      }
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Two representations, one precise distinction",
+        "zh": "两种表示，一个明确区别"
+      },
+      "body": [
+        {
+          "en": "Pixels and colours; objects and attributes.",
+          "zh": "像素与颜色；对象与属性。"
+        },
+        {
+          "en": "Record each independent explanation separately.",
+          "zh": "分别记录每次独立解释。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Finish by saying the distinction in your own words. Then check which of the two fresh descriptions you explained independently. Correcting an answer after seeing the model is useful learning, but it is not a new independent success. We will return to another description in a later lesson.",
+          "zh": "最后用自己的话说出区别，再检查两道新描述中哪些是独立解释的。看过示范后改正答案有助学习，但不是新的独立成功。之后另一节课会再看一个新描述。"
+        },
+        "ask": {
+          "en": "What information would you expect in each representation?",
+          "zh": "两种表示中分别预计有什么信息？"
+        },
+        "expected": {
+          "en": "Bitmap pixel colours; vector objects and attributes.",
+          "zh": "位图有像素颜色；矢量图有对象与属性。"
+        },
+        "if_wrong": {
+          "en": "If the two names are reversed, attach each name to its worked example again.",
+          "zh": "若两个名称颠倒，把名称重新对应到各自示例。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: colour depth",
+        "zh": "支持：色深"
+      },
+      "body": [
+        {
+          "en": "Colour depth is the number of bits used per pixel in this simple model.",
+          "zh": "在此简化模型中，色深是每像素使用的位数。"
+        },
+        {
+          "en": "2 bits allow 4 patterns; 3 bits allow 8 patterns.",
+          "zh": "2位允许4种模式；3位允许8种模式。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "More bits per pixel allow more possible colour codes. With two bits, we can list zero-zero, zero-one, one-zero and one-one. With three bits there are eight patterns. This describes capacity, not a promise that every image uses every colour, and real formats can include other structures.",
+          "zh": "每像素更多位数允许更多可能颜色代码。两位可列出00、01、10、11；三位有八种模式。这描述容量，不保证每幅图都使用所有颜色，真实格式也可能包含其他结构。"
+        },
+        "ask": {
+          "en": "How many codes are possible with two bits?",
+          "zh": "两位能有多少种代码？"
+        },
+        "expected": {
+          "en": "Four.",
+          "zh": "四种。"
+        },
+        "if_wrong": {
+          "en": "List all patterns instead of saying two bits means two colours.",
+          "zh": "列出全部模式，不要说两位等于两种颜色。"
+        }
+      },
+      "questions": [
+        {
+          "id": "10-S1",
+          "prompt": {
+            "en": "In this simple model, how many colour codes can 3 bits represent?",
+            "zh": "此简化模型中，3位可表示多少种颜色代码？"
+          },
+          "hint": {
+            "en": "Each added bit doubles the number of patterns.",
+            "zh": "每多一位，模式数量翻倍。"
+          },
+          "answer": {
+            "en": "8 possible codes; 2 × 2 × 2 = 8.",
+            "zh": "8种可能代码；2×2×2＝8。"
+          },
+          "options": [
+            {
+              "en": "3",
+              "zh": "3"
+            },
+            {
+              "en": "6",
+              "zh": "6"
+            },
+            {
+              "en": "8",
+              "zh": "8"
+            }
+          ],
+          "correct": 2
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: a raw-data estimate",
+        "zh": "支持：原始数据估算"
+      },
+      "body": [
+        {
+          "en": "For this uncompressed model: pixels × bits per pixel.",
+          "zh": "此未压缩模型：像素数×每像素位数。"
+        },
+        {
+          "en": "A 4 × 3 image at 2 bits per pixel uses 24 bits of pixel data.",
+          "zh": "4×3图像每像素2位，像素数据共24位。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Use this calculation only for the explicitly simplified uncompressed model. Twelve pixels at two bits each require twenty-four bits of pixel data. A real file may also contain headers or compression, so we must not claim that this is every file’s actual size. The purpose is to connect dimensions and colour depth.",
+          "zh": "只对题目明确给出的简化未压缩模型使用这个计算。十二个像素，每个两位，需要24位像素数据。真实文件还可能有头信息或压缩，因此不能说这就是所有文件的实际大小。目的是联系尺寸与色深。"
+        },
+        "ask": {
+          "en": "What changes if the same grid uses 4 bits per pixel?",
+          "zh": "同一网格改为每像素4位会怎样？"
+        },
+        "expected": {
+          "en": "The raw pixel data becomes 48 bits, doubling for the same 12 positions.",
+          "zh": "原始像素数据变为48位，同样12个位置所需数据翻倍。"
+        },
+        "if_wrong": {
+          "en": "Keep pixel count and bits per pixel separate; exclude unspecified file overhead.",
+          "zh": "分别记录像素数与每像素位数，不加入未指定的文件额外信息。"
+        }
+      },
+      "questions": [
+        {
+          "id": "10-S2",
+          "prompt": {
+            "en": "A simplified uncompressed 5 × 2 image uses 4 bits per pixel. How many bits of pixel data are needed?",
+            "zh": "简化的未压缩5×2图像每像素4位，需要多少位像素数据？"
+          },
+          "hint": {
+            "en": "Find the pixel count, then multiply by 4.",
+            "zh": "先算像素数，再乘4。"
+          },
+          "answer": {
+            "en": "40 bits of pixel data: 5 × 2 × 4. This excludes headers and other file data.",
+            "zh": "40位像素数据：5×2×4。不含文件头等其他数据。"
+          }
+        }
+      ]
+    }
+  ]
+}

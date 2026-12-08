@@ -1,0 +1,1309 @@
+{
+  "id": "04",
+  "number": 4,
+  "route": "core",
+  "title": {
+    "en": "Combine conditions carefully",
+    "zh": "准确组合条件"
+  },
+  "strapline": {
+    "en": "Both, either, or the opposite",
+    "zh": "同时满足、至少一个或取反"
+  },
+  "date": "2027-01-16",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Explain AND, OR and NOT using Boolean results",
+      "zh": "用布尔结果解释 AND、OR、NOT"
+    },
+    {
+      "en": "Write and test a rule with two comparisons",
+      "zh": "编写并测试包含两个比较的规则"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Use if/else and distinguish > from >=",
+      "zh": "会用 if/else，并区分 > 与 >="
+    }
+  ],
+  "website_topics": [
+    "sdd-logic",
+    "sdd-selection"
+  ],
+  "overview": {
+    "en": "One main skill: combine existing comparisons. Each operator is immediately checked with small cases; independent exits use changed contexts.",
+    "zh": "一个主技能：组合已有比较。每种运算符后立即用小例子检查；独立离堂题更换情境。"
+  },
+  "slow_route": {
+    "en": "Secure AND first. If OR remains confused, use its four-case table and postpone mixed expressions and support.",
+    "zh": "先稳固 AND。若 OR 仍混淆，使用四种情况表，暂缓混合表达式及支持页。"
+  },
+  "fast_route": {
+    "en": "Use the optional truth-table and parentheses tasks after the core exits; do not add nested selection.",
+    "zh": "核心离堂题完成后使用可选真值表与括号练习；不增加嵌套选择。"
+  },
+  "timing": [
+    {
+      "minutes": "0–8",
+      "activity": {
+        "en": "Retrieve earlier learning",
+        "zh": "提取先前所学"
+      }
+    },
+    {
+      "minutes": "8–20",
+      "activity": {
+        "en": "Explain and practise the first small step",
+        "zh": "讲解并练习第一个小步骤"
+      }
+    },
+    {
+      "minutes": "20–32",
+      "activity": {
+        "en": "Explain and practise the next small step",
+        "zh": "讲解并练习下一个小步骤"
+      }
+    },
+    {
+      "minutes": "32–47",
+      "activity": {
+        "en": "Apply independently and discuss reasoning",
+        "zh": "独立应用并讨论理由"
+      }
+    },
+    {
+      "minutes": "47–55",
+      "activity": {
+        "en": "Complete fresh exit questions",
+        "zh": "完成新的离堂检查题"
+      }
+    },
+    {
+      "minutes": "55–60",
+      "activity": {
+        "en": "Review evidence and agree short follow-up",
+        "zh": "回顾证据并约定简短课后任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Require a correct rule and an explanation of at least one separating test. Revisit an old operator next lesson without hints.",
+    "zh": "要求规则正确，并解释至少一个能区分错误写法的测试。下课再次无提示检查旧运算符。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: about 15 minutes making four AND/OR cases and explaining one difference.",
+      "zh": "若已约定：约15分钟列出四种 AND/OR 情况，并解释一个差异。"
+    },
+    {
+      "en": "Another 15-minute session: write an inclusive range rule and test both endpoints and one outside value.",
+      "zh": "另一次约15分钟：编写含两端点的范围规则，测试两端及一个范围外的值。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Software design and development: skills, knowledge and understanding"
+    },
+    {
+      "title": "Python tutorial: control flow",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "section": "if, for and range"
+    },
+    {
+      "title": "Python built-in functions",
+      "url": "https://docs.python.org/3/library/functions.html",
+      "section": "input, int, float, str, len and round as used"
+    }
+  ],
+  "coverage": [
+    "CORE: Boolean operations AND/OR/NOT, inclusive OR, compound conditions, range checks, boundaries",
+    "SUPPORT: Boolean variables, inequality, parenthesised mixed conditions"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Combine conditions carefully",
+        "zh": "准确组合条件"
+      },
+      "body": [
+        {
+          "en": "Decide each small comparison before combining results.",
+          "zh": "先判断每个小比较，再组合结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "You already know how one comparison chooses a branch. Today a rule can ask two questions. We will keep those questions visible, decide each result, and then combine them. This avoids guessing from the story. The goal is a precise decision rule, not a long program.",
+          "zh": "你已经知道一个比较怎样决定分支。今天的规则会问两个问题。我们把两个问题都写清，分别判断，再组合结果。这样可以避免凭故事猜测。目标是准确的判断规则，不是长程序。"
+        },
+        "ask": {
+          "en": "What two results can a comparison produce?",
+          "zh": "比较可能产生哪两个结果？"
+        },
+        "expected": {
+          "en": "True or False.",
+          "zh": "True 或 False。"
+        },
+        "if_wrong": {
+          "en": "Use 5 >= 5 and 5 > 5 to recover the distinction.",
+          "zh": "用5 >= 5与5 > 5找回区别。"
+        }
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Recall one condition",
+        "zh": "回忆一个条件"
+      },
+      "body": [
+        {
+          "en": "Explain the condition before naming the branch.",
+          "zh": "先解释条件，再指出分支。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Start with a familiar single comparison so we can see whether the foundation is secure. At eight, greater than or equal to is True. Ask for the equality test as well as the output. If that is uncertain, repair it now before combining two comparisons.",
+          "zh": "先从熟悉的单个比较开始，检查基础是否稳固。为8时，大于或等于为 True。除了输出，还要指出相等测试。若这里不确定，应先修复，再组合两个比较。"
+        },
+        "ask": {
+          "en": "Would > give the same answer at 8?",
+          "zh": "使用 >，在8时结果相同吗？"
+        },
+        "expected": {
+          "en": "No; it would choose else and display 0.",
+          "zh": "不同；会选 else 并显示0。"
+        },
+        "if_wrong": {
+          "en": "Place 8 on a threshold line and compare the two symbols.",
+          "zh": "把8放在门槛线上，比较两个符号。"
+        }
+      },
+      "code": "coins = 8\nif coins >= 8:\n    print(3)\nelse:\n    print(0)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "coins = 8\nif coins >= 8:\n    print(3)\nelse:\n    print(0)",
+          "stdin": [],
+          "stdout": "3\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "04-Q1",
+          "prompt": {
+            "en": "What is displayed? Which value checks the equality case?",
+            "zh": "显示什么？哪个值检查相等情况？"
+          },
+          "hint": {
+            "en": "Read “greater than or equal to”.",
+            "zh": "读出“大于或等于”。"
+          },
+          "answer": {
+            "en": "It displays 3. Testing coins = 8 checks equality because >= includes the threshold.",
+            "zh": "显示3。测试 coins = 8 检查相等，因为 >= 包括门槛值。"
+          },
+          "code": "coins = 8\nif coins >= 8:\n    print(3)\nelse:\n    print(0)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Keep equality in view",
+        "zh": "留意相等情况"
+      },
+      "body": [
+        {
+          "en": "8 >= 8 is True; the output is 3.",
+          "zh": "8 >= 8 为 True；输出3。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Equality remains important when conditions become longer. Adding AND or OR does not change what greater than or equal to means. We will decide each comparison exactly as before, then use the logical operator to combine its result with the other result.",
+          "zh": "即使条件变长，相等仍然重要。增加 AND 或 OR 不会改变大于或等于的含义。我们仍像以前一样准确判断每个比较，然后用逻辑运算符合并两个结果。"
+        },
+        "ask": {
+          "en": "What stays the same when we add another comparison?",
+          "zh": "增加另一个比较时，什么规则保持不变？"
+        },
+        "expected": {
+          "en": "Each comparison keeps its own meaning.",
+          "zh": "每个比较仍保留自己的含义。"
+        },
+        "if_wrong": {
+          "en": "Separate the expressions with two written True/False results.",
+          "zh": "把两个表达式分开，分别写 True/False。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "AND requires both",
+        "zh": "AND 要求同时满足"
+      },
+      "body": [
+        {
+          "en": "Professional: AND is True only when both Boolean operands are True.",
+          "zh": "专业说法：AND 仅在两个布尔操作数都为真时为真。"
+        },
+        {
+          "en": "Plainly: both checks must pass.",
+          "zh": "通俗说法：两项检查都要通过。"
+        },
+        {
+          "en": "Python writes this operator as and.",
+          "zh": "Python 中写作 and。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A practice room requires a booking and an access pass. Passing only one check is not enough. That models AND: both results must be True. The analogy is only a rule example; real venues may have other policies. In Python we write lowercase and between two complete conditions.",
+          "zh": "练习室要求有预约且有通行证。只通过其中一项不够。这模拟 AND：两个结果都必须为 True。类比只是规则示例，真实场所可能有其他政策。Python 在两个完整条件之间使用小写 and。"
+        },
+        "ask": {
+          "en": "Does one True result guarantee AND is True?",
+          "zh": "一项为 True 就能保证 AND 为 True 吗？"
+        },
+        "expected": {
+          "en": "No; the other must also be True.",
+          "zh": "不能；另一项也必须为 True。"
+        },
+        "if_wrong": {
+          "en": "Use a missing-pass case with a valid booking.",
+          "zh": "举有预约但缺通行证的情况。"
+        }
+      }
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "Two checks at one gate",
+        "zh": "同一道门的两项检查"
+      },
+      "body": [
+        {
+          "en": "Check each side, then read the AND result.",
+          "zh": "先检查两侧，再读 AND 结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "These four cases cover every possible pair of Boolean results. Read the first two columns as separate questions, not as numbers to add. Only the last row passes both checks. A truth table is a systematic way to show the rule; it does not depend on the booking story.",
+          "zh": "四种情况覆盖布尔结果的所有组合。把前两列看成两个独立问题，不是相加的数字。只有最后一行同时通过。真值表系统地展示规则，不依赖预约这个具体故事。"
+        },
+        "ask": {
+          "en": "Which row disproves “one pass is enough”?",
+          "zh": "哪一行能说明“通过一项就够了”不对？"
+        },
+        "expected": {
+          "en": "Either mixed True/False row.",
+          "zh": "一真一假的任一行。"
+        },
+        "if_wrong": {
+          "en": "Cover the result column and decide one row at a time.",
+          "zh": "遮住结果列，一次判断一行。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "A",
+            "zh": "A"
+          },
+          {
+            "en": "B",
+            "zh": "B"
+          },
+          {
+            "en": "A AND B",
+            "zh": "A 且 B"
+          }
+        ],
+        "rows": [
+          [
+            "False\n假",
+            "False\n假",
+            "False\n假"
+          ],
+          [
+            "False\n假",
+            "True\n真",
+            "False\n假"
+          ],
+          [
+            "True\n真",
+            "False\n假",
+            "False\n假"
+          ],
+          [
+            "True\n真",
+            "True\n真",
+            "True\n真"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Split a compound condition",
+        "zh": "拆开复合条件"
+      },
+      "body": [
+        {
+          "en": "14 >= 10 → True; 2 > 0 → True.",
+          "zh": "14 >= 10 → 真；2 > 0 → 真。"
+        },
+        {
+          "en": "True and True → True.",
+          "zh": "真 and 真 → 真。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The condition has two complete comparisons. Points passes its threshold, and lives is positive, so both results are True. AND combines them into True and the program displays one. We do not add fourteen and two, and the comparisons do not change either stored value.",
+          "zh": "条件中有两个完整比较。points 达到门槛，lives 为正，所以两项都为 True。AND 将它们组合为 True，程序显示1。我们不是把14与2相加；比较也不改变任何保存值。"
+        },
+        "ask": {
+          "en": "What would happen if lives were 0?",
+          "zh": "如果 lives 为0会怎样？"
+        },
+        "expected": {
+          "en": "The second comparison is False, so output becomes 0.",
+          "zh": "第二项比较为 False，所以输出0。"
+        },
+        "if_wrong": {
+          "en": "Change only lives while keeping the points result visible.",
+          "zh": "只改变 lives，同时保留 points 的判断结果。"
+        }
+      },
+      "code": "points = 14\nlives = 2\nif points >= 10 and lives > 0:\n    print(1)\nelse:\n    print(0)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "points = 14\nlives = 2\nif points >= 10 and lives > 0:\n    print(1)\nelse:\n    print(0)",
+          "stdin": [],
+          "stdout": "1\n"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "One passing check is not enough",
+        "zh": "仅通过一项还不够"
+      },
+      "body": [
+        {
+          "en": "State two comparison results before combining them.",
+          "zh": "先说两项比较结果，再组合。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This is the useful mixed case: one requirement passes and the other fails. Do not let the successful score hide the zero attempts. Write two separate Boolean results, then use the AND rule. Explaining the two results matters more than recognising the familiar word False.",
+          "zh": "这是有用的一真一假情况：一个要求通过，另一个失败。不要因为分数达标就忽视尝试次数为0。分别写两个布尔结果，再使用 AND 规则。说明两个结果比认出 False 这个词更重要。"
+        },
+        "ask": {
+          "en": "Which requirement blocks the result?",
+          "zh": "哪个要求阻止了条件成立？"
+        },
+        "expected": {
+          "en": "attempts > 0.",
+          "zh": "attempts > 0。"
+        },
+        "if_wrong": {
+          "en": "Return to the True/False row of the table.",
+          "zh": "回到表格中一真一假的那行。"
+        }
+      },
+      "code": "score = 12\nattempts = 0\nprint(score >= 12 and attempts > 0)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "score = 12\nattempts = 0\nprint(score >= 12 and attempts > 0)",
+          "stdin": [],
+          "stdout": "False\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "04-Q2",
+          "prompt": {
+            "en": "Choose the Boolean output and explain both comparisons.",
+            "zh": "选择布尔输出，并解释两个比较。"
+          },
+          "hint": {
+            "en": "Zero is not greater than zero.",
+            "zh": "0不大于0。"
+          },
+          "answer": {
+            "en": "False: score >= 12 is True, but attempts > 0 is False. AND needs both.",
+            "zh": "False：score >= 12 为真，但 attempts > 0 为假。AND 要求两项都真。"
+          },
+          "code": "score = 12\nattempts = 0\nprint(score >= 12 and attempts > 0)",
+          "code_language": "python",
+          "options": [
+            {
+              "en": "True",
+              "zh": "真"
+            },
+            {
+              "en": "False",
+              "zh": "假"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "AND: one false blocks the rule",
+        "zh": "AND：一项为假就不成立"
+      },
+      "body": [
+        {
+          "en": "True and False is False.",
+          "zh": "真 and 假为假。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The score comparison includes twelve and passes. The attempts comparison is strict, and zero fails it. AND therefore produces False. A program may skip evaluating the second part when the first is already False, but our current examples can be reasoned about safely by understanding both comparisons.",
+          "zh": "分数比较包括12，所以通过。尝试次数使用严格大于，0不通过。因此 AND 产生 False。程序在第一项为 False 时可能跳过第二项求值，但这些例子可以通过理解两项比较来安全推理。"
+        },
+        "ask": {
+          "en": "If attempts changes to 1, what changes?",
+          "zh": "attempts 改为1后，什么会改变？"
+        },
+        "expected": {
+          "en": "Both comparisons become True, so the result is True.",
+          "zh": "两项都为真，所以结果为真。"
+        },
+        "if_wrong": {
+          "en": "Change just one input and recompute that comparison.",
+          "zh": "只改变一个输入，并重新判断对应比较。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "OR allows either or both",
+        "zh": "OR 允许一个或两个都满足"
+      },
+      "body": [
+        {
+          "en": "Professional: OR is True when at least one operand is True.",
+          "zh": "专业说法：OR 在至少一个操作数为真时为真。"
+        },
+        {
+          "en": "Plainly: one passing route is enough; both also pass.",
+          "zh": "通俗说法：一条路线通过就够，两条都通过也可以。"
+        },
+        {
+          "en": "Python writes this operator as or.",
+          "zh": "Python 中写作 or。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Imagine an offer accepted with a voucher or a membership card. Under this stated rule, either is enough and having both still qualifies. This is inclusive OR. Everyday speech sometimes uses or to mean only one, so we must use the computing definition rather than assume the story means exclusive choice.",
+          "zh": "想象优惠接受优惠券或会员卡。按这里明确给出的规则，任意一种即可，两种都有也符合。这是包含两者的 OR。日常语言有时用“或”表示只能选一个，因此必须采用计算中的定义，不能凭故事假定互斥。"
+        },
+        "ask": {
+          "en": "Does True or True become False?",
+          "zh": "True or True 会变成 False 吗？"
+        },
+        "expected": {
+          "en": "No; inclusive OR gives True.",
+          "zh": "不会；包含两者的 OR 得到 True。"
+        },
+        "if_wrong": {
+          "en": "Say “at least one”, not “exactly one”.",
+          "zh": "使用“至少一个”，不要说“恰好一个”。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Two routes to the same result",
+        "zh": "两条路径得到同一结果"
+      },
+      "body": [
+        {
+          "en": "False or True gives True.",
+          "zh": "假 or 真得到真。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The variable names already represent Boolean values. We can combine them directly without comparing them with True. The voucher route fails but the membership route succeeds, so the combined condition passes. This does not make has_voucher become True; it only computes the result of the expression.",
+          "zh": "变量名已经代表布尔值，可以直接组合，不必再与 True 比较。优惠券路线失败，会员路线成功，因此组合条件通过。这并不会把 has_voucher 改成 True，只是计算表达式结果。"
+        },
+        "ask": {
+          "en": "What is stored in has_voucher afterward?",
+          "zh": "之后 has_voucher 保存什么？"
+        },
+        "expected": {
+          "en": "Still False.",
+          "zh": "仍为 False。"
+        },
+        "if_wrong": {
+          "en": "Separate the expression result from the two original variables.",
+          "zh": "把表达式结果与原来的两个变量分开。"
+        }
+      },
+      "code": "has_voucher = False\nis_member = True\nprint(has_voucher or is_member)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "has_voucher = False\nis_member = True\nprint(has_voucher or is_member)",
+          "stdin": [],
+          "stdout": "True\n"
+        }
+      ],
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "A",
+            "zh": "A"
+          },
+          {
+            "en": "B",
+            "zh": "B"
+          },
+          {
+            "en": "A OR B",
+            "zh": "A 或 B"
+          }
+        ],
+        "rows": [
+          [
+            "False\n假",
+            "False\n假",
+            "False\n假"
+          ],
+          [
+            "False\n假",
+            "True\n真",
+            "True\n真"
+          ],
+          [
+            "True\n真",
+            "False\n假",
+            "True\n真"
+          ],
+          [
+            "True\n真",
+            "True\n真",
+            "True\n真"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Find the only failing pair",
+        "zh": "找出唯一失败的组合"
+      },
+      "body": [
+        {
+          "en": "Explain why both True is accepted.",
+          "zh": "解释为什么两项都真也满足。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Rather than memorising four answers separately, use the defining rule. OR fails only when neither route passes. Check the both-True option deliberately: it is often confused with an everyday either-or choice. Here the operator accepts at least one successful condition, including two.",
+          "zh": "不要分开死记四个答案，而要使用定义。OR 只有在两条路线都不通过时失败。特意检查两项都真的选项，因为它容易与日常二选一混淆。这里运算符接受至少一项成功，也包括两项。"
+        },
+        "ask": {
+          "en": "How many True values are required at minimum?",
+          "zh": "最少需要几个 True？"
+        },
+        "expected": {
+          "en": "One.",
+          "zh": "一个。"
+        },
+        "if_wrong": {
+          "en": "Compare “at least one” with “exactly one” using the last option.",
+          "zh": "用最后一个选项比较“至少一个”与“恰好一个”。"
+        }
+      },
+      "questions": [
+        {
+          "id": "04-Q3",
+          "prompt": {
+            "en": "Which pair makes A or B False?",
+            "zh": "哪一对使 A or B 为 False？"
+          },
+          "hint": {
+            "en": "At least one True is enough for OR.",
+            "zh": "OR 只需至少一个 True。"
+          },
+          "answer": {
+            "en": "Only False, False. With any True operand, inclusive OR is True.",
+            "zh": "只有 False、False。任一操作数为 True，包含两者的 OR 就为 True。"
+          },
+          "options": [
+            {
+              "en": "True, False",
+              "zh": "真、假"
+            },
+            {
+              "en": "False, True",
+              "zh": "假、真"
+            },
+            {
+              "en": "False, False",
+              "zh": "假、假"
+            },
+            {
+              "en": "True, True",
+              "zh": "真、真"
+            }
+          ],
+          "correct": 2
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "OR fails when neither passes",
+        "zh": "OR 在两项都不通过时失败"
+      },
+      "body": [
+        {
+          "en": "False or False is False; all other pairs give True.",
+          "zh": "假 or 假为假；其余组合都为真。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The answer follows directly from at least one. If both operands are False, we have zero successful conditions. If one or two are True, the requirement is met. Use this counting explanation only for the Boolean results; do not confuse OR with arithmetic addition of the original numeric inputs.",
+          "zh": "答案直接来自“至少一个”。两项都为 False 时，成功条件数为0；有一项或两项为 True，就满足要求。这种数数量的解释只针对布尔结果，不要把 OR 误认为原数值输入的算术相加。"
+        },
+        "ask": {
+          "en": "Can the original inputs be numbers even though OR combines Boolean comparisons?",
+          "zh": "原输入可以是数字，而 OR 组合比较结果吗？"
+        },
+        "expected": {
+          "en": "Yes; comparisons turn the numbers into Boolean results.",
+          "zh": "可以；比较把数值判断变成布尔结果。"
+        },
+        "if_wrong": {
+          "en": "Write the comparisons before writing their True/False results.",
+          "zh": "先写比较，再写真假结果。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "NOT reverses a Boolean result",
+        "zh": "NOT 将布尔结果取反"
+      },
+      "body": [
+        {
+          "en": "Professional: NOT negates one Boolean operand.",
+          "zh": "专业说法：NOT 对一个布尔操作数取反。"
+        },
+        {
+          "en": "Plainly: True becomes False; False becomes True.",
+          "zh": "通俗说法：真变假，假变真。"
+        },
+        {
+          "en": "Like reversing a yes/no label, not changing the underlying score.",
+          "zh": "像翻转是非标签，不是修改原分数。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "NOT operates on one Boolean result, unlike AND and OR, which combine two. Imagine a yes/no label being reversed. The limit of this analogy is important: reversing the result does not alter the facts being tested. not locked can be True while the original locked variable remains False.",
+          "zh": "NOT 作用于一个布尔结果，区别于组合两个结果的 AND 和 OR。可以想成翻转一个是非标签，但类比有限：翻转判断结果不会改变被判断的事实。not locked 可以为 True，而原 locked 仍为 False。"
+        },
+        "ask": {
+          "en": "Does not locked assign a new value to locked?",
+          "zh": "not locked 会给 locked 赋新值吗？"
+        },
+        "expected": {
+          "en": "No; it computes the opposite Boolean result.",
+          "zh": "不会；它计算相反的布尔结果。"
+        },
+        "if_wrong": {
+          "en": "Ask where an assignment would have to appear to store a new value.",
+          "zh": "追问若要保存新值，赋值应该出现在哪里。"
+        }
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Negate without assigning",
+        "zh": "取反不等于赋值"
+      },
+      "body": [
+        {
+          "en": "Track the expression and the stored Boolean separately.",
+          "zh": "分别跟踪表达式与保存的布尔值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "There are two print instructions and no assignment after the first line. The first print asks for the opposite result. The second asks for the stored value itself. This task checks both the meaning of NOT and our earlier distinction between calculating a value and assigning it.",
+          "zh": "有两条 print，而第一行之后没有赋值。第一次 print 要求相反的结果；第二次要求原来保存的值。这道题同时检查 NOT 的含义，以及之前学过的计算与赋值区别。"
+        },
+        "ask": {
+          "en": "Which line could have changed locked after its first assignment?",
+          "zh": "第一次赋值后，哪行可能改变 locked？"
+        },
+        "expected": {
+          "en": "None of these lines.",
+          "zh": "这里没有这样的行。"
+        },
+        "if_wrong": {
+          "en": "Circle assignment symbols only; do not circle not as an assignment.",
+          "zh": "只圈出赋值符号，不要把 not 当成赋值。"
+        }
+      },
+      "code": "locked = False\nprint(not locked)\nprint(locked)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "locked = False\nprint(not locked)\nprint(locked)",
+          "stdin": [],
+          "stdout": "True\nFalse\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "04-Q4",
+          "prompt": {
+            "en": "Give both output lines.",
+            "zh": "写出两行输出。"
+          },
+          "hint": {
+            "en": "NOT changes the expression result, not the variable.",
+            "zh": "NOT 改变表达式结果，不改变变量。"
+          },
+          "answer": {
+            "en": "True then False. not locked is True; locked itself remains False.",
+            "zh": "先 True，后 False。not locked 为 True；locked 本身仍为 False。"
+          },
+          "code": "locked = False\nprint(not locked)\nprint(locked)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Two outputs, two questions",
+        "zh": "两次输出，两个问题"
+      },
+      "body": [
+        {
+          "en": "Opposite result: True. Stored locked: False.",
+          "zh": "相反结果为 True；保存的 locked 为 False。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The first output answers whether the opposite of locked is true. The second shows locked itself. Both can be different without contradiction because they are different expressions. If we wanted to change the variable, we would need an assignment; this example deliberately has none after the initial value.",
+          "zh": "第一个输出回答 locked 的相反结果是否为真；第二个显示 locked 本身。两者不同并不矛盾，因为它们是不同表达式。如果想改变变量，需要赋值；本例在初值之后特意没有赋值。"
+        },
+        "ask": {
+          "en": "Why can the two outputs differ without a variable update?",
+          "zh": "没有变量更新，为什么两次输出可以不同？"
+        },
+        "expected": {
+          "en": "They display different expressions.",
+          "zh": "它们显示的是不同表达式。"
+        },
+        "if_wrong": {
+          "en": "Write the name of the expression beside each output.",
+          "zh": "在每个输出旁写对应表达式。"
+        }
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Build an inclusive range",
+        "zh": "构建包含端点的范围"
+      },
+      "body": [
+        {
+          "en": "Accept → 1; reject → 0.",
+          "zh": "接受输出1；拒绝输出0。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A range is one rule with two limits. A value must be high enough and low enough at the same time. Start by writing two complete comparisons, then join them. The four suggested tests check just outside each endpoint and exactly on each endpoint; they expose both wrong operators and excluded equality.",
+          "zh": "范围规则包含两个限制。一个值必须同时足够大且足够小。先写两个完整比较，再连接。建议的四个测试包括两端之外和恰好两端，可以发现连接运算符错误以及漏掉相等的问题。"
+        },
+        "ask": {
+          "en": "Would 30 satisfy at least the lower limit?",
+          "zh": "30是否至少满足下限要求？"
+        },
+        "expected": {
+          "en": "Yes, but it fails the upper limit, so AND rejects it.",
+          "zh": "是，但不满足上限，因此 AND 拒绝它。"
+        },
+        "if_wrong": {
+          "en": "Use 30 to show why OR is unsuitable for the inside-range rule.",
+          "zh": "用30说明范围内规则为什么不能用 OR。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "temperature = 18\nif temperature >= 16 and temperature <= 22:\n    print(1)\nelse:\n    print(0)",
+          "stdin": [],
+          "stdout": "1\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "04-Q5",
+          "prompt": {
+            "en": "Accept temperatures from 16 to 22 inclusive. Write the condition and predict outputs for 15, 16, 22 and 23.",
+            "zh": "接受16至22，包括两端。写条件，预测15、16、22、23的输出。"
+          },
+          "hint": {
+            "en": "The value must satisfy both the lower and upper limits.",
+            "zh": "数值必须同时满足下限与上限。"
+          },
+          "answer": {
+            "en": "Use temperature >= 16 and temperature <= 22. Outputs are 0, 1, 1, 0. OR would accept outside values incorrectly.",
+            "zh": "使用 temperature >= 16 and temperature <= 22。输出为0、1、1、0。OR 会错误接受范围外的值。"
+          },
+          "answer_code": "temperature = 18\nif temperature >= 16 and temperature <= 22:\n    print(1)\nelse:\n    print(0)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Both limits must hold",
+        "zh": "两项限制都要满足"
+      },
+      "body": [
+        {
+          "en": "16 and 22 are valid; 15 and 23 are not.",
+          "zh": "16和22有效；15和23无效。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The two comparisons guard opposite sides of the range. AND requires both guards to pass. This program uses a fixed example value, so it demonstrates the decision only; it does not repeatedly ask for input. We will use the same range idea in input validation later, where repetition adds another step.",
+          "zh": "两个比较分别检查范围两侧。AND 要求两项都通过。本程序使用固定示例值，因此只展示判断，不会重复要求输入。以后输入验证会复用这个范围概念，再增加重复步骤。"
+        },
+        "ask": {
+          "en": "What extra behaviour would validation need after rejection?",
+          "zh": "验证在拒绝输入后，还需要什么额外行为？"
+        },
+        "expected": {
+          "en": "A way to obtain and check another input.",
+          "zh": "获取并检查另一个输入的方法。"
+        },
+        "if_wrong": {
+          "en": "Do not introduce loop syntax here; keep today’s target on the condition.",
+          "zh": "这里不引入循环语法，保持今天的目标是条件。"
+        }
+      },
+      "code": "temperature = 18\nif temperature >= 16 and temperature <= 22:\n    print(1)\nelse:\n    print(0)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "temperature = 18\nif temperature >= 16 and temperature <= 22:\n    print(1)\nelse:\n    print(0)",
+          "stdin": [],
+          "stdout": "1\n"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 1: explain a mixed case",
+        "zh": "离堂检查1：解释混合情况"
+      },
+      "body": [
+        {
+          "en": "Give the result and both component results.",
+          "zh": "写结果及两个组成部分的结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This fresh case uses a numeric comparison and a stored Boolean. Let the learner combine them without a table being supplied. Record whether the explanation includes at least one, rather than saying OR means two alternatives without describing the rule. Keep assistance for the review afterward.",
+          "zh": "这个新例子组合数值比较和已保存的布尔值。让学生在没有表格帮助时完成。记录解释是否包含“至少一个”，而不是只说 OR 是两个选项却没说明规则。把提示留到作答之后。"
+        },
+        "ask": {
+          "en": "Which operand makes the complete expression True?",
+          "zh": "哪个操作数使整个表达式为 True？"
+        },
+        "expected": {
+          "en": "has_pass.",
+          "zh": "has_pass。"
+        },
+        "if_wrong": {
+          "en": "After the attempt, map the case to the False/True OR row.",
+          "zh": "作答后再映射到 OR 的假/真一行。"
+        }
+      },
+      "code": "score = 9\nhas_pass = True\nprint(score >= 10 or has_pass)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "score = 9\nhas_pass = True\nprint(score >= 10 or has_pass)",
+          "stdin": [],
+          "stdout": "True\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "04-E1",
+          "prompt": {
+            "en": "Independently: give the output and explain why OR is satisfied.",
+            "zh": "独立完成：写输出，解释为什么 OR 满足。"
+          },
+          "hint": {
+            "en": "Consider the pass separately after your first attempt.",
+            "zh": "首次尝试后，若需提示，再单独考虑通行证。"
+          },
+          "answer": {
+            "en": "True. score >= 10 is False, but has_pass is True; at least one operand is True.",
+            "zh": "True。score >= 10 为假，但 has_pass 为真；至少一项为真。"
+          },
+          "code": "score = 9\nhas_pass = True\nprint(score >= 10 or has_pass)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 2: write and test a rule",
+        "zh": "离堂检查2：编写并测试"
+      },
+      "body": [
+        {
+          "en": "Use a new range; explain the test result.",
+          "zh": "使用新范围，并解释测试结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The second independent task moves back to writing. A correct expression needs two complete comparisons and the right connector. The test explanation should show why a plausible wrong version behaves differently. Accept any outside value with a correct comparison of AND and OR, not only the model’s value.",
+          "zh": "第二道独立题回到编写。正确表达式需要两个完整比较及正确连接词。测试解释要说明一个看似合理的错误版本为何表现不同。只要正确比较 AND 与 OR，任何合适的范围外数值都可以，不限示范数字。"
+        },
+        "ask": {
+          "en": "Why does your outside value reveal the wrong connector?",
+          "zh": "为什么你选的范围外数值能暴露连接词错误？"
+        },
+        "expected": {
+          "en": "Only one limit passes, so AND and OR differ.",
+          "zh": "只有一项限制通过，因此 AND 与 OR 的结果不同。"
+        },
+        "if_wrong": {
+          "en": "After recording, label the two comparisons separately and recombine.",
+          "zh": "记录后再分别标出两个比较结果，然后组合。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "age = 14\nprint(age >= 12 and age <= 16)",
+          "stdin": [],
+          "stdout": "True\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "04-E2",
+          "prompt": {
+            "en": "Accept ages 12 to 16 inclusive. Write one Boolean expression and give a test that would expose using OR.",
+            "zh": "接受12至16岁，包括两端。写一个布尔表达式，再给出能暴露误用 OR 的测试。"
+          },
+          "hint": {
+            "en": "A value outside the range can satisfy one comparison.",
+            "zh": "范围外的值仍可能满足其中一个比较。"
+          },
+          "answer": {
+            "en": "age >= 12 and age <= 16. For age 20, the lower check passes but the upper fails: AND rejects it; OR would wrongly accept it.",
+            "zh": "age >= 12 and age <= 16。为20时下限通过、上限失败：AND 拒绝它，OR 却会错误接受。"
+          },
+          "answer_code": "age = 14\nprint(age >= 12 and age <= 16)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check the exit reasoning",
+        "zh": "核对离堂题的理由"
+      },
+      "body": [
+        {
+          "en": "E1: True because the pass is True.",
+          "zh": "E1：True，因为通行证条件为真。"
+        },
+        {
+          "en": "E2: use AND; an outside value exposes OR.",
+          "zh": "E2：使用 AND；范围外的值能暴露 OR。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with the rule, not just the final Boolean word. For E1 a single successful operand is sufficient. For E2 both limits are required. If those reasons are swapped, we should rebuild the meaning using the four-case tables before increasing expression length.",
+          "zh": "核对解释是否符合规则，不只看最后的真假词。E1只需要一个操作数成功；E2需要两项限制都满足。如果把理由交换了，应先用四种情况表重建含义，再增加表达式长度。"
+        },
+        "ask": {
+          "en": "Which word distinguishes the two requirements?",
+          "zh": "哪个词区别这两种要求？"
+        },
+        "expected": {
+          "en": "At least one versus both.",
+          "zh": "至少一个与同时两个。"
+        },
+        "if_wrong": {
+          "en": "Ask the learner to restate the rule without operator symbols.",
+          "zh": "请学生不用运算符符号，重新表述规则。"
+        }
+      }
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "A three-step decision routine",
+        "zh": "三步判断方法"
+      },
+      "body": [
+        {
+          "en": "Compare each part → combine → choose a branch.",
+          "zh": "分别比较 → 组合 → 选择分支。"
+        },
+        {
+          "en": "AND: both. OR: at least one. NOT: opposite.",
+          "zh": "AND：同时。OR：至少一个。NOT：取反。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this routine whenever a condition looks long. First identify the comparisons or stored Boolean values. Then apply the operator’s rule. Only after obtaining the complete Boolean result should you choose the program branch. This separates arithmetic, logic and control flow so a mistake can be located.",
+          "zh": "条件看起来很长时，使用这套步骤。先识别比较或已保存的布尔值，再应用运算符规则，得到整个布尔结果后才选择程序分支。这样把算术、逻辑与控制流程分开，便于定位错误。"
+        },
+        "ask": {
+          "en": "At what stage do we choose if or else?",
+          "zh": "在哪一步选择 if 或 else？"
+        },
+        "expected": {
+          "en": "After the complete condition has been evaluated.",
+          "zh": "整个条件判断完成之后。"
+        },
+        "if_wrong": {
+          "en": "Do not choose a branch from only the first comparison.",
+          "zh": "不要只看第一个比较就选择分支。"
+        }
+      }
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Small cases on separate days",
+        "zh": "分天练习小例子"
+      },
+      "body": [
+        {
+          "en": "If agreed: two short sessions of about 15 minutes.",
+          "zh": "若已约定：两次各约15分钟。"
+        },
+        {
+          "en": "Keep original attempts and explain a separating test.",
+          "zh": "保留首次作答，并解释区分错误的测试。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "One short session can use the four pairs of Boolean values, asking what AND and OR produce. In a later session, create a new inclusive range and test both endpoints and one outside value. Reusing the reasoning after a gap is more informative than copying today’s completed table immediately.",
+          "zh": "一次短练习可使用四对布尔值，判断 AND 与 OR 的结果。另一次创建新的包含端点范围，测试两端及一个范围外数。间隔后重新使用推理，比马上抄写今天完成的表格更能说明掌握情况。"
+        },
+        "ask": {
+          "en": "What will you record if you need the table?",
+          "zh": "需要看表时会记录什么？"
+        },
+        "expected": {
+          "en": "That the attempt used a prompt or reference.",
+          "zh": "记录此次尝试使用了提示或参考。"
+        },
+        "if_wrong": {
+          "en": "Use the reference to learn, then try a changed case later without it.",
+          "zh": "用参考帮助学习，然后稍后不看参考再试变化题。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Parentheses make grouping visible",
+        "zh": "括号显示组合方式"
+      },
+      "body": [
+        {
+          "en": "Evaluate the parenthesised group as one part.",
+          "zh": "把括号内组合先作为一个部分判断。"
+        },
+        {
+          "en": "Keep mixed expressions short and explicit.",
+          "zh": "混合表达式保持简短、明确。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "When AND and OR appear together, grouping can change the intended rule. We use parentheses to show the design explicitly rather than relying on remembered precedence. For these Boolean examples, evaluate the grouped expression first on paper. Parentheses do not mean that every physical evaluation must ignore Python’s short-circuit behaviour.",
+          "zh": "AND 与 OR 同时出现时，组合方式可能改变规则。用括号明确设计，而不是依赖记忆优先级。对这些布尔例子，在纸上先判断括号内部分。括号并不意味着实际求值会忽略 Python 的短路规则。"
+        },
+        "ask": {
+          "en": "Can different grouping produce a different Boolean result?",
+          "zh": "不同组合方式可能得到不同布尔结果吗？"
+        },
+        "expected": {
+          "en": "Yes; for example (True or False) and False differs from True or (False and False).",
+          "zh": "可以，例如 (True or False) and False 与 True or (False and False) 不同。"
+        },
+        "if_wrong": {
+          "en": "Calculate the bracketed group and replace it with one Boolean value.",
+          "zh": "先算括号内，再用一个布尔值替代。"
+        }
+      },
+      "code": "print((True or False) and False)\nprint(True or (False and False))",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "print((True or False) and False)\nprint(True or (False and False))",
+          "stdin": [],
+          "stdout": "False\nTrue\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Not equal is a comparison",
+        "zh": "不等也是一种比较"
+      },
+      "body": [
+        {
+          "en": "!= means “not equal to”.",
+          "zh": "!= 表示“不等于”。"
+        },
+        {
+          "en": "not (value == 0) states the same Boolean test.",
+          "zh": "not (value == 0) 表达相同的布尔判断。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Inequality asks whether two values differ. It is not the same as less than: positive and negative nonzero values both differ from zero. For these simple numeric comparisons, not equal to zero is equivalent to negating equal to zero. Keep this as a reading aid, not a reason to make ordinary conditions longer.",
+          "zh": "不等判断两个值是否不同。它不等于小于：正数和负的非零数都不等于0。对这些简单数值比较，不等于0等价于将等于0取反。把这作为阅读帮助，不必因此把普通条件写得更长。"
+        },
+        "ask": {
+          "en": "Does value < 0 accept the positive value 5?",
+          "zh": "value < 0 会接受正数5吗？"
+        },
+        "expected": {
+          "en": "No, while value != 0 is True for 5.",
+          "zh": "不会，而 value != 0 对5为真。"
+        },
+        "if_wrong": {
+          "en": "Test one positive and one negative nonzero value.",
+          "zh": "测试一个正的和一个负的非零值。"
+        }
+      },
+      "questions": [
+        {
+          "id": "04-S1",
+          "prompt": {
+            "en": "The value must not equal 0. Which comparison states this directly?",
+            "zh": "数值不能等于0。哪个比较直接表达这一点？"
+          },
+          "hint": {
+            "en": "Look for the inequality operator.",
+            "zh": "寻找不等运算符。"
+          },
+          "answer": {
+            "en": "value != 0. The != operator compares inequality and does not assign a new value.",
+            "zh": "value != 0。!= 比较是否不相等，不赋新值。"
+          },
+          "options": [
+            {
+              "en": "value = 0",
+              "zh": "value = 0"
+            },
+            {
+              "en": "value != 0",
+              "zh": "value != 0"
+            },
+            {
+              "en": "value < 0",
+              "zh": "value < 0"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    }
+  ]
+}

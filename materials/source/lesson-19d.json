@@ -1,0 +1,1266 @@
+{
+  "id": "19d",
+  "number": 19,
+  "route": "ddd",
+  "title": {
+    "en": "Build and test a small database solution",
+    "zh": "制作并测试小型数据库方案"
+  },
+  "strapline": {
+    "en": "Follow the requirement through tables, SQL and evidence.",
+    "zh": "沿需求贯穿表结构、SQL与证据。"
+  },
+  "date": "2027-05-01",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Use two related tables to answer a user’s question.",
+      "zh": "用两个关联表回答用户问题。"
+    },
+    {
+      "en": "Make a targeted change and evaluate validation and query evidence.",
+      "zh": "做准确修改，并评价验证与查询证据。"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Read a small table and explain a simple condition.",
+      "zh": "能读小表格，并解释简单条件。"
+    }
+  ],
+  "website_topics": [
+    "db-tables",
+    "db-keys",
+    "db-select",
+    "db-changes",
+    "db-validation",
+    "db-data-protection"
+  ],
+  "coverage": [
+    "two related entities and data dictionary",
+    "one-to-many PK/FK integrity",
+    "equijoin SELECT WHERE ORDER BY",
+    "targeted UPDATE/DELETE/INSERT support",
+    "range validation boundary tests",
+    "requirements/testing/evaluation",
+    "UK GDPR necessity and access retrieval"
+  ],
+  "overview": {
+    "en": "DDD alternative to 19w. A fictional workshop-booking system combines prior skills. All exercises use disposable data, not a school assessment or real attendee records. Extra features are support, not compulsory new requirements.",
+    "zh": "19w的DDD替代课。虚构工作坊预订系统综合旧技能。使用可丢弃数据，不是学校考核或真实参与者记录。额外功能为支架，不是新增必做需求。"
+  },
+  "slow_route": {
+    "en": "Keep one worked example and one guided task. Use the first exit task only as a diagnostic; schedule the second fresh check after reteaching, not after revealing its answer.",
+    "zh": "保留一个示范和一个指导任务。第一道离堂题可作诊断；重教后另排第二道新题，不要看答案后仍算独立。"
+  },
+  "fast_route": {
+    "en": "Complete the core first, then choose one support task and explain a new case. Do not rush through both school options.",
+    "zh": "先做核心，再选一个支架任务并解释新情境；不要赶进度把两条学校选项都学一遍。"
+  },
+  "timing": [
+    {
+      "minutes": "0–6",
+      "activity": {
+        "en": "Retrieve and set the goal",
+        "zh": "回顾并明确目标"
+      }
+    },
+    {
+      "minutes": "6–18",
+      "activity": {
+        "en": "Explain and model one small example",
+        "zh": "讲解并示范一个小例子"
+      }
+    },
+    {
+      "minutes": "18–34",
+      "activity": {
+        "en": "Guided practice and feedback",
+        "zh": "指导练习与反馈"
+      }
+    },
+    {
+      "minutes": "34–46",
+      "activity": {
+        "en": "Apply and repair",
+        "zh": "应用与修正"
+      }
+    },
+    {
+      "minutes": "46–56",
+      "activity": {
+        "en": "Two fresh independent checks",
+        "zh": "两道全新独立检查"
+      }
+    },
+    {
+      "minutes": "56–60",
+      "activity": {
+        "en": "Review and choose short follow-up",
+        "zh": "回顾并选简短后续任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record each exit first attempt as I (independent), P (prompted) or R (reteach). Both fresh checks need correct reasoning without hints. A repeat or answer view cannot become I; use a new equivalent case after support.",
+    "zh": "把每道离堂题第一次作答记为 I（独立）、P（提示后）或 R（需重教）。两道新题都须无提示且推理正确。重做或看过答案不能变为 I；帮助后改用等价新题。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: 5 minutes write a joined query, 5 predict one data change, 5 complete a test record with expected and actual results.",
+      "zh": "如商定：5分钟写连接查询，5分钟预测数据修改，5分钟填预期与实际测试记录。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Web design and development / Database design and development"
+    },
+    {
+      "title": "ICO: A guide to the data protection principles",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/",
+      "section": "Article 5 principles; educational summary, checked December 2026"
+    }
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Build and test a small database solution",
+        "zh": "制作并测试小型数据库方案"
+      },
+      "body": [
+        {
+          "en": "Follow the requirement through tables, SQL and evidence.",
+          "zh": "沿需求贯穿表结构、SQL与证据。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Today we connect design, querying and controlled changes in a fictional booking system. Use the keys and SQL patterns already practised, then explain the evidence for each requirement. This is a small guided application, not proof of mastery of every database task. We will choose later repair work from the independent checks.",
+          "zh": "今天在虚构预订系统连接设计、查询与受控修改。用已练键与SQL模式，再解释各需求的证据。这是小型指导应用，不证明所有数据库任务已掌握。后续补救由独立检查决定。"
+        },
+        "ask": {
+          "en": "What does the user need to achieve in this task?",
+          "zh": "用户需要在本任务完成什么？"
+        },
+        "expected": {
+          "en": "Use two related tables to answer a user’s question.",
+          "zh": "用两个关联表回答用户问题。"
+        },
+        "if_wrong": {
+          "en": "Return to the stated task before choosing implementation details.",
+          "zh": "先回到指定任务，再选择实现细节。"
+        }
+      },
+      "slide_number": 1
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Retrieve the relationship",
+        "zh": "回顾关系"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read the relationship as stated for this system rather than assuming a different real-world model. A booking has one workshop, and a workshop can be referenced by several bookings. Explain where the reference belongs and why repeated workshop IDs in Booking do not make the booking IDs themselves repeat.",
+          "zh": "按本系统说明读关系，不猜别的现实模型。一预订对应一工作坊，一工作坊可被多个预订引用。解释引用放哪，以及Booking重复workshopID为何不意味着bookingID重复。"
+        },
+        "ask": {
+          "en": "Each booking belongs to one workshop; a workshop may have many bookings. Which relationship is this?",
+          "zh": "每项预订属于一场工作坊，一场工作坊可有多个预订。这是哪种关系？"
+        },
+        "expected": {
+          "en": "One-to-many from Workshop to Booking. Booking stores a workshopID foreign key referring to Workshop’s primary key.",
+          "zh": "Workshop到Booking是一对多；Booking保存workshopID外键引用Workshop主键。"
+        },
+        "if_wrong": {
+          "en": "Draw one workshop with two incoming booking arrows.",
+          "zh": "画一个工作坊，配两支预订引用箭头。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q1",
+          "prompt": {
+            "en": "Each booking belongs to one workshop; a workshop may have many bookings. Which relationship is this?",
+            "zh": "每项预订属于一场工作坊，一场工作坊可有多个预订。这是哪种关系？"
+          },
+          "hint": {
+            "en": "Count bookings for one workshop, then workshops for one booking.",
+            "zh": "先数一工作坊对应预订，再数一预订对应工作坊。"
+          },
+          "answer": {
+            "en": "One-to-many from Workshop to Booking. Booking stores a workshopID foreign key referring to Workshop’s primary key.",
+            "zh": "Workshop到Booking是一对多；Booking保存workshopID外键引用Workshop主键。"
+          },
+          "options": [
+            {
+              "en": "One-to-many: Workshop → Booking",
+              "zh": "一对多：Workshop → Booking"
+            },
+            {
+              "en": "One-to-one only",
+              "zh": "只能一对一"
+            },
+            {
+              "en": "No relationship",
+              "zh": "无关联"
+            }
+          ],
+          "correct": 0
+        }
+      ],
+      "slide_number": 2
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Workshop → Booking is one-to-many; the reference belongs in Booking.",
+          "zh": "Workshop到Booking一对多，引用放在Booking。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. One-to-many from Workshop to Booking. Booking stores a workshopID foreign key referring to Workshop’s primary key. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。Workshop到Booking是一对多；Booking保存workshopID外键引用Workshop主键。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "One-to-many from Workshop to Booking. Booking stores a workshopID foreign key referring to Workshop’s primary key.",
+          "zh": "Workshop到Booking是一对多；Booking保存workshopID外键引用Workshop主键。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 3
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Translate the short brief",
+        "zh": "转化简短需求"
+      },
+      "body": [
+        {
+          "en": "Store workshops and bookings; each booking reserves 1–4 places.",
+          "zh": "保存工作坊与预订，每项预订1–4席。"
+        },
+        {
+          "en": "Show attendee names with workshop titles; correct one booking by ID.",
+          "zh": "显示参与者姓名及工作坊标题；按ID修正一项预订。"
+        },
+        {
+          "en": "Reject missing workshop references and invalid place counts.",
+          "zh": "拒绝无目标工作坊引用与无效席位数。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The brief has storage, retrieval and validation requirements. We will keep them separate long enough to test each one. A booking of four places is allowed; this exercise does not model total workshop capacity, so do not invent a capacity calculation. Likewise no contact or sensitive personal information is needed for this fictional demonstration.",
+          "zh": "需求含存储、查询和验证。先分别处理，方便逐项测试。四席预订允许；本练习不建总容量模型，不发明容量计算。虚构示范也不需要联系信息或敏感个人资料。"
+        },
+        "ask": {
+          "en": "Which rule can be checked with values zero and five?",
+          "zh": "哪个规则能用0与5检查？"
+        },
+        "expected": {
+          "en": "The permitted 1–4 places range.",
+          "zh": "允许1–4席的范围规则。"
+        },
+        "if_wrong": {
+          "en": "Do not confuse per-booking places with total room capacity, which is not specified.",
+          "zh": "别混淆每项预订席数与未给出的房间总容量。"
+        }
+      },
+      "slide_number": 4
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "A checklist with linked evidence",
+        "zh": "清单对应关联证据"
+      },
+      "body": [
+        {
+          "en": "Like checking a reservation: identify it, confirm its destination and verify its details.",
+          "zh": "像核对预订：找到身份、确认目的地、核对详情。"
+        },
+        {
+          "en": "A database can process many records at once; the intended scope must be explicit.",
+          "zh": "数据库可同时处理多记录，预期范围必须明确。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "When checking a reservation, you do not stop after finding a plausible name. You confirm which reservation it is, what it refers to and whether its details match the request. Our database application follows that chain using keys, joins and constraints. The analogy does not remove SQL’s ability to change many rows, so we still need precise conditions.",
+          "zh": "核对预订时，不能看到合理姓名就停下，还要确认哪项预订、指向什么、详情是否符合要求。数据库通过键、连接与约束完成这条链。类比不能取消SQL批量改行能力，所以仍需准确条件。"
+        },
+        "ask": {
+          "en": "Which field gives the reliable identity for a booking edit?",
+          "zh": "修改预订时哪个字段可靠标识身份？"
+        },
+        "expected": {
+          "en": "The unique bookingID, not a name that might repeat.",
+          "zh": "唯一bookingID，不是可能重复的姓名。"
+        },
+        "if_wrong": {
+          "en": "Place the booking’s ID beside the requested edit before considering SQL.",
+          "zh": "考虑SQL前，把预订ID写在所需修改旁。"
+        }
+      },
+      "slide_number": 5
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Use this fictional booking data",
+        "zh": "使用虚构预订数据"
+      },
+      "body": [
+        {
+          "en": "Workshop W1: Drawing, fee 3. Workshop W2: Coding, fee 5.",
+          "zh": "Workshop W1：Drawing，费用3；W2：Coding，费用5。"
+        },
+        {
+          "en": "Each exercise starts from this data unless a fresh dataset is explicitly given.",
+          "zh": "每题从此数据开始，除非明确另给新数据。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Keep both workshop definitions beside this booking table. B1 and B2 point to W1, while B3 points to W2. Their places values refer to individual reservations. We restart from the original data for each exercise so a previous change does not silently alter the next expected answer.",
+          "zh": "把两条工作坊定义放在此表旁。B1、B2指W1，B3指W2。places是各项预订席数。每题重新从原数据开始，避免前题修改暗中改变后题预期。"
+        },
+        "ask": {
+          "en": "Which two bookings refer to Drawing?",
+          "zh": "哪两项预订指向Drawing？"
+        },
+        "expected": {
+          "en": "B1 and B2, because both store W1.",
+          "zh": "B1与B2，因为都保存W1。"
+        },
+        "if_wrong": {
+          "en": "Match IDs first, then read the title from the Workshop record.",
+          "zh": "先匹配ID，再从Workshop记录读标题。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "bookingID",
+            "zh": "bookingID"
+          },
+          {
+            "en": "attendee",
+            "zh": "attendee（姓名）"
+          },
+          {
+            "en": "places",
+            "zh": "places（席数）"
+          },
+          {
+            "en": "workshopID",
+            "zh": "workshopID"
+          }
+        ],
+        "rows": [
+          [
+            "B1",
+            "Ari",
+            "2",
+            "W1"
+          ],
+          [
+            "B2",
+            "Bo",
+            "1",
+            "W1"
+          ],
+          [
+            "B3",
+            "Chen",
+            "3",
+            "W2"
+          ]
+        ]
+      },
+      "slide_number": 6
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Specify three different constraints",
+        "zh": "说明三种不同约束"
+      },
+      "body": [
+        {
+          "en": "Booking fields: bookingID, attendee, places, workshopID.",
+          "zh": "Booking字段：bookingID、attendee、places、workshopID。"
+        },
+        {
+          "en": "Workshop fields: workshopID, title, fee.",
+          "zh": "Workshop字段：workshopID、title、fee。"
+        },
+        {
+          "en": "Each booking refers to one workshop and reserves 1–4 integer places, including both endpoints.",
+          "zh": "每项预订引用一场工作坊，预订1–4个整数席位，包含两端点。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Do not use one rule as a substitute for another. A unique booking ID identifies the row, the foreign key checks its workshop reference and the range limits its place count. Explain each role in a separate clause. Then consider two unrelated people with the same name to test the proposed name-based key.",
+          "zh": "不要用一种规则代替另一种。唯一预订ID标识行，外键检查工作坊引用，范围限制席数。分句解释各作用，再考虑两个同名人，检验按姓名作键的想法。"
+        },
+        "ask": {
+          "en": "For Booking, name a primary key, a foreign key and the validation rule for places. Explain why attendee is unsuitable as a guaranteed unique key.",
+          "zh": "为Booking指出主键、外键及places验证规则，并解释attendee为何不保证适合作唯一键。"
+        },
+        "expected": {
+          "en": "PK bookingID; FK workshopID references Workshop.workshopID; places must be an integer from 1 to 4 inclusive. Names may repeat, so attendee is not guaranteed unique.",
+          "zh": "主键bookingID；外键workshopID引用Workshop.workshopID；places为1–4含端点整数。姓名可重复，attendee不保证唯一。"
+        },
+        "if_wrong": {
+          "en": "Use headings identity, relationship and value constraint before filling in field names.",
+          "zh": "先写身份、关系、值约束三标题，再填字段。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q2",
+          "prompt": {
+            "en": "For Booking, name a primary key, a foreign key and the validation rule for places. Explain why attendee is unsuitable as a guaranteed unique key.",
+            "zh": "为Booking指出主键、外键及places验证规则，并解释attendee为何不保证适合作唯一键。"
+          },
+          "hint": {
+            "en": "Use identity, reference and permitted range as three separate decisions.",
+            "zh": "分别考虑身份、引用与允许范围。"
+          },
+          "answer": {
+            "en": "PK bookingID; FK workshopID references Workshop.workshopID; places must be an integer from 1 to 4 inclusive. Names may repeat, so attendee is not guaranteed unique.",
+            "zh": "主键bookingID；外键workshopID引用Workshop.workshopID；places为1–4含端点整数。姓名可重复，attendee不保证唯一。"
+          }
+        }
+      ],
+      "slide_number": 7
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "bookingID identifies; workshopID refers; places must be an integer 1–4.",
+          "zh": "bookingID标识；workshopID引用；places须为1–4整数。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. PK bookingID; FK workshopID references Workshop.workshopID; places must be an integer from 1 to 4 inclusive. Names may repeat, so attendee is not guaranteed unique. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。主键bookingID；外键workshopID引用Workshop.workshopID；places为1–4含端点整数。姓名可重复，attendee不保证唯一。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "PK bookingID; FK workshopID references Workshop.workshopID; places must be an integer from 1 to 4 inclusive. Names may repeat, so attendee is not guaranteed unique.",
+          "zh": "主键bookingID；外键workshopID引用Workshop.workshopID；places为1–4含端点整数。姓名可重复，attendee不保证唯一。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 8
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Retrieve human-readable information",
+        "zh": "提取人可读的信息"
+      },
+      "body": [
+        {
+          "en": "Use the foreign-key match to pair each booking with the correct workshop title.",
+          "zh": "用外键匹配把各预订对应到正确工作坊标题。"
+        },
+        {
+          "en": "A filter narrows the result; ORDER BY states the required order.",
+          "zh": "筛选缩小结果，ORDER BY说明所需次序。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The booking table stores a code, while the title belongs to Workshop. To display an attendee and title together, connect the tables by workshopID equality. The filter can then restrict the bookings or workshop properties. Keep the key match even when adding another condition; otherwise the result may pair records incorrectly.",
+          "zh": "预订表存编码，标题属于Workshop。要一同显示姓名和标题，应按workshopID相等连接，再筛预订或工作坊属性。添加其他条件时仍保留键匹配，否则可能错误配对。"
+        },
+        "ask": {
+          "en": "Why is naming both tables insufficient?",
+          "zh": "只列出两表为何不足？"
+        },
+        "expected": {
+          "en": "It does not specify which records are related.",
+          "zh": "未说明哪些记录相互关联。"
+        },
+        "if_wrong": {
+          "en": "Trace B3 to W2 before writing the equality.",
+          "zh": "写等式前先把B3追到W2。"
+        }
+      },
+      "slide_number": 9
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Predict the joined result",
+        "zh": "预测连接结果"
+      },
+      "body": [
+        {
+          "en": "At least two places returns Ari / Drawing and Chen / Coding.",
+          "zh": "至少两席返回Ari / Drawing及Chen / Coding。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Check the places filter on each booking, then follow its workshop reference. B1 qualifies and points to Drawing; B2 has only one place and is excluded; B3 qualifies and points to Coding. The requested name order places Ari before Chen. We have selected fields from both tables without copying titles into every booking record.",
+          "zh": "先逐预订检查席数，再沿工作坊引用。B1符合且指Drawing；B2仅一席排除；B3符合且指Coding。姓名序让Ari在Chen前。我们从两表取字段，不需在每预订重复存标题。"
+        },
+        "ask": {
+          "en": "Why does Bo not appear?",
+          "zh": "Bo为何不出现？"
+        },
+        "expected": {
+          "en": "B2 has one place, below the requested minimum of two.",
+          "zh": "B2一席，低于至少两席要求。"
+        },
+        "if_wrong": {
+          "en": "Separate failure of the filter from a missing record or broken relationship.",
+          "zh": "区分不合筛选与记录缺失或关系错误。"
+        }
+      },
+      "code": "SELECT Booking.attendee, Workshop.title\nFROM Booking, Workshop\nWHERE Booking.workshopID = Workshop.workshopID\n  AND Booking.places >= 2\nORDER BY Booking.attendee ASC;",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Workshop(workshopID TEXT PRIMARY KEY,title TEXT NOT NULL,fee INTEGER);\\nCREATE TABLE Booking(bookingID TEXT PRIMARY KEY,attendee TEXT NOT NULL,places INTEGER NOT NULL CHECK(places>=1 AND places<=4),workshopID TEXT NOT NULL REFERENCES Workshop(workshopID));\\nINSERT INTO Workshop VALUES('W1','Drawing',3),('W2','Coding',5);\\nINSERT INTO Booking VALUES('B1','Ari',2,'W1'),('B2','Bo',1,'W1'),('B3','Chen',3,'W2');\")\nrows=c.execute('SELECT Booking.attendee, Workshop.title\\nFROM Booking, Workshop\\nWHERE Booking.workshopID = Workshop.workshopID\\n  AND Booking.places >= 2\\nORDER BY Booking.attendee ASC;').fetchall()\nassert rows==[('Ari', 'Drawing'), ('Chen', 'Coding')]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Ari', 'Drawing'), ('Chen', 'Coding')]\n"
+        }
+      ],
+      "slide_number": 10
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Filter a field in the other table",
+        "zh": "筛另一表的字段"
+      },
+      "body": [
+        {
+          "en": "Workshop fields: workshopID, title, fee. Rows: W1 / Drawing / 3; W2 / Coding / 5.",
+          "zh": "Workshop字段：workshopID、title、fee；W1/Drawing/3，W2/Coding/5。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This request uses a workshop property, not the number of places in the booking. Locate fee in the correct table and translate at most as an inclusive upper bound. Predict the names first. A condition on fee does not replace the equality that connects bookings to their own workshops.",
+          "zh": "此需求用工作坊属性，不是预订席数。到正确表找fee，把“至多”转成含端点上界。先预测姓名。费用条件不能替代连接各预订与自身工作坊的等式。"
+        },
+        "ask": {
+          "en": "Show attendee and workshop title for workshops charging at most 3, ordered by attendee. Use the supplied data and both tables.",
+          "zh": "用给定数据与两表，按attendee升序显示费用至多3的工作坊参与者及标题。"
+        },
+        "expected": {
+          "en": "Ari / Drawing, then Bo / Drawing. Join the workshopID fields and use Workshop.fee <= 3. Coding costs 5 and is excluded.",
+          "zh": "Ari / Drawing，再Bo / Drawing。连接两workshopID并用Workshop.fee <= 3。Coding费用5，排除。"
+        },
+        "if_wrong": {
+          "en": "Label fee as Workshop data and places as Booking data before writing the filter.",
+          "zh": "写筛选前标fee属于Workshop、places属于Booking。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q3",
+          "prompt": {
+            "en": "Show attendee and workshop title for workshops charging at most 3, ordered by attendee. Use the supplied data and both tables.",
+            "zh": "用给定数据与两表，按attendee升序显示费用至多3的工作坊参与者及标题。"
+          },
+          "hint": {
+            "en": "The fee field belongs to Workshop; keep the key match as well.",
+            "zh": "fee属于Workshop；也要保留键匹配。"
+          },
+          "answer": {
+            "en": "Ari / Drawing, then Bo / Drawing. Join the workshopID fields and use Workshop.fee <= 3. Coding costs 5 and is excluded.",
+            "zh": "Ari / Drawing，再Bo / Drawing。连接两workshopID并用Workshop.fee <= 3。Coding费用5，排除。"
+          },
+          "code_language": "sql",
+          "answer_code": "SELECT Booking.attendee, Workshop.title\nFROM Booking, Workshop\nWHERE Booking.workshopID = Workshop.workshopID\n  AND Workshop.fee <= 3\nORDER BY Booking.attendee ASC;"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Workshop(workshopID TEXT PRIMARY KEY,title TEXT NOT NULL,fee INTEGER);\\nCREATE TABLE Booking(bookingID TEXT PRIMARY KEY,attendee TEXT NOT NULL,places INTEGER NOT NULL CHECK(places>=1 AND places<=4),workshopID TEXT NOT NULL REFERENCES Workshop(workshopID));\\nINSERT INTO Workshop VALUES('W1','Drawing',3),('W2','Coding',5);\\nINSERT INTO Booking VALUES('B1','Ari',2,'W1'),('B2','Bo',1,'W1'),('B3','Chen',3,'W2');\")\nrows=c.execute('SELECT Booking.attendee, Workshop.title\\nFROM Booking, Workshop\\nWHERE Booking.workshopID = Workshop.workshopID\\n  AND Workshop.fee <= 3\\nORDER BY Booking.attendee ASC;').fetchall()\nassert rows==[('Ari', 'Drawing'), ('Bo', 'Drawing')]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Ari', 'Drawing'), ('Bo', 'Drawing')]\n"
+        }
+      ],
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "attendee",
+            "zh": "attendee（姓名）"
+          },
+          {
+            "en": "workshopID",
+            "zh": "workshopID"
+          }
+        ],
+        "rows": [
+          [
+            "Ari",
+            "W1"
+          ],
+          [
+            "Bo",
+            "W1"
+          ],
+          [
+            "Chen",
+            "W2"
+          ]
+        ]
+      },
+      "slide_number": 11
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Ari / Drawing and Bo / Drawing meet the inclusive fee limit.",
+          "zh": "Ari / Drawing与Bo / Drawing符合含端点费用上限。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Ari / Drawing, then Bo / Drawing. Join the workshopID fields and use Workshop.fee <= 3. Coding costs 5 and is excluded. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。Ari / Drawing，再Bo / Drawing。连接两workshopID并用Workshop.fee <= 3。Coding费用5，排除。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Ari / Drawing, then Bo / Drawing. Join the workshopID fields and use Workshop.fee <= 3. Coding costs 5 and is excluded.",
+          "zh": "Ari / Drawing，再Bo / Drawing。连接两workshopID并用Workshop.fee <= 3。Coding费用5，排除。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "code": "SELECT Booking.attendee, Workshop.title\nFROM Booking, Workshop\nWHERE Booking.workshopID = Workshop.workshopID\n  AND Workshop.fee <= 3\nORDER BY Booking.attendee ASC;",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Workshop(workshopID TEXT PRIMARY KEY,title TEXT NOT NULL,fee INTEGER);\\nCREATE TABLE Booking(bookingID TEXT PRIMARY KEY,attendee TEXT NOT NULL,places INTEGER NOT NULL CHECK(places>=1 AND places<=4),workshopID TEXT NOT NULL REFERENCES Workshop(workshopID));\\nINSERT INTO Workshop VALUES('W1','Drawing',3),('W2','Coding',5);\\nINSERT INTO Booking VALUES('B1','Ari',2,'W1'),('B2','Bo',1,'W1'),('B3','Chen',3,'W2');\")\nrows=c.execute('SELECT Booking.attendee, Workshop.title\\nFROM Booking, Workshop\\nWHERE Booking.workshopID = Workshop.workshopID\\n  AND Workshop.fee <= 3\\nORDER BY Booking.attendee ASC;').fetchall()\nassert rows==[('Ari', 'Drawing'), ('Bo', 'Drawing')]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Ari', 'Drawing'), ('Bo', 'Drawing')]\n"
+        }
+      ],
+      "slide_number": 12
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Change one booking deliberately",
+        "zh": "有意只改一项预订"
+      },
+      "body": [
+        {
+          "en": "Use bookingID to target the update; verify unaffected records as well.",
+          "zh": "用bookingID定位修改，也核对未受影响记录。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A correction is successful only if the intended value changes and unintended values remain unchanged. We use the booking’s primary key in WHERE so the scope is clear. Before running, predict every booking’s place count. After running, compare the resulting table rather than trusting that the command did what its author intended.",
+          "zh": "修改成功既要目标值改变，也要无关值不变。WHERE用预订主键使范围明确。运行前预测各项席数，运行后对照结果表，不只相信作者意图。"
+        },
+        "ask": {
+          "en": "Why inspect more than the changed row?",
+          "zh": "为什么不只检查被改行？"
+        },
+        "expected": {
+          "en": "To detect unintended changes to other bookings.",
+          "zh": "发现对其他预订的误改。"
+        },
+        "if_wrong": {
+          "en": "A correct target value does not rule out an update that affected all rows.",
+          "zh": "目标值正确不能排除整表都被改。"
+        }
+      },
+      "slide_number": 13
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Predict every row after an edit",
+        "zh": "预测编辑后每一行"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use a fresh copy of the original data and leave the workshop information unchanged. Write the command, then record the final places for B1, B2 and B3. This makes the scope of the update visible. Explain why the new value passes the range without claiming that range validation proves a real booking request was accurate.",
+          "zh": "用原数据新副本，工作坊信息不改。写命令，再记B1、B2、B3最终席数，让修改范围可见。解释为何新值通过范围，但别说范围验证证明真实预订请求准确。"
+        },
+        "ask": {
+          "en": "On the original data, change only B2 from 1 place to 4. Write SQL and state all final booking place counts.",
+          "zh": "用原数据，只把B2从1席改4席。写SQL及所有预订最终席数。"
+        },
+        "expected": {
+          "en": "UPDATE Booking SET places = 4 WHERE bookingID = 'B2'; yields B1:2, B2:4, B3:3. Four is allowed by the inclusive range.",
+          "zh": "UPDATE Booking SET places = 4 WHERE bookingID = 'B2'; 结果B1:2、B2:4、B3:3。含端点范围允许4。"
+        },
+        "if_wrong": {
+          "en": "Put a mark only beside B2 before making the final-values list.",
+          "zh": "列最终值前，只在B2旁做标记。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q4",
+          "prompt": {
+            "en": "On the original data, change only B2 from 1 place to 4. Write SQL and state all final booking place counts.",
+            "zh": "用原数据，只把B2从1席改4席。写SQL及所有预订最终席数。"
+          },
+          "hint": {
+            "en": "Target the booking ID, then compare the complete small table.",
+            "zh": "定位预订ID，再比较整个小表。"
+          },
+          "answer": {
+            "en": "UPDATE Booking SET places = 4 WHERE bookingID = 'B2'; yields B1:2, B2:4, B3:3. Four is allowed by the inclusive range.",
+            "zh": "UPDATE Booking SET places = 4 WHERE bookingID = 'B2'; 结果B1:2、B2:4、B3:3。含端点范围允许4。"
+          },
+          "code_language": "sql",
+          "answer_code": "UPDATE Booking\nSET places = 4\nWHERE bookingID = 'B2';"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Workshop(workshopID TEXT PRIMARY KEY,title TEXT NOT NULL,fee INTEGER);\\nCREATE TABLE Booking(bookingID TEXT PRIMARY KEY,attendee TEXT NOT NULL,places INTEGER NOT NULL CHECK(places>=1 AND places<=4),workshopID TEXT NOT NULL REFERENCES Workshop(workshopID));\\nINSERT INTO Workshop VALUES('W1','Drawing',3),('W2','Coding',5);\\nINSERT INTO Booking VALUES('B1','Ari',2,'W1'),('B2','Bo',1,'W1'),('B3','Chen',3,'W2');\\nUPDATE Booking\\nSET places = 4\\nWHERE bookingID = 'B2';\")\nrows=c.execute('SELECT bookingID,places FROM Booking ORDER BY bookingID').fetchall()\nassert rows==[('B1', 2), ('B2', 4), ('B3', 3)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('B1', 2), ('B2', 4), ('B3', 3)]\n"
+        }
+      ],
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "bookingID",
+            "zh": "bookingID"
+          },
+          {
+            "en": "Starting places",
+            "zh": "初始places"
+          }
+        ],
+        "rows": [
+          [
+            "B1",
+            "2"
+          ],
+          [
+            "B2",
+            "1"
+          ],
+          [
+            "B3",
+            "3"
+          ]
+        ]
+      },
+      "slide_number": 14
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Final places: B1 = 2, B2 = 4, B3 = 3.",
+          "zh": "最终席数：B1=2，B2=4，B3=3。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. UPDATE Booking SET places = 4 WHERE bookingID = 'B2'; yields B1:2, B2:4, B3:3. Four is allowed by the inclusive range. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。UPDATE Booking SET places = 4 WHERE bookingID = 'B2'; 结果B1:2、B2:4、B3:3。含端点范围允许4。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "UPDATE Booking SET places = 4 WHERE bookingID = 'B2'; yields B1:2, B2:4, B3:3. Four is allowed by the inclusive range.",
+          "zh": "UPDATE Booking SET places = 4 WHERE bookingID = 'B2'; 结果B1:2、B2:4、B3:3。含端点范围允许4。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "code": "UPDATE Booking\nSET places = 4\nWHERE bookingID = 'B2';",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Workshop(workshopID TEXT PRIMARY KEY,title TEXT NOT NULL,fee INTEGER);\\nCREATE TABLE Booking(bookingID TEXT PRIMARY KEY,attendee TEXT NOT NULL,places INTEGER NOT NULL CHECK(places>=1 AND places<=4),workshopID TEXT NOT NULL REFERENCES Workshop(workshopID));\\nINSERT INTO Workshop VALUES('W1','Drawing',3),('W2','Coding',5);\\nINSERT INTO Booking VALUES('B1','Ari',2,'W1'),('B2','Bo',1,'W1'),('B3','Chen',3,'W2');\\nUPDATE Booking\\nSET places = 4\\nWHERE bookingID = 'B2';\")\nrows=c.execute('SELECT bookingID,places FROM Booking ORDER BY bookingID').fetchall()\nassert rows==[('B1', 2), ('B2', 4), ('B3', 3)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('B1', 2), ('B2', 4), ('B3', 3)]\n"
+        }
+      ],
+      "slide_number": 15
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Choose discriminating test data",
+        "zh": "选择能区分错误的测试数据"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Several ordinary accepted values can all pass even when a boundary is wrong. Choose tests that would distinguish inclusive from exclusive comparisons at both ends. Record expected acceptance first, then try the actual validation. A genuine rejected entry is evidence only if it was rejected for the intended rule, so check the reason too.",
+          "zh": "若边界写错，多个普通合格值仍可能全通过。选能区分两端包含与不包含的测试。先记应否接受，再试验证。拒绝输入只有按目标规则拒绝才提供相关证据，因此也检查原因。"
+        },
+        "ask": {
+          "en": "A form allows integer places from 1 to 4 inclusive. Which test set checks both endpoints and the nearest outside values?",
+          "zh": "表单允许1–4含端点整数席数。哪组测试检查两端点及最近范围外值？"
+        },
+        "expected": {
+          "en": "0, 1, 4, 5: reject 0 and 5; accept 1 and 4. This targets the range boundary, not every possible type or presence error.",
+          "zh": "0、1、4、5：拒0和5，接受1和4。这针对范围边界，不覆盖所有类型或空值错误。"
+        },
+        "if_wrong": {
+          "en": "Draw the allowed interval and add the nearest outside integer on both sides.",
+          "zh": "画允许区间，并加两侧最近外部整数。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q5",
+          "prompt": {
+            "en": "A form allows integer places from 1 to 4 inclusive. Which test set checks both endpoints and the nearest outside values?",
+            "zh": "表单允许1–4含端点整数席数。哪组测试检查两端点及最近范围外值？"
+          },
+          "hint": {
+            "en": "Use one accepted endpoint and one rejected neighbour at each end.",
+            "zh": "每端用一个应接受端点和一个应拒绝邻值。"
+          },
+          "answer": {
+            "en": "0, 1, 4, 5: reject 0 and 5; accept 1 and 4. This targets the range boundary, not every possible type or presence error.",
+            "zh": "0、1、4、5：拒0和5，接受1和4。这针对范围边界，不覆盖所有类型或空值错误。"
+          },
+          "options": [
+            {
+              "en": "1, 2, 3, 4",
+              "zh": "1、2、3、4"
+            },
+            {
+              "en": "0, 1, 4, 5",
+              "zh": "0、1、4、5"
+            },
+            {
+              "en": "2, 2, 2, 2",
+              "zh": "2、2、2、2"
+            }
+          ],
+          "correct": 1
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys=ON')\nc.executescript(\"CREATE TABLE Workshop(workshopID TEXT PRIMARY KEY,title TEXT NOT NULL,fee INTEGER);\\nCREATE TABLE Booking(bookingID TEXT PRIMARY KEY,attendee TEXT NOT NULL,places INTEGER NOT NULL CHECK(places>=1 AND places<=4),workshopID TEXT NOT NULL REFERENCES Workshop(workshopID));\\nINSERT INTO Workshop VALUES('W1','Drawing',3),('W2','Coding',5);\\nINSERT INTO Booking VALUES('B1','Ari',2,'W1'),('B2','Bo',1,'W1'),('B3','Chen',3,'W2');\")\nresults=[]\nfor v in [0,1,4,5]:\n try:\n  c.execute('INSERT INTO Booking VALUES(?,?,?,?)',('X'+str(v),'Test',v,'W1'))\n  results.append((v,'accept'))\n except sqlite3.IntegrityError:\n  results.append((v,'reject'))\nprint(results)",
+          "stdin": [],
+          "stdout": "[(0, 'reject'), (1, 'accept'), (4, 'accept'), (5, 'reject')]\n"
+        }
+      ],
+      "slide_number": 16
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "0 reject, 1 accept, 4 accept, 5 reject.",
+          "zh": "0拒绝，1接受，4接受，5拒绝。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. 0, 1, 4, 5: reject 0 and 5; accept 1 and 4. This targets the range boundary, not every possible type or presence error. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。0、1、4、5：拒0和5，接受1和4。这针对范围边界，不覆盖所有类型或空值错误。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "0, 1, 4, 5: reject 0 and 5; accept 1 and 4. This targets the range boundary, not every possible type or presence error.",
+          "zh": "0、1、4、5：拒0和5，接受1和4。这针对范围边界，不覆盖所有类型或空值错误。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 17
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: a fresh correction",
+        "zh": "独立检查：全新修正"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this new example without the previous solution. Read the exact request, make a prediction or plan, and explain your reason before checking. I will record your first response and whether a hint was used; a corrected repeat does not replace independent evidence.",
+          "zh": "不看前题答案，处理这个新例子。读清要求，先预测或规划，并在核对前说明理由。我会保留首次作答及是否用过提示；订正后的重做不能替代独立证据。"
+        },
+        "ask": {
+          "en": "A fresh Booking table has B7/Lena/1/W1 and B8/Milo/4/W2 in bookingID, attendee, places, workshopID order. Change only B7 to 3 places. Give SQL and final places.",
+          "zh": "新Booking有B7/Lena/1/W1、B8/Milo/4/W2，字段依次bookingID、attendee、places、workshopID。只把B7改3席，写SQL及最终席数。"
+        },
+        "expected": {
+          "en": "UPDATE Booking SET places = 3 WHERE bookingID = 'B7'; final places are B7:3 and B8:4.",
+          "zh": "UPDATE Booking SET places = 3 WHERE bookingID = 'B7'; 最终B7:3、B8:4。"
+        },
+        "if_wrong": {
+          "en": "Record P or R before helping. Change the names, values and target condition for a fresh check after reteaching; do not reuse this revealed answer as independent evidence.",
+          "zh": "帮助前先记 P 或 R。重教后更换名称、数值和目标条件做新题，不把已经揭示的答案当独立证据。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E1",
+          "prompt": {
+            "en": "A fresh Booking table has B7/Lena/1/W1 and B8/Milo/4/W2 in bookingID, attendee, places, workshopID order. Change only B7 to 3 places. Give SQL and final places.",
+            "zh": "新Booking有B7/Lena/1/W1、B8/Milo/4/W2，字段依次bookingID、attendee、places、workshopID。只把B7改3席，写SQL及最终席数。"
+          },
+          "hint": {
+            "en": "Use B7 as the unique target and leave B8 untouched.",
+            "zh": "以B7为唯一目标，B8不动。"
+          },
+          "answer": {
+            "en": "UPDATE Booking SET places = 3 WHERE bookingID = 'B7'; final places are B7:3 and B8:4.",
+            "zh": "UPDATE Booking SET places = 3 WHERE bookingID = 'B7'; 最终B7:3、B8:4。"
+          },
+          "code_language": "sql",
+          "answer_code": "UPDATE Booking\nSET places = 3\nWHERE bookingID = 'B7';"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Workshop(workshopID TEXT PRIMARY KEY,title TEXT NOT NULL,fee INTEGER);\\nCREATE TABLE Booking(bookingID TEXT PRIMARY KEY,attendee TEXT NOT NULL,places INTEGER NOT NULL CHECK(places>=1 AND places<=4),workshopID TEXT NOT NULL REFERENCES Workshop(workshopID));\\nINSERT INTO Workshop VALUES('W1','Drawing',3),('W2','Coding',5);\\nINSERT INTO Booking VALUES('B7','Lena',1,'W1'),('B8','Milo',4,'W2');\\nUPDATE Booking\\nSET places = 3\\nWHERE bookingID = 'B7';\")\nrows=c.execute('SELECT bookingID,places FROM Booking ORDER BY bookingID').fetchall()\nassert rows==[('B7', 3), ('B8', 4)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('B7', 3), ('B8', 4)]\n"
+        }
+      ],
+      "slide_number": 18
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: evaluate evidence",
+        "zh": "独立检查：评价证据"
+      },
+      "body": [
+        {
+          "en": "Existing Workshop keys: W1, W2. Existing Booking keys: B1, B2, B3.",
+          "zh": "已有Workshop键：W1、W2；Booking键：B1、B2、B3。"
+        },
+        {
+          "en": "Valid places: integers 1–4 inclusive.",
+          "zh": "有效places：1–4含端点整数。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this new example without the previous solution. Read the exact request, make a prediction or plan, and explain your reason before checking. I will record your first response and whether a hint was used; a corrected repeat does not replace independent evidence.",
+          "zh": "不看前题答案，处理这个新例子。读清要求，先预测或规划，并在核对前说明理由。我会保留首次作答及是否用过提示；订正后的重做不能替代独立证据。"
+        },
+        "ask": {
+          "en": "A report says: “The query returns correct attendee/title pairs. Invalid places=5 was rejected. We did not test missing workshop IDs, so the whole database is proven correct.” Evaluate the last claim and propose a precise next test.",
+          "zh": "报告说：“查询返回正确姓名/标题配对，places=5被拒；没测缺失工作坊ID，所以整个数据库已证明正确。”评价末句并提出准确下一测试。"
+        },
+        "expected": {
+          "en": "The whole-database claim is unsupported. Try a new unique booking ID with valid places but workshopID W9 when only W1/W2 exist; expect rejection for the missing reference.",
+          "zh": "整库正确结论无依据。用新唯一预订ID、有效席数，但仅有W1/W2时引用W9；预期因目标缺失而拒绝。"
+        },
+        "if_wrong": {
+          "en": "Record P or R before helping. Change the names, values and target condition for a fresh check after reteaching; do not reuse this revealed answer as independent evidence.",
+          "zh": "帮助前先记 P 或 R。重教后更换名称、数值和目标条件做新题，不把已经揭示的答案当独立证据。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E2",
+          "prompt": {
+            "en": "A report says: “The query returns correct attendee/title pairs. Invalid places=5 was rejected. We did not test missing workshop IDs, so the whole database is proven correct.” Evaluate the last claim and propose a precise next test.",
+            "zh": "报告说：“查询返回正确姓名/标题配对，places=5被拒；没测缺失工作坊ID，所以整个数据库已证明正确。”评价末句并提出准确下一测试。"
+          },
+          "hint": {
+            "en": "A passed query and range test do not test every relationship constraint.",
+            "zh": "查询与范围通过不等于测过全部关系约束。"
+          },
+          "answer": {
+            "en": "The whole-database claim is unsupported. Try a new unique booking ID with valid places but workshopID W9 when only W1/W2 exist; expect rejection for the missing reference.",
+            "zh": "整库正确结论无依据。用新唯一预订ID、有效席数，但仅有W1/W2时引用W9；预期因目标缺失而拒绝。"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys=ON')\nc.executescript(\"CREATE TABLE Workshop(workshopID TEXT PRIMARY KEY,title TEXT NOT NULL,fee INTEGER);\\nCREATE TABLE Booking(bookingID TEXT PRIMARY KEY,attendee TEXT NOT NULL,places INTEGER NOT NULL CHECK(places>=1 AND places<=4),workshopID TEXT NOT NULL REFERENCES Workshop(workshopID));\\nINSERT INTO Workshop VALUES('W1','Drawing',3),('W2','Coding',5);\\nINSERT INTO Booking VALUES('B1','Ari',2,'W1'),('B2','Bo',1,'W1'),('B3','Chen',3,'W2');\")\ntry:\n c.execute(\"INSERT INTO Booking VALUES('B9','New',2,'W9')\")\nexcept sqlite3.IntegrityError:\n print('Missing workshop rejected')\nelse:\n raise AssertionError('Invalid reference accepted')",
+          "stdin": [],
+          "stdout": "Missing workshop rejected\n"
+        }
+      ],
+      "slide_number": 19
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check scope and the evidence gap",
+        "zh": "核对范围与证据缺口"
+      },
+      "body": [
+        {
+          "en": "E1: only B7 changes; B8 remains at four places.",
+          "zh": "E1：只改B7；B8仍四席。"
+        },
+        {
+          "en": "E2: test a missing parent while keeping other fields valid.",
+          "zh": "E2：保持其他字段有效，测试父记录缺失。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The correction task demonstrates whether the learner can control the affected records. The evaluation task demonstrates whether they can identify an untested requirement. In the next foreign-key test, keep the booking ID unique and the places valid so the rejection is not confused with a different constraint failure.",
+          "zh": "修改题展示能否控制影响记录；评价题展示能否识别未测需求。接下来外键测试保持预订ID唯一、席数有效，避免把拒绝误认成其他约束失败。"
+        },
+        "ask": {
+          "en": "Why should the other fields be valid in the missing-parent test?",
+          "zh": "缺父记录测试为何保持其他字段有效？"
+        },
+        "expected": {
+          "en": "To isolate the relationship rule being tested.",
+          "zh": "为了隔离正在测试的关系规则。"
+        },
+        "if_wrong": {
+          "en": "Change only the relevant invalid factor when choosing a diagnostic test.",
+          "zh": "选择诊断测试时只改相关无效因素。"
+        }
+      },
+      "slide_number": 20
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Explain the method",
+        "zh": "说清方法"
+      },
+      "body": [
+        {
+          "en": "A working solution needs correct relationships, queries, controlled changes and tests tied to requirements.",
+          "zh": "有效方案需要正确关系、查询、受控修改及对应需求的测试。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose one requirement and tell its complete evidence story: where it is represented, what action tests it and what result was observed. Then name a remaining limitation. The next session should target the weaker independent skill, not automatically repeat the entire route or declare exam readiness from this small task.",
+          "zh": "选一项需求讲完整证据链：在哪里表示、怎样操作测试、观察到什么，再说明一项局限。下次针对较弱的独立技能，不自动重学整条路线，也不由小任务宣布应试已准备好。"
+        },
+        "ask": {
+          "en": "What evidence would show the result meets the requirement?",
+          "zh": "什么证据表明结果满足需求？"
+        },
+        "expected": {
+          "en": "A specific observation or query result compared with a stated expected outcome.",
+          "zh": "把具体观察或查询结果与明确预期对照。"
+        },
+        "if_wrong": {
+          "en": "Replace “it works” with the tested action, expected result and observed result.",
+          "zh": "把“可以用”换成测试操作、预期结果与实际结果。"
+        }
+      },
+      "slide_number": 21
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Short follow-up, if agreed",
+        "zh": "商定后的简短练习"
+      },
+      "body": [
+        {
+          "en": "If agreed: 5 minutes write a joined query, 5 predict one data change, 5 complete a test record with expected and actual results.",
+          "zh": "如商定：5分钟写连接查询，5分钟预测数据修改，5分钟填预期与实际测试记录。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose these short tasks only if time has been agreed between sessions. Work on a copy, keep your first attempt, and note where you used help. Bring one example and one explanation next time. The aim is a focused follow-up, not finishing every linked website topic in one sitting.",
+          "zh": "只有课间时间已商定才做这些短任务。在副本上练习，保留首次尝试并记录用过帮助的位置。下次带一个例子和一句解释。目标是聚焦巩固，不是一次完成所有关联网页知识点。"
+        },
+        "ask": {
+          "en": "Which small task can you complete and explain next time?",
+          "zh": "下次能完成并解释哪个小任务？"
+        },
+        "expected": {
+          "en": "One agreed task with an artefact or recorded result.",
+          "zh": "一个已商定任务及其作品或记录结果。"
+        },
+        "if_wrong": {
+          "en": "Reduce the task to one example and arrange the remaining practice in the next session.",
+          "zh": "把任务缩小到一个例子，其余练习安排到下次。"
+        }
+      },
+      "slide_number": 22
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: add and remove on copies",
+        "zh": "支架：在副本上增删"
+      },
+      "body": [
+        {
+          "en": "INSERT adds a new record; DELETE removes the records matching its condition.",
+          "zh": "INSERT加新记录；DELETE删除符合条件的记录。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Use this pair on a disposable copy to revisit command purpose. First add B4 for Dana with one place at W2, then remove that same booking by its key. The final original bookings remain. In real work, cancellation and retention policies may differ; this small example only demonstrates the effects of the stated SQL commands.",
+          "zh": "在可丢弃副本上用这对命令回顾目的。先加Dana的B4，W2一席，再按键删该项。最后原预订保留。现实取消和保留政策可能不同；此例仅演示给定SQL效果。"
+        },
+        "ask": {
+          "en": "Which record should disappear after both commands?",
+          "zh": "两命令后哪记录消失？"
+        },
+        "expected": {
+          "en": "Only the newly added B4; B1, B2 and B3 remain.",
+          "zh": "仅新加B4；B1、B2、B3保留。"
+        },
+        "if_wrong": {
+          "en": "Predict the table after each command separately before considering the final result.",
+          "zh": "先分别预测每步后的表，再看最终结果。"
+        }
+      },
+      "code": "INSERT INTO Booking\n(bookingID, attendee, places, workshopID)\nVALUES ('B4', 'Dana', 1, 'W2');\nDELETE FROM Booking\nWHERE bookingID = 'B4';",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Workshop(workshopID TEXT PRIMARY KEY,title TEXT NOT NULL,fee INTEGER);\\nCREATE TABLE Booking(bookingID TEXT PRIMARY KEY,attendee TEXT NOT NULL,places INTEGER NOT NULL CHECK(places>=1 AND places<=4),workshopID TEXT NOT NULL REFERENCES Workshop(workshopID));\\nINSERT INTO Workshop VALUES('W1','Drawing',3),('W2','Coding',5);\\nINSERT INTO Booking VALUES('B1','Ari',2,'W1'),('B2','Bo',1,'W1'),('B3','Chen',3,'W2');\\nINSERT INTO Booking VALUES('B4','Dana',1,'W2');DELETE FROM Booking WHERE bookingID='B4';\")\nrows=c.execute('SELECT bookingID FROM Booking ORDER BY bookingID').fetchall()\nassert rows==[('B1',), ('B2',), ('B3',)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('B1',), ('B2',), ('B3',)]\n"
+        }
+      ],
+      "slide_number": 23
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: explain a protection decision",
+        "zh": "支架：解释数据保护决定"
+      },
+      "body": [
+        {
+          "en": "Collect only necessary data, limit access and review how long identifiable records are needed.",
+          "zh": "仅收集必要数据、限制访问，并复核可识别记录的必要保留时长。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Apply the principles to a decision, not a slogan. For this fictional task, names illustrate records but no real attendees are needed. A real organiser would justify necessary fields, use appropriate access controls and follow an agreed retention process. These examples illustrate principles; they do not replace the organisation’s full policy or current legal advice.",
+          "zh": "把原则用于具体决定，不喊口号。此虚构任务用名字说明记录，不需要真实参与者。真实组织者要说明字段必要性，使用合适访问控制，并遵循约定保留流程。这些只是原则例子，不替代机构完整政策或现行法律意见。"
+        },
+        "ask": {
+          "en": "Would adding unrelated personal details improve this query requirement?",
+          "zh": "添加无关个人详情会改善本查询需求吗？"
+        },
+        "expected": {
+          "en": "No; the stated task does not need them.",
+          "zh": "不会；指定任务不需要。"
+        },
+        "if_wrong": {
+          "en": "Point to the exact task that would require a proposed field; omit it if there is no justified need.",
+          "zh": "指出拟增字段服务的具体任务；没有合理需要就省略。"
+        }
+      },
+      "slide_number": 24
+    }
+  ]
+}

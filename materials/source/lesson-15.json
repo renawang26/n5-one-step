@@ -1,0 +1,1931 @@
+{
+  "id": "15",
+  "number": 15,
+  "route": "core",
+  "title": {
+    "en": "From a requirement to evidence",
+    "zh": "从要求到验证证据"
+  },
+  "strapline": {
+    "en": "Plan, implement, test and evaluate one small task",
+    "zh": "规划、实现、测试并评价一个小任务"
+  },
+  "date": "2027-04-03",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Turn precise requirements into a small design and program",
+      "zh": "把精确要求转成小型设计与程序"
+    },
+    {
+      "en": "Use test evidence to evaluate fitness for purpose",
+      "zh": "用测试证据评价是否满足用途"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Fixed loops, input validation, running totals and selection",
+      "zh": "固定循环、输入验证、累计求和与选择"
+    }
+  ],
+  "website_topics": [
+    "sdd-cycle",
+    "sdd-design",
+    "sdd-test-data",
+    "sdd-errors",
+    "sdd-evaluation"
+  ],
+  "overview": {
+    "en": "Integrate established skills in an original three-score exercise. The new focus is connecting requirements, design, tests and evaluation, not teaching every construct again.",
+    "zh": "用原创三次成绩练习整合已有技能。新重点是连接要求、设计、测试与评价，不重新教授所有结构。"
+  },
+  "slow_route": {
+    "en": "If a prerequisite is insecure, use supplied code for that part and trace it; reduce implementation scope and record the dependency honestly.",
+    "zh": "若前提技能不稳，使用该部分给定代码并跟踪；缩小实现范围，如实记录依赖帮助。"
+  },
+  "fast_route": {
+    "en": "After the core, add labelled string output or rounding support. Keep random-function support separate from the scored-input requirement.",
+    "zh": "核心后增加带标签字符串输出或舍入支持。随机函数支持与输入成绩要求保持分开。"
+  },
+  "timing": [
+    {
+      "minutes": "0–8",
+      "activity": {
+        "en": "Retrieve earlier learning",
+        "zh": "提取先前所学"
+      }
+    },
+    {
+      "minutes": "8–20",
+      "activity": {
+        "en": "Explain and practise the first small step",
+        "zh": "讲解并练习第一个小步骤"
+      }
+    },
+    {
+      "minutes": "20–32",
+      "activity": {
+        "en": "Explain and practise the next small step",
+        "zh": "讲解并练习下一个小步骤"
+      }
+    },
+    {
+      "minutes": "32–47",
+      "activity": {
+        "en": "Apply independently and discuss reasoning",
+        "zh": "独立应用并讨论理由"
+      }
+    },
+    {
+      "minutes": "47–55",
+      "activity": {
+        "en": "Complete fresh exit questions",
+        "zh": "完成新的离堂检查题"
+      }
+    },
+    {
+      "minutes": "55–60",
+      "activity": {
+        "en": "Review evidence and agree short follow-up",
+        "zh": "回顾证据并约定简短课后任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Look for a requirement-to-test explanation and one independently repaired defect. Reorder training before school assessment if needed; do not use live assignment solutions.",
+    "zh": "检查能否解释要求与测试的对应，并独立修复一个缺陷。如学校评估需要可提前安排训练；不使用正在进行的正式作业答案。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: about 15 minutes running a chosen test and recording expected/actual evidence.",
+      "zh": "若已约定：约15分钟运行一个选定测试，记录预期与实际证据。"
+    },
+    {
+      "en": "Another short session: explain one limitation and propose a concrete improvement linked to a requirement.",
+      "zh": "另一次短练习：解释一项限制，并提出与要求相关的具体改进。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Software design and development: skills, knowledge and understanding"
+    },
+    {
+      "title": "Python tutorial: control flow",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "section": "if, for and range"
+    },
+    {
+      "title": "Python built-in functions",
+      "url": "https://docs.python.org/3/library/functions.html",
+      "section": "input, int, float, str, len and round as used"
+    },
+    {
+      "title": "Python random module",
+      "url": "https://docs.python.org/3/library/random.html",
+      "section": "random.randint: inclusive integer endpoints"
+    }
+  ],
+  "coverage": [
+    "CORE: analysis, design, implementation, testing, documentation, evaluation; algorithm design; validation, fixed loop, running total, average and selection integration",
+    "CORE: normal/extreme/exceptional test data, expected/actual evidence, syntax/execution/logic errors, fitness for purpose",
+    "SUPPORT: string concatenation and str, round, random randint, readability and robustness"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "From a requirement to evidence",
+        "zh": "从要求到验证证据"
+      },
+      "body": [
+        {
+          "en": "Build one small task and justify its behaviour.",
+          "zh": "完成一个小任务，并证明其行为符合要求。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Today we connect skills you have already practised. We will not judge a program merely because it runs once. We will compare its behaviour with written requirements, select revealing tests and explain any remaining limitation. This is an original practice task, separate from any live school assignment.",
+          "zh": "今天连接已经练过的技能。不会仅因程序运行一次就判定正确。我们将把行为与书面要求比较，选择有用测试，并解释剩余限制。这是原创练习，与学校正在进行的正式作业分开。"
+        },
+        "ask": {
+          "en": "What evidence would convince you a program meets a rule?",
+          "zh": "什么证据能说明程序满足规则？"
+        },
+        "expected": {
+          "en": "Relevant inputs with predicted and matching actual behaviour.",
+          "zh": "相关输入、事先预测和相符实际行为。"
+        },
+        "if_wrong": {
+          "en": "Replace “it ran” with a test of a named requirement.",
+          "zh": "把“能运行”换成对明确要求的测试。"
+        }
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Start with input, process, output",
+        "zh": "从输入、处理、输出开始"
+      },
+      "body": [
+        {
+          "en": "Rule: three scores, each 0–10; target mean at least 6.",
+          "zh": "规则：三个分数，各为0至10；平均值至少6算达标。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Before choosing syntax, describe the data and required result. Three, six and nine are inputs, not three different output requirements. Their sum and mean are processing results used to make a decision. We will display the mean and a message indicating whether the target is met.",
+          "zh": "选语法前描述数据与结果。3、6、9是输入，不是三项输出要求。总和与平均值是处理结果，用于决定是否达标。我们显示平均值以及是否达标的信息。"
+        },
+        "ask": {
+          "en": "Is the threshold 6 entered by the user here?",
+          "zh": "这里门槛6由用户输入吗？"
+        },
+        "expected": {
+          "en": "No; it is a fixed requirement.",
+          "zh": "不是；它是固定要求。"
+        },
+        "if_wrong": {
+          "en": "Underline fixed rules separately from user-supplied values.",
+          "zh": "把固定规则与用户提供值分别划线。"
+        }
+      },
+      "questions": [
+        {
+          "id": "15-Q1",
+          "prompt": {
+            "en": "Three accepted scores are 3, 6, 9. Identify input, processing and two required outputs: mean and target decision.",
+            "zh": "三个接受分数为3、6、9。指出输入、处理与两项输出：平均值及是否达标。"
+          },
+          "hint": {
+            "en": "Separate collected values, operations and reported results.",
+            "zh": "分开收集值、运算和报告结果。"
+          },
+          "answer": {
+            "en": "Inputs: 3, 6, 9. Processing: total 18, divide by 3, compare mean with 6. Outputs: mean 6 and target met.",
+            "zh": "输入3、6、9。处理：求和18、除以3、将平均值与6比较。输出：平均值6及达标。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Make the requirement precise",
+        "zh": "使要求精确"
+      },
+      "body": [
+        {
+          "en": "Total 18; mean 6; at least 6 means the target is met.",
+          "zh": "总和18，平均值6；至少6意味着达标。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This example also settles the equality case. A mean exactly six must count as meeting the target, so a strict greater-than condition would be wrong. Identifying that before coding saves later rework. Analysis should turn vague language into behaviours we can design and test.",
+          "zh": "这个例子也明确了相等情况。平均值恰好6必须达标，所以严格大于条件会错。编码前明确，可减少返工。分析应把模糊语言转成可以设计与测试的行为。"
+        },
+        "ask": {
+          "en": "Which test will expose > instead of >=?",
+          "zh": "哪个测试会暴露把 >= 写成 >？"
+        },
+        "expected": {
+          "en": "A mean exactly 6.",
+          "zh": "平均值恰好6的测试。"
+        },
+        "if_wrong": {
+          "en": "Use a concrete equal-threshold dataset, such as 6, 6, 6.",
+          "zh": "使用6、6、6等恰好门槛数据。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "A development cycle connects decisions",
+        "zh": "开发周期连接各项决定"
+      },
+      "body": [
+        {
+          "en": "Analyse requirements; design the algorithm; implement it.",
+          "zh": "分析要求，设计算法，实现程序。"
+        },
+        {
+          "en": "Test behaviour; document use; evaluate against requirements.",
+          "zh": "测试行为，记录使用方法，依据要求评价。"
+        },
+        {
+          "en": "Stages can be revisited when evidence reveals a problem.",
+          "zh": "证据发现问题时，可以返回先前阶段。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Software development is a process of related activities, not a one-way checklist that forbids returning. A recipe project is a useful analogy: decide the meal, plan steps, cook, check the result and revise instructions. The limit is that software tests compare exact specified behaviour, not just personal taste.",
+          "zh": "软件开发是相关活动构成的过程，不是不能回头的单向清单。可类比菜谱项目：确定菜品、计划步骤、烹制、检查、修订说明。类比有限：软件测试要比较明确规定行为，不只是个人口味。"
+        },
+        "ask": {
+          "en": "If a test exposes an unclear requirement, may we revisit analysis?",
+          "zh": "测试发现要求不清，可以返回分析吗？"
+        },
+        "expected": {
+          "en": "Yes.",
+          "zh": "可以。"
+        },
+        "if_wrong": {
+          "en": "Avoid teaching the stage names as an irreversible sequence.",
+          "zh": "不要把阶段名称教成不可逆顺序。"
+        }
+      },
+      "visual": {
+        "type": "flow",
+        "headers": [
+          {
+            "en": "Activity",
+            "zh": "活动"
+          },
+          {
+            "en": "Evidence",
+            "zh": "产物或证据"
+          }
+        ],
+        "rows": [
+          [
+            "Analysis\n分析",
+            "Precise requirements\n精确要求"
+          ],
+          [
+            "Design\n设计",
+            "Algorithm and data plan\n算法与数据计划"
+          ],
+          [
+            "Implementation\n实现",
+            "Program code\n程序代码"
+          ],
+          [
+            "Test and evaluate\n测试与评价",
+            "Results compared with requirements\n结果与要求比较"
+          ],
+          [
+            "Documentation\n文档",
+            "How to use and maintain\n使用与维护说明"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Scope the small program",
+        "zh": "明确小程序范围"
+      },
+      "body": [
+        {
+          "en": "Read three valid scores; retry values outside 0–10.",
+          "zh": "读取三个有效分数；范围外重试。"
+        },
+        {
+          "en": "Display the mean; display Met when mean >= 6, otherwise Below.",
+          "zh": "显示平均值；平均值至少6显示 Met，否则 Below。"
+        },
+        {
+          "en": "Assume every input text can be converted to an integer.",
+          "zh": "假设每个输入文本都能转为整数。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "These requirements define a manageable task. Invalid numeric scores do not count as one of the three accepted scores. The program must retry them. We explicitly assume integer text, so handling words or decimal text is outside this version. Met means target achieved; Below means the mean is below the target.",
+          "zh": "这些要求限定了可完成的小任务。无效数值不计入三个接受分数，必须重试。明确假设输入为整数字符串，因此本版本不处理单词或小数文本。Met 表示达标；Below 表示平均值低于目标。"
+        },
+        "ask": {
+          "en": "Does an invalid -1 consume one of the three accepted scores?",
+          "zh": "无效的-1会占用三个接受分数之一吗？"
+        },
+        "expected": {
+          "en": "No; retry within that score entry.",
+          "zh": "不会；在该次分数输入内重试。"
+        },
+        "if_wrong": {
+          "en": "Separate attempts to enter from accepted score count.",
+          "zh": "区分输入尝试次数与接受分数数量。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Design the sequence before coding",
+        "zh": "编码前设计步骤"
+      },
+      "body": [
+        {
+          "en": "Use ordinary design steps, not unverified reference notation.",
+          "zh": "使用普通设计步骤，不冒充未核实参考语言。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The design shows where familiar parts belong. Initialise one total, repeat the validated entry three times, add each accepted score, then calculate and report. The retry loop is inside the three-score loop because each score must be valid before it contributes. This is integration of known blocks, not a new nested-loop theory lesson.",
+          "zh": "设计显示熟悉部分放在哪里：初始化总和，重复三次有效输入，加入接受分数，再计算并报告。重试循环在三次输入循环内，因为每个分数贡献之前必须有效。这是整合已知代码块，不是新讲嵌套循环理论。"
+        },
+        "ask": {
+          "en": "When should a score be added to total?",
+          "zh": "什么时候把分数加入 total？"
+        },
+        "expected": {
+          "en": "After validation accepts it.",
+          "zh": "验证接受之后。"
+        },
+        "if_wrong": {
+          "en": "Move the add step below the retry block in the design.",
+          "zh": "在设计里把加入步骤放在重试块之后。"
+        }
+      },
+      "visual": {
+        "type": "flow",
+        "headers": [
+          {
+            "en": "Stage",
+            "zh": "阶段"
+          },
+          {
+            "en": "Action",
+            "zh": "动作"
+          }
+        ],
+        "rows": [
+          [
+            "Prepare\n准备",
+            "Set total to 0\n将 total 设为0"
+          ],
+          [
+            "Repeat 3 times\n重复3次",
+            "Read and validate one score\n读取并验证一个分数"
+          ],
+          [
+            "Within each repetition\n每次重复内",
+            "Add accepted score\n加入接受的分数"
+          ],
+          [
+            "After 3 accepted scores\n接受3个后",
+            "Divide total by 3\n总和除以3"
+          ],
+          [
+            "Report\n报告",
+            "Display mean and target decision\n显示平均值及达标判断"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Read a structure diagram",
+        "zh": "阅读结构图"
+      },
+      "body": [
+        {
+          "en": "A structure diagram decomposes a task into smaller named subtasks.",
+          "zh": "结构图把任务分解为较小的命名子任务。"
+        },
+        {
+          "en": "Parent-child links mean “is made of”, not “execute this next”.",
+          "zh": "父子连线表示“由其组成”，不是“下一步执行”。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Place Score summary above three child tasks: collect valid scores, calculate the mean and report the decision. Read each link as decomposition into a subtask. Like a contents outline, this shows organisation rather than instruction timing. A structure diagram is not a flowchart with True and False decision arrows.",
+          "zh": "把“成绩汇总”放在上方，下接三个子任务：收集有效分数、计算平均值、报告判断。每条连线读作分解为子任务。像目录大纲，它展示组织关系，不展示指令时序。结构图不是带真假判断箭头的流程图。"
+        },
+        "ask": {
+          "en": "Does a parent-child link specify a True/False decision?",
+          "zh": "父子连线表示真假判断吗？"
+        },
+        "expected": {
+          "en": "No; it shows task decomposition.",
+          "zh": "不表示；它显示任务分解。"
+        },
+        "if_wrong": {
+          "en": "Draw one parent and three children; do not imply a Boolean branch.",
+          "zh": "画一个父节点和三个子节点，不暗示布尔分支。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Parent task",
+            "zh": "父任务"
+          },
+          {
+            "en": "Child task",
+            "zh": "子任务"
+          },
+          {
+            "en": "Purpose",
+            "zh": "用途"
+          }
+        ],
+        "rows": [
+          [
+            "Score summary\n成绩汇总",
+            "Collect valid scores\n收集有效分数",
+            "Obtain three accepted values\n取得三个接受值"
+          ],
+          [
+            "Score summary\n成绩汇总",
+            "Calculate mean\n计算平均值",
+            "Total divided by count\n总和除以数量"
+          ],
+          [
+            "Score summary\n成绩汇总",
+            "Report decision\n报告判断",
+            "Compare with target\n与目标比较"
+          ]
+        ],
+        "drawing": {
+          "width": 574,
+          "height": 470,
+          "nodes": [
+            {
+              "x": 157,
+              "y": 65,
+              "w": 260,
+              "h": 85,
+              "label": {
+                "en": "Score summary",
+                "zh": "成绩汇总"
+              },
+              "shape": "rect",
+              "fill": "pale"
+            },
+            {
+              "x": 5,
+              "y": 300,
+              "w": 176,
+              "h": 110,
+              "label": {
+                "en": "Collect valid\nscores",
+                "zh": "收集有效分数"
+              },
+              "shape": "rect",
+              "fill": "pale"
+            },
+            {
+              "x": 199,
+              "y": 300,
+              "w": 176,
+              "h": 110,
+              "label": {
+                "en": "Calculate\nmean",
+                "zh": "计算平均值"
+              },
+              "shape": "rect",
+              "fill": "pale"
+            },
+            {
+              "x": 393,
+              "y": 300,
+              "w": 176,
+              "h": 110,
+              "label": {
+                "en": "Report\ndecision",
+                "zh": "报告判断"
+              },
+              "shape": "rect",
+              "fill": "pale"
+            }
+          ],
+          "lines": [
+            {
+              "x1": 287,
+              "y1": 150,
+              "x2": 287,
+              "y2": 230,
+              "arrow": false
+            },
+            {
+              "x1": 93,
+              "y1": 230,
+              "x2": 481,
+              "y2": 230,
+              "arrow": false
+            },
+            {
+              "x1": 93,
+              "y1": 230,
+              "x2": 93,
+              "y2": 300,
+              "arrow": false
+            },
+            {
+              "x1": 287,
+              "y1": 230,
+              "x2": 287,
+              "y2": 300,
+              "arrow": false
+            },
+            {
+              "x1": 481,
+              "y1": 230,
+              "x2": 481,
+              "y2": 300,
+              "arrow": false
+            }
+          ],
+          "labels": []
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Read a validation flowchart",
+        "zh": "阅读验证流程图"
+      },
+      "body": [
+        {
+          "en": "Flowchart arrows show control flow; a diamond represents a decision.",
+          "zh": "流程图箭头显示控制流程；菱形代表判断。"
+        },
+        {
+          "en": "This fragment accepts one score; three-score repetition is outside it.",
+          "zh": "本片段接受一个分数；三次重复在片段之外。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read from start to input, then to “score valid?”. True accepts the score and ends this entry; False returns to reading another score. Ovals mark start/end, a parallelogram represents input/output and a rectangle represents a process. Unlike structure-diagram links, these arrows specify where execution goes next.",
+          "zh": "从开始读到输入，再到“分数有效吗”。真分支接受分数并结束本次输入；假分支返回读取新分数。椭圆表示开始结束，平行四边形表示输入输出，矩形表示处理。不同于结构图连线，这里的箭头规定执行去向。"
+        },
+        "ask": {
+          "en": "Where does False return?",
+          "zh": "假分支返回哪里？"
+        },
+        "expected": {
+          "en": "The input step, to obtain a new value.",
+          "zh": "输入步骤，以取得新值。"
+        },
+        "if_wrong": {
+          "en": "Returning only to an unchanged condition would not obtain new input; trace the retry edge.",
+          "zh": "仅返回未变化条件不会取得新输入；跟踪重试连线。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Node",
+            "zh": "节点"
+          },
+          {
+            "en": "Shape",
+            "zh": "图形"
+          },
+          {
+            "en": "Next control step",
+            "zh": "下一控制步骤"
+          }
+        ],
+        "rows": [
+          [
+            "Start entry\n开始本次输入",
+            "Oval\n椭圆",
+            "Read score\n读取分数"
+          ],
+          [
+            "Read score\n读取分数",
+            "Parallelogram\n平行四边形",
+            "Score valid?\n分数有效吗？"
+          ],
+          [
+            "Score valid?\n分数有效吗？",
+            "Diamond\n菱形",
+            "True: accept; False: read again\n真：接受；假：重读"
+          ],
+          [
+            "Accept score\n接受分数",
+            "Rectangle\n矩形",
+            "End entry\n结束本次输入"
+          ],
+          [
+            "End entry\n结束本次输入",
+            "Oval\n椭圆",
+            "Return to surrounding task\n返回外部任务"
+          ]
+        ],
+        "drawing": {
+          "width": 574,
+          "height": 470,
+          "nodes": [
+            {
+              "x": 150,
+              "y": 0,
+              "w": 270,
+              "h": 70,
+              "label": {
+                "en": "Start entry",
+                "zh": "开始本次输入"
+              },
+              "shape": "ellipse",
+              "fill": "pale"
+            },
+            {
+              "x": 150,
+              "y": 95,
+              "w": 270,
+              "h": 60,
+              "label": {
+                "en": "Read score",
+                "zh": "读取分数"
+              },
+              "shape": "parallelogram",
+              "fill": "pale"
+            },
+            {
+              "x": 142,
+              "y": 180,
+              "w": 286,
+              "h": 90,
+              "label": {
+                "en": "Score valid?",
+                "zh": "分数有效吗？"
+              },
+              "shape": "diamond",
+              "fill": "pale"
+            },
+            {
+              "x": 150,
+              "y": 315,
+              "w": 270,
+              "h": 60,
+              "label": {
+                "en": "Accept score",
+                "zh": "接受分数"
+              },
+              "shape": "rect",
+              "fill": "pale"
+            },
+            {
+              "x": 150,
+              "y": 395,
+              "w": 270,
+              "h": 70,
+              "label": {
+                "en": "End entry",
+                "zh": "结束本次输入"
+              },
+              "shape": "ellipse",
+              "fill": "pale"
+            }
+          ],
+          "lines": [
+            {
+              "x1": 285,
+              "y1": 70,
+              "x2": 285,
+              "y2": 95,
+              "arrow": true
+            },
+            {
+              "x1": 285,
+              "y1": 155,
+              "x2": 285,
+              "y2": 180,
+              "arrow": true
+            },
+            {
+              "x1": 285,
+              "y1": 270,
+              "x2": 285,
+              "y2": 315,
+              "arrow": true
+            },
+            {
+              "x1": 285,
+              "y1": 375,
+              "x2": 285,
+              "y2": 395,
+              "arrow": true
+            },
+            {
+              "x1": 428,
+              "y1": 225,
+              "x2": 550,
+              "y2": 225,
+              "arrow": false
+            },
+            {
+              "x1": 550,
+              "y1": 225,
+              "x2": 550,
+              "y2": 125,
+              "arrow": false
+            },
+            {
+              "x1": 550,
+              "y1": 125,
+              "x2": 420,
+              "y2": 125,
+              "arrow": true
+            }
+          ],
+          "labels": [
+            {
+              "x": 300,
+              "y": 265,
+              "w": 125,
+              "h": 44,
+              "label": {
+                "en": "True",
+                "zh": "真"
+              }
+            },
+            {
+              "x": 438,
+              "y": 169,
+              "w": 100,
+              "h": 44,
+              "label": {
+                "en": "False",
+                "zh": "假"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Place the action in the design",
+        "zh": "把操作放到设计中"
+      },
+      "body": [
+        {
+          "en": "Explain why rejected values must not be added.",
+          "zh": "解释为什么不能加入被拒绝值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use the design to answer without looking at complete code. Adding inside the retry block would add rejected values and may miss valid first inputs. Adding after all three entries would lose earlier scores unless they were stored separately. The intended place is after validation on each accepted entry.",
+          "zh": "先根据设计回答，不看完整代码。放在重试块内会加入被拒绝值，还可能漏掉首次有效输入。全部输入之后才加，会丢失先前分数，除非另存。正确位置是每次验证通过后。"
+        },
+        "ask": {
+          "en": "What happens with a valid first input if adding is inside retry?",
+          "zh": "首次输入有效时，若加入步骤在重试内会怎样？"
+        },
+        "expected": {
+          "en": "The retry body is skipped, so that value is not added.",
+          "zh": "重试体跳过，因此该值没被加入。"
+        },
+        "if_wrong": {
+          "en": "Use a zero-retry test to expose the misplaced add.",
+          "zh": "用零次重试测试暴露位置错误。"
+        }
+      },
+      "questions": [
+        {
+          "id": "15-Q2",
+          "prompt": {
+            "en": "Where must the add-to-total step go?",
+            "zh": "加入 total 的步骤应该放在哪里？"
+          },
+          "hint": {
+            "en": "Only accepted values should contribute.",
+            "zh": "只有接受的值应该贡献。"
+          },
+          "answer": {
+            "en": "After the retry loop but inside the three-score loop. Each accepted score contributes once.",
+            "zh": "在重试循环之后，但仍在三次输入循环之内。每个接受分数贡献一次。"
+          },
+          "options": [
+            {
+              "en": "Before validation",
+              "zh": "验证之前"
+            },
+            {
+              "en": "Inside the retry block",
+              "zh": "重试代码块内"
+            },
+            {
+              "en": "After validation, once per accepted score",
+              "zh": "验证之后，每个接受分数一次"
+            }
+          ],
+          "correct": 2
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Every accepted value contributes once",
+        "zh": "每个接受值贡献一次"
+      },
+      "body": [
+        {
+          "en": "Validation finishes before accumulation for that score.",
+          "zh": "该分数验证结束后才累计。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This placement directly implements the requirement. Each outer repetition obtains one valid score and adds it exactly once. The number of rejected attempts can vary without changing the target of three accepted values. A design explanation makes that relationship easier to see than reading indentation alone.",
+          "zh": "这个位置直接实现要求。外层每次重复取得一个有效分数并加入一次。被拒绝尝试次数可以变化，却不改变要接受三个值的目标。设计解释比只看缩进更容易看出这种关系。"
+        },
+        "ask": {
+          "en": "What stays fixed despite retries?",
+          "zh": "不论重试多少次，什么保持固定？"
+        },
+        "expected": {
+          "en": "Three accepted scores are accumulated.",
+          "zh": "累计三个接受分数。"
+        },
+        "if_wrong": {
+          "en": "Label the outer repeat “accepted entries”, not “all input attempts”.",
+          "zh": "把外层重复标为“接受条目”，不是“所有输入尝试”。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Implement the planned blocks",
+        "zh": "实现规划好的代码块"
+      },
+      "body": [
+        {
+          "en": "Met = target achieved; Below = below the target.",
+          "zh": "Met＝达标；Below＝未达标。"
+        },
+        {
+          "en": "Given inputs 3, 6, 9 produce 6.0 and Met.",
+          "zh": "输入3、6、9得到6.0与 Met。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read the code in the same blocks as the design. Initialisation occurs once; validated input and accumulation repeat three times; reporting follows afterward. Pay attention to the add line: it belongs to the outer loop but not the retry loop. The final selection uses the completed mean, including equality at six.",
+          "zh": "按设计的代码块阅读。初始化一次；有效输入与累计重复三次；最后报告。留意累加行：它属于外层循环，不属于重试循环。最后选择使用完整平均值，包括恰好6。"
+        },
+        "ask": {
+          "en": "Which lines execute only after all scores are accepted?",
+          "zh": "哪些行只在所有分数接受后执行？"
+        },
+        "expected": {
+          "en": "Mean calculation, display and final selection.",
+          "zh": "平均值计算、显示和最后选择。"
+        },
+        "if_wrong": {
+          "en": "Use the design stages to bracket code rather than reading all twelve lines as one unit.",
+          "zh": "用设计阶段给代码分组，不把十二行当成一整块。"
+        }
+      },
+      "code": "total = 0\nfor entry in range(3):\n    score = int(input())\n    while score < 0 or score > 10:\n        score = int(input())\n    total = total + score\naverage = total / 3\nprint(average)\nif average >= 6:\n    print(\"Met\")\nelse:\n    print(\"Below\")",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "total = 0\nfor entry in range(3):\n    score = int(input())\n    while score < 0 or score > 10:\n        score = int(input())\n    total = total + score\naverage = total / 3\nprint(average)\nif average >= 6:\n    print(\"Met\")\nelse:\n    print(\"Below\")",
+          "stdin": [
+            "3",
+            "6",
+            "9"
+          ],
+          "stdout": "6.0\nMet\n"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Find a working but wrong program",
+        "zh": "找出能运行却错误的程序"
+      },
+      "body": [
+        {
+          "en": "A successful run can still implement the wrong formula.",
+          "zh": "运行成功仍可能实现错误公式。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This version uses supplied data so we can isolate the calculation. All lines are legal Python and the sum is correct. The denominator is wrong because the author confused the last index with the count. Name the defect and repair the formula rather than hard-coding the desired answer.",
+          "zh": "这个版本用给定数据，以便单独检查计算。所有行都是合法 Python，总和也正确。分母错在把最后下标与数量混淆。请指出缺陷并修公式，不要硬写想要答案。"
+        },
+        "ask": {
+          "en": "What evidence identifies a logic error here?",
+          "zh": "什么证据说明这是逻辑错误？"
+        },
+        "expected": {
+          "en": "The program executes but its result violates the mean requirement.",
+          "zh": "程序能执行，但结果不符合平均值要求。"
+        },
+        "if_wrong": {
+          "en": "Compare the formula with the data-count requirement.",
+          "zh": "把公式与数据数量要求比较。"
+        }
+      },
+      "code": "scores = [3, 6, 9]\ntotal = 0\nfor score in scores:\n    total = total + score\naverage = total / 2\nprint(average)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [3, 6, 9]\ntotal = 0\nfor score in scores:\n    total = total + score\naverage = total / 2\nprint(average)",
+          "stdin": [],
+          "stdout": "9.0\n"
+        },
+        {
+          "language": "python",
+          "code": "scores = [3, 6, 9]\ntotal = 0\nfor score in scores:\n    total = total + score\naverage = total / len(scores)\nprint(average)",
+          "stdin": [],
+          "stdout": "6.0\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "15-Q3",
+          "prompt": {
+            "en": "This stored-data version displays 9.0 instead of 6.0. Repair the denominator and explain.",
+            "zh": "这个已存数据版本显示9.0而非6.0。修复分母并解释。"
+          },
+          "hint": {
+            "en": "Count elements, not the last Python index.",
+            "zh": "数元素，不使用最后 Python 下标。"
+          },
+          "answer": {
+            "en": "Divide by len(scores), which is 3. Index 2 is the last position, not the number of scores.",
+            "zh": "除以 len(scores)，它为3。下标2是最后位置，不是分数数量。"
+          },
+          "code": "scores = [3, 6, 9]\ntotal = 0\nfor score in scores:\n    total = total + score\naverage = total / 2\nprint(average)",
+          "code_language": "python",
+          "answer_code": "scores = [3, 6, 9]\ntotal = 0\nfor score in scores:\n    total = total + score\naverage = total / len(scores)\nprint(average)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "The count is three",
+        "zh": "数量是三"
+      },
+      "body": [
+        {
+          "en": "Use total / len(scores), not total / 2.",
+          "zh": "用 total / len(scores)，不是 total / 2。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The repaired expression connects the denominator to the collection rather than a mistaken position label. The output becomes six point zero. This is a logic error: syntax and execution were successful, but the calculation was wrong. Keep that classification tied to the observed behaviour, not to how difficult the repair felt.",
+          "zh": "修复表达式让分母对应集合数量，而不是错误的位置标签。输出变为6.0。这是逻辑错误：语法和执行成功，但计算错误。分类应依据观察到的行为，不依据修复有多难。"
+        },
+        "ask": {
+          "en": "Would adding a missing colon be the same error category?",
+          "zh": "补一个缺少的冒号也是同类错误吗？"
+        },
+        "expected": {
+          "en": "No; a missing required colon is a syntax error.",
+          "zh": "不是；缺少必需冒号是语法错误。"
+        },
+        "if_wrong": {
+          "en": "Separate grammar, failure during execution and wrong result.",
+          "zh": "区分语法、执行时失败与结果错误。"
+        }
+      },
+      "code": "scores = [3, 6, 9]\ntotal = 0\nfor score in scores:\n    total = total + score\naverage = total / len(scores)\nprint(average)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [3, 6, 9]\ntotal = 0\nfor score in scores:\n    total = total + score\naverage = total / len(scores)\nprint(average)",
+          "stdin": [],
+          "stdout": "6.0\n"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Predict before testing",
+        "zh": "测试前先预测"
+      },
+      "body": [
+        {
+          "en": "A test states input, expected behaviour and actual result.",
+          "zh": "测试应写输入、预期行为与实际结果。"
+        },
+        {
+          "en": "Normal, extreme and exceptional data serve different purposes.",
+          "zh": "正常、极端与异常数据各有用途。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A test is more informative when the expected result is written before execution. Otherwise it is easy to accept whatever the program happens to do. Use typical valid scores, valid endpoints and invalid numeric entries to test different requirements. Record retry behaviour as well as final displayed values.",
+          "zh": "执行前写预期结果，测试才更有信息。否则容易接受程序碰巧做出的任何行为。用典型有效分数、有效端点和无效数值检查不同要求。除了最终输出，也记录重试行为。"
+        },
+        "ask": {
+          "en": "Why is “it works” weak test evidence?",
+          "zh": "为什么“能用”是薄弱测试证据？"
+        },
+        "expected": {
+          "en": "It does not identify inputs, expectations or observed results.",
+          "zh": "没指出输入、预期和观察结果。"
+        },
+        "if_wrong": {
+          "en": "Ask “which requirement, with which input?”",
+          "zh": "追问“用哪个输入检查哪项要求？”"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Input sequence",
+            "zh": "输入序列"
+          },
+          {
+            "en": "Purpose",
+            "zh": "目的"
+          },
+          {
+            "en": "Expected",
+            "zh": "预期"
+          }
+        ],
+        "rows": [
+          [
+            "3, 6, 9",
+            "Normal\n正常",
+            "6.0; Met\n6.0；达标"
+          ],
+          [
+            "0, 0, 0",
+            "Valid lower extreme\n有效下极端",
+            "0.0; Below\n0.0；未达标"
+          ],
+          [
+            "10, 10, 10",
+            "Valid upper extreme\n有效上极端",
+            "10.0; Met\n10.0；达标"
+          ],
+          [
+            "-1, 6, 6, 6",
+            "Exceptional then valid\n异常后有效",
+            "Reject -1; 6.0; Met\n拒绝-1；6.0；达标"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Choose a revealing test",
+        "zh": "选择能暴露问题的测试"
+      },
+      "body": [
+        {
+          "en": "A test should separate correct and plausible wrong behaviour.",
+          "zh": "测试应区分正确行为与看似合理的错误行为。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "All three datasets are valid inputs, but they are not equally useful for this particular defect. The wrong operator differs only at equality. Choose a dataset whose mean is exactly six, and predict both versions before running. This links a test directly to the requirement it protects.",
+          "zh": "三组数据都是有效输入，但对这个缺陷的作用不同。错误运算符仅在相等时产生差异。选择平均值恰好6的数据，运行前预测两个版本。这使测试直接对应所保护的要求。"
+        },
+        "ask": {
+          "en": "Why does 7, 7, 7 fail to reveal this defect?",
+          "zh": "为什么7、7、7不能暴露此缺陷？"
+        },
+        "expected": {
+          "en": "Both > and >= accept a mean of 7.",
+          "zh": "> 与 >= 都接受平均值7。"
+        },
+        "if_wrong": {
+          "en": "Compare correct and wrong predicates on the same mean.",
+          "zh": "用同一平均值比较正确与错误条件。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "total = 0\nfor entry in range(3):\n    score = int(input())\n    while score < 0 or score > 10:\n        score = int(input())\n    total = total + score\naverage = total / 3\nprint(average)\nif average >= 6:\n    print(\"Met\")\nelse:\n    print(\"Below\")",
+          "stdin": [
+            "6",
+            "6",
+            "6"
+          ],
+          "stdout": "6.0\nMet\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "15-Q4",
+          "prompt": {
+            "en": "Which test best exposes a target condition written > 6 instead of >= 6?",
+            "zh": "哪个测试最能暴露将目标条件 >= 6 错写成 > 6？"
+          },
+          "hint": {
+            "en": "Choose a mean exactly at the decision boundary.",
+            "zh": "选择平均值恰好等于判断边界的情况。"
+          },
+          "answer": {
+            "en": "6, 6, 6. Its mean is exactly 6, so the intended program reports Met but the wrong > condition reports Below.",
+            "zh": "6、6、6。平均值恰好6，正确程序报告 Met，错误的 > 条件报告 Below。"
+          },
+          "options": [
+            {
+              "en": "7, 7, 7",
+              "zh": "7、7、7"
+            },
+            {
+              "en": "6, 6, 6",
+              "zh": "6、6、6"
+            },
+            {
+              "en": "3, 3, 3",
+              "zh": "3、3、3"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Equality distinguishes the versions",
+        "zh": "相等区分两个版本"
+      },
+      "body": [
+        {
+          "en": "At mean 6: >= gives Met; > would give Below.",
+          "zh": "平均值6时：>= 得到 Met；> 会得到 Below。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A good test need not use complicated data. Three sixes isolate the equality boundary clearly. We should still run other tests for input endpoints and retries, because this one protects only the target decision. Passing one revealing test does not prove every requirement has been satisfied.",
+          "zh": "好测试不必复杂。三个6清楚隔离了相等边界。仍应测试输入端点与重试，因为这一题只保护达标判断。通过一个有用测试，不代表所有要求都满足。"
+        },
+        "ask": {
+          "en": "Does this test prove -1 is rejected?",
+          "zh": "这个测试能证明-1被拒绝吗？"
+        },
+        "expected": {
+          "en": "No; it contains no invalid entry.",
+          "zh": "不能；没有无效输入。"
+        },
+        "if_wrong": {
+          "en": "Match each requirement to at least one relevant test.",
+          "zh": "让每项要求对应至少一个相关测试。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Evaluate against the specification",
+        "zh": "依据规格评价"
+      },
+      "body": [
+        {
+          "en": "Professional: evaluation judges the solution against stated requirements and test evidence.",
+          "zh": "专业说法：评价依据明确要求和测试证据判断解决方案。"
+        },
+        {
+          "en": "Plainly: did it do the promised job, and what is still limited?",
+          "zh": "通俗说法：是否完成承诺的工作，还存在哪些限制？"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Evaluation is more than saying a program is good or attractive. Link a claim to a requirement and a test result. The program may meet its numeric range rule while still assuming integer text. That is a documented limitation, not evidence that all possible input is handled. Improvements should target a specific need.",
+          "zh": "评价不只是说程序好或漂亮。要把结论与要求、测试结果连接。程序可能满足数值范围规则，但仍假设整数字符串。这是应记录的限制，不能说明所有输入都能处理。改进应针对具体需要。"
+        },
+        "ask": {
+          "en": "What limitation remains despite passing the numeric tests?",
+          "zh": "通过数值测试后仍有什么限制？"
+        },
+        "expected": {
+          "en": "Non-integer text is not handled by this version.",
+          "zh": "此版本不处理不能转整数的文本。"
+        },
+        "if_wrong": {
+          "en": "Avoid a claim such as “fully robust” without testing and implementation for it.",
+          "zh": "未实现并测试就不要声称“完全稳健”。"
+        }
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Write an evidence-based judgement",
+        "zh": "写有证据的判断"
+      },
+      "body": [
+        {
+          "en": "Use a result, not an unsupported adjective.",
+          "zh": "使用结果，不作无依据形容。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Ask for two sentences: one supported success and one precise limitation. The learner should refer to the actual input sequence and expected behaviour, not invent a screenshot or test they never ran. A proposed improvement can follow, but it must not be reported as already implemented.",
+          "zh": "要求两句话：有支持的成功，以及明确限制。应引用实际输入序列与预期行为，不编造从未运行的截图或测试。可以提出改进，但不能说成已经实现。"
+        },
+        "ask": {
+          "en": "Can a planned improvement be counted as a current feature?",
+          "zh": "计划改进能算现有功能吗？"
+        },
+        "expected": {
+          "en": "No.",
+          "zh": "不能。"
+        },
+        "if_wrong": {
+          "en": "Use separate wording for observed behaviour and proposed change.",
+          "zh": "用不同表述区分已观察行为与建议修改。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "total = 0\nfor entry in range(3):\n    score = int(input())\n    while score < 0 or score > 10:\n        score = int(input())\n    total = total + score\naverage = total / 3\nprint(average)\nif average >= 6:\n    print(\"Met\")\nelse:\n    print(\"Below\")",
+          "stdin": [
+            "-1",
+            "6",
+            "6",
+            "6"
+          ],
+          "stdout": "6.0\nMet\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "15-Q5",
+          "prompt": {
+            "en": "Improve this evaluation: “It works.” Use the rejected -1 test and one limitation.",
+            "zh": "改进评价“能用”。使用拒绝-1的测试，并指出一个限制。"
+          },
+          "hint": {
+            "en": "Name a requirement, observed evidence and what the test does not establish.",
+            "zh": "指出要求、观察证据，以及测试不能证明什么。"
+          },
+          "answer": {
+            "en": "The -1, 6, 6, 6 test rejects -1 and produces 6.0/Met, supporting range validation and accepted-score counting. It does not show safe handling of non-integer text.",
+            "zh": "-1、6、6、6测试拒绝-1并得到6.0/Met，支持范围验证与接受分数计数正确。但不能说明能安全处理非整数字符串。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 1: predict a complete case",
+        "zh": "离堂检查1：预测完整情况"
+      },
+      "body": [
+        {
+          "en": "All three given inputs are valid.",
+          "zh": "给定三个输入都有效。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This fresh case checks whether the learner can connect the full data path without copying a prior trace. They should account for accumulation, the nonzero count and the inclusive decision. Record which parts were independent. No new syntax is needed; this is an application of the assembled design.",
+          "zh": "新情况检查能否连贯理解完整数据流程，而不照抄旧跟踪。要说明累计、非零数量和包含相等的判断。分别记录独立完成部分。不需新语法，这是已组合设计的应用。"
+        },
+        "ask": {
+          "en": "Why is a mean exactly 6 accepted?",
+          "zh": "为什么平均值恰好6也达标？"
+        },
+        "expected": {
+          "en": "The stated requirement is at least 6.",
+          "zh": "明确要求是至少6。"
+        },
+        "if_wrong": {
+          "en": "After the attempt, map each result back to one design stage.",
+          "zh": "作答后把每个结果对应回设计阶段。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "total = 0\nfor entry in range(3):\n    score = int(input())\n    while score < 0 or score > 10:\n        score = int(input())\n    total = total + score\naverage = total / 3\nprint(average)\nif average >= 6:\n    print(\"Met\")\nelse:\n    print(\"Below\")",
+          "stdin": [
+            "10",
+            "2",
+            "6"
+          ],
+          "stdout": "6.0\nMet\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "15-E1",
+          "prompt": {
+            "en": "Independently: for inputs 10, 2, 6, predict total, mean and target output. Explain equality.",
+            "zh": "独立完成：输入10、2、6，预测总和、平均值与达标输出，并解释相等情况。"
+          },
+          "hint": {
+            "en": "After trying, sum accepted values before dividing.",
+            "zh": "先尝试；需要时先求接受值的和再除。"
+          },
+          "answer": {
+            "en": "Total 18, mean 6.0, output Met. At least 6 includes equality.",
+            "zh": "总和18，平均值6.0，输出 Met。“至少6”包括相等。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 2: justify test data",
+        "zh": "离堂检查2：说明测试数据"
+      },
+      "body": [
+        {
+          "en": "Give value, category and expected action.",
+          "zh": "给出数值、类别与预期操作。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The exit focuses on test purpose rather than memorised labels. Accept either valid endpoint and either outside side. The learner must state what the program should do. A test value alone is incomplete evidence, and an invalid value should not be described as a valid extreme merely because it is close to a boundary.",
+          "zh": "本题关注测试目的，不是背类别。接受任一有效端点和任一范围外方向，但必须说程序应如何行动。只有测试值不构成完整证据；无效值不能因靠近边界就叫有效极端值。"
+        },
+        "ask": {
+          "en": "Is 11 extreme valid data for a 0–10 range?",
+          "zh": "对0至10范围，11是有效极端数据吗？"
+        },
+        "expected": {
+          "en": "No; it is exceptional invalid data.",
+          "zh": "不是；它是异常无效数据。"
+        },
+        "if_wrong": {
+          "en": "After recording, draw the accepted interval and place both tests.",
+          "zh": "记录后画允许区间，放入两个测试。"
+        }
+      },
+      "questions": [
+        {
+          "id": "15-E2",
+          "prompt": {
+            "en": "Independently: give one valid extreme input test and one exceptional numeric test for the score rule. State expected behaviour.",
+            "zh": "独立完成：给分数规则一个有效极端测试和一个异常数值测试，并写预期行为。"
+          },
+          "hint": {
+            "en": "Separate valid endpoints from values outside the range.",
+            "zh": "区分有效端点与范围外值。"
+          },
+          "answer": {
+            "en": "For example 10 is a valid extreme and is accepted; 11 is exceptional and triggers another input. A full run must still obtain three accepted scores.",
+            "zh": "例如10是有效极端值，应接受；11是异常值，应触发重输。完整运行仍必须取得三个接受分数。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Review the evidence chain",
+        "zh": "核对证据链"
+      },
+      "body": [
+        {
+          "en": "E1: total 18, mean 6.0, Met.",
+          "zh": "E1：总和18、平均值6.0、Met。"
+        },
+        {
+          "en": "E2: a valid endpoint is accepted; an outside value causes retry.",
+          "zh": "E2：有效端点接受；范围外值重试。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Both answers should connect back to a written requirement. One predicts a complete result, the other selects tests for input suitability. If either needs support, note the specific missing connection. Do not infer overall examination readiness from one completed small program or from these two exit answers.",
+          "zh": "两题答案都应回到书面要求。一题预测完整结果，另一题为输入适合性选测试。需要帮助时记录缺失的具体连接。不要从一个完成的小程序或两道离堂答案推断整体考试准备度。"
+        },
+        "ask": {
+          "en": "Which requirement did each answer address?",
+          "zh": "每个答案对应哪项要求？"
+        },
+        "expected": {
+          "en": "Mean/target decision and score-range validation.",
+          "zh": "平均值/达标判断，以及分数范围验证。"
+        },
+        "if_wrong": {
+          "en": "Return to the requirement list rather than adding unrelated features.",
+          "zh": "回到要求清单，不增加无关功能。"
+        }
+      }
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Preserve a small evidence record",
+        "zh": "保留简短证据记录"
+      },
+      "body": [
+        {
+          "en": "If agreed: one test record and one evaluation paragraph.",
+          "zh": "若已约定：一份测试记录与一段评价。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Keep the follow-up small. Run one chosen test, save its actual output and compare it with the prediction. On another day, explain one supported success and one limitation. Include brief instructions stating the integer-input assumption. These records are practice evidence, not a substitute for school assessment procedures.",
+          "zh": "后续任务保持小型。运行一个选定测试，保留实际输出并与预测比较。另一天解释一个有证据的成功和一个限制。附简短说明，写明整数字符串假设。这些是练习证据，不替代学校评估程序。"
+        },
+        "ask": {
+          "en": "What should a user instruction say about allowed scores?",
+          "zh": "使用说明应怎样描述允许分数？"
+        },
+        "expected": {
+          "en": "Enter whole numbers from 0 to 10; out-of-range numeric entries are retried.",
+          "zh": "输入0至10整数；范围外数值会要求重输。"
+        },
+        "if_wrong": {
+          "en": "Do not promise support for words if the program does not handle them.",
+          "zh": "程序未处理单词时不要承诺支持。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Combine text and a numeric result",
+        "zh": "组合文本与数值结果"
+      },
+      "body": [
+        {
+          "en": "Concatenation joins strings; str converts a value to text.",
+          "zh": "拼接连接字符串；str 把值转成文本。"
+        },
+        {
+          "en": "Blue total: 18 means the Blue team total is 18.",
+          "zh": "Blue total: 18 表示蓝队总分18。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "A readable message combines a team label with a result. Python string concatenation requires strings on both sides, so str converts the integer before joining. The spaces and colon come from the literal text. This changes presentation, not the numeric total used for calculations.",
+          "zh": "可读信息把队伍标签与结果组合。Python 字符串拼接要求两侧都是字符串，因此先用 str 转整数。空格和冒号来自字面文本。这改变显示形式，不改变计算使用的数值总和。"
+        },
+        "ask": {
+          "en": "Does str(total) replace total with a string here?",
+          "zh": "这里 str(total) 会把 total 替换为字符串吗？"
+        },
+        "expected": {
+          "en": "No; the returned text is used to build message.",
+          "zh": "不会；返回文本用于构建 message。"
+        },
+        "if_wrong": {
+          "en": "Separate conversion result from assignment target.",
+          "zh": "区分转换结果与赋值目标。"
+        }
+      },
+      "code": "team = \"Blue\"\ntotal = 18\nmessage = team + \" total: \" + str(total)\nprint(message)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "team = \"Blue\"\ntotal = 18\nmessage = team + \" total: \" + str(total)\nprint(message)",
+          "stdin": [],
+          "stdout": "Blue total: 18\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Round only when the output asks for it",
+        "zh": "输出要求需要时才舍入"
+      },
+      "body": [
+        {
+          "en": "round(7.236, 2) returns 7.24.",
+          "zh": "round(7.236, 2) 返回7.24。"
+        },
+        {
+          "en": "A numeric result is not the same as fixed-width formatting.",
+          "zh": "数值结果不等于固定宽度格式。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Rounding is a separate output decision. The supplied decimal places argument controls the requested precision for this non-tie example. Do not round intermediate totals unnecessarily, and do not claim round always prints two digits after the decimal point. Python’s exact half-way behaviour also needs care if such examples are introduced.",
+          "zh": "舍入是独立输出决定。本非中点例子用小数位参数控制要求精度。不要无谓舍入中间总和，也不要说 round 总会显示两位小数。若引入恰好中点的例子，还需注意 Python 的具体规则。"
+        },
+        "ask": {
+          "en": "Should we round the total before calculating the mean here?",
+          "zh": "这里应先舍入总和再算平均值吗？"
+        },
+        "expected": {
+          "en": "No; no such requirement is given.",
+          "zh": "不应；没有给出此要求。"
+        },
+        "if_wrong": {
+          "en": "Link every formatting change to the stated requirement.",
+          "zh": "让每项格式变化对应明确要求。"
+        }
+      },
+      "code": "value = 7.236\nprint(round(value, 2))",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "value = 7.236\nprint(round(value, 2))",
+          "stdin": [],
+          "stdout": "7.24\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Random has a range, not a fixed answer",
+        "zh": "随机值有范围，没有固定答案"
+      },
+      "body": [
+        {
+          "en": "randint(1, 6) returns an integer from 1 to 6 inclusive.",
+          "zh": "randint(1, 6) 返回1至6整数，包括两端。"
+        },
+        {
+          "en": "The printed check is True; the actual roll varies.",
+          "zh": "显示的范围判断为 True；实际 roll 会变化。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Random integer generation is another predefined operation. randint includes both endpoints, unlike range’s excluded stop. We cannot predict the next generated roll from this program, but we can state and test its permitted range. This is separate support; replacing real entered scores with random scores would violate our main project requirement.",
+          "zh": "随机整数生成是另一种预定义操作。randint 包括两端，区别于 range 不包括停止值。不能从本程序预测下一个随机结果，但能说明并检查允许范围。这是独立支持；把真实输入成绩换成随机成绩会违反主项目要求。"
+        },
+        "ask": {
+          "en": "Is 6 a possible randint result?",
+          "zh": "randint 可能得到6吗？"
+        },
+        "expected": {
+          "en": "Yes.",
+          "zh": "可能。"
+        },
+        "if_wrong": {
+          "en": "Compare inclusive randint endpoints with excluded range stop explicitly.",
+          "zh": "明确比较 randint 包括端点与 range 排除停止值。"
+        }
+      },
+      "code": "import random\nroll = random.randint(1, 6)\nprint(1 <= roll <= 6)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import random\nroll = random.randint(1, 6)\nprint(1 <= roll <= 6)",
+          "stdin": [],
+          "stdout": "True\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Describe quality precisely",
+        "zh": "准确描述质量"
+      },
+      "body": [
+        {
+          "en": "Readability: meaningful names and clear structure.",
+          "zh": "可读性：有意义命名与清楚结构。"
+        },
+        {
+          "en": "Robustness: appropriate behaviour for unsuitable input within scope.",
+          "zh": "稳健性：在规定范围内妥善处理不合适输入。"
+        },
+        {
+          "en": "Fitness for purpose: meets the stated task.",
+          "zh": "适用性：满足明确任务。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "These quality terms need examples. total is clearer than an unrelated letter because it describes the stored result. Retrying numeric values outside the range improves robustness within the stated input assumption. Neither feature proves the program meets every requirement; fitness for purpose still needs evidence from relevant tests.",
+          "zh": "这些质量术语需要例子。total 描述保存结果，比无关字母清楚。重试范围外数值提高了明确输入假设内的稳健性。但两者都不能证明满足所有要求；适用性仍需相关测试证据。"
+        },
+        "ask": {
+          "en": "Give one readability improvement that does not change output.",
+          "zh": "给一个不改变输出的可读性改进。"
+        },
+        "expected": {
+          "en": "Use a meaningful variable name or clarify a comment.",
+          "zh": "使用有意义变量名或改清楚注释。"
+        },
+        "if_wrong": {
+          "en": "Do not confuse attractive formatting with proven correctness.",
+          "zh": "不要把漂亮格式与已证明正确混为一谈。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Read structured design pseudocode",
+        "zh": "阅读结构化设计伪代码"
+      },
+      "body": [
+        {
+          "en": "Design pseudocode: not official N5 reference syntax and not runnable Python.",
+          "zh": "设计伪代码：不是官方 N5 参考语法，也不能当 Python 运行。"
+        },
+        {
+          "en": "Indentation groups repeated work before final reporting.",
+          "zh": "缩进组合重复工作，之后再最终报告。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Pseudocode expresses an algorithm in structured, language-independent words. Identify the repeated group and the actions afterward. This example is ordinary design pseudocode, not the official reference language. It is one possible design representation; you are not required to produce every representation for one task.",
+          "zh": "伪代码用有结构、独立于编程语言的文字表达算法。识别重复组与之后动作。本例是普通设计伪代码，不是官方参考语言。它是一种可选设计表示，不要求一个任务同时产出全部表示。"
+        },
+        "ask": {
+          "en": "Which reports occur outside repetition?",
+          "zh": "哪些报告在重复之外？"
+        },
+        "expected": {
+          "en": "The mean and whether the target is met.",
+          "zh": "平均值与是否达标。"
+        },
+        "if_wrong": {
+          "en": "Match each grouped design action with the equivalent Python block.",
+          "zh": "将每个分组设计动作与对应 Python 代码块比较。"
+        }
+      },
+      "code": "Start total at 0\nRepeat three times:\n    Read an integer score\n    While score is outside 0 to 10:\n        Read another integer score\n    Add the accepted score to total\nCalculate mean as total divided by 3\nDisplay the mean\nDisplay whether the mean is at least 6",
+      "code_language": "text"
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Read a software screen wireframe",
+        "zh": "阅读软件界面线框图"
+      },
+      "body": [
+        {
+          "en": "A wireframe plans positions and purposes of interface elements.",
+          "zh": "线框图规划界面元素的位置与用途。"
+        },
+        {
+          "en": "It shows input/output layout, not internal control flow.",
+          "zh": "它展示输入输出布局，不展示内部控制流程。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Sketch a score field near a submit control, an error area beneath it and a results area for mean and target status. Each element serves a requirement. A wireframe resembles a room layout: positions and functions come before decoration. It does not implement validation or prove the program works.",
+          "zh": "在分数框旁画提交控件，下方留错误区，再留平均值与达标状态结果区。每个元素对应要求。线框图像房间布局，先考虑位置与功能，再考虑装饰。它不实现验证，也不能证明程序能用。"
+        },
+        "ask": {
+          "en": "Which element tells the user a score is outside the range?",
+          "zh": "哪个元素告诉用户分数超出范围？"
+        },
+        "expected": {
+          "en": "The error-message area near the input.",
+          "zh": "输入附近的错误信息区。"
+        },
+        "if_wrong": {
+          "en": "Distinguish a screen location from a decision diamond or code statement.",
+          "zh": "区分屏幕位置、判断菱形与代码语句。"
+        }
+      },
+      "visual": {
+        "type": "grid",
+        "headers": [
+          {
+            "en": "Screen area",
+            "zh": "屏幕区域"
+          },
+          {
+            "en": "Element",
+            "zh": "元素"
+          },
+          {
+            "en": "Purpose",
+            "zh": "用途"
+          }
+        ],
+        "rows": [
+          [
+            "Top\n上方",
+            "Score entry + Submit\n分数输入＋提交",
+            "Enter one score\n输入一个分数"
+          ],
+          [
+            "Below input\n输入下方",
+            "Error message\n错误信息",
+            "Explain rejection\n说明拒绝原因"
+          ],
+          [
+            "Result area\n结果区",
+            "Mean display\n平均值显示",
+            "Report the mean\n报告平均值"
+          ],
+          [
+            "Result area\n结果区",
+            "Target status\n达标状态",
+            "Report Met or Below\n报告达标或未达标"
+          ]
+        ],
+        "drawing": {
+          "width": 574,
+          "height": 470,
+          "nodes": [
+            {
+              "x": 10,
+              "y": 20,
+              "w": 554,
+              "h": 430,
+              "label": {
+                "en": "",
+                "zh": ""
+              },
+              "shape": "rect",
+              "fill": "white"
+            },
+            {
+              "x": 35,
+              "y": 40,
+              "w": 504,
+              "h": 63,
+              "label": {
+                "en": "Score summary",
+                "zh": "成绩汇总"
+              },
+              "shape": "rect",
+              "fill": "white"
+            },
+            {
+              "x": 34,
+              "y": 130,
+              "w": 120,
+              "h": 58,
+              "label": {
+                "en": "Score",
+                "zh": "分数"
+              },
+              "shape": "rect",
+              "fill": "white"
+            },
+            {
+              "x": 170,
+              "y": 130,
+              "w": 175,
+              "h": 58,
+              "label": {
+                "en": "...",
+                "zh": "..."
+              },
+              "shape": "rect",
+              "fill": "white"
+            },
+            {
+              "x": 371,
+              "y": 130,
+              "w": 170,
+              "h": 58,
+              "label": {
+                "en": "Submit",
+                "zh": "提交"
+              },
+              "shape": "rect",
+              "fill": "pale"
+            },
+            {
+              "x": 34,
+              "y": 215,
+              "w": 507,
+              "h": 60,
+              "label": {
+                "en": "Error message",
+                "zh": "错误信息"
+              },
+              "shape": "rect",
+              "fill": "rose"
+            },
+            {
+              "x": 34,
+              "y": 319,
+              "w": 240,
+              "h": 90,
+              "label": {
+                "en": "Mean: —",
+                "zh": "平均值：—"
+              },
+              "shape": "rect",
+              "fill": "white"
+            },
+            {
+              "x": 300,
+              "y": 319,
+              "w": 241,
+              "h": 90,
+              "label": {
+                "en": "Target: —",
+                "zh": "达标状态：—"
+              },
+              "shape": "rect",
+              "fill": "white"
+            }
+          ],
+          "lines": [
+            {
+              "x1": 34,
+              "y1": 297,
+              "x2": 541,
+              "y2": 297,
+              "arrow": false
+            }
+          ],
+          "labels": []
+        }
+      }
+    }
+  ]
+}

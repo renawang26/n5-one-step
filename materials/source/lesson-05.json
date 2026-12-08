@@ -1,0 +1,1254 @@
+{
+  "id": "05",
+  "number": 5,
+  "route": "core",
+  "title": {
+    "en": "Repeat a fixed number of times",
+    "zh": "按固定次数重复"
+  },
+  "strapline": {
+    "en": "Count the repeats; follow the changing value",
+    "zh": "数清重复次数，跟踪变化的值"
+  },
+  "date": "2027-01-23",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Trace a fixed loop and its complete output",
+      "zh": "跟踪固定次数循环及完整输出"
+    },
+    {
+      "en": "Write a loop with correct range and indentation",
+      "zh": "用正确范围与缩进编写循环"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Assignment, arithmetic updates and indentation",
+      "zh": "赋值、算术更新与缩进"
+    }
+  ],
+  "website_topics": [
+    "sdd-loops",
+    "sdd-assignment",
+    "exam-trace"
+  ],
+  "overview": {
+    "en": "One main skill: fixed repetition. Familiar assignments are repeated; arrays and conditional loops wait for later lessons.",
+    "zh": "一个主技能：固定重复。重复熟悉的赋值；数组与条件循环留待后课。"
+  },
+  "slow_route": {
+    "en": "Secure range(3) and one printed value first; postpone variable updates if repeat count is uncertain.",
+    "zh": "先稳固 range(3) 与单个输出；若次数不明确，暂缓变量更新。"
+  },
+  "fast_route": {
+    "en": "Use zero-repeat and design support after core success; do not add arrays yet.",
+    "zh": "核心成功后使用零次重复与设计支持；暂不增加数组。"
+  },
+  "timing": [
+    {
+      "minutes": "0–8",
+      "activity": {
+        "en": "Retrieve earlier learning",
+        "zh": "提取先前所学"
+      }
+    },
+    {
+      "minutes": "8–20",
+      "activity": {
+        "en": "Explain and practise the first small step",
+        "zh": "讲解并练习第一个小步骤"
+      }
+    },
+    {
+      "minutes": "20–32",
+      "activity": {
+        "en": "Explain and practise the next small step",
+        "zh": "讲解并练习下一个小步骤"
+      }
+    },
+    {
+      "minutes": "32–47",
+      "activity": {
+        "en": "Apply independently and discuss reasoning",
+        "zh": "独立应用并讨论理由"
+      }
+    },
+    {
+      "minutes": "47–55",
+      "activity": {
+        "en": "Complete fresh exit questions",
+        "zh": "完成新的离堂检查题"
+      }
+    },
+    {
+      "minutes": "55–60",
+      "activity": {
+        "en": "Review evidence and agree short follow-up",
+        "zh": "回顾证据并约定简短课后任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Check repeat count, block membership and changing values on a fresh example, then revisit after a gap.",
+    "zh": "用新例子检查次数、代码块归属和数值变化，再间隔后复查。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: about 15 minutes predicting small range outputs before running.",
+      "zh": "若已约定：约15分钟先预测小型 range 输出，再运行。"
+    },
+    {
+      "en": "Another short session: write a four-repeat program and explain its stop value.",
+      "zh": "另一次短练习：写重复四次的程序，并解释停止值。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Software design and development: skills, knowledge and understanding"
+    },
+    {
+      "title": "Python tutorial: control flow",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "section": "if, for and range"
+    },
+    {
+      "title": "Python built-in functions",
+      "url": "https://docs.python.org/3/library/functions.html",
+      "section": "input, int, float, str, len and round as used"
+    }
+  ],
+  "coverage": [
+    "CORE: fixed loops, range start/stop, loop variable, indentation, tracing and off-by-one errors",
+    "SUPPORT: zero iterations, English design algorithm"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Repeat a fixed number of times",
+        "zh": "按固定次数重复"
+      },
+      "body": [
+        {
+          "en": "One instruction block can run several times.",
+          "zh": "一个指令块可以执行多次。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Programs often repeat the same action. Today we will state how many repetitions are needed and identify exactly which instructions repeat. We begin with a visible output, then reuse the variable updates you already understand inside a loop. Shorter code must still describe precise behaviour.",
+          "zh": "程序经常重复同一动作。今天我们说明重复多少次，并准确识别哪些指令重复。先观察明显输出，再把熟悉的变量更新放进循环。代码变短，行为仍必须精确。"
+        },
+        "ask": {
+          "en": "How could you display 5 three times without a loop?",
+          "zh": "不用循环，怎样显示5三次？"
+        },
+        "expected": {
+          "en": "Write print(5) three times.",
+          "zh": "写三次 print(5)。"
+        },
+        "if_wrong": {
+          "en": "Establish the exact repeated target before shortening it.",
+          "zh": "缩短之前先明确重复目标。"
+        }
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Recall repeated updates",
+        "zh": "回忆连续更新"
+      },
+      "body": [
+        {
+          "en": "The second update uses the first result.",
+          "zh": "第二次更新使用第一次结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Before introducing a loop, check the operation it will repeat. Two updates change four to six and then eight; they do not both start from four. If this is unclear, record current values now so a shorter loop will not hide the same misconception.",
+          "zh": "引入循环前先检查它要重复的操作。两次更新把4变6，再变8，并不是都从4开始。若不明确，现在就记录当前值，避免更短的循环隐藏同样误解。"
+        },
+        "ask": {
+          "en": "What does the second right-hand points read?",
+          "zh": "第二次右侧 points 读取什么？"
+        },
+        "expected": {
+          "en": "6.",
+          "zh": "6。"
+        },
+        "if_wrong": {
+          "en": "Write the first updated value before continuing.",
+          "zh": "继续前写下第一次更新后的值。"
+        }
+      },
+      "code": "points = 4\npoints = points + 2\npoints = points + 2\nprint(points)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "points = 4\npoints = points + 2\npoints = points + 2\nprint(points)",
+          "stdin": [],
+          "stdout": "8\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "05-Q1",
+          "prompt": {
+            "en": "Give the output and the value after each update.",
+            "zh": "给出输出及每次更新后的值。"
+          },
+          "hint": {
+            "en": "Use the current value each time.",
+            "zh": "每次使用当前值。"
+          },
+          "answer": {
+            "en": "The updates produce 6 then 8; output is 8.",
+            "zh": "更新依次得到6、8；输出8。"
+          },
+          "code": "points = 4\npoints = points + 2\npoints = points + 2\nprint(points)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "The current value carries forward",
+        "zh": "当前值继续传递"
+      },
+      "body": [
+        {
+          "en": "4 → 6 → 8; print displays 8.",
+          "zh": "4 → 6 → 8；print 显示8。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A loop will not change the meaning of assignment. It simply arranges for the same statement to execute again. On the second execution, the right side reads the value left by the first. Keep that familiar rule when we shorten the repeated code.",
+          "zh": "循环不改变赋值含义，只安排同一句再次执行。第二次执行时，右侧读取第一次留下的值。缩短重复代码时，继续使用这个熟悉规则。"
+        },
+        "ask": {
+          "en": "Does assignment work differently inside a loop?",
+          "zh": "循环里的赋值规则不同吗？"
+        },
+        "expected": {
+          "en": "No: read, calculate, store.",
+          "zh": "不会：仍是读取、计算、保存。"
+        },
+        "if_wrong": {
+          "en": "Treat repetition separately from arithmetic.",
+          "zh": "把重复与算术分开理解。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "A fixed loop repeats a block",
+        "zh": "固定循环重复代码块"
+      },
+      "body": [
+        {
+          "en": "Professional: execute a block a specified number of times.",
+          "zh": "专业说法：按指定次数执行代码块。"
+        },
+        {
+          "en": "Plainly: repeat these instructions this many times.",
+          "zh": "通俗说法：这些指令重复这么多次。"
+        },
+        {
+          "en": "Indentation shows the block.",
+          "zh": "缩进显示代码块。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A coach can request three identical practice attempts: the count is fixed beforehand. A program follows an exact instruction block each time, unlike a person who might vary an exercise. Python for with range can express this fixed repetition. The analogy explains the count, not human decision-making.",
+          "zh": "教练可以要求做三次同样练习，次数事先固定。但程序每次执行精确的指令块，不像人可能改变练习。Python 的 for 配合 range 可以表达固定重复。类比解释次数，不代表人的自主决定。"
+        },
+        "ask": {
+          "en": "What is fixed before this loop begins?",
+          "zh": "这种循环开始前确定什么？"
+        },
+        "expected": {
+          "en": "The sequence of repetitions.",
+          "zh": "重复的序列。"
+        },
+        "if_wrong": {
+          "en": "Contrast “three times” with “until ready” without adding while syntax.",
+          "zh": "比较“三次”与“直到准备好”，不增加 while 语法。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Three repeats, one block",
+        "zh": "重复三次，一个代码块"
+      },
+      "body": [
+        {
+          "en": "range(3) supplies 0, 1, 2.",
+          "zh": "range(3) 提供0、1、2。"
+        },
+        {
+          "en": "print runs once for each value.",
+          "zh": "每个值使 print 执行一次。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "turn receives zero, one and two in order. Each value leads to one execution of the indented print, so five appears three times. We do not print turn here. Its values mark the repetition sequence even though the displayed number stays the same.",
+          "zh": "turn 依次得到0、1、2。每个值使缩进的 print 执行一次，所以5显示三次。这里不显示 turn。它的值表示重复序列，而显示的数字保持相同。"
+        },
+        "ask": {
+          "en": "Why three repeats when the last turn is 2?",
+          "zh": "最后 turn 是2，为什么重复三次？"
+        },
+        "expected": {
+          "en": "0, 1, 2 are three values.",
+          "zh": "0、1、2是三个值。"
+        },
+        "if_wrong": {
+          "en": "Count listed values, not the last label.",
+          "zh": "数列出的值，不拿最后标签当次数。"
+        }
+      },
+      "code": "for turn in range(3):\n    print(5)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "for turn in range(3):\n    print(5)",
+          "stdin": [],
+          "stdout": "5\n5\n5\n"
+        }
+      ],
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Iteration",
+            "zh": "第几次"
+          },
+          {
+            "en": "turn",
+            "zh": "turn"
+          },
+          {
+            "en": "Output",
+            "zh": "输出"
+          }
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "5"
+          ],
+          [
+            "2",
+            "1",
+            "5"
+          ],
+          [
+            "3",
+            "2",
+            "5"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "A label is not a count",
+        "zh": "标签不等于数量"
+      },
+      "body": [
+        {
+          "en": "Default start: 0. Stop value: excluded.",
+          "zh": "默认从0开始；停止值不包括。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Imagine three practice cards labelled zero, one and two. There are three cards even though the last label is two. That models range(3). The cards are only a learning analogy: range provides a sequence of integers, and Python takes each value in order.",
+          "zh": "想象三张练习卡，标签为0、1、2。最后标签虽为2，仍有三张卡。这说明 range(3)。卡片只是学习类比：range 提供整数序列，Python 按顺序取每个值。"
+        },
+        "ask": {
+          "en": "How many values does range(4) provide?",
+          "zh": "range(4) 提供几个值？"
+        },
+        "expected": {
+          "en": "Four: 0, 1, 2, 3.",
+          "zh": "四个：0、1、2、3。"
+        },
+        "if_wrong": {
+          "en": "List from zero and stop before four.",
+          "zh": "从0列起，在4之前停止。"
+        }
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Print the loop variable",
+        "zh": "显示循环变量"
+      },
+      "body": [
+        {
+          "en": "The body now displays step, not a fixed number.",
+          "zh": "代码块现在显示 step，不是固定数。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The loop still repeats a known number of times, but now the body displays the changing variable. Write every value in order. Do not add the stop simply because it appears in the code. Compare this output with the earlier repeated five to see what changed.",
+          "zh": "循环仍按已知次数重复，但现在显示变化的变量。按顺序写所有值，不要因为停止值出现在代码里就加入输出。与之前重复显示5比较，看看改变了什么。"
+        },
+        "ask": {
+          "en": "Is 4 visited?",
+          "zh": "会访问4吗？"
+        },
+        "expected": {
+          "en": "No.",
+          "zh": "不会。"
+        },
+        "if_wrong": {
+          "en": "Draw four slots and fill them from 0.",
+          "zh": "画四个空格，从0填起。"
+        }
+      },
+      "code": "for step in range(4):\n    print(step)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "for step in range(4):\n    print(step)",
+          "stdin": [],
+          "stdout": "0\n1\n2\n3\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "05-Q2",
+          "prompt": {
+            "en": "Choose the complete output sequence.",
+            "zh": "选择完整输出序列。"
+          },
+          "hint": {
+            "en": "Start at 0; exclude 4.",
+            "zh": "从0开始，不包括4。"
+          },
+          "answer": {
+            "en": "0, 1, 2, 3 on separate lines. The stop 4 is excluded.",
+            "zh": "分行输出0、1、2、3。停止值4不包括。"
+          },
+          "code": "for step in range(4):\n    print(step)",
+          "code_language": "python",
+          "options": [
+            {
+              "en": "1, 2, 3, 4",
+              "zh": "1、2、3、4"
+            },
+            {
+              "en": "0, 1, 2, 3",
+              "zh": "0、1、2、3"
+            },
+            {
+              "en": "0, 1, 2, 3, 4",
+              "zh": "0、1、2、3、4"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Four values from zero",
+        "zh": "从零开始的四个值"
+      },
+      "body": [
+        {
+          "en": "Output: 0, 1, 2, 3.",
+          "zh": "输出：0、1、2、3。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The argument four marks the excluded stop. Starting at zero and increasing by one gives four values before that stop. A one-repeat example helps confirm the rule: range(1) supplies only zero. Count the supplied values whenever the notation feels unfamiliar.",
+          "zh": "参数4标记不包括的停止值。从0开始每次加1，停止前有四个值。一次重复能帮助核对：range(1) 只提供0。表示方式不熟悉时，就数实际提供的值。"
+        },
+        "ask": {
+          "en": "What does range(1) supply?",
+          "zh": "range(1) 提供什么？"
+        },
+        "expected": {
+          "en": "Only 0.",
+          "zh": "只有0。"
+        },
+        "if_wrong": {
+          "en": "Separate repetition count from loop-variable value.",
+          "zh": "区分重复次数与循环变量值。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Choose a start and stop",
+        "zh": "选择起点与停止值"
+      },
+      "body": [
+        {
+          "en": "range(start, stop) includes start and excludes stop.",
+          "zh": "range(start, stop) 包括起点，不包括停止值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Supplying a start changes the first value, but the stop is still excluded. This loop begins at one and stops before four, so it has three iterations. Read both arguments before predicting the count. The repetition rule is unchanged; only the chosen sequence differs.",
+          "zh": "指定起点改变第一个值，但停止值仍不包括。本循环从1开始，在4之前停止，所以执行三次。预测次数前读两个参数。重复规则没有变，只是选择的序列不同。"
+        },
+        "ask": {
+          "en": "Which stop includes 4 when starting at 1?",
+          "zh": "从1开始，哪个停止值能包括4？"
+        },
+        "expected": {
+          "en": "5.",
+          "zh": "5。"
+        },
+        "if_wrong": {
+          "en": "List the target values before choosing the stop.",
+          "zh": "先列目标值，再选择停止值。"
+        }
+      },
+      "code": "for number in range(1, 4):\n    print(number)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "for number in range(1, 4):\n    print(number)",
+          "stdin": [],
+          "stdout": "1\n2\n3\n"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Match the required sequence",
+        "zh": "匹配要求的序列"
+      },
+      "body": [
+        {
+          "en": "Check the first and last supplied values.",
+          "zh": "检查提供的第一个与最后一个值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Work backward from the exact target. Two must be first, and four must still be visited. A stop of four is too early. Check the entire sequence rather than judging only the start argument. Explain one rejected option so your reasoning is visible.",
+          "zh": "从精确目标倒推。2必须第一个，4也必须访问。停止值4太早。检查整个序列，不只判断起点。解释一个错误选项，使推理清楚可见。"
+        },
+        "ask": {
+          "en": "Which option misses 4?",
+          "zh": "哪个选项漏掉4？"
+        },
+        "expected": {
+          "en": "range(2, 4).",
+          "zh": "range(2, 4)。"
+        },
+        "if_wrong": {
+          "en": "Expand each candidate into a short sequence.",
+          "zh": "把每个选项展开为短序列。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "for number in range(2, 5):\n    print(number)",
+          "stdin": [],
+          "stdout": "2\n3\n4\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "05-Q3",
+          "prompt": {
+            "en": "Which range supplies exactly 2, 3, 4?",
+            "zh": "哪个 range 恰好提供2、3、4？"
+          },
+          "hint": {
+            "en": "The last required value must come before the stop.",
+            "zh": "最后需要的值必须在停止值之前。"
+          },
+          "answer": {
+            "en": "range(2, 5): includes 2 and excludes 5.",
+            "zh": "range(2, 5)：包括2，不包括5。"
+          },
+          "options": [
+            {
+              "en": "range(2, 4)",
+              "zh": "range(2, 4)"
+            },
+            {
+              "en": "range(2, 5)",
+              "zh": "range(2, 5)"
+            },
+            {
+              "en": "range(3, 5)",
+              "zh": "range(3, 5)"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Count the actual values",
+        "zh": "数实际提供的值"
+      },
+      "body": [
+        {
+          "en": "Start 2, stop 5: visit 2, 3, 4.",
+          "zh": "起点2，停止值5：访问2、3、4。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "For this increasing-by-one sequence, the excluded stop is one beyond the final required value. There are three iterations, not five, because the sequence does not start at zero. Listing the values is useful evidence whenever a supplied start makes the count less obvious.",
+          "zh": "对每次加1的序列，不包括的停止值比最后要求值大1。这里三次，不是五次，因为不是从0开始。指定起点后次数不够明显时，列出值就是有用证据。"
+        },
+        "ask": {
+          "en": "Why not five iterations?",
+          "zh": "为什么不是五次？"
+        },
+        "expected": {
+          "en": "The sequence starts at 2.",
+          "zh": "序列从2开始。"
+        },
+        "if_wrong": {
+          "en": "Count 2, 3, 4 explicitly.",
+          "zh": "明确数2、3、4。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Repeat an update, then display",
+        "zh": "重复更新，再显示"
+      },
+      "body": [
+        {
+          "en": "energy: 2 → 4 → 6 → 8.",
+          "zh": "energy：2 → 4 → 6 → 8。"
+        },
+        {
+          "en": "The final print runs once after the loop.",
+          "zh": "最后 print 在循环后执行一次。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The initial assignment happens before repetition. Three iterations add two to the current energy, producing four, six and eight. The unindented print is reached after all iterations, so only eight is displayed. Internal changes still matter even when the program does not print them.",
+          "zh": "初始赋值发生在重复前。三次各给当前 energy 加2，得到4、6、8。未缩进的 print 在全部重复后执行，所以只显示8。即使程序没显示，中间变化仍重要。"
+        },
+        "ask": {
+          "en": "How many times does print execute?",
+          "zh": "print 执行几次？"
+        },
+        "expected": {
+          "en": "Once.",
+          "zh": "一次。"
+        },
+        "if_wrong": {
+          "en": "Compare its indentation with the repeated assignment.",
+          "zh": "比较它与重复赋值的缩进。"
+        }
+      },
+      "code": "energy = 2\nfor turn in range(3):\n    energy = energy + 2\nprint(energy)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "energy = 2\nfor turn in range(3):\n    energy = energy + 2\nprint(energy)",
+          "stdin": [],
+          "stdout": "8\n"
+        }
+      ],
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Stage",
+            "zh": "阶段"
+          },
+          {
+            "en": "energy",
+            "zh": "energy"
+          }
+        ],
+        "rows": [
+          [
+            "Before loop\n循环前",
+            "2"
+          ],
+          [
+            "After repeat 1\n第1次后",
+            "4"
+          ],
+          [
+            "After repeat 2\n第2次后",
+            "6"
+          ],
+          [
+            "After repeat 3\n第3次后",
+            "8"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Inside or after the loop?",
+        "zh": "在循环内还是循环后"
+      },
+      "body": [
+        {
+          "en": "Indentation determines which instructions repeat.",
+          "zh": "缩进决定哪些指令重复。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This program has one repeated instruction and one continuation afterward. Finish both repetitions before moving to the last line. Do not alternate seven and nine, because nine is outside the repeated block. A correct count with the wrong block still produces an incorrect trace.",
+          "zh": "本程序有一条重复指令和之后的继续指令。完成两次重复再到最后一行。不要交替写7和9，因为9在重复块外。次数对了，但代码块判断错，跟踪仍会错。"
+        },
+        "ask": {
+          "en": "What would make 9 repeat too?",
+          "zh": "怎样让9也重复？"
+        },
+        "expected": {
+          "en": "Indent print(9) into the loop.",
+          "zh": "把 print(9) 缩进循环。"
+        },
+        "if_wrong": {
+          "en": "Mark the block’s left edge before calculating.",
+          "zh": "计算前标出代码块左边界。"
+        }
+      },
+      "code": "for turn in range(2):\n    print(7)\nprint(9)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "for turn in range(2):\n    print(7)\nprint(9)",
+          "stdin": [],
+          "stdout": "7\n7\n9\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "05-Q4",
+          "prompt": {
+            "en": "Give the complete output and explain the final line.",
+            "zh": "给完整输出，并解释最后一行。"
+          },
+          "hint": {
+            "en": "Only the indented print repeats.",
+            "zh": "只有缩进的 print 重复。"
+          },
+          "answer": {
+            "en": "7, 7, 9 on separate lines. The final print executes once after both repeats.",
+            "zh": "分行输出7、7、9。最后 print 在两次重复后执行一次。"
+          },
+          "code": "for turn in range(2):\n    print(7)\nprint(9)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Continue after all repeats",
+        "zh": "全部重复后继续"
+      },
+      "body": [
+        {
+          "en": "Output: 7, 7, then 9.",
+          "zh": "输出：7、7，然后9。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The loop body is a short instruction list executed once per supplied value. When the range is exhausted, execution continues after the loop. Python shows that change of structure by returning to the outer indentation, not by adding an END keyword. Keep Python and design notation distinct.",
+          "zh": "循环体是对每个提供值执行一次的小指令清单。range 用完后，继续执行循环之后的内容。Python 通过恢复外层缩进表示结构变化，不增加 END 关键字。请区分 Python 与设计表示。"
+        },
+        "ask": {
+          "en": "Does this Python loop need END?",
+          "zh": "这个 Python 循环需要 END 吗？"
+        },
+        "expected": {
+          "en": "No.",
+          "zh": "不需要。"
+        },
+        "if_wrong": {
+          "en": "Use indentation to show structure.",
+          "zh": "用缩进显示结构。"
+        }
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Write a loop from a requirement",
+        "zh": "根据要求编写循环"
+      },
+      "body": [
+        {
+          "en": "Separate repeated actions from the final action.",
+          "zh": "区分重复动作与最后动作。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Describe the plan first: visit one through three and display each value, then display zero. Translate that into Python. Even with a correct range, indenting the zero would fail the requirement. Check both the chosen sequence and the block membership before running your program.",
+          "zh": "先描述计划：访问1至3并显示各值，然后显示0。再转成 Python。即使范围正确，把0缩进也不符合要求。运行前同时检查序列与代码块归属。"
+        },
+        "ask": {
+          "en": "Which action runs only once?",
+          "zh": "哪个动作只执行一次？"
+        },
+        "expected": {
+          "en": "The final print(0).",
+          "zh": "最后的 print(0)。"
+        },
+        "if_wrong": {
+          "en": "Write the final instruction at the outer margin first.",
+          "zh": "先在外层位置写最后指令。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "for number in range(1, 4):\n    print(number)\nprint(0)",
+          "stdin": [],
+          "stdout": "1\n2\n3\n0\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "05-Q5",
+          "prompt": {
+            "en": "Write a loop displaying 1, 2, 3, followed by 0 once.",
+            "zh": "写循环显示1、2、3，然后只显示一次0。"
+          },
+          "hint": {
+            "en": "The zero must be outside the block.",
+            "zh": "0必须在代码块外显示。"
+          },
+          "answer": {
+            "en": "Use range(1, 4), print number inside, then print(0) outside. Output is 1, 2, 3, 0.",
+            "zh": "用 range(1, 4)，在块内显示 number，再在块外 print(0)。输出1、2、3、0。"
+          },
+          "answer_code": "for number in range(1, 4):\n    print(number)\nprint(0)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Compare with the target output",
+        "zh": "与目标输出比较"
+      },
+      "body": [
+        {
+          "en": "One repeated block, then one final display.",
+          "zh": "一个重复块，然后一次最后显示。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Every part of the model serves the requirement. Start one selects the first value; stop four includes three but not four; indentation repeats only the variable display. A successful run confirms behaviour for this case, while the explanation shows why the structure produces that behaviour.",
+          "zh": "示范每部分都对应要求：起点1选择首值；停止值4包括3而不包括4；缩进只重复变量显示。成功运行确认此情况的行为，解释则说明结构为什么产生该行为。"
+        },
+        "ask": {
+          "en": "What extra value appears if stop becomes 5?",
+          "zh": "停止值改5会多出哪个值？"
+        },
+        "expected": {
+          "en": "4.",
+          "zh": "4。"
+        },
+        "if_wrong": {
+          "en": "Check the last loop value separately from the final zero.",
+          "zh": "分开检查循环最后值与最后的0。"
+        }
+      },
+      "code": "for number in range(1, 4):\n    print(number)\nprint(0)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "for number in range(1, 4):\n    print(number)\nprint(0)",
+          "stdin": [],
+          "stdout": "1\n2\n3\n0\n"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 1: follow three updates",
+        "zh": "离堂检查1：跟踪三次更新"
+      },
+      "body": [
+        {
+          "en": "Use new numbers without the worked table.",
+          "zh": "使用新数字，不看示范表。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Let the learner choose a trace format without prompting. Check that the initial value is carried through all three iterations and that the print is recognised as outside. Intermediate values help distinguish a reasoned result from a guessed final number. Save hints until the first attempt is recorded.",
+          "zh": "让学生无提示选择跟踪方式。检查初值是否经过三次更新，并认出 print 在外面。中间值帮助区分推理结果与猜中的数字。记录首次尝试后再提示。"
+        },
+        "ask": {
+          "en": "How many updates precede the display?",
+          "zh": "显示前有几次更新？"
+        },
+        "expected": {
+          "en": "Three.",
+          "zh": "三次。"
+        },
+        "if_wrong": {
+          "en": "Afterward, use one row per iteration.",
+          "zh": "之后使用每轮一行的记录。"
+        }
+      },
+      "code": "coins = 1\nfor turn in range(3):\n    coins = coins + 3\nprint(coins)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "coins = 1\nfor turn in range(3):\n    coins = coins + 3\nprint(coins)",
+          "stdin": [],
+          "stdout": "10\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "05-E1",
+          "prompt": {
+            "en": "Independently: give the output and coins after each iteration.",
+            "zh": "独立完成：给输出和每轮后的 coins。"
+          },
+          "hint": {
+            "en": "After trying, list three successive updates if needed.",
+            "zh": "先尝试；需要时列三次连续更新。"
+          },
+          "answer": {
+            "en": "Values after iterations: 4, 7, 10. The only output is 10.",
+            "zh": "每轮后为4、7、10。唯一输出10。"
+          },
+          "code": "coins = 1\nfor turn in range(3):\n    coins = coins + 3\nprint(coins)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 2: choose the stop",
+        "zh": "离堂检查2：选择停止值"
+      },
+      "body": [
+        {
+          "en": "Write and explain rather than copy.",
+          "zh": "独立编写解释，不照抄。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This task checks construction, not just recognising an answer. Ask for a complete Python loop and a reason for its stop. Four separate print statements could produce the required output, but they would not meet the specified loop requirement. Record help before reviewing the solution.",
+          "zh": "本题检查编写，不只识别答案。要求完整 Python 循环及停止值理由。四条单独 print 可以产生要求输出，但不符合指定的循环要求。核对前记录使用的帮助。"
+        },
+        "ask": {
+          "en": "Why is the stop not 4?",
+          "zh": "为什么停止值不是4？"
+        },
+        "expected": {
+          "en": "4 would be excluded and missing.",
+          "zh": "4会被排除，从而漏掉。"
+        },
+        "if_wrong": {
+          "en": "List the target values after the first attempt.",
+          "zh": "首次尝试后再列目标值。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "for number in range(1, 5):\n    print(number)",
+          "stdin": [],
+          "stdout": "1\n2\n3\n4\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "05-E2",
+          "prompt": {
+            "en": "Write a fixed loop displaying 1 through 4 once each. Explain the stop.",
+            "zh": "写固定循环各显示一次1至4，并解释停止值。"
+          },
+          "hint": {
+            "en": "The stop is excluded; use this hint after trying.",
+            "zh": "先尝试；提示是停止值不包括。"
+          },
+          "answer": {
+            "en": "range(1, 5) supplies 1, 2, 3, 4; stop 5 is excluded.",
+            "zh": "range(1, 5) 提供1、2、3、4；停止值5不包括。"
+          },
+          "answer_code": "for number in range(1, 5):\n    print(number)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Exit review",
+        "zh": "离堂核对"
+      },
+      "body": [
+        {
+          "en": "E1: 4 → 7 → 10; print 10 once.",
+          "zh": "E1：4 → 7 → 10；显示10一次。"
+        },
+        {
+          "en": "E2: range(1, 5) visits 1 through 4.",
+          "zh": "E2：range(1, 5) 访问1至4。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Separate evidence into repeat count, block membership and value updates. A learner can be secure in two and need support with one. Use that detail to select a small follow-up rather than repeating the entire lesson. Successful independent work today still needs checking again after a delay.",
+          "zh": "把证据分成重复次数、代码块归属和数值更新。学生可能两项稳，一项需支持。利用细节选择小型巩固，而非重复整课。今天独立成功，仍需间隔后检查。"
+        },
+        "ask": {
+          "en": "Which decision caused any mistake?",
+          "zh": "哪项决定造成错误？"
+        },
+        "expected": {
+          "en": "Identify count, indentation or updating specifically.",
+          "zh": "具体指出次数、缩进或更新。"
+        },
+        "if_wrong": {
+          "en": "Replace “loops are hard” with the missing step.",
+          "zh": "把“循环很难”换成具体缺失步骤。"
+        }
+      }
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Count, block, current value",
+        "zh": "次数、代码块、当前值"
+      },
+      "body": [
+        {
+          "en": "List range values; find the block; trace each turn.",
+          "zh": "列范围值，找代码块，逐轮跟踪。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Three checks make a fixed loop manageable. Range tells us which iterations happen, indentation tells us what happens each time, and assignment updates the current value. Next lesson will reuse this repetition skill to visit a collection of values; today’s structure remains useful rather than being replaced.",
+          "zh": "三个检查使固定循环清楚：range 说明哪些轮次发生，缩进说明每轮动作，赋值更新当前值。下一课复用重复技能访问一组值；今天的结构仍有用，不会被替换。"
+        },
+        "ask": {
+          "en": "Which part tells us what repeats?",
+          "zh": "哪部分告诉我们重复什么？"
+        },
+        "expected": {
+          "en": "The indented block.",
+          "zh": "缩进代码块。"
+        },
+        "if_wrong": {
+          "en": "Draw the block boundary before any calculation.",
+          "zh": "计算前画出代码块边界。"
+        }
+      }
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Short prediction practice",
+        "zh": "简短预测练习"
+      },
+      "body": [
+        {
+          "en": "If agreed: predict, run, then explain any difference.",
+          "zh": "若已约定：预测、运行，再解释差异。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose small loops that fit on paper. One short session can compare two ranges; another can move a print into or out of a loop. Keep the first prediction when the output surprises you. One explained mismatch is more useful than running many programs without examining the reasoning.",
+          "zh": "选择能写在纸上的小循环。一次短练习比较两个范围；另一次把 print 移入或移出循环。输出出乎意料时保留首次预测。解释一个差异，比运行很多程序却不检查推理更有用。"
+        },
+        "ask": {
+          "en": "What should you keep after an incorrect prediction?",
+          "zh": "预测错误后应保留什么？"
+        },
+        "expected": {
+          "en": "The original prediction and explanation of the mismatch.",
+          "zh": "原预测及差异解释。"
+        },
+        "if_wrong": {
+          "en": "Do not erase the evidence of the first attempt.",
+          "zh": "不要擦掉首次尝试的证据。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Zero repetitions is possible",
+        "zh": "可以重复零次"
+      },
+      "body": [
+        {
+          "en": "An empty range skips the block.",
+          "zh": "空范围跳过代码块。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "A fixed loop need not run at least once. range zero supplies no values, so the body is skipped and only the final print runs. This does not stop the entire program. It is a useful check against the assumption that seeing a loop guarantees one execution of its body.",
+          "zh": "固定循环不一定至少执行一次。range(0) 不提供值，因此跳过循环体，只运行最后 print。这不会停止整个程序。它能检查“看到循环就一定执行一次循环体”的错误假设。"
+        },
+        "ask": {
+          "en": "What is the complete output?",
+          "zh": "完整输出是什么？"
+        },
+        "expected": {
+          "en": "9 only.",
+          "zh": "只有9。"
+        },
+        "if_wrong": {
+          "en": "Distinguish zero iterations from no program execution.",
+          "zh": "区分循环零次与整个程序不执行。"
+        }
+      },
+      "code": "for turn in range(0):\n    print(5)\nprint(9)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "for turn in range(0):\n    print(5)\nprint(9)",
+          "stdin": [],
+          "stdout": "9\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Plan before Python syntax",
+        "zh": "先规划，再写 Python"
+      },
+      "body": [
+        {
+          "en": "Ordinary design algorithm: visit 1 to 3, display each, then display 0.",
+          "zh": "普通设计算法：访问1至3，各显示一次，最后显示0。"
+        },
+        {
+          "en": "This is not official N5 reference notation.",
+          "zh": "这不是官方 N5 参考语言。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "A design states required behaviour before syntax details distract us. These are ordinary-language algorithm steps, not official reference-language statements. Match each design action to the Python program: one repeated display and one final display. The design helps reveal whether an instruction was placed inside the wrong block.",
+          "zh": "设计在语法细节分散注意前说明行为。这些是普通语言算法步骤，不是官方参考语言。把每个设计动作与 Python 对应：一个重复显示和一个最后显示。设计帮助发现是否把指令放进错误代码块。"
+        },
+        "ask": {
+          "en": "Which action belongs after repetition?",
+          "zh": "哪个动作属于重复之后？"
+        },
+        "expected": {
+          "en": "Display 0.",
+          "zh": "显示0。"
+        },
+        "if_wrong": {
+          "en": "Use an explicit “after repeating” phrase.",
+          "zh": "使用明确的“重复结束后”表述。"
+        }
+      },
+      "visual": {
+        "type": "flow",
+        "headers": [
+          {
+            "en": "Order",
+            "zh": "顺序"
+          },
+          {
+            "en": "Action",
+            "zh": "动作"
+          }
+        ],
+        "rows": [
+          [
+            "1",
+            "For each value 1 to 3\n对1至3的每个值"
+          ],
+          [
+            "2",
+            "Display that value\n显示该值"
+          ],
+          [
+            "3",
+            "After repetition, display 0\n重复后显示0"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,677 @@
+[
+  {
+    "id": "sdd-ipo",
+    "title": {
+      "en": "Inputs, processes, outputs",
+      "zh": "输入、处理与输出"
+    },
+    "where": {
+      "en": "01; 15 steps 2–5",
+      "zh": "01；15学习步2–5"
+    },
+    "category": {
+      "en": "Core",
+      "zh": "核心"
+    }
+  },
+  {
+    "id": "sdd-cycle",
+    "title": {
+      "en": "The development cycle",
+      "zh": "软件开发周期"
+    },
+    "where": {
+      "en": "15 steps 4–5, 21–22",
+      "zh": "15学习步4–5、21–22"
+    },
+    "category": {
+      "en": "Core",
+      "zh": "核心"
+    }
+  },
+  {
+    "id": "sdd-design",
+    "title": {
+      "en": "Read and design an algorithm",
+      "zh": "阅读与设计算法"
+    },
+    "where": {
+      "en": "15 steps 6–9; support 27 pseudocode, 28 SDD wireframe",
+      "zh": "15学习步6–9；支持27伪代码、28软件线框图"
+    },
+    "category": {
+      "en": "Core + support",
+      "zh": "核心＋支持"
+    }
+  },
+  {
+    "id": "sdd-data-types",
+    "title": {
+      "en": "Choose the right data type",
+      "zh": "选择合适的数据类型"
+    },
+    "where": {
+      "en": "03 support 22–24; 06 support 24",
+      "zh": "03支持22–24；06支持24"
+    },
+    "category": {
+      "en": "Support to schedule",
+      "zh": "支持，须排入检查"
+    }
+  },
+  {
+    "id": "sdd-assignment",
+    "title": {
+      "en": "Assignment and expressions",
+      "zh": "赋值与表达式"
+    },
+    "where": {
+      "en": "01; 03 steps 4–7; 05 repeated updates",
+      "zh": "01；03学习步4–7；05重复更新"
+    },
+    "category": {
+      "en": "Core",
+      "zh": "核心"
+    }
+  },
+  {
+    "id": "sdd-selection",
+    "title": {
+      "en": "Selection and boundaries",
+      "zh": "条件选择与边界"
+    },
+    "where": {
+      "en": "02; 03 steps 8–16; 04",
+      "zh": "02；03学习步8–16；04"
+    },
+    "category": {
+      "en": "Core",
+      "zh": "核心"
+    }
+  },
+  {
+    "id": "sdd-logic",
+    "title": {
+      "en": "AND, OR and NOT",
+      "zh": "AND、OR 和 NOT"
+    },
+    "where": {
+      "en": "04 steps 4–19; 08 validation",
+      "zh": "04学习步4–19；08输入验证"
+    },
+    "category": {
+      "en": "Core",
+      "zh": "核心"
+    }
+  },
+  {
+    "id": "sdd-loops",
+    "title": {
+      "en": "Fixed and conditional loops",
+      "zh": "固定次数循环与条件循环"
+    },
+    "where": {
+      "en": "05 fixed; 08 conditional; 06 traversal",
+      "zh": "05固定；08条件；06遍历"
+    },
+    "category": {
+      "en": "Core",
+      "zh": "核心"
+    }
+  },
+  {
+    "id": "sdd-arrays",
+    "title": {
+      "en": "One-dimensional arrays",
+      "zh": "一维数组"
+    },
+    "where": {
+      "en": "06 steps 4–20; 07; 18",
+      "zh": "06学习步4–20；07；18"
+    },
+    "category": {
+      "en": "Core",
+      "zh": "核心"
+    }
+  },
+  {
+    "id": "sdd-functions",
+    "title": {
+      "en": "Useful predefined functions",
+      "zh": "实用的预定义函数"
+    },
+    "where": {
+      "en": "06 support 22 (length); 07 support 22 (round); 15 support 25 (random)",
+      "zh": "06支持22（长度）；07支持22（舍入）；15支持25（随机）"
+    },
+    "category": {
+      "en": "Core + support",
+      "zh": "核心＋支持"
+    }
+  },
+  {
+    "id": "sdd-validation",
+    "title": {
+      "en": "Keep asking until input is valid",
+      "zh": "重复输入直到有效"
+    },
+    "where": {
+      "en": "08 steps 10–20; 15; 21 timed B",
+      "zh": "08学习步10–20；15；21限时B"
+    },
+    "category": {
+      "en": "Core",
+      "zh": "核心"
+    }
+  },
+  {
+    "id": "sdd-running-total",
+    "title": {
+      "en": "Running totals and averages",
+      "zh": "累计求和与平均值"
+    },
+    "where": {
+      "en": "07; 15; 16; 18; 21–22",
+      "zh": "07；15；16；18；21–22"
+    },
+    "category": {
+      "en": "Core",
+      "zh": "核心"
+    }
+  },
+  {
+    "id": "sdd-errors",
+    "title": {
+      "en": "Find the kind of error",
+      "zh": "识别错误类型"
+    },
+    "where": {
+      "en": "15 steps 12–13; 18 debugging",
+      "zh": "15学习步12–13；18调试"
+    },
+    "category": {
+      "en": "Core + support",
+      "zh": "核心＋支持"
+    }
+  },
+  {
+    "id": "sdd-test-data",
+    "title": {
+      "en": "Normal, extreme and exceptional tests",
+      "zh": "正常、边界与异常测试数据"
+    },
+    "where": {
+      "en": "08 support 24; 15 steps 14–16,20; 16 steps 7–8",
+      "zh": "08支持24；15学习步14–16、20；16学习步7–8"
+    },
+    "category": {
+      "en": "Core + support",
+      "zh": "核心＋支持"
+    }
+  },
+  {
+    "id": "sdd-evaluation",
+    "title": {
+      "en": "Evaluate your own solution",
+      "zh": "评价自己的解决方案"
+    },
+    "where": {
+      "en": "15 steps 17–22 and support 26; 18",
+      "zh": "15学习步17–22及支持26；18"
+    },
+    "category": {
+      "en": "Core + support",
+      "zh": "核心＋支持"
+    }
+  },
+  {
+    "id": "sys-binary",
+    "title": {
+      "en": "Binary: switches into numbers",
+      "zh": "二进制：把 0 和 1 读成数字"
+    },
+    "where": {
+      "en": "09 steps 2–18; 16, 21, 22 fresh checks",
+      "zh": "09学习步2–18；16、21、22新题检查"
+    },
+    "category": {
+      "en": "Core",
+      "zh": "核心"
+    }
+  },
+  {
+    "id": "sys-floating",
+    "title": {
+      "en": "Floating point: two useful parts",
+      "zh": "浮点表示：两个关键部分"
+    },
+    "where": {
+      "en": "09 support 23–24; 16 support; 20 support; 22 step 10",
+      "zh": "09支持23–24；16支持；20支持；22学习步10"
+    },
+    "category": {
+      "en": "Support to schedule",
+      "zh": "支持，须排入检查"
+    }
+  },
+  {
+    "id": "sys-ascii",
+    "title": {
+      "en": "Characters become codes",
+      "zh": "字符如何变成编码"
+    },
+    "where": {
+      "en": "09 support 21–22; 16 support; 20 support; 22 step 9",
+      "zh": "09支持21–22；16支持；20支持；22学习步9"
+    },
+    "category": {
+      "en": "Support to schedule",
+      "zh": "支持，须排入检查"
+    }
+  },
+  {
+    "id": "sys-bitmap",
+    "title": {
+      "en": "Bitmap images: a grid of pixels",
+      "zh": "位图：由像素构成的网格"
+    },
+    "where": {
+      "en": "10 steps 3–8 and exit A; 16, 22 checks",
+      "zh": "10学习步3–8及退出A；16、22检查"
+    },
+    "category": {
+      "en": "Core",
+      "zh": "核心"
+    }
+  },
+  {
+    "id": "sys-vector",
+    "title": {
+      "en": "Vector graphics: objects and attributes",
+      "zh": "矢量图：对象与属性"
+    },
+    "where": {
+      "en": "10 steps 9–16; 16 and 22 checks",
+      "zh": "10学习步9–16；16与22检查"
+    },
+    "category": {
+      "en": "Core",
+      "zh": "核心"
+    }
+  },
+  {
+    "id": "sys-architecture",
+    "title": {
+      "en": "Inside a computer: who does what?",
+      "zh": "计算机内部：谁负责什么？"
+    },
+    "where": {
+      "en": "11 steps 3–11 and exit A; 20, 22 retrieval",
+      "zh": "11学习步3–11及退出A；20、22提取"
+    },
+    "category": {
+      "en": "Core",
+      "zh": "核心"
+    }
+  },
+  {
+    "id": "sys-translators",
+    "title": {
+      "en": "Translators: from code to instructions",
+      "zh": "程序翻译工具：从代码到机器指令"
+    },
+    "where": {
+      "en": "11 steps 12–14 and exit B; support 22",
+      "zh": "11学习步12–14及退出B；支持22"
+    },
+    "category": {
+      "en": "Core + support nuance",
+      "zh": "核心＋支持辨析"
+    }
+  },
+  {
+    "id": "sys-security",
+    "title": {
+      "en": "Firewall and encryption: different jobs",
+      "zh": "防火墙与加密：不同的任务"
+    },
+    "where": {
+      "en": "20 steps 3–11 and exit A; 21–22 retrieval",
+      "zh": "20学习步3–11及退出A；21–22提取"
+    },
+    "category": {
+      "en": "Core",
+      "zh": "核心"
+    }
+  },
+  {
+    "id": "sys-energy",
+    "title": {
+      "en": "Computers and energy use",
+      "zh": "计算机与能源消耗"
+    },
+    "where": {
+      "en": "20 steps 12–14 and exit B; 21–22 retrieval",
+      "zh": "20学习步12–14及退出B；21–22提取"
+    },
+    "category": {
+      "en": "Core",
+      "zh": "核心"
+    }
+  },
+  {
+    "id": "web-requirements",
+    "title": {
+      "en": "Who is the website for?",
+      "zh": "网站是为谁设计的？"
+    },
+    "where": {
+      "en": "12w steps 4–6; 19w steps 4–6",
+      "zh": "12w学习步4–6；19w学习步4–6"
+    },
+    "category": {
+      "en": "WDD route",
+      "zh": "网页方向"
+    }
+  },
+  {
+    "id": "web-navigation",
+    "title": {
+      "en": "Plan the page journey",
+      "zh": "规划页面之间的路线"
+    },
+    "where": {
+      "en": "12w steps 11–14; 19w steps 7–10",
+      "zh": "12w学习步11–14；19w学习步7–10"
+    },
+    "category": {
+      "en": "WDD route",
+      "zh": "网页方向"
+    }
+  },
+  {
+    "id": "web-prototypes",
+    "title": {
+      "en": "Sketch before you build",
+      "zh": "先画草图，再制作"
+    },
+    "where": {
+      "en": "12w steps 7–10, support 24–25",
+      "zh": "12w学习步7–10、支持24–25"
+    },
+    "category": {
+      "en": "WDD core + support",
+      "zh": "网页核心＋支持"
+    }
+  },
+  {
+    "id": "web-html",
+    "title": {
+      "en": "Give a page its structure",
+      "zh": "用 HTML 搭建页面结构"
+    },
+    "where": {
+      "en": "12w steps 15–17; 13w support 23; 14w support 25; 19w",
+      "zh": "12w学习步15–17；13w支持23；14w支持25；19w"
+    },
+    "category": {
+      "en": "WDD core + support",
+      "zh": "网页核心＋支持"
+    }
+  },
+  {
+    "id": "web-css-selectors",
+    "title": {
+      "en": "Choose what CSS changes",
+      "zh": "选择 CSS 要改变的元素"
+    },
+    "where": {
+      "en": "13w steps 4–12; 19w steps 11–12",
+      "zh": "13w学习步4–12；19w学习步11–12"
+    },
+    "category": {
+      "en": "WDD route",
+      "zh": "网页方向"
+    }
+  },
+  {
+    "id": "web-css-style",
+    "title": {
+      "en": "Style text and backgrounds",
+      "zh": "设置文字与背景样式"
+    },
+    "where": {
+      "en": "13w steps 4–12; 19w page build",
+      "zh": "13w学习步4–12；19w页面制作"
+    },
+    "category": {
+      "en": "WDD route",
+      "zh": "网页方向"
+    }
+  },
+  {
+    "id": "web-links",
+    "title": {
+      "en": "Make links that lead somewhere",
+      "zh": "制作有明确去向的链接"
+    },
+    "where": {
+      "en": "12w navigation; 13w steps 13–19, support 24; 19w",
+      "zh": "12w导航；13w学习步13–19、支持24；19w"
+    },
+    "category": {
+      "en": "WDD core + support",
+      "zh": "网页核心＋支持"
+    }
+  },
+  {
+    "id": "web-image-formats",
+    "title": {
+      "en": "Choose the right image format",
+      "zh": "选择合适的图片格式"
+    },
+    "where": {
+      "en": "14w support 23,27; 19w steps 13–15; 22 WDD",
+      "zh": "14w支持23、27；19w学习步13–15；22网页题"
+    },
+    "category": {
+      "en": "WDD support + application",
+      "zh": "网页支持＋应用"
+    }
+  },
+  {
+    "id": "web-audio-compression",
+    "title": {
+      "en": "Keep audio useful and quick to load",
+      "zh": "让音频好用且便于加载"
+    },
+    "where": {
+      "en": "14w support 24–25,27; 19w support 24",
+      "zh": "14w支持24–25、27；19w支持24"
+    },
+    "category": {
+      "en": "WDD support to schedule",
+      "zh": "网页支持，须排入检查"
+    }
+  },
+  {
+    "id": "web-events",
+    "title": {
+      "en": "What happens when the pointer moves?",
+      "zh": "指针移动时会发生什么？"
+    },
+    "where": {
+      "en": "14w steps 9–12,19; 19w support 25",
+      "zh": "14w学习步9–12、19；19w支持25"
+    },
+    "category": {
+      "en": "WDD route",
+      "zh": "网页方向"
+    }
+  },
+  {
+    "id": "web-testing",
+    "title": {
+      "en": "Test what the site promises",
+      "zh": "测试网站是否做到所承诺的功能"
+    },
+    "where": {
+      "en": "14w steps 4–8,13–20; 19w evidence",
+      "zh": "14w学习步4–8、13–20；19w证据"
+    },
+    "category": {
+      "en": "WDD route",
+      "zh": "网页方向"
+    }
+  },
+  {
+    "id": "web-copyright",
+    "title": {
+      "en": "Use web content with permission",
+      "zh": "使用有权使用的网页内容"
+    },
+    "where": {
+      "en": "14w support 26; 19w support 24",
+      "zh": "14w支持26；19w支持24"
+    },
+    "category": {
+      "en": "WDD support to schedule",
+      "zh": "网页支持，须排入检查"
+    }
+  },
+  {
+    "id": "db-tables",
+    "title": {
+      "en": "Optional: organise data in tables",
+      "zh": "选学：用表格组织数据"
+    },
+    "where": {
+      "en": "12d steps 2–4; 19d data model",
+      "zh": "12d学习步2–4；19d数据模型"
+    },
+    "category": {
+      "en": "DDD route",
+      "zh": "数据库方向"
+    }
+  },
+  {
+    "id": "db-keys",
+    "title": {
+      "en": "Optional: connect two tables",
+      "zh": "选学：连接两个数据表"
+    },
+    "where": {
+      "en": "12d steps 5–20; 13d joins; 19d",
+      "zh": "12d学习步5–20；13d连接；19d"
+    },
+    "category": {
+      "en": "DDD route",
+      "zh": "数据库方向"
+    }
+  },
+  {
+    "id": "db-validation",
+    "title": {
+      "en": "Optional: stop unsuitable data",
+      "zh": "选学：阻止不符合规则的数据"
+    },
+    "where": {
+      "en": "12d support 23–24; 14d steps 13–19, support 23; 19d",
+      "zh": "12d支持23–24；14d学习步13–19、支持23；19d"
+    },
+    "category": {
+      "en": "DDD core + support",
+      "zh": "数据库核心＋支持"
+    }
+  },
+  {
+    "id": "db-select",
+    "title": {
+      "en": "Optional: ask a database a question",
+      "zh": "选学：向数据库提出查询"
+    },
+    "where": {
+      "en": "13d steps 4–19; 19d steps 9–12; 21 DDD",
+      "zh": "13d学习步4–19；19d学习步9–12；21数据库题"
+    },
+    "category": {
+      "en": "DDD route",
+      "zh": "数据库方向"
+    }
+  },
+  {
+    "id": "db-changes",
+    "title": {
+      "en": "Optional: change and test records",
+      "zh": "选学：修改并测试记录"
+    },
+    "where": {
+      "en": "14d steps 4–19; 19d steps 13–18, support 23",
+      "zh": "14d学习步4–19；19d学习步13–18、支持23"
+    },
+    "category": {
+      "en": "DDD route",
+      "zh": "数据库方向"
+    }
+  },
+  {
+    "id": "db-data-protection",
+    "title": {
+      "en": "Optional: look after personal data",
+      "zh": "选学：妥善处理个人数据"
+    },
+    "where": {
+      "en": "14d support 24–25; 19d support 24; 22 DDD",
+      "zh": "14d支持24–25；19d支持24；22数据库题"
+    },
+    "category": {
+      "en": "DDD support + application",
+      "zh": "数据库支持＋应用"
+    }
+  },
+  {
+    "id": "exam-command-words",
+    "title": {
+      "en": "Answer the question being asked",
+      "zh": "按题目要求作答"
+    },
+    "where": {
+      "en": "21 steps 2–5; questions throughout",
+      "zh": "21学习步2–5；各课题目"
+    },
+    "category": {
+      "en": "Teaching strategy",
+      "zh": "教学策略"
+    }
+  },
+  {
+    "id": "exam-trace",
+    "title": {
+      "en": "Trace code one step at a time",
+      "zh": "逐步跟踪代码"
+    },
+    "where": {
+      "en": "01–03; 05–08; 16, 18, 21–22",
+      "zh": "01–03；05–08；16、18、21–22"
+    },
+    "category": {
+      "en": "Across lessons",
+      "zh": "贯穿各课"
+    }
+  },
+  {
+    "id": "exam-evidence",
+    "title": {
+      "en": "Tests need evidence",
+      "zh": "测试需要证据"
+    },
+    "where": {
+      "en": "15; 14w/14d and 19w/19d; 16, 21–22",
+      "zh": "15；14w/14d与19w/19d；16、21–22"
+    },
+    "category": {
+      "en": "Across lessons",
+      "zh": "贯穿各课"
+    }
+  }
+]

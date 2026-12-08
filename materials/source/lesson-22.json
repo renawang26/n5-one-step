@@ -1,0 +1,1471 @@
+{
+  "id": "22",
+  "number": 22,
+  "route": "core",
+  "title": {
+    "en": "Final consolidation: use what you know",
+    "zh": "最后巩固：用好已学知识"
+  },
+  "strapline": {
+    "en": "One clear idea, then your own explanation",
+    "zh": "一个清晰概念，再用自己的话解释"
+  },
+  "date": "2027-05-22",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Retrieve established methods and repair one remaining evidenced gap",
+      "zh": "提取已学方法，修补一个有证据的剩余缺口"
+    },
+    {
+      "en": "Explain first-attempt results without claiming complete or permanent mastery",
+      "zh": "准确解释首次结果，不声称全面或永久掌握"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Bring the Lesson 21 first attempts and chosen-route record",
+      "zh": "带第21课首次尝试及所选路线记录"
+    },
+    {
+      "en": "Use previously taught topics; mark unlearned content explicitly",
+      "zh": "使用先前已教主题，明确标注未学内容"
+    }
+  ],
+  "website_topics": [
+    "exam-trace",
+    "exam-evidence",
+    "sdd-running-total",
+    "sys-binary",
+    "sys-security"
+  ],
+  "overview": {
+    "en": "A final consolidation of existing learning, with concrete short questions, one selected repair and fresh checks. No new large topic is introduced.",
+    "zh": "对已学内容作最后巩固，包含具体短题、一个选定补缺及新题检查；不引入新的大型主题。"
+  },
+  "slow_route": {
+    "en": "Select fewer retrieval questions and spend the middle of the lesson repairing one familiar method. Do not rush through every page as a test.",
+    "zh": "少选提取题，把中段时间用于修补一个熟悉方法。不把每页都赶成测验。"
+  },
+  "fast_route": {
+    "en": "Complete the common retrieval and the chosen option, then use one fresh support variant. Stop adding new work once the selected evidence is clear.",
+    "zh": "完成共同提取及所选方向，再做一道新支持变式。所需证据清楚后就停止加题。"
+  },
+  "timing": [
+    {
+      "minutes": "0–6",
+      "activity": {
+        "en": "Choose one goal using earlier attempts",
+        "zh": "依据早先答案选一个目标"
+      }
+    },
+    {
+      "minutes": "6–22",
+      "activity": {
+        "en": "Selected programming retrieval and explanation",
+        "zh": "选择编程提取与解释题"
+      }
+    },
+    {
+      "minutes": "22–34",
+      "activity": {
+        "en": "Selected systems retrieval",
+        "zh": "选择系统提取题"
+      }
+    },
+    {
+      "minutes": "34–42",
+      "activity": {
+        "en": "Only the confirmed option review",
+        "zh": "只复习已确认的选项"
+      }
+    },
+    {
+      "minutes": "42–50",
+      "activity": {
+        "en": "One targeted repair with practice",
+        "zh": "一个针对性补缺及练习"
+      }
+    },
+    {
+      "minutes": "50–57",
+      "activity": {
+        "en": "Two fresh exit checks",
+        "zh": "两道新退出检查"
+      }
+    },
+    {
+      "minutes": "57–60",
+      "activity": {
+        "en": "Record strengths and a small follow-up",
+        "zh": "记录稳固项与小型跟进"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record each first attempt: I = independent, P = prompted, R = revisit. Require two fresh independent successes with reasoning; recheck next session. Repeated answers are practice, not new independent evidence.",
+    "zh": "记录每题首次尝试：I＝独立，P＝提示后完成，R＝需重学。需要两道新题独立正确并能说明理由；下次再查。重复答案属于练习，不是新的独立证据。"
+  },
+  "homework": [
+    {
+      "en": "If agreed, one chosen 15-minute follow-up: 73 → 01001001; or trace [6,2,9] → totals 6,8,17; or explain a firewall blocking a newly specified prohibited service. Keep first evidence.",
+      "zh": "如已约定，只选一个15分钟跟进：73→01001001；或跟踪[6,2,9]→6、8、17；或解释防火墙阻止新指定被禁服务。保留首次证据。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification / N5课程规范",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Printed pages 4–10, 13 / 印刷页4–10、13"
+    },
+    {
+      "title": "Computing Science common questions / 计算机科学常见问题",
+      "url": "https://www.sqa.org.uk/files_ccc/cq-computing-science.pdf",
+      "section": "Pages 2, 4–5 / 第2、4–5页"
+    },
+    {
+      "title": "Python built-in functions / Python内置函数",
+      "url": "https://docs.python.org/3/library/functions.html",
+      "section": "len and round / len与round"
+    },
+    {
+      "title": "Python random module / Python随机模块",
+      "url": "https://docs.python.org/3/library/random.html#random.randint",
+      "section": "randint endpoints / randint端点"
+    }
+  ],
+  "coverage": [
+    "Delayed retrieval of SDD and systems",
+    "Array totals/average, assignment, validation and boundary testing",
+    "Binary/ASCII/float, graphics, architecture, security/energy review",
+    "Chosen WDD/DDD consolidation only",
+    "Evidence-based repair and realistic final record"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Final consolidation: use what you know",
+        "zh": "最后巩固：用好已学知识"
+      },
+      "body": [
+        {
+          "en": "Retrieve, explain, repair one step, then check a fresh example.",
+          "zh": "提取、解释、修补一步，再查新例子。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Today is for making existing methods easier to use, not for adding a large new topic. We will choose a small priority from your earlier work, retrieve key ideas, and repair one step carefully. The final questions give evidence about today’s performance; they cannot guarantee an examination result.",
+          "zh": "今天让已有方法更容易使用，不增加大型新主题。我们从早先作答选一个小重点，提取关键概念，认真修补一步。最后的问题提供今天表现的证据，不能保证考试结果。"
+        },
+        "ask": {
+          "en": "Which method from the last lesson would you like to make more reliable?",
+          "zh": "上一课哪个方法最需要变稳？"
+        },
+        "expected": {
+          "en": "Choose a specific method supported by the earlier work.",
+          "zh": "依据早先作答选择一个具体方法。"
+        },
+        "if_wrong": {
+          "en": "If the answer is everything, narrow it to one observed difficulty such as retaining a total or explaining a mechanism.",
+          "zh": "若回答“全部”，缩小到一个观察到的难点，例如保留总数或解释机制。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Use the record to choose the route",
+        "zh": "用记录选择本课路径"
+      },
+      "body": [
+        {
+          "en": "Keep secure, prompted, revisit and pending items distinct.",
+          "zh": "区分稳固、提示后、重访与待学。"
+        },
+        {
+          "en": "Do not spend equal time on every topic automatically.",
+          "zh": "不自动给每个主题同样时间。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Look at the first attempts rather than only the corrected pages. Choose one difficulty that still matters and one previously successful skill for delayed retrieval. If a topic has never been taught, label it clearly instead of pretending this is revision. Today’s plan should reflect real evidence and the chosen school option.",
+          "zh": "查看首次尝试，不只看改正页。选一个仍重要的难点，再选一个先前成功技能做延迟提取。若某主题从没教，明确标注，不假装这是复习。今天计划应反映真实证据与学校所选方向。"
+        },
+        "ask": {
+          "en": "Which row should guide the main repair?",
+          "zh": "哪一行应指导主要补缺？"
+        },
+        "expected": {
+          "en": "A prompted or revisit item with a specific observed gap.",
+          "zh": "具有明确缺口的提示后或重访项。"
+        },
+        "if_wrong": {
+          "en": "Do not infer that every topic is secure because one short timed set went well.",
+          "zh": "不要因一次短时题组顺利就推断所有主题稳固。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Earlier evidence",
+            "zh": "早先证据"
+          },
+          {
+            "en": "Today’s action",
+            "zh": "今天行动"
+          }
+        ],
+        "rows": [
+          [
+            "Independent with reason\n独立且能解释",
+            "One delayed fresh check\n一道延迟新题"
+          ],
+          [
+            "Needed a hint\n需要提示",
+            "Small repair, then new example\n小补缺后新例子"
+          ],
+          [
+            "Still confused\n仍混淆",
+            "Return to one prerequisite\n回到一个前置点"
+          ],
+          [
+            "Not taught/sampled\n未教或未抽查",
+            "Keep explicit pending entry\n明确保留待完成"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "A small retrieval to begin",
+        "zh": "用一个小提取开始"
+      },
+      "body": [
+        {
+          "en": "Name the stored type, then predict the output.",
+          "zh": "先说存储类型，再预测输出。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Start with a small familiar example. The quoted word is a string, while length returns the number of characters. Say the type and the output separately. This is a delayed check of earlier learning, so try without notes before deciding whether the string and function ideas need attention.",
+          "zh": "先看一个熟悉小例子。带引号的单词是字符串，长度函数返回字符数量。分别说类型与输出。这是先前学习的延迟检查，先不看笔记尝试，再决定字符串与函数概念是否需要处理。"
+        },
+        "ask": {
+          "en": "What type is word, and what is displayed?",
+          "zh": "word是什么类型？显示什么？"
+        },
+        "expected": {
+          "en": "word is a string; 4 is displayed.",
+          "zh": "word为字符串；显示4。"
+        },
+        "if_wrong": {
+          "en": "If Code is given as output, distinguish displaying a string from displaying its length.",
+          "zh": "若把Code当输出，区分显示字符串与显示其长度。"
+        }
+      },
+      "code": "word = \"Code\"\nprint(len(word))",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "word = \"Code\"\nprint(len(word))",
+          "stdin": [],
+          "stdout": "4\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "22-Q1",
+          "prompt": {
+            "en": "Give the type of word and the output of this program.",
+            "zh": "说出word类型及程序输出。"
+          },
+          "hint": {
+            "en": "len returns a count.",
+            "zh": "len返回数量。"
+          },
+          "answer": {
+            "en": "word is a string. The program displays 4 because Code has four characters.",
+            "zh": "word是字符串。Code有四个字符，所以程序显示4。"
+          },
+          "options": [
+            {
+              "en": "String; 4",
+              "zh": "字符串；4"
+            },
+            {
+              "en": "Integer; Code",
+              "zh": "整数；Code"
+            },
+            {
+              "en": "String; Code",
+              "zh": "字符串；Code"
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Repair the familiar assignment trap",
+        "zh": "修正熟悉的赋值陷阱"
+      },
+      "body": [
+        {
+          "en": "An expression alone does not store its result in points.",
+          "zh": "单独表达式不会把结果存回points。"
+        },
+        {
+          "en": "Assign the computed value when an update is required.",
+          "zh": "要求更新时，把算出的值赋回变量。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this brief repair only if assignment still causes errors. The expression points plus two calculates a result, but this program does not store that result in points. The stored value remains five. To update it, assign the calculated value back to points. This is the same principle from the first lesson.",
+          "zh": "仅在赋值仍出错时使用短补缺。表达式points加2会计算结果，但程序没有把它存回points，所以保存值仍为5。要更新就把结果赋回points。这与第一课的原则相同。"
+        },
+        "ask": {
+          "en": "What does the displayed program actually output?",
+          "zh": "所示程序实际输出什么？"
+        },
+        "expected": {
+          "en": "5. The corrected assignment would make it output 7.",
+          "zh": "5。修正赋值后会输出7。"
+        },
+        "if_wrong": {
+          "en": "Separate calculate from store using two spoken actions.",
+          "zh": "用两个口述动作区分“计算”与“保存”。"
+        }
+      },
+      "code": "points = 5\npoints + 2\nprint(points)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "points = 5\npoints + 2\nprint(points)",
+          "stdin": [],
+          "stdout": "5\n"
+        },
+        {
+          "language": "python",
+          "code": "points = 5\npoints = points + 2\nprint(points)",
+          "stdin": [],
+          "stdout": "7\n"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Apply the repair to a different value",
+        "zh": "把修补应用到不同值"
+      },
+      "body": [
+        {
+          "en": "Given score = 8, add 4, store the result and display it.",
+          "zh": "给定score＝8，加4、保存并显示结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Now write a short solution for a different starting value. Include the storage step, not just the arithmetic expression. After writing it, explain the right-hand calculation and the left-hand destination. Because the model was just discussed, this is immediate application; a later exit checks a fresh combined use.",
+          "zh": "现在为不同初值写短解答。包含保存步骤，不只写算术表达式。写完解释右边计算与左边存储目标。因为刚讨论过示范，这是即时应用；稍后退出题会检查新的组合使用。"
+        },
+        "ask": {
+          "en": "What should the update line say?",
+          "zh": "更新行应怎样写？"
+        },
+        "expected": {
+          "en": "score = score + 4, followed by print(score); output 12.",
+          "zh": "score = score + 4，再print(score)；输出12。"
+        },
+        "if_wrong": {
+          "en": "If only score + 4 is written, ask where the result is saved.",
+          "zh": "若只写score＋4，问结果存在哪里。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "score = 8\nscore = score + 4\nprint(score)",
+          "stdin": [],
+          "stdout": "12\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "22-Q2",
+          "prompt": {
+            "en": "Write a complete short program starting with score = 8, adding 4 to score and displaying the new value.",
+            "zh": "写完整短程序，从score＝8开始，加4并显示新值。"
+          },
+          "hint": {
+            "en": "The computed result must be assigned back.",
+            "zh": "算出结果要赋回变量。"
+          },
+          "answer": {
+            "en": "The new stored value and output are 12. The update uses the old value 8 and stores 8 + 4.",
+            "zh": "新存储值与输出为12。更新使用旧值8，并保存8＋4。"
+          },
+          "answer_code": "score = 8\nscore = score + 4\nprint(score)"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Retrieve a total and average",
+        "zh": "提取累计与平均值"
+      },
+      "body": [
+        {
+          "en": "Trace total, then calculate the average after the loop.",
+          "zh": "跟踪total，再在循环后计算平均值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This combines methods already taught: traversal, a running total and division by the number of values. The average is calculated after the loop, once all values have contributed. Write the totals first. In Python, ordinary division produces a real-number result, so the displayed answer includes point zero here.",
+          "zh": "这里组合已学方法：遍历、累计和除以数值个数。平均值在循环后计算，等所有值都加入。先写累计值。Python普通除法产生实数结果，所以本例显示结果带.0。"
+        },
+        "ask": {
+          "en": "What is total after each value, and what is displayed?",
+          "zh": "每个值后total是多少？显示什么？"
+        },
+        "expected": {
+          "en": "4, 6, 12; average is 4.0 and that is displayed.",
+          "zh": "4、6、12；平均值4.0，显示4.0。"
+        },
+        "if_wrong": {
+          "en": "If the average uses the last value only, return to total and count as separate quantities.",
+          "zh": "若平均值只用了最后一个值，重新分开总数与个数。"
+        }
+      },
+      "code": "values = [4, 2, 6]\ntotal = 0\nfor value in values:\n    total = total + value\naverage = total / len(values)\nprint(average)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [4, 2, 6]\ntotal = 0\nfor value in values:\n    total = total + value\naverage = total / len(values)\nprint(average)",
+          "stdin": [],
+          "stdout": "4.0\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "22-Q3",
+          "prompt": {
+            "en": "Trace total after each iteration, then state the Python output.",
+            "zh": "跟踪每轮后的total，再写Python输出。"
+          },
+          "hint": {
+            "en": "len(values) is 3; divide the completed total by it.",
+            "zh": "len(values)为3，用完整总数除以它。"
+          },
+          "answer": {
+            "en": "Totals 4, 6, 12. The average is 12 / 3, so Python prints 4.0.",
+            "zh": "总数4、6、12。平均12÷3，所以Python打印4.0。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Keep total, count and average distinct",
+        "zh": "分清总数、个数与平均值"
+      },
+      "body": [
+        {
+          "en": "Total: 12. Count: 3. Average: 4.0.",
+          "zh": "总数12；个数3；平均值4.0。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Check the three quantities rather than treating them as interchangeable. The total adds the values, the count tells how many there are, and the average divides the total by that count. If the trace is correct but the final answer is not, repair the final calculation rather than reteach the entire loop.",
+          "zh": "检查三个量，不把它们混用。总数把数值相加，个数表示有多少项，平均值为总数除以个数。如果跟踪正确而最终答案错误，只修最后计算，不必重教整个循环。"
+        },
+        "ask": {
+          "en": "Why do we divide by 3 rather than by 6?",
+          "zh": "为什么除以3而不是6？"
+        },
+        "expected": {
+          "en": "There are three values; 6 is the last element, not the number of elements.",
+          "zh": "有三个数值；6是最后一个元素，不是元素个数。"
+        },
+        "if_wrong": {
+          "en": "Draw three boxes and label their contents before counting the boxes.",
+          "zh": "画三个框，先写内容，再数框数。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Quantity",
+            "zh": "量"
+          },
+          {
+            "en": "Meaning",
+            "zh": "意义"
+          },
+          {
+            "en": "Value",
+            "zh": "值"
+          }
+        ],
+        "rows": [
+          [
+            "Total\n总数",
+            "4 + 2 + 6",
+            "12"
+          ],
+          [
+            "Count\n个数",
+            "Number of values\n数值数量",
+            "3"
+          ],
+          [
+            "Average\n平均值",
+            "Total ÷ count\n总数÷个数",
+            "4.0"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Check an inclusive boundary",
+        "zh": "检查包含边界的条件"
+      },
+      "body": [
+        {
+          "en": "A program accepts integers 1–4 inclusive and repeats input while outside the range.",
+          "zh": "程序接受1至4整数，包含边界；范围外时重复输入。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Return to a boundary check because a small comparison error can change the rule. Give expected behaviour for the two valid endpoints and one invalid value on either side. Explain why a conditional loop is needed when several invalid inputs may occur. These are familiar ideas, not new validation features.",
+          "zh": "回到边界检查，因为小比较错误会改变规则。给两个有效端点与两侧各一个无效值的预期行为，再解释连续无效输入时为何需要条件循环。这些是熟悉概念，不是新验证功能。"
+        },
+        "ask": {
+          "en": "Should 1 and 4 be accepted?",
+          "zh": "1与4应接受吗？"
+        },
+        "expected": {
+          "en": "Yes. 0 and 5 should trigger another input.",
+          "zh": "应接受。0和5应触发重新输入。"
+        },
+        "if_wrong": {
+          "en": "If equality is rejected, compare the condition directly with the word inclusive.",
+          "zh": "若拒绝相等，把条件直接与“包含边界”对照。"
+        }
+      },
+      "questions": [
+        {
+          "id": "22-Q4",
+          "prompt": {
+            "en": "Give the expected behaviour for inputs 0, 1, 4 and 5 under the stated rule.",
+            "zh": "按给定规则，写输入0、1、4、5的预期行为。"
+          },
+          "hint": {
+            "en": "The endpoints belong to the valid range.",
+            "zh": "端点属于有效范围。"
+          },
+          "answer": {
+            "en": "0: reject and repeat. 1: accept. 4: accept. 5: reject and repeat.",
+            "zh": "0：拒绝重输。1：接受。4：接受。5：拒绝重输。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Retrieve binary and character encoding",
+        "zh": "提取二进制与字符编码"
+      },
+      "body": [
+        {
+          "en": "Convert 00111001. Then recall what eight bits means for a character code.",
+          "zh": "转换00111001，再回忆字符代码中八位的含义。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Try the conversion using weights rather than a remembered visual pattern. Then answer the character-code question separately. A bit count is not a count of possible characters: each extra bit doubles the possible patterns. If this topic is still unfamiliar, mark the gap rather than guessing it was covered by binary arithmetic.",
+          "zh": "用位权转换，不靠记忆中的外形。然后单独答字符代码题。位数不是可能字符数量，每增加一位，可能模式翻倍。若仍不熟悉，就记录缺口，不假设二进制算术已经覆盖它。"
+        },
+        "ask": {
+          "en": "What is the denary value, and how many patterns do eight bits allow?",
+          "zh": "十进制值是多少？八位允许多少种模式？"
+        },
+        "expected": {
+          "en": "57 = 32 + 16 + 8 + 1; eight bits allow 256 patterns.",
+          "zh": "57＝32＋16＋8＋1；八位允许256种模式。"
+        },
+        "if_wrong": {
+          "en": "After recording, split the binary sum from the encoding-capacity question.",
+          "zh": "记录后，把二进制求和与编码容量题分开处理。"
+        }
+      },
+      "questions": [
+        {
+          "id": "22-Q5",
+          "prompt": {
+            "en": "Convert 00111001 to denary.",
+            "zh": "把00111001转成十进制。"
+          },
+          "hint": {
+            "en": "Mark all eight place values.",
+            "zh": "标出八个位权。"
+          },
+          "answer": {
+            "en": "57, from 32 + 16 + 8 + 1.",
+            "zh": "57，来自32＋16＋8＋1。"
+          }
+        },
+        {
+          "id": "22-Q6",
+          "prompt": {
+            "en": "Which statement about extended ASCII is correct at N5?",
+            "zh": "关于N5扩展ASCII，哪个说法正确？"
+          },
+          "hint": {
+            "en": "Distinguish bits per code from possible patterns.",
+            "zh": "区分每代码位数与可能模式数。"
+          },
+          "answer": {
+            "en": "It uses 8-bit codes, allowing 256 possible bit patterns.",
+            "zh": "使用8位代码，允许256种位模式。"
+          },
+          "options": [
+            {
+              "en": "8-bit codes allow 256 patterns",
+              "zh": "8位代码允许256种模式"
+            },
+            {
+              "en": "8 bits allow only 8 patterns",
+              "zh": "8位只允许8种模式"
+            },
+            {
+              "en": "Standard ASCII always uses 8 bits",
+              "zh": "标准ASCII总用8位"
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Retrieve roles in two representations",
+        "zh": "提取两种表示中的角色"
+      },
+      "body": [
+        {
+          "en": "Decimal illustration: 3.6 × 10².",
+          "zh": "十进制示意：3.6×10²。"
+        },
+        {
+          "en": "A drawing stores ellipses and lines with coordinates and colours.",
+          "zh": "绘图存储椭圆、线段及坐标和颜色。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "These two short tasks check different representation concepts. For floating point, identify significant digits and scale in the decimal illustration, without claiming it is a binary layout. For the drawing, identify objects and attributes. Keep the names linked to what they do, so similar-looking words do not replace understanding.",
+          "zh": "两道短题检查不同表示概念。浮点题在十进制示意中识别有效数字与缩放，不把它说成二进制布局。绘图题识别对象及属性。把名称联系到作用，避免相似词语代替理解。"
+        },
+        "ask": {
+          "en": "Which part is the exponent, and which graphic representation is described?",
+          "zh": "哪部分是指数？描述哪种图像表示？"
+        },
+        "expected": {
+          "en": "Exponent 2; mantissa 3.6. The graphic is vector because it stores objects and attributes.",
+          "zh": "指数2；尾数3.6。图像是矢量图，因为存对象及属性。"
+        },
+        "if_wrong": {
+          "en": "If the concepts are mixed, return separately to the scale illustration and object table.",
+          "zh": "若概念混淆，分别回到缩放示意与对象表。"
+        }
+      },
+      "questions": [
+        {
+          "id": "22-Q7",
+          "prompt": {
+            "en": "Name the mantissa and exponent in the decimal illustration 3.6 × 10².",
+            "zh": "说出十进制示意3.6×10²中的尾数与指数。"
+          },
+          "hint": {
+            "en": "Separate significant digits from the raised scale number.",
+            "zh": "把有效数字与右上角缩放数字分开。"
+          },
+          "answer": {
+            "en": "Mantissa 3.6; exponent 2. The illustrated value is 360.",
+            "zh": "尾数3.6；指数2。示意数值360。"
+          }
+        },
+        {
+          "id": "22-Q8",
+          "prompt": {
+            "en": "A drawing stores ellipses and lines with coordinates, fills and line colours. Explain its representation.",
+            "zh": "绘图存储椭圆与线段及坐标、填充色、线色。解释其表示方式。"
+          },
+          "hint": {
+            "en": "Look for stored objects.",
+            "zh": "找存储对象。"
+          },
+          "answer": {
+            "en": "It is vector representation: objects are described by attributes, rather than storing only a fixed pixel-colour grid.",
+            "zh": "它是矢量表示：对象用属性描述，而不是只存固定像素颜色网格。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Retrieve a processor explanation",
+        "zh": "提取处理器解释"
+      },
+      "body": [
+        {
+          "en": "Address 73 contains 19. The processor needs that value for an addition.",
+          "zh": "地址73中存19；处理器需要此值作加法。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use the new address and content to retrieve the architecture explanation. State what the two buses carry and name the unit that performs the addition. A diagram is optional, but any arrows you draw must have a clear direction and label. Do not let the address replace the data value.",
+          "zh": "用新的地址与内容提取硬件解释。说明两种总线传什么，再说哪个单元执行加法。可画图，但箭头应有明确方向和标签。不要用地址替代数据值。"
+        },
+        "ask": {
+          "en": "Which number travels back from memory, and which unit adds?",
+          "zh": "哪个数从内存返回？哪个单元做加法？"
+        },
+        "expected": {
+          "en": "19 on the data bus; the ALU performs the addition. Address 73 selects the memory location.",
+          "zh": "19沿数据总线返回；ALU执行加法；地址73选择内存位置。"
+        },
+        "if_wrong": {
+          "en": "If the bus names are reversed, write location and contents in two columns before naming the pathways.",
+          "zh": "若总线名颠倒，先把位置与内容写两列，再说通道。"
+        }
+      },
+      "questions": [
+        {
+          "id": "22-Q9",
+          "prompt": {
+            "en": "Explain reading address 73 containing 19 and name the processor unit that performs arithmetic.",
+            "zh": "解释读取存19的地址73，并说出执行算术的处理器单元。"
+          },
+          "hint": {
+            "en": "Separate address, retrieved data and calculation.",
+            "zh": "分开地址、读取数据与计算。"
+          },
+          "answer": {
+            "en": "Address bus carries 73 toward memory; data bus carries 19 toward the processor; the ALU performs arithmetic.",
+            "zh": "地址总线把73传向内存；数据总线把19传向处理器；ALU执行算术。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Web consolidation only",
+        "zh": "只做网页巩固"
+      },
+      "body": [
+        {
+          "en": "Use only the confirmed WDD route.",
+          "zh": "只用于已确认WDD路线。"
+        },
+        {
+          "en": "help.html shares index.html’s folder; an icon needs a transparent background.",
+          "zh": "help.html与index.html同文件夹；图标需要透明背景。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "For the Web route, use two small familiar requirements. Write a navigation anchor to the given page. Then choose between PNG and JPEG for an icon requiring transparency and give the relevant reason. These are targeted checks, not an invitation to learn new website frameworks in the final lesson.",
+          "zh": "网页路线使用两个小而熟悉的要求。写到给定页面的导航anchor，再为需要透明背景的图标在PNG与JPEG间选择并说明相关理由。这是针对性检查，不是在最后一课学新网站框架。"
+        },
+        "ask": {
+          "en": "What link and file choice meet the stated requirements?",
+          "zh": "什么链接与文件选择满足要求？"
+        },
+        "expected": {
+          "en": "Use <a href=\"help.html\">Help</a>; choose PNG over JPEG because PNG supports transparency.",
+          "zh": "使用<a href=\"help.html\">Help</a>；PNG支持透明，因此选PNG而非JPEG。"
+        },
+        "if_wrong": {
+          "en": "Do not call an image src a navigation href, and do not choose a format only because it is familiar.",
+          "zh": "不要把图片src说成导航href，也不要只因熟悉而选格式。"
+        }
+      },
+      "questions": [
+        {
+          "id": "22-W1",
+          "prompt": {
+            "en": "Write an HTML link to help.html in the same folder.",
+            "zh": "写指向同文件夹help.html的HTML链接。"
+          },
+          "hint": {
+            "en": "Use an anchor with href.",
+            "zh": "使用带href的anchor。"
+          },
+          "answer": {
+            "en": "<a href=\"help.html\">Help</a> is one valid answer.",
+            "zh": "<a href=\"help.html\">Help</a>是一种有效答案。"
+          },
+          "answer_code": "<a href=\"help.html\">Help</a>",
+          "code_language": "html"
+        },
+        {
+          "id": "22-W2",
+          "prompt": {
+            "en": "Choose PNG or JPEG for an icon that needs a transparent background. Explain the relevant property.",
+            "zh": "图标需要透明背景，在PNG与JPEG间选择并解释相关属性。"
+          },
+          "hint": {
+            "en": "Focus on transparency, not a universal file-size claim.",
+            "zh": "关注透明性，不作普遍文件大小判断。"
+          },
+          "answer": {
+            "en": "PNG supports transparency; JPEG does not support transparency. The requirement therefore favours PNG.",
+            "zh": "PNG支持透明，JPEG不支持透明，因此要求适合PNG。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Database consolidation only",
+        "zh": "只做数据库巩固"
+      },
+      "body": [
+        {
+          "en": "Use only the confirmed DDD route.",
+          "zh": "只用于已确认DDD路线。"
+        },
+        {
+          "en": "Member(memberID, name, groupID) references GroupList(groupID, groupName).",
+          "zh": "Member(memberID,name,groupID)关联GroupList(groupID,groupName)。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "For the Database route, identify the link field and explain why it must refer to an existing group. Then connect data use to the declared purpose in a simple scenario. These questions check known design and legal-awareness ideas in context; they are not a request to give legal advice or memorise unrelated legislation.",
+          "zh": "数据库路线先识别关联字段，并解释为何必须指向现有小组。然后在简单情境把数据用途联系到声明目的。这是在情境中检查已学设计与法律意识，不是提供法律建议或背无关法律。"
+        },
+        "ask": {
+          "en": "Which field is the foreign key, and what should it reference?",
+          "zh": "哪个字段是外键，应引用什么？"
+        },
+        "expected": {
+          "en": "Member.groupID references an existing GroupList.groupID.",
+          "zh": "Member.groupID引用现有GroupList.groupID。"
+        },
+        "if_wrong": {
+          "en": "If a name is chosen as key, return to the declared schema rather than guessing from what looks readable.",
+          "zh": "若选名称为键，回到声明的结构，不因可读而猜键。"
+        }
+      },
+      "questions": [
+        {
+          "id": "22-D1",
+          "prompt": {
+            "en": "Identify the foreign key in Member and explain what referential integrity requires here.",
+            "zh": "识别Member的外键，并解释此处参照完整性要求。"
+          },
+          "hint": {
+            "en": "Follow groupID between the two tables.",
+            "zh": "沿groupID关联两表。"
+          },
+          "answer": {
+            "en": "Member.groupID is the foreign key and must reference an existing GroupList.groupID for this required relationship.",
+            "zh": "Member.groupID是外键；在此必须建立的关联中，要引用现有GroupList.groupID。"
+          }
+        },
+        {
+          "id": "22-D2",
+          "prompt": {
+            "en": "Contact details collected only for club administration are reused for unrelated advertising. Which stated data-protection principle is relevant?",
+            "zh": "只为社团管理收集的联系资料被用于无关广告。涉及哪个已学数据保护原则？"
+          },
+          "hint": {
+            "en": "Compare the declared purpose with the new use.",
+            "zh": "比较声明目的与新用途。"
+          },
+          "answer": {
+            "en": "Data should be used for its declared purpose. The unrelated advertising use does not match the stated club-administration purpose.",
+            "zh": "数据应按声明目的使用。无关广告用途不符合所声明社团管理目的。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Retrieve protection and energy",
+        "zh": "提取保护与节能"
+      },
+      "body": [
+        {
+          "en": "A firewall blocks a prohibited service. A monitor is unnecessarily bright during use.",
+          "zh": "防火墙阻止被禁服务；使用中的显示器亮度高于需要。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Explain these two situations using the relevant mechanism. For the firewall, say how rules affect network traffic. For the monitor, suggest a setting that still permits the task. Do not swap in encryption merely because the first question mentions security, or shutdown merely because the second mentions energy.",
+          "zh": "用相关机制解释两个情境。防火墙题说规则怎样影响网络流量；显示器题建议仍允许任务继续的设置。不要第一题提安全就换成加密，也不要第二题提能耗就只说关机。"
+        },
+        "ask": {
+          "en": "What changes in each situation?",
+          "zh": "每个情境改变什么？"
+        },
+        "expected": {
+          "en": "Traffic matching the prohibited rule is blocked; suitable lower brightness can reduce display power during work.",
+          "zh": "符合禁止规则的流量被阻止；适当降低亮度可减少工作时显示功耗。"
+        },
+        "if_wrong": {
+          "en": "Underline traffic and during use to keep the explanations aligned with the context.",
+          "zh": "划出流量与正在使用，保持解释符合情境。"
+        }
+      },
+      "questions": [
+        {
+          "id": "22-Q10",
+          "prompt": {
+            "en": "Explain the firewall’s role when it blocks traffic matching a prohibited-service rule.",
+            "zh": "防火墙阻止符合被禁服务规则的流量时，解释其作用。"
+          },
+          "hint": {
+            "en": "Mention rules and filtering.",
+            "zh": "提到规则与过滤。"
+          },
+          "answer": {
+            "en": "It checks network traffic against configured rules and blocks the disallowed traffic. This controls traffic; it is not the same as encrypting message contents.",
+            "zh": "按配置规则检查网络流量并阻止被禁流量。这控制通信，不等同于加密消息内容。"
+          }
+        },
+        {
+          "id": "22-Q11",
+          "prompt": {
+            "en": "Which setting fits an active screen-reading task when the display is brighter than needed?",
+            "zh": "显示器亮度高于需要且正在阅读时，哪种设置合适？"
+          },
+          "hint": {
+            "en": "The reading must continue.",
+            "zh": "阅读必须继续。"
+          },
+          "answer": {
+            "en": "A suitable lower brightness can reduce display power while retaining readability.",
+            "zh": "适当降低亮度，可在保持可读时减少显示功耗。"
+          },
+          "options": [
+            {
+              "en": "Suitable lower brightness",
+              "zh": "适当降低亮度"
+            },
+            {
+              "en": "Switch off the computer immediately",
+              "zh": "立刻关机"
+            },
+            {
+              "en": "Claim standby uses zero power",
+              "zh": "声称待机零功耗"
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Repair one thing, not the whole course",
+        "zh": "修补一个点，不重做整门课"
+      },
+      "body": [
+        {
+          "en": "Use the observed error to choose a small familiar example.",
+          "zh": "用观察到的错误选择熟悉的小例子。"
+        },
+        {
+          "en": "Close the example before a fresh independent check.",
+          "zh": "独立新题前合上示例。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose the repair from today’s first attempts. If assignment failed, use calculate then store. If a boundary failed, test equality explicitly. If an explanation was vague, connect a mechanism to the scenario. We will work one example together, then remove it before the fresh check rather than repeatedly rehearse the same answer.",
+          "zh": "根据今天首次尝试选补缺。赋值错就练先算再存；边界错就明确测试相等；解释模糊就把机制联系情境。我们一起做一个例子，再在新题检查前移走，不反复排练同一个答案。"
+        },
+        "ask": {
+          "en": "What small action would repair the observed error?",
+          "zh": "什么小动作能修补观察到的错误？"
+        },
+        "expected": {
+          "en": "An action matched to evidence, such as moving initialisation outside the loop.",
+          "zh": "与证据匹配的动作，例如把初始化移到循环外。"
+        },
+        "if_wrong": {
+          "en": "Do not introduce a new large topic just to make the final lesson seem comprehensive.",
+          "zh": "不要为显得全面而在最后一课引入新大型主题。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Gap",
+            "zh": "缺口"
+          },
+          {
+            "en": "Repair action",
+            "zh": "修补动作"
+          }
+        ],
+        "rows": [
+          [
+            "Assignment\n赋值",
+            "Calculate then store\n先算再存"
+          ],
+          [
+            "Boundary\n边界",
+            "Test equality\n测试相等"
+          ],
+          [
+            "Running total\n累计",
+            "Initialise once; update repeatedly\n初始化一次，重复更新"
+          ],
+          [
+            "Explanation\n解释",
+            "Mechanism linked to context\n机制联系情境"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "A small repair example",
+        "zh": "一个小补缺示例"
+      },
+      "body": [
+        {
+          "en": "Rule: accept values at least 8. At 8, should the condition pass?",
+          "zh": "规则：接受至少8的值。值为8时应通过吗？"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this repair if the evidence shows an inclusive-boundary difficulty; otherwise use the corresponding earlier worked example. At least eight includes eight itself. Compare greater than eight with greater than or equal to eight using exactly eight as the test value. This guided example is practice, not a fresh exit.",
+          "zh": "若证据显示包含边界困难，就用这个补缺；否则用前面相应示范。至少8包含8本身。以恰好8作测试，比较大于8与大于等于8。这个引导例子是练习，不是新退出题。"
+        },
+        "ask": {
+          "en": "Which comparison matches at least 8?",
+          "zh": "哪个比较符合至少8？"
+        },
+        "expected": {
+          "en": "value >= 8. At value 8, this is true; value > 8 would be false.",
+          "zh": "value >= 8。值为8时为真；value > 8为假。"
+        },
+        "if_wrong": {
+          "en": "Translate at least into including equality before choosing the operator.",
+          "zh": "选运算符前，把至少解释成包含相等。"
+        }
+      },
+      "questions": [
+        {
+          "id": "22-Q12",
+          "prompt": {
+            "en": "For the rule “accept values at least 8”, compare the results of value > 8 and value >= 8 when value is 8.",
+            "zh": "对于“接受至少8的值”，value为8时比较value > 8与value >= 8结果。"
+          },
+          "hint": {
+            "en": "At least includes the endpoint.",
+            "zh": "至少包含端点。"
+          },
+          "answer": {
+            "en": "value > 8 is False; value >= 8 is True. The second comparison matches the rule.",
+            "zh": "value > 8为False；value >= 8为True。第二个符合规则。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Fresh exit A: combine familiar steps",
+        "zh": "新退出题A：组合熟悉步骤"
+      },
+      "body": [
+        {
+          "en": "Use a fresh array and threshold. Work without earlier traces.",
+          "zh": "使用新数组与门槛，不看先前跟踪。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This combines familiar selection and accumulation with a fresh example. Record the total after each iteration and the complete output. I will not identify the selected values during your attempt. If any part needs a hint, record that accurately and choose another short delayed check later rather than claiming complete mastery now.",
+          "zh": "这里用新例子组合熟悉的选择与累计。记录每轮总数及完整输出。作答时我不指出被选中的值。如果任何部分需提示，就如实记录，之后选另一短延迟检查，不在现在声称完全掌握。"
+        },
+        "ask": {
+          "en": "What totals occur, and what is displayed?",
+          "zh": "总数依次是什么？显示什么？"
+        },
+        "expected": {
+          "en": "0, 6, 13; output 13 once.",
+          "zh": "0、6、13；输出一次13。"
+        },
+        "if_wrong": {
+          "en": "After recording, separate the current element, condition and total in a trace table.",
+          "zh": "记录后用跟踪表分开当前元素、条件与总数。"
+        }
+      },
+      "code": "values = [2, 6, 7]\ntotal = 0\nfor value in values:\n    if value >= 5:\n        total = total + value\nprint(total)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "values = [2, 6, 7]\ntotal = 0\nfor value in values:\n    if value >= 5:\n        total = total + value\nprint(total)",
+          "stdin": [],
+          "stdout": "13\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "22-E1",
+          "prompt": {
+            "en": "Trace total after each iteration and give the complete output.",
+            "zh": "跟踪每轮后的total并写完整输出。"
+          },
+          "hint": {
+            "en": "Only qualifying values are added; others leave total unchanged.",
+            "zh": "只加符合条件的值，其他值让total保持。"
+          },
+          "answer": {
+            "en": "Totals are 0, 6, 13. The program prints 13 once after the loop.",
+            "zh": "总数0、6、13。循环后打印一次13。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Fresh exit B: explain an image description",
+        "zh": "新退出题B：解释图像描述"
+      },
+      "body": [
+        {
+          "en": "A display symbol is stored as a 7 × 2 grid with binary colour data at each position.",
+          "zh": "显示符号存为7×2网格，每个位置有二进制颜色数据。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use the stored description to identify the image representation. Include both the pixel grid and colour data in your explanation, and calculate the number of positions if you can. This checks one systems concept independently; it does not replace separate evidence for security, architecture or the chosen option.",
+          "zh": "根据存储描述识别图像表示。解释应包含像素网格与颜色数据，能算就算位置数。这独立检查一个系统概念，不能代替安全、硬件或所选方向的单独证据。"
+        },
+        "ask": {
+          "en": "Which representation is it, and what information is stored?",
+          "zh": "是哪种表示？存什么信息？"
+        },
+        "expected": {
+          "en": "A bitmap with 14 pixel positions, each with colour information represented in binary.",
+          "zh": "位图，共14个像素位置，各有二进制表示的颜色信息。"
+        },
+        "if_wrong": {
+          "en": "After recording, return to pixel versus object; avoid judging from the word symbol alone.",
+          "zh": "记录后回到像素与对象区别，不只凭“符号”一词猜。"
+        }
+      },
+      "questions": [
+        {
+          "id": "22-E2",
+          "prompt": {
+            "en": "Identify and explain the representation of the described 7 × 2 colour grid.",
+            "zh": "识别并解释所描述7×2颜色网格的表示方式。"
+          },
+          "hint": {
+            "en": "Consider what each grid position represents.",
+            "zh": "考虑每个网格位置表示什么。"
+          },
+          "answer": {
+            "en": "Bitmap: 14 pixel positions with colours represented using binary data. The description is of pixel data rather than stored shape objects.",
+            "zh": "位图：14个像素位置，颜色用二进制数据表示。描述的是像素数据，而非存储形状对象。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "A small, chosen final follow-up",
+        "zh": "一个选定的最后小任务"
+      },
+      "body": [
+        {
+          "en": "If agreed, use about 15 minutes on one evidenced gap.",
+          "zh": "如已约定，用约15分钟处理一个有证据的缺口。"
+        },
+        {
+          "en": "Use a fresh variant; keep the first answer and its explanation.",
+          "zh": "使用新变式，保留首次答案与解释。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose only one small follow-up from the evidence. You might convert seventy-three to eight bits, explain a firewall rule in a new context, or trace a total for six, two and nine. Check the answer afterwards and stop expanding the task once the chosen point has been practised and reviewed.",
+          "zh": "只根据证据选一个小跟进。可以把73转八位、在新情境解释防火墙规则，或跟踪6、2、9的累计。之后核对答案；选定要点练完并核对后，就停止扩张任务。"
+        },
+        "ask": {
+          "en": "What should be retained in the final record?",
+          "zh": "最后记录保留什么？"
+        },
+        "expected": {
+          "en": "First attempt, reasoning, any help, and one remaining specific question. Answers: 73 = 01001001; total of 6, 2, 9 is 17.",
+          "zh": "首次尝试、理由、所用帮助，以及一个具体剩余问题。答案：73＝01001001；6、2、9总和17。"
+        },
+        "if_wrong": {
+          "en": "If the variant has already appeared in repair, choose another from the support page.",
+          "zh": "若变式已用于补缺，从支持页另选。"
+        }
+      }
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Finish with an accurate learning record",
+        "zh": "以准确学习记录收尾"
+      },
+      "body": [
+        {
+          "en": "Name what is secure, what needs help and what remains pending.",
+          "zh": "说清哪些稳固、哪些需帮助、哪些待完成。"
+        },
+        {
+          "en": "Use the school’s confirmed arrangements for the exam and assignment.",
+          "zh": "考试与assignment按学校确认安排。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Finish with a realistic record, not a promise. Name two methods the learner used successfully and one precise remaining question. Keep the chosen option clear and check practical arrangements against the school’s confirmed information. A calm, accurate explanation of what is known is more useful than declaring every part of the course mastered.",
+          "zh": "以实际记录收尾，不作保证。说出两种学生成功使用的方法，以及一个准确剩余问题。保持所选方向明确，并按学校确认信息检查实际安排。清楚准确地说明已知内容，比宣布整门课全掌握更有用。"
+        },
+        "ask": {
+          "en": "Which two methods worked without help today?",
+          "zh": "今天哪两种方法不靠帮助成功使用？"
+        },
+        "expected": {
+          "en": "Select actual independent examples from the record; prompted examples must be labelled as such.",
+          "zh": "从记录选真实独立例子；提示后例子须注明。"
+        },
+        "if_wrong": {
+          "en": "Do not replace evidence with a confidence score or claim a guaranteed grade.",
+          "zh": "不要用自信评分代替证据，也不保证等级。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: fresh repair variants",
+        "zh": "支持：新的补缺变式"
+      },
+      "body": [
+        {
+          "en": "Use only the variant matching the observed gap.",
+          "zh": "只用对应观察缺口的变式。"
+        },
+        {
+          "en": "Do not present all variants as extra compulsory homework.",
+          "zh": "不把所有变式列为额外必做作业。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "These variants provide new values when earlier tasks have been used for repair. Choose one appropriate to the learner’s specific gap. Give the hint only after the first attempt is recorded. A solution on this page is for checking and teaching; seeing it first changes the evidence from independent to supported.",
+          "zh": "若早先题已用于补缺，这些变式提供新数值。选符合学生具体缺口的一题。记录首次尝试后才给提示。本页答案用于核对与教学；若先看答案，证据就从独立变为受支持。"
+        },
+        "ask": {
+          "en": "Which variant matches the gap recorded today?",
+          "zh": "哪道变式对应今天记录的缺口？"
+        },
+        "expected": {
+          "en": "Choose binary conversion, range testing or total tracing accordingly.",
+          "zh": "相应选择二进制转换、范围测试或累计跟踪。"
+        },
+        "if_wrong": {
+          "en": "Do not select a new topic just because the learner already knows the easier repair.",
+          "zh": "不要因简单补缺已经会了，就另选新主题。"
+        }
+      },
+      "questions": [
+        {
+          "id": "22-S1",
+          "prompt": {
+            "en": "Convert 10100110 to denary.",
+            "zh": "把10100110转成十进制。"
+          },
+          "hint": {
+            "en": "Use 128, 32, 4 and 2.",
+            "zh": "使用128、32、4、2。"
+          },
+          "answer": {
+            "en": "166 = 128 + 32 + 4 + 2.",
+            "zh": "166＝128＋32＋4＋2。"
+          }
+        },
+        {
+          "id": "22-S2",
+          "prompt": {
+            "en": "For an inclusive valid range 4–10, give both valid endpoints and one invalid integer on each side.",
+            "zh": "有效范围含边界4至10，给出两个有效端点和两侧各一个无效整数。"
+          },
+          "hint": {
+            "en": "Keep the endpoints inside the range.",
+            "zh": "端点属于范围内。"
+          },
+          "answer": {
+            "en": "Valid endpoints: 4 and 10. Invalid examples: 3 and 11.",
+            "zh": "有效端点4与10；无效例子3与11。"
+          }
+        },
+        {
+          "id": "22-S3",
+          "prompt": {
+            "en": "Starting total at 0, add 6, then 2, then 9. Give each updated total.",
+            "zh": "total从0开始，依次加6、2、9，给每次更新总数。"
+          },
+          "hint": {
+            "en": "Keep the previous result each time.",
+            "zh": "每次保留前一结果。"
+          },
+          "answer": {
+            "en": "6, 8, 17. The total is not reset between additions.",
+            "zh": "6、8、17。相加之间不重置总数。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: familiar predefined functions",
+        "zh": "支持：熟悉的预定义函数"
+      },
+      "body": [
+        {
+          "en": "Recall only if random, round and length were previously taught.",
+          "zh": "仅在先前已教random、round、length时回忆。"
+        },
+        {
+          "en": "Do not predict an exact random result without knowing it.",
+          "zh": "不知道随机结果时，不预测确切值。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "This short refresher checks the purpose of three functions already taught elsewhere. Length counts items or characters, round returns a rounded value, and a random function selects a value within its specified range. For the Python call randint two to six, both endpoints are included. We can state the possible range, not the exact next result.",
+          "zh": "这个短复习检查其他课已教的三种函数作用。长度计算项或字符数，round返回舍入值，随机函数在指定范围选择值。Python的randint(2,6)包含两端。可以说可能范围，不能说下一次确切结果。"
+        },
+        "ask": {
+          "en": "What can you know about randint(2, 6) before it runs?",
+          "zh": "randint(2,6)运行前能知道什么？"
+        },
+        "expected": {
+          "en": "Its result is an integer from 2 to 6 inclusive, but the exact result is not fixed.",
+          "zh": "结果是含边界的2至6整数，但确切值不固定。"
+        },
+        "if_wrong": {
+          "en": "If these functions were never taught, mark the gap and return to the relevant teaching lesson rather than count this as revision.",
+          "zh": "若从没教过这些函数，记录缺口并回相应教学课，不把此页算复习。"
+        }
+      },
+      "questions": [
+        {
+          "id": "22-S4",
+          "prompt": {
+            "en": "What are possible results of Python random.randint(2, 6)?",
+            "zh": "Python random.randint(2,6)可能返回什么？"
+          },
+          "hint": {
+            "en": "Both endpoints are included.",
+            "zh": "包含两端。"
+          },
+          "answer": {
+            "en": "Any integer 2, 3, 4, 5 or 6; not an exact predictable next result.",
+            "zh": "整数2、3、4、5、6中的任一个；不能预测确切下一值。"
+          }
+        },
+        {
+          "id": "22-S5",
+          "prompt": {
+            "en": "What does round(2.46, 1) return in Python?",
+            "zh": "Python中round(2.46,1)返回什么？"
+          },
+          "hint": {
+            "en": "Round to one digit after the decimal point.",
+            "zh": "保留小数点后一位。"
+          },
+          "answer": {
+            "en": "2.5. This example avoids halfway rounding cases.",
+            "zh": "2.5。本例不涉及恰好一半的舍入情况。"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "print(round(2.46, 1))",
+          "stdin": [],
+          "stdout": "2.5\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1283 @@
+{
+  "id": "06",
+  "number": 6,
+  "route": "core",
+  "title": {
+    "en": "Visit values in an array",
+    "zh": "访问数组中的值"
+  },
+  "strapline": {
+    "en": "Find one element; then visit them all",
+    "zh": "找到一个元素，再逐个访问"
+  },
+  "date": "2027-01-30",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Read and update an element using a Python index",
+      "zh": "使用 Python 下标读取与更新元素"
+    },
+    {
+      "en": "Traverse every element in order",
+      "zh": "按顺序遍历所有元素"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "A fixed loop repeats a block; assignments replace values",
+      "zh": "固定循环重复代码块；赋值替换数值"
+    }
+  ],
+  "website_topics": [
+    "sdd-arrays",
+    "sdd-loops",
+    "sdd-functions"
+  ],
+  "overview": {
+    "en": "Use Python lists to represent small one-dimensional arrays. The two steps are indexed access and traversal; summing the values is next lesson.",
+    "zh": "用 Python 列表表示小型一维数组。两步是按下标访问与遍历；求和留到下课。"
+  },
+  "slow_route": {
+    "en": "Stay with three numeric elements and zero-based access. Use direct traversal before optional index-driven traversal.",
+    "zh": "保持三个数值元素与从0开始的下标。先直接遍历，后做可选的下标遍历。"
+  },
+  "fast_route": {
+    "en": "After independent access and traversal, use len and indexed traversal support. Do not add searching or sorting.",
+    "zh": "能独立访问与遍历后，再用 len 和下标遍历支持页；不增加搜索或排序。"
+  },
+  "timing": [
+    {
+      "minutes": "0–8",
+      "activity": {
+        "en": "Retrieve earlier learning",
+        "zh": "提取先前所学"
+      }
+    },
+    {
+      "minutes": "8–20",
+      "activity": {
+        "en": "Explain and practise the first small step",
+        "zh": "讲解并练习第一个小步骤"
+      }
+    },
+    {
+      "minutes": "20–32",
+      "activity": {
+        "en": "Explain and practise the next small step",
+        "zh": "讲解并练习下一个小步骤"
+      }
+    },
+    {
+      "minutes": "32–47",
+      "activity": {
+        "en": "Apply independently and discuss reasoning",
+        "zh": "独立应用并讨论理由"
+      }
+    },
+    {
+      "minutes": "47–55",
+      "activity": {
+        "en": "Complete fresh exit questions",
+        "zh": "完成新的离堂检查题"
+      }
+    },
+    {
+      "minutes": "55–60",
+      "activity": {
+        "en": "Review evidence and agree short follow-up",
+        "zh": "回顾证据并约定简短课后任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Distinguish index from value and visit every element once in a fresh array. Recheck first and last positions next week.",
+    "zh": "在新数组中区分下标与值，并各访问一次。下周再检查首尾位置。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: about 15 minutes drawing three arrays and labelling Python indices.",
+      "zh": "若已约定：约15分钟画三个数组并标 Python 下标。"
+    },
+    {
+      "en": "Another short session: predict a traversal before running, then change one element and predict again.",
+      "zh": "另一次短练习：先预测遍历再运行，改一个元素后再次预测。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Software design and development: skills, knowledge and understanding"
+    },
+    {
+      "title": "Python tutorial: control flow",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "section": "if, for and range"
+    },
+    {
+      "title": "Python built-in functions",
+      "url": "https://docs.python.org/3/library/functions.html",
+      "section": "input, int, float, str, len and round as used"
+    }
+  ],
+  "coverage": [
+    "CORE: one-dimensional arrays represented by Python lists, elements, zero-based indices, read/update and traversal",
+    "SUPPORT: len, indexed traversal, strings and same-type collections"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Visit values in an array",
+        "zh": "访问数组中的值"
+      },
+      "body": [
+        {
+          "en": "One collection, several individually accessible values.",
+          "zh": "一个集合，包含可分别访问的多个值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "So far a variable has usually held one score. A program may need several scores kept together. We will locate one element accurately, then reuse the loop idea to visit every element. Do not start calculating a total yet; today we are learning how the values are organised and accessed.",
+          "zh": "之前一个变量通常保存一个分数。程序可能需要把多个分数放在一起。今天先准确找到一个元素，再复用循环访问所有元素。先不求总和；重点是值如何组织与访问。"
+        },
+        "ask": {
+          "en": "Why might three scores belong together?",
+          "zh": "为什么三个分数可能需要放在一起？"
+        },
+        "expected": {
+          "en": "They represent related results that can be processed as a group.",
+          "zh": "它们是相关结果，可以成组处理。"
+        },
+        "if_wrong": {
+          "en": "Use three attempts in the same game as the concrete collection.",
+          "zh": "用同一游戏的三次成绩举例。"
+        }
+      }
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Recall visiting a sequence",
+        "zh": "回忆访问一个序列"
+      },
+      "body": [
+        {
+          "en": "A loop visits supplied values in order.",
+          "zh": "循环按顺序访问提供的值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The loop receives a sequence of integers from range. It visits each once and executes the block. Keep that general idea: the sequence does not always have to come from range. Soon we will supply the values already stored in a collection instead.",
+          "zh": "循环从 range 得到整数序列，各访问一次并执行代码块。记住这个一般思路：序列不一定来自 range。稍后我们改为提供已经保存在集合里的值。"
+        },
+        "ask": {
+          "en": "What does number receive first?",
+          "zh": "number 首先得到什么？"
+        },
+        "expected": {
+          "en": "1.",
+          "zh": "1。"
+        },
+        "if_wrong": {
+          "en": "List the supplied values before tracing the body.",
+          "zh": "跟踪循环体前先列出提供的值。"
+        }
+      },
+      "code": "for number in range(1, 4):\n    print(number)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "for number in range(1, 4):\n    print(number)",
+          "stdin": [],
+          "stdout": "1\n2\n3\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "06-Q1",
+          "prompt": {
+            "en": "Give the output and number of iterations.",
+            "zh": "给出输出及重复次数。"
+          },
+          "hint": {
+            "en": "The stop value is excluded.",
+            "zh": "停止值不包括。"
+          },
+          "answer": {
+            "en": "Output 1, 2, 3; three iterations.",
+            "zh": "输出1、2、3；重复三次。"
+          },
+          "code": "for number in range(1, 4):\n    print(number)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "The source supplies the values",
+        "zh": "数据来源提供数值"
+      },
+      "body": [
+        {
+          "en": "Three supplied values cause three body executions.",
+          "zh": "三个提供值使循环体执行三次。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The loop does not invent its own output values. It takes each value supplied by the sequence and assigns that value to number. This separation between the source collection and the current loop variable is the bridge to array traversal. The same body can work with a different sequence.",
+          "zh": "循环不是自行编出输出值，而是依次取得序列提供的值并赋给 number。数据来源与当前循环变量的区别，是理解数组遍历的桥梁。相同循环体可以使用不同序列。"
+        },
+        "ask": {
+          "en": "Would changing the supplied sequence change the visited values?",
+          "zh": "改变提供的序列会改变访问值吗？"
+        },
+        "expected": {
+          "en": "Yes.",
+          "zh": "会。"
+        },
+        "if_wrong": {
+          "en": "Keep the body fixed while comparing two different sequences.",
+          "zh": "比较不同序列时保持循环体不变。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "An array contains elements",
+        "zh": "数组包含多个元素"
+      },
+      "body": [
+        {
+          "en": "Professional: a one-dimensional array organises elements under one name, accessed by position.",
+          "zh": "专业说法：一维数组在同一名字下组织元素，并按位置访问。"
+        },
+        {
+          "en": "Plainly: related values in a numbered row.",
+          "zh": "通俗说法：一排带编号的相关数值。"
+        },
+        {
+          "en": "We use Python lists for these array examples.",
+          "zh": "这些数组例子用 Python 列表表示。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Imagine a row of numbered lockers, each holding one score card. The locker number identifies a position; the card shows the stored value. This explains index versus element. Python lists are more flexible than a fixed same-type array, but we use simple same-type lists here to practise the N5 array ideas.",
+          "zh": "想象一排编号柜，每个放一张成绩卡。柜号标识位置，卡片显示保存的值。这帮助区分下标与元素。Python 列表比固定同类型数组更灵活，但这里用简单同类型列表练习 N5 数组概念。"
+        },
+        "ask": {
+          "en": "Is a locker number necessarily its stored score?",
+          "zh": "柜号一定等于保存的分数吗？"
+        },
+        "expected": {
+          "en": "No; position and value are different.",
+          "zh": "不一定；位置与值不同。"
+        },
+        "if_wrong": {
+          "en": "Write the index above the box and value inside it.",
+          "zh": "把下标写在框上方，值写在框内。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Python positions start at zero",
+        "zh": "Python 位置从零开始"
+      },
+      "body": [
+        {
+          "en": "scores = [8, 3, 11] has indices 0, 1, 2.",
+          "zh": "scores = [8, 3, 11] 的下标为0、1、2。"
+        },
+        {
+          "en": "The first element is scores[0].",
+          "zh": "第一个元素是 scores[0]。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read each column vertically: index zero contains eight, index one contains three, and index two contains eleven. The ordinary phrase first element corresponds to Python index zero. We will always state that this lesson uses Python indexing so there is no hidden one-based convention.",
+          "zh": "逐列阅读：下标0保存8，下标1保存3，下标2保存11。普通语言的“第一个元素”对应 Python 下标0。本课明确使用 Python 下标，不暗中切换到从1开始的约定。"
+        },
+        "ask": {
+          "en": "Which index contains 11?",
+          "zh": "哪个下标包含11？"
+        },
+        "expected": {
+          "en": "2.",
+          "zh": "2。"
+        },
+        "if_wrong": {
+          "en": "Count positions from zero without changing the stored values.",
+          "zh": "从0数位置，不改变保存值。"
+        }
+      },
+      "code": "scores = [8, 3, 11]\nprint(scores[0])\nprint(scores[2])",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [8, 3, 11]\nprint(scores[0])\nprint(scores[2])",
+          "stdin": [],
+          "stdout": "8\n11\n"
+        }
+      ],
+      "visual": {
+        "type": "array",
+        "headers": [
+          {
+            "en": "Python index",
+            "zh": "Python 下标"
+          },
+          {
+            "en": "Stored value",
+            "zh": "保存值"
+          }
+        ],
+        "rows": [
+          [
+            "0",
+            "8"
+          ],
+          [
+            "1",
+            "3"
+          ],
+          [
+            "2",
+            "11"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Read a position, not a value",
+        "zh": "读取位置，不按数值查找"
+      },
+      "body": [
+        {
+          "en": "Identify the index before reading the element.",
+          "zh": "先找下标，再读元素。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Square brackets specify which position to access. They do not mean find a matching value. Point to the second box before saying its contents. This physical separation is useful if the learner keeps answering with the index itself instead of the value stored there.",
+          "zh": "方括号指定访问哪个位置，不表示寻找匹配数值。先指向第二个框，再说内容。如果学生总回答下标本身而不是保存值，这种分开操作很有帮助。"
+        },
+        "ask": {
+          "en": "Are we searching for the number 1?",
+          "zh": "我们是在寻找数字1吗？"
+        },
+        "expected": {
+          "en": "No; we access position 1.",
+          "zh": "不是；访问位置1。"
+        },
+        "if_wrong": {
+          "en": "Point above the cell first, then inside it.",
+          "zh": "先指框上方，再指框内部。"
+        }
+      },
+      "code": "scores = [8, 3, 11]\nprint(scores[1])",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [8, 3, 11]\nprint(scores[1])",
+          "stdin": [],
+          "stdout": "3\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "06-Q2",
+          "prompt": {
+            "en": "Which value is displayed?",
+            "zh": "显示哪个值？"
+          },
+          "hint": {
+            "en": "Index 1 is the second element in Python.",
+            "zh": "Python 下标1是第二个元素。"
+          },
+          "answer": {
+            "en": "3. scores[1] accesses the second element, not the element whose value is 1.",
+            "zh": "3。scores[1] 访问第二个元素，不是寻找值为1的元素。"
+          },
+          "code": "scores = [8, 3, 11]\nprint(scores[1])",
+          "code_language": "python",
+          "options": [
+            {
+              "en": "8",
+              "zh": "8"
+            },
+            {
+              "en": "3",
+              "zh": "3"
+            },
+            {
+              "en": "11",
+              "zh": "11"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Index one contains three",
+        "zh": "下标一保存三"
+      },
+      "body": [
+        {
+          "en": "scores[1] is 3.",
+          "zh": "scores[1] 为3。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The index is an address within this collection. It is not a claim about the value stored there. Replacing three with another score would not change that element’s index. The locker analogy helps here, but real Python storage is not literally a row of physical cabinets.",
+          "zh": "下标是集合内部的位置标识，不是在说明保存值。把3换成另一个分数，不会改变该元素的下标。柜子类比在这里有用，但 Python 存储并非真的一排实体柜。"
+        },
+        "ask": {
+          "en": "If the second score became 9, would its index change?",
+          "zh": "第二个分数变9，下标会变吗？"
+        },
+        "expected": {
+          "en": "No; it remains 1.",
+          "zh": "不会；仍为1。"
+        },
+        "if_wrong": {
+          "en": "Keep position labels fixed while replacing the cell contents.",
+          "zh": "替换单元格内容时保持位置标签不变。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Update one selected element",
+        "zh": "更新选定的一个元素"
+      },
+      "body": [
+        {
+          "en": "Assignment can target an indexed element.",
+          "zh": "赋值可以指向带下标的元素。"
+        },
+        {
+          "en": "Only the selected position is replaced.",
+          "zh": "只有选定位置被替换。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The assignment targets position one, so six replaces three there. The collection still has three elements, and the first element stays eight. This reuses ordinary assignment; the new detail is specifying which element receives the value. It is not adding another element to the end.",
+          "zh": "赋值指向位置1，因此6在那里替换3。集合仍有三个元素，第一个仍为8。这复用普通赋值，新细节是指定哪个元素接收值，并不是在末尾增加一个元素。"
+        },
+        "ask": {
+          "en": "How many elements remain?",
+          "zh": "仍有几个元素？"
+        },
+        "expected": {
+          "en": "Three.",
+          "zh": "三个。"
+        },
+        "if_wrong": {
+          "en": "Change the contents of one drawn cell without drawing a new cell.",
+          "zh": "只改一个框内容，不画新框。"
+        }
+      },
+      "code": "scores = [8, 3, 11]\nscores[1] = 6\nprint(scores[1])\nprint(scores[0])",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [8, 3, 11]\nscores[1] = 6\nprint(scores[1])\nprint(scores[0])",
+          "stdin": [],
+          "stdout": "6\n8\n"
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Keep other elements unchanged",
+        "zh": "保持其他元素不变"
+      },
+      "body": [
+        {
+          "en": "Trace the single selected assignment.",
+          "zh": "跟踪这次选定元素的赋值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A longer variable name or a different collection does not change the indexing rule. Locate position two, replace only that value, then read the two requested positions in print order. Do not assume the output must follow the collection’s left-to-right order when the print statements specify another order.",
+          "zh": "变量名变长或集合不同，都不改变下标规则。找到位置2，只替换那个值，再按 print 顺序读取指定位置。print 指定不同顺序时，不要假定输出必须从左到右。"
+        },
+        "ask": {
+          "en": "Why is 5 displayed second?",
+          "zh": "为什么第二个显示5？"
+        },
+        "expected": {
+          "en": "The second print accesses index 1.",
+          "zh": "第二条 print 访问下标1。"
+        },
+        "if_wrong": {
+          "en": "Follow print order after updating the drawing.",
+          "zh": "更新图后按 print 顺序读取。"
+        }
+      },
+      "code": "levels = [2, 5, 9]\nlevels[2] = 4\nprint(levels[2])\nprint(levels[1])",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "levels = [2, 5, 9]\nlevels[2] = 4\nprint(levels[2])\nprint(levels[1])",
+          "stdin": [],
+          "stdout": "4\n5\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "06-Q3",
+          "prompt": {
+            "en": "Give both outputs and identify the changed position.",
+            "zh": "给出两个输出，并指出改变的位置。"
+          },
+          "hint": {
+            "en": "Index 2 is the last of these three elements.",
+            "zh": "下标2是这三个元素中的最后一个。"
+          },
+          "answer": {
+            "en": "4 then 5. Position 2 changes from 9 to 4; position 1 stays 5.",
+            "zh": "先4后5。位置2从9变4；位置1仍为5。"
+          },
+          "code": "levels = [2, 5, 9]\nlevels[2] = 4\nprint(levels[2])\nprint(levels[1])",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Position and output order differ",
+        "zh": "位置顺序与输出顺序不同"
+      },
+      "body": [
+        {
+          "en": "Changed position: 2. Output: 4, then 5.",
+          "zh": "改变位置为2；输出先4后5。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Updating an element and displaying elements are separate actions. The assignment changes the third stored value. The two print instructions then request the third and second elements in that order. Accessing an element does not move or remove it from the collection.",
+          "zh": "更新元素与显示元素是分开动作。赋值改变第三个保存值，然后两条 print 依次要求第三、第二个元素。访问元素不会把它移走或删除。"
+        },
+        "ask": {
+          "en": "Does reading levels[2] remove it?",
+          "zh": "读取 levels[2] 会删除它吗？"
+        },
+        "expected": {
+          "en": "No.",
+          "zh": "不会。"
+        },
+        "if_wrong": {
+          "en": "Distinguish accessing a value from changing the collection.",
+          "zh": "区分访问值与改变集合。"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Traversal visits every element",
+        "zh": "遍历访问每个元素"
+      },
+      "body": [
+        {
+          "en": "Professional: traversal processes each element of a collection in sequence.",
+          "zh": "专业说法：遍历依次处理集合中的每个元素。"
+        },
+        {
+          "en": "Plainly: visit each box once in order.",
+          "zh": "通俗说法：依次访问每个框一次。"
+        },
+        {
+          "en": "Visiting is separate from deciding what to do there.",
+          "zh": "访问与在那里执行什么操作是两回事。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Think of checking each locker along a row. The route ensures none is missed, but the task at each locker might be reading or displaying its contents. That separates traversal from processing. Our loop will display each score; it will not sort, search or calculate a total in this lesson.",
+          "zh": "想象沿一排柜子逐个检查。路线保证不遗漏，但每个柜子处的任务可以是读取或显示内容。这区分遍历与处理。本课循环显示每个分数，不排序、不搜索，也不计算总和。"
+        },
+        "ask": {
+          "en": "What makes a traversal complete?",
+          "zh": "怎样才算完整遍历？"
+        },
+        "expected": {
+          "en": "Every element is visited in the intended sequence.",
+          "zh": "按预期顺序访问每个元素。"
+        },
+        "if_wrong": {
+          "en": "Mark each visited cell once.",
+          "zh": "每访问一个框就标记一次。"
+        }
+      }
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Use the collection as the sequence",
+        "zh": "用集合本身作为序列"
+      },
+      "body": [
+        {
+          "en": "score receives 8, then 3, then 11.",
+          "zh": "score 依次得到8、3、11。"
+        },
+        {
+          "en": "score is one current value; scores is the collection.",
+          "zh": "score 是当前单个值；scores 是集合。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Instead of range, the loop now takes its values directly from scores. On each iteration, score receives the next element and print displays it. The singular and plural names help us read the program, but they are a naming choice, not a Python rule. The values are visited in stored order.",
+          "zh": "循环不再从 range 取值，而是直接从 scores 取。每轮 score 得到下一个元素，print 显示它。单复数命名有助于阅读，但只是命名选择，不是 Python 规则。值按保存顺序访问。"
+        },
+        "ask": {
+          "en": "Does score receive indices or stored values here?",
+          "zh": "这里 score 得到下标还是保存值？"
+        },
+        "expected": {
+          "en": "Stored values: 8, 3, 11.",
+          "zh": "保存值：8、3、11。"
+        },
+        "if_wrong": {
+          "en": "Draw an arrow from each cell’s contents to score.",
+          "zh": "从每个框内容画箭头到 score。"
+        }
+      },
+      "code": "scores = [8, 3, 11]\nfor score in scores:\n    print(score)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [8, 3, 11]\nfor score in scores:\n    print(score)",
+          "stdin": [],
+          "stdout": "8\n3\n11\n"
+        }
+      ],
+      "visual": {
+        "type": "array",
+        "headers": [
+          {
+            "en": "Iteration",
+            "zh": "第几次"
+          },
+          {
+            "en": "score",
+            "zh": "score"
+          },
+          {
+            "en": "Action",
+            "zh": "动作"
+          }
+        ],
+        "rows": [
+          [
+            "1",
+            "8",
+            "Display 8\n显示8"
+          ],
+          [
+            "2",
+            "3",
+            "Display 3\n显示3"
+          ],
+          [
+            "3",
+            "11",
+            "Display 11\n显示11"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Process each visited value",
+        "zh": "处理每个访问值"
+      },
+      "body": [
+        {
+          "en": "Traversal supplies the value; the body uses it.",
+          "zh": "遍历提供值；循环体使用值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The loop visits four, seven and two. Its body displays one more than the current value, so distinguish visited values from displayed results. No indexed assignment changes the collection. This reuses the earlier lesson that calculating and printing a result do not automatically store it back.",
+          "zh": "循环访问4、7、2，代码块显示当前值加1，所以要区分访问值与显示结果。没有带下标赋值改变集合。这复用之前的知识：计算并显示结果，不会自动把结果存回去。"
+        },
+        "ask": {
+          "en": "Which statement would be needed to replace a stored element?",
+          "zh": "要替换保存元素，需要哪种语句？"
+        },
+        "expected": {
+          "en": "An assignment targeting that element.",
+          "zh": "指向该元素的赋值。"
+        },
+        "if_wrong": {
+          "en": "Look for a left-hand indexed destination; none exists here.",
+          "zh": "寻找左侧带下标目标；这里没有。"
+        }
+      },
+      "code": "times = [4, 7, 2]\nfor time in times:\n    print(time + 1)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "times = [4, 7, 2]\nfor time in times:\n    print(time + 1)",
+          "stdin": [],
+          "stdout": "5\n8\n3\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "06-Q4",
+          "prompt": {
+            "en": "Give the complete output. Does the list itself change?",
+            "zh": "给完整输出。列表本身改变吗？"
+          },
+          "hint": {
+            "en": "The expression is printed, not assigned into an element.",
+            "zh": "表达式被显示，没有赋给元素。"
+          },
+          "answer": {
+            "en": "Output 5, 8, 3. times remains [4, 7, 2] because no element assignment occurs.",
+            "zh": "输出5、8、3。times 仍为 [4, 7, 2]，因为没有给元素赋值。"
+          },
+          "code": "times = [4, 7, 2]\nfor time in times:\n    print(time + 1)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Visited values and outputs differ",
+        "zh": "访问值与输出不同"
+      },
+      "body": [
+        {
+          "en": "Visit 4, 7, 2; display 5, 8, 3.",
+          "zh": "访问4、7、2；显示5、8、3。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The body applies the same calculation to each visited element. The changing loop variable supplies each original number, and print displays its calculated result. Neither the loop nor print automatically rewrites the list. Keeping those three roles separate prevents confusion in later array-processing algorithms.",
+          "zh": "循环体对每个访问元素执行相同计算。变化的循环变量提供原数，print 显示计算结果。循环和 print 都不会自动重写列表。区分这三种角色，有助于后续数组处理算法。"
+        },
+        "ask": {
+          "en": "What remains in times after traversal?",
+          "zh": "遍历后 times 中仍是什么？"
+        },
+        "expected": {
+          "en": "[4, 7, 2].",
+          "zh": "[4, 7, 2]。"
+        },
+        "if_wrong": {
+          "en": "Compare the code with the earlier explicit scores[1] assignment.",
+          "zh": "与之前明确的 scores[1] 赋值比较。"
+        }
+      }
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Write a traversal",
+        "zh": "编写遍历"
+      },
+      "body": [
+        {
+          "en": "Use one collection and one loop.",
+          "zh": "使用一个集合和一个循环。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Build the collection first so its intended order is visible. Then choose a name for the current element and write a loop over the collection. The body needs only one print. Three separate indexed print statements would work for these data but would not demonstrate the requested traversal loop.",
+          "zh": "先创建集合，让顺序清楚可见。再给当前元素取名，写遍历集合的循环。代码块只需一条 print。三条分别带下标的 print 虽能处理本数据，却没有展示要求的遍历循环。"
+        },
+        "ask": {
+          "en": "What changes on each iteration?",
+          "zh": "每轮改变什么？"
+        },
+        "expected": {
+          "en": "The value assigned to the loop variable.",
+          "zh": "赋给循环变量的值。"
+        },
+        "if_wrong": {
+          "en": "Read the loop aloud as “for each value in this collection”.",
+          "zh": "把循环读作“对这个集合中的每个值”。"
+        }
+      },
+      "checks": [
+        {
+          "language": "python",
+          "code": "lives = [3, 1, 2]\nfor life in lives:\n    print(life)",
+          "stdin": [],
+          "stdout": "3\n1\n2\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "06-Q5",
+          "prompt": {
+            "en": "Store the values 3, 1, 2 together and write a loop displaying each once.",
+            "zh": "把3、1、2存放在一起，写循环各显示一次。"
+          },
+          "hint": {
+            "en": "Use the collection directly after in.",
+            "zh": "在 in 后直接使用集合。"
+          },
+          "answer": {
+            "en": "A list plus direct traversal displays 3, 1, 2 in stored order. The loop variable receives each value, not its index.",
+            "zh": "列表加直接遍历按保存顺序显示3、1、2。循环变量取得各值，不是下标。"
+          },
+          "answer_code": "lives = [3, 1, 2]\nfor life in lives:\n    print(life)"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "A loop visits the whole collection",
+        "zh": "循环访问整个集合"
+      },
+      "body": [
+        {
+          "en": "The body runs three times for these three values.",
+          "zh": "本例三个值使代码块执行三次。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The model keeps the collection and current element distinct. If the collection contained a different number of elements, direct traversal would visit that supplied collection without a separately hard-coded count. This is why the loop expresses the intended relationship more clearly than three unrelated print statements.",
+          "zh": "示范区分集合与当前元素。若集合元素数量变化，直接遍历仍访问实际提供的集合，不需要另写固定次数。因此循环比三条无关联的 print 更清楚地表达预期关系。"
+        },
+        "ask": {
+          "en": "Must the loop variable be named life?",
+          "zh": "循环变量必须叫 life 吗？"
+        },
+        "expected": {
+          "en": "No; another valid, consistently used name works.",
+          "zh": "不必；其他有效且一致使用的名字也可以。"
+        },
+        "if_wrong": {
+          "en": "Assess the role and consistent use, not a memorised variable name.",
+          "zh": "检查角色与一致使用，不要求背变量名。"
+        }
+      },
+      "code": "lives = [3, 1, 2]\nfor life in lives:\n    print(life)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "lives = [3, 1, 2]\nfor life in lives:\n    print(life)",
+          "stdin": [],
+          "stdout": "3\n1\n2\n"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 1: access and update",
+        "zh": "离堂检查1：访问与更新"
+      },
+      "body": [
+        {
+          "en": "Use a new collection without the earlier diagram.",
+          "zh": "使用新集合，不看之前图示。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This checks index zero, an unchanged last element and print order together. Give the learner time to draw a diagram if they choose. Drawing independently is a strategy, not a hint. Record whether they can explain which single position changed and why the first output is not seven.",
+          "zh": "本题同时检查下标0、未改变的最后元素及输出顺序。若学生自主画图，给予时间。独立画图是策略，不算提示。记录能否解释只改变哪个位置，以及为什么首个输出不是7。"
+        },
+        "ask": {
+          "en": "Why is 4 displayed first?",
+          "zh": "为什么先显示4？"
+        },
+        "expected": {
+          "en": "The first print requests index 2.",
+          "zh": "第一条 print 读取下标2。"
+        },
+        "if_wrong": {
+          "en": "After the attempt, mark each access on a fresh array drawing.",
+          "zh": "作答后在新数组图上标出每次访问。"
+        }
+      },
+      "code": "marks = [6, 9, 4]\nmarks[0] = 7\nprint(marks[2])\nprint(marks[0])",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "marks = [6, 9, 4]\nmarks[0] = 7\nprint(marks[2])\nprint(marks[0])",
+          "stdin": [],
+          "stdout": "4\n7\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "06-E1",
+          "prompt": {
+            "en": "Independently: give both outputs and the final three elements.",
+            "zh": "独立完成：给两次输出及最后三个元素。"
+          },
+          "hint": {
+            "en": "After trying, separate the update from print order.",
+            "zh": "先尝试；需要时再分开更新与输出顺序。"
+          },
+          "answer": {
+            "en": "Outputs 4 then 7; final elements [7, 9, 4]. Only index 0 was replaced.",
+            "zh": "先输出4，再输出7；最后元素为 [7, 9, 4]。只替换了下标0。"
+          },
+          "code": "marks = [6, 9, 4]\nmarks[0] = 7\nprint(marks[2])\nprint(marks[0])",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Exit 2: explain traversal",
+        "zh": "离堂检查2：解释遍历"
+      },
+      "body": [
+        {
+          "en": "State visited values as well as outputs.",
+          "zh": "同时说出访问值与输出。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The second exit distinguishes collection elements from loop indices. Ask for both the visited values and the resulting output. If the learner doubles zero, one and two, the arithmetic may be fine but the source of the loop values needs repair. Do not treat every wrong answer as a multiplication problem.",
+          "zh": "第二道离堂题区分集合元素与循环下标。要求访问值和输出两种信息。如果学生把0、1、2乘2，算术可能没错，需要修复的是循环值的来源。不要把所有错误都归为乘法问题。"
+        },
+        "ask": {
+          "en": "Where does the first gain value come from?",
+          "zh": "第一个 gain 值来自哪里？"
+        },
+        "expected": {
+          "en": "The first element of gains: 2.",
+          "zh": "gains 第一个元素：2。"
+        },
+        "if_wrong": {
+          "en": "After recording, compare “in gains” with “in range(3)”.",
+          "zh": "记录后比较 in gains 与 in range(3)。"
+        }
+      },
+      "code": "gains = [2, 5, 1]\nfor gain in gains:\n    print(gain * 2)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "gains = [2, 5, 1]\nfor gain in gains:\n    print(gain * 2)",
+          "stdin": [],
+          "stdout": "4\n10\n2\n"
+        }
+      ],
+      "questions": [
+        {
+          "id": "06-E2",
+          "prompt": {
+            "en": "Independently: give the output and explain what gain receives.",
+            "zh": "独立完成：给输出，并解释 gain 得到什么。"
+          },
+          "hint": {
+            "en": "The loop visits stored values, not positions.",
+            "zh": "循环访问保存值，不是位置。"
+          },
+          "answer": {
+            "en": "Output 4, 10, 2. gain receives 2, 5, 1 in order; the body doubles each for display.",
+            "zh": "输出4、10、2。gain 依次得到2、5、1；循环体将每个值乘2后显示。"
+          },
+          "code": "gains = [2, 5, 1]\nfor gain in gains:\n    print(gain * 2)",
+          "code_language": "python"
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Exit review",
+        "zh": "离堂核对"
+      },
+      "body": [
+        {
+          "en": "E1: outputs 4, 7; elements [7, 9, 4].",
+          "zh": "E1：输出4、7；元素 [7, 9, 4]。"
+        },
+        {
+          "en": "E2: visit 2, 5, 1; display 4, 10, 2.",
+          "zh": "E2：访问2、5、1；显示4、10、2。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Review access and traversal separately. A learner may locate an indexed element correctly but still mistake direct traversal values for indices. Use the recorded explanation to choose the next practice. One correct collection does not prove every indexing case is secure; revisit the first and last positions after a gap.",
+          "zh": "分别核对访问与遍历。学生可能能找对下标元素，却把直接遍历值误认为下标。根据记录的解释选择后续练习。一个集合答对不代表所有下标情况都稳；间隔后再查首尾位置。"
+        },
+        "ask": {
+          "en": "Which distinction needs another example?",
+          "zh": "哪个区别需要再练一个例子？"
+        },
+        "expected": {
+          "en": "Index versus element, or visited value versus displayed result.",
+          "zh": "下标与元素，或访问值与显示结果。"
+        },
+        "if_wrong": {
+          "en": "Choose one distinction rather than adding a new array operation.",
+          "zh": "选择一个区别，不增加新数组操作。"
+        }
+      }
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Index, element, traversal",
+        "zh": "下标、元素、遍历"
+      },
+      "body": [
+        {
+          "en": "Index locates; element is stored; traversal visits all.",
+          "zh": "下标定位，元素被保存，遍历访问全部。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "These three terms describe different jobs. An index selects a position, an element is the value there, and traversal visits the collection systematically. Next lesson will add a running total to the traversal. The visiting mechanism stays the same; only the work performed on each value changes.",
+          "zh": "三个术语有不同作用。下标选择位置，元素是那里保存的值，遍历系统地访问集合。下一课在遍历中加入累计总和。访问机制不变，只改变对每个值执行的操作。"
+        },
+        "ask": {
+          "en": "Which part will be reused when calculating a total?",
+          "zh": "求总和时会复用哪部分？"
+        },
+        "expected": {
+          "en": "Visiting each element in a loop.",
+          "zh": "用循环访问每个元素。"
+        },
+        "if_wrong": {
+          "en": "Do not teach summing early if traversal is still uncertain.",
+          "zh": "若遍历仍不确定，不提前教授求和。"
+        }
+      }
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Draw first, then trace",
+        "zh": "先画，再跟踪"
+      },
+      "body": [
+        {
+          "en": "If agreed: two small practice sessions on different days.",
+          "zh": "若已约定：分两天做两次短练习。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "In one short session, draw three small arrays and label their Python indices. In another, change one element and predict a direct traversal. Keep the original prediction and check it afterward. If an error appears, identify whether it came from the index, the changed value or the output order.",
+          "zh": "一次短练习画三个小数组并标 Python 下标。另一次改变一个元素，预测直接遍历。保留原预测，之后核对。出错时指出来自下标、改变值还是输出顺序。"
+        },
+        "ask": {
+          "en": "How will you make the first position unambiguous?",
+          "zh": "怎样让第一个位置明确？"
+        },
+        "expected": {
+          "en": "Label its Python index 0.",
+          "zh": "标出 Python 下标0。"
+        },
+        "if_wrong": {
+          "en": "Use explicit labels rather than relying on an unstated counting convention.",
+          "zh": "明确标记，不依赖未说明的计数约定。"
+        }
+      }
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Length is not the last index",
+        "zh": "长度不等于最后下标"
+      },
+      "body": [
+        {
+          "en": "len gives the number of elements.",
+          "zh": "len 给出元素数量。"
+        },
+        {
+          "en": "For this nonempty list, last index = length - 1.",
+          "zh": "对本非空列表，最后下标＝长度减1。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "len is a predefined function: it supplies an existing operation instead of asking us to count manually in code. Three elements have length three, but indices zero through two. The last-index rule assumes the list is nonempty. An empty collection has no last element to access.",
+          "zh": "len 是预定义函数，提供已有操作，不需在代码中手工计数。三个元素长度为3，但下标从0至2。最后下标规则假设列表非空。空集合没有可访问的最后元素。"
+        },
+        "ask": {
+          "en": "Is scores[3] valid here?",
+          "zh": "这里 scores[3] 有效吗？"
+        },
+        "expected": {
+          "en": "No; valid indices are 0, 1, 2.",
+          "zh": "无效；有效下标为0、1、2。"
+        },
+        "if_wrong": {
+          "en": "Draw length slots, then label starting from zero.",
+          "zh": "先画出长度对应的格数，再从0标下标。"
+        }
+      },
+      "code": "scores = [8, 3, 11]\nprint(len(scores))\nprint(scores[len(scores) - 1])",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [8, 3, 11]\nprint(len(scores))\nprint(scores[len(scores) - 1])",
+          "stdin": [],
+          "stdout": "3\n11\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Traversal using explicit indices",
+        "zh": "使用明确下标遍历"
+      },
+      "body": [
+        {
+          "en": "Here index receives 0, 1, 2, not 8, 3, 11.",
+          "zh": "这里 index 得到0、1、2，不是8、3、11。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "This alternative loop visits the indices from range and then uses each index to access an element. It produces the same output as direct traversal, but the loop variable has a different role. State that role explicitly whenever reading a program; names alone cannot tell you where the values come from.",
+          "zh": "另一种循环先从 range 访问下标，再用下标访问元素。输出与直接遍历相同，但循环变量作用不同。阅读程序时明确说明角色；不能只凭变量名判断值来自哪里。"
+        },
+        "ask": {
+          "en": "What expression turns index into the stored value?",
+          "zh": "哪个表达式把下标用于取得保存值？"
+        },
+        "expected": {
+          "en": "scores[index].",
+          "zh": "scores[index]。"
+        },
+        "if_wrong": {
+          "en": "Use two columns: index, then scores[index].",
+          "zh": "使用两列：index 与 scores[index]。"
+        }
+      },
+      "code": "scores = [8, 3, 11]\nfor index in range(len(scores)):\n    print(scores[index])",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "scores = [8, 3, 11]\nfor index in range(len(scores)):\n    print(scores[index])",
+          "stdin": [],
+          "stdout": "8\n3\n11\n"
+        }
+      ]
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Collections can hold text",
+        "zh": "集合也可保存文本"
+      },
+      "body": [
+        {
+          "en": "These elements are strings, not numeric scores.",
+          "zh": "这些元素是字符串，不是数值分数。"
+        },
+        {
+          "en": "Blue and Gold are the two team names.",
+          "zh": "Blue 和 Gold 是两个队名，分别表示蓝色与金色。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "The traversal structure does not depend on arithmetic. Here each element is a string, and the loop displays the names in stored order. We keep this collection the same type to match our array model. Python permits more flexible lists, but mixed-type collections are not needed for these exercises.",
+          "zh": "遍历结构不依赖算术。这里每个元素是字符串，循环按保存顺序显示名称。保持集合元素同类型以符合数组模型。Python 允许更灵活的列表，但这些练习不需要混合类型。"
+        },
+        "ask": {
+          "en": "Would adding the two team names be numeric addition?",
+          "zh": "把两个队名相加是数值加法吗？"
+        },
+        "expected": {
+          "en": "No; plus between strings would concatenate text.",
+          "zh": "不是；字符串之间的加号会拼接文本。"
+        },
+        "if_wrong": {
+          "en": "Name the data type before choosing an operation.",
+          "zh": "选择操作之前先说数据类型。"
+        }
+      },
+      "code": "teams = [\"Blue\", \"Gold\"]\nfor team in teams:\n    print(team)",
+      "code_language": "python",
+      "checks": [
+        {
+          "language": "python",
+          "code": "teams = [\"Blue\", \"Gold\"]\nfor team in teams:\n    print(team)",
+          "stdin": [],
+          "stdout": "Blue\nGold\n"
+        }
+      ]
+    }
+  ]
+}

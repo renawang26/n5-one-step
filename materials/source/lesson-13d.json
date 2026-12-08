@@ -1,0 +1,1448 @@
+{
+  "id": "13d",
+  "number": 13,
+  "route": "ddd",
+  "title": {
+    "en": "Ask precise questions with SQL",
+    "zh": "用SQL提出准确问题"
+  },
+  "strapline": {
+    "en": "Choose fields, filter records, then order results.",
+    "zh": "选字段、筛记录、再排序。"
+  },
+  "date": "2027-03-20",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Write and explain SELECT, WHERE and ORDER BY queries.",
+      "zh": "编写并解释SELECT、WHERE与ORDER BY查询。"
+    },
+    {
+      "en": "Use a matching-key condition to retrieve from two related tables.",
+      "zh": "用键相等条件从两个关联表提取信息。"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Read a small table and explain a simple condition.",
+      "zh": "能读小表格，并解释简单条件。"
+    }
+  ],
+  "website_topics": [
+    "db-select",
+    "db-keys"
+  ],
+  "coverage": [
+    "SQL SELECT FROM WHERE",
+    "AND OR conditions",
+    "ORDER BY up to two fields ASC/DESC",
+    "two-table equijoin",
+    "exact query-result prediction"
+  ],
+  "overview": {
+    "en": "DDD alternative. One supplied four-member dataset keeps query practice manageable. The two-table stage uses the keys from 12d; it can move to support if single-table filtering is not secure.",
+    "zh": "DDD替代课。使用给定四成员数据降低负担。两表阶段承接12d的键；若单表筛选不稳，则转为后续支架。"
+  },
+  "slow_route": {
+    "en": "Keep one worked example and one guided task. Use the first exit task only as a diagnostic; schedule the second fresh check after reteaching, not after revealing its answer.",
+    "zh": "保留一个示范和一个指导任务。第一道离堂题可作诊断；重教后另排第二道新题，不要看答案后仍算独立。"
+  },
+  "fast_route": {
+    "en": "Complete the core first, then choose one support task and explain a new case. Do not rush through both school options.",
+    "zh": "先做核心，再选一个支架任务并解释新情境；不要赶进度把两条学校选项都学一遍。"
+  },
+  "timing": [
+    {
+      "minutes": "0–6",
+      "activity": {
+        "en": "Retrieve and set the goal",
+        "zh": "回顾并明确目标"
+      }
+    },
+    {
+      "minutes": "6–18",
+      "activity": {
+        "en": "Explain and model one small example",
+        "zh": "讲解并示范一个小例子"
+      }
+    },
+    {
+      "minutes": "18–34",
+      "activity": {
+        "en": "Guided practice and feedback",
+        "zh": "指导练习与反馈"
+      }
+    },
+    {
+      "minutes": "34–46",
+      "activity": {
+        "en": "Apply and repair",
+        "zh": "应用与修正"
+      }
+    },
+    {
+      "minutes": "46–56",
+      "activity": {
+        "en": "Two fresh independent checks",
+        "zh": "两道全新独立检查"
+      }
+    },
+    {
+      "minutes": "56–60",
+      "activity": {
+        "en": "Review and choose short follow-up",
+        "zh": "回顾并选简短后续任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record each exit first attempt as I (independent), P (prompted) or R (reteach). Both fresh checks need correct reasoning without hints. A repeat or answer view cannot become I; use a new equivalent case after support.",
+    "zh": "把每道离堂题第一次作答记为 I（独立）、P（提示后）或 R（需重教）。两道新题都须无提示且推理正确。重做或看过答案不能变为 I；帮助后改用等价新题。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: 5 minutes read db-select, 5 write one AND query, 5 explain one two-table result.",
+      "zh": "如商定：5分钟读db-select，5分钟写AND查询，5分钟解释两表结果。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Web design and development / Database design and development"
+    }
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Ask precise questions with SQL",
+        "zh": "用SQL提出准确问题"
+      },
+      "body": [
+        {
+          "en": "Choose fields, filter records, then order results.",
+          "zh": "选字段、筛记录、再排序。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A query asks a database for a particular result without changing the stored records. Today we will translate a request into selected fields, a filter and an order. We will predict results on four fictional members before running anything, then use the club key when the question needs a second table.",
+          "zh": "查询向数据库索取特定结果，不改变存储记录。今天把要求转为所选字段、筛选条件和排序。先在四位虚构成员上预测，再运行；当问题涉及另一表时使用社团键。"
+        },
+        "ask": {
+          "en": "What does the user need to achieve in this task?",
+          "zh": "用户需要在本任务完成什么？"
+        },
+        "expected": {
+          "en": "Write and explain SELECT, WHERE and ORDER BY queries.",
+          "zh": "编写并解释SELECT、WHERE与ORDER BY查询。"
+        },
+        "if_wrong": {
+          "en": "Return to the stated task before choosing implementation details.",
+          "zh": "先回到指定任务，再选择实现细节。"
+        }
+      },
+      "slide_number": 1
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Retrieve the linking key",
+        "zh": "回顾连接键"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Queries across two tables depend on the relationship already designed. Recall which field carries the reference and which table it points to. The same column name can appear in both tables, but its role is not identical: one identifies a club and the other refers to that club from a member.",
+          "zh": "跨表查询依赖已设计关系。回顾哪个字段保存引用、指向哪表。同名列可出现在两表，但作用不同：一个标识社团，另一个从成员引用社团。"
+        },
+        "ask": {
+          "en": "In Member, clubID refers to Club.clubID. What is Member.clubID called?",
+          "zh": "Member中的clubID引用Club.clubID，它叫什么？"
+        },
+        "expected": {
+          "en": "A foreign key. The matching Club.clubID is Club’s primary key; Member has its own memberID primary key.",
+          "zh": "外键。匹配的Club.clubID是Club主键，Member自己的主键是memberID。"
+        },
+        "if_wrong": {
+          "en": "Draw one member arrow pointing to the parent club key before naming it.",
+          "zh": "先画成员指向社团键的箭头，再命名。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q1",
+          "prompt": {
+            "en": "In Member, clubID refers to Club.clubID. What is Member.clubID called?",
+            "zh": "Member中的clubID引用Club.clubID，它叫什么？"
+          },
+          "hint": {
+            "en": "It refers to a related record rather than uniquely identifying this member.",
+            "zh": "它引用关联记录，不唯一标识本成员。"
+          },
+          "answer": {
+            "en": "A foreign key. The matching Club.clubID is Club’s primary key; Member has its own memberID primary key.",
+            "zh": "外键。匹配的Club.clubID是Club主键，Member自己的主键是memberID。"
+          },
+          "options": [
+            {
+              "en": "Foreign key",
+              "zh": "外键"
+            },
+            {
+              "en": "Output field only",
+              "zh": "仅输出字段"
+            },
+            {
+              "en": "Member’s unique primary key",
+              "zh": "Member唯一主键"
+            }
+          ],
+          "correct": 0
+        }
+      ],
+      "slide_number": 2
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Member.clubID is a foreign key referencing Club.clubID.",
+          "zh": "Member.clubID是引用Club.clubID的外键。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. A foreign key. The matching Club.clubID is Club’s primary key; Member has its own memberID primary key. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。外键。匹配的Club.clubID是Club主键，Member自己的主键是memberID。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "A foreign key. The matching Club.clubID is Club’s primary key; Member has its own memberID primary key.",
+          "zh": "外键。匹配的Club.clubID是Club主键，Member自己的主键是memberID。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 3
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "SELECT is a request for results",
+        "zh": "SELECT请求查询结果"
+      },
+      "body": [
+        {
+          "en": "SELECT names the output fields; FROM names the source table.",
+          "zh": "SELECT指定输出字段，FROM指定来源表。"
+        },
+        {
+          "en": "WHERE keeps records satisfying its condition.",
+          "zh": "WHERE保留符合条件的记录。"
+        },
+        {
+          "en": "The query result does not replace or delete the stored records.",
+          "zh": "查询结果不会替换或删除原记录。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read the query as a request, not a sequence of assignment statements. SELECT tells us which columns to show and FROM where to find them. WHERE narrows the matching records. A member absent from the result still exists in the table; this SELECT has simply not included that member in its output.",
+          "zh": "把查询读作请求，不是赋值语句序列。SELECT说明显示哪些列，FROM说明来源，WHERE缩小匹配记录。结果未显示的成员仍在表里，此SELECT只是没有将其纳入输出。"
+        },
+        "ask": {
+          "en": "Does a filtered-out record get deleted?",
+          "zh": "筛掉的记录会被删除吗？"
+        },
+        "expected": {
+          "en": "No; SELECT reads data and returns a result.",
+          "zh": "不会；SELECT读取数据并返回结果。"
+        },
+        "if_wrong": {
+          "en": "Separate the stored table from a drawn result table.",
+          "zh": "把原表与手绘结果表分开。"
+        }
+      },
+      "slide_number": 4
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "A query is a precise order",
+        "zh": "查询像明确点单"
+      },
+      "body": [
+        {
+          "en": "Like ordering from a menu: specify what to return and which choices qualify.",
+          "zh": "像点单：说明要返回什么，以及哪些选择符合条件。"
+        },
+        {
+          "en": "The kitchen’s menu still exists after the order.",
+          "zh": "点单后菜单仍存在。"
+        },
+        {
+          "en": "Database filters use exact conditions, not a person’s interpretation of “best”.",
+          "zh": "数据库按准确条件筛选，不靠人理解“最好”。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A clear food order names the required items and restrictions. A query similarly names output fields and matching conditions. Returning one order does not destroy everything else on the menu. The limit is that SQL needs precise expressions: an informal phrase such as older members must become a clearly stated numeric comparison.",
+          "zh": "清晰点单说明所需物品与限制，查询同样指定输出字段和匹配条件。返回一份订单不会毁掉其他菜单项。类比的边界在于SQL需要精确表达：如“年长成员”要变成明确数值比较。"
+        },
+        "ask": {
+          "en": "What information is missing from “show older members”?",
+          "zh": "“显示年长成员”缺什么信息？"
+        },
+        "expected": {
+          "en": "A defined age threshold and which fields should be shown.",
+          "zh": "明确年龄门槛与输出字段。"
+        },
+        "if_wrong": {
+          "en": "Ask the requester for the precise boundary instead of guessing.",
+          "zh": "向需求方确认边界，不猜。"
+        }
+      },
+      "slide_number": 5
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Use this dataset for the next tasks",
+        "zh": "接下来使用这组数据"
+      },
+      "body": [
+        {
+          "en": "Club: C1 = Repair; C2 = Film. All examples use these fictional records unless stated otherwise.",
+          "zh": "Club：C1为Repair，C2为Film。未另说时均用这些虚构记录。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read every row before writing a filter. Ari is fourteen, Bo and Dev are sixteen, and Chen is fifteen. The repeated age sixteen will be useful when we sort tied values. Keep this table visible for the next tasks; do not infer a record’s age or club from alphabetical position.",
+          "zh": "筛选前读完每行。Ari14岁，Bo与Dev16岁，Chen15岁。两个16岁稍后能练相同排序值的处理。后续题保持此表可见，不按字母位置猜年龄或社团。"
+        },
+        "ask": {
+          "en": "Who is exactly fifteen, and who belongs to C1?",
+          "zh": "谁恰好15岁，谁属于C1？"
+        },
+        "expected": {
+          "en": "Chen is fifteen; Ari and Bo belong to C1.",
+          "zh": "Chen15岁；Ari和Bo属C1。"
+        },
+        "if_wrong": {
+          "en": "Trace the named row across its age and clubID fields.",
+          "zh": "沿该行横读age与clubID。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "memberID",
+            "zh": "memberID"
+          },
+          {
+            "en": "memberName",
+            "zh": "memberName（姓名）"
+          },
+          {
+            "en": "age",
+            "zh": "age（年龄）"
+          },
+          {
+            "en": "clubID",
+            "zh": "clubID"
+          }
+        ],
+        "rows": [
+          [
+            "M1",
+            "Ari",
+            "14",
+            "C1"
+          ],
+          [
+            "M2",
+            "Bo",
+            "16",
+            "C1"
+          ],
+          [
+            "M3",
+            "Chen",
+            "15",
+            "C2"
+          ],
+          [
+            "M4",
+            "Dev",
+            "16",
+            "C2"
+          ]
+        ]
+      },
+      "code": "SELECT memberName\nFROM Member\nWHERE age >= 15\nORDER BY memberName ASC;",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\")\nrows=c.execute('SELECT memberName FROM Member WHERE age>=15 ORDER BY memberName ASC').fetchall()\nassert rows==[('Bo',), ('Chen',), ('Dev',)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Bo',), ('Chen',), ('Dev',)]\n"
+        }
+      ],
+      "slide_number": 6
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Write the boundary precisely",
+        "zh": "准确写出边界"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Do not copy the previous comparison unchanged. The word strictly changes which records qualify. Predict the names first, then write a query that would return precisely those names in the requested order. Reading the result before running the query helps catch a comparison that includes the boundary accidentally.",
+          "zh": "不要原样复制前题比较。“严格”改变合格记录。先预测姓名，再写返回这些姓名且按要求排序的查询。运行前预测有助发现不小心包括边界的错误。"
+        },
+        "ask": {
+          "en": "Using the supplied Member table, write a query showing memberName for ages strictly above 15, in alphabetical order.",
+          "zh": "用给定Member表，查询严格大于15岁的memberName，按字母升序。"
+        },
+        "expected": {
+          "en": "Use age > 15 and ORDER BY memberName ASC. The exact result is Bo, then Dev; Chen is excluded because age is 15.",
+          "zh": "用age > 15与ORDER BY memberName ASC。准确结果Bo、Dev；Chen恰15岁，不包括。"
+        },
+        "if_wrong": {
+          "en": "Compare age fifteen and age sixteen separately before choosing the operator.",
+          "zh": "先分别检查15与16，再选择运算符。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q2",
+          "prompt": {
+            "en": "Using the supplied Member table, write a query showing memberName for ages strictly above 15, in alphabetical order.",
+            "zh": "用给定Member表，查询严格大于15岁的memberName，按字母升序。"
+          },
+          "hint": {
+            "en": "Strictly above excludes exactly 15.",
+            "zh": "严格大于不包括恰好15。"
+          },
+          "answer": {
+            "en": "Use age > 15 and ORDER BY memberName ASC. The exact result is Bo, then Dev; Chen is excluded because age is 15.",
+            "zh": "用age > 15与ORDER BY memberName ASC。准确结果Bo、Dev；Chen恰15岁，不包括。"
+          },
+          "code_language": "sql",
+          "answer_code": "SELECT memberName\nFROM Member\nWHERE age > 15\nORDER BY memberName ASC;"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\")\nrows=c.execute('SELECT memberName\\nFROM Member\\nWHERE age > 15\\nORDER BY memberName ASC;').fetchall()\nassert rows==[('Bo',), ('Dev',)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Bo',), ('Dev',)]\n"
+        }
+      ],
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "memberName",
+            "zh": "memberName（姓名）"
+          },
+          {
+            "en": "age",
+            "zh": "age（年龄）"
+          }
+        ],
+        "rows": [
+          [
+            "Ari",
+            "14"
+          ],
+          [
+            "Bo",
+            "16"
+          ],
+          [
+            "Chen",
+            "15"
+          ],
+          [
+            "Dev",
+            "16"
+          ]
+        ]
+      },
+      "slide_number": 7
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "The result is Bo, then Dev; age > 15 excludes Chen.",
+          "zh": "结果为Bo、Dev；age > 15排除Chen。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Use age > 15 and ORDER BY memberName ASC. The exact result is Bo, then Dev; Chen is excluded because age is 15. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。用age > 15与ORDER BY memberName ASC。准确结果Bo、Dev；Chen恰15岁，不包括。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Use age > 15 and ORDER BY memberName ASC. The exact result is Bo, then Dev; Chen is excluded because age is 15.",
+          "zh": "用age > 15与ORDER BY memberName ASC。准确结果Bo、Dev；Chen恰15岁，不包括。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "code": "SELECT memberName\nFROM Member\nWHERE age > 15\nORDER BY memberName ASC;",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\")\nrows=c.execute('SELECT memberName\\nFROM Member\\nWHERE age > 15\\nORDER BY memberName ASC;').fetchall()\nassert rows==[('Bo',), ('Dev',)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Bo',), ('Dev',)]\n"
+        }
+      ],
+      "slide_number": 8
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "AND and OR select differently",
+        "zh": "AND与OR筛选不同"
+      },
+      "body": [
+        {
+          "en": "AND requires both conditions; OR requires at least one.",
+          "zh": "AND要求两条件都真；OR要求至少一条件真。"
+        },
+        {
+          "en": "For text comparisons, quote the required text value.",
+          "zh": "比较文字时给目标文字值加引号。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use the same four records to make the difference visible. A member satisfying only one condition fails AND but passes OR. A member satisfying both passes either. We will use two simple conditions at a time, so the exercise focuses on their meaning rather than mixing several operators with unclear grouping.",
+          "zh": "仍用四条记录看区别。只符合一条件的成员不通过AND，却通过OR；两者都符合则均通过。每次仅用两个简单条件，聚焦含义，不混入多个运算符和模糊分组。"
+        },
+        "ask": {
+          "en": "Would an age-sixteen member of C2 pass age >= 15 AND clubID = C1?",
+          "zh": "C2中16岁成员能通过age>=15且clubID=C1吗？"
+        },
+        "expected": {
+          "en": "No; the age condition is true but the club condition is false.",
+          "zh": "不能；年龄真，社团条件假。"
+        },
+        "if_wrong": {
+          "en": "Make a two-column True/False check for that record.",
+          "zh": "为该记录列两栏真假检查。"
+        }
+      },
+      "slide_number": 9
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Check each condition on one record",
+        "zh": "逐条记录检查两条件"
+      },
+      "body": [
+        {
+          "en": "Only Bo satisfies both age >= 15 and clubID = C1.",
+          "zh": "只有Bo同时符合age>=15和clubID=C1。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Ari belongs to C1 but fails the age condition. Bo satisfies both. Chen and Dev meet the age threshold but belong to C2. Read the AND as requiring two successful checks on the same record. Do not combine one member’s age with a different member’s club value to make an artificial match.",
+          "zh": "Ari属C1但年龄不合；Bo两者都合；Chen与Dev年龄合但属C2。AND要求同一记录两项都通过，不能拿一个人的年龄配另一个人的社团凑匹配。"
+        },
+        "ask": {
+          "en": "Why is Ari excluded despite belonging to C1?",
+          "zh": "Ari虽属C1，为何排除？"
+        },
+        "expected": {
+          "en": "Age fourteen fails the minimum age condition.",
+          "zh": "14岁未达到年龄条件。"
+        },
+        "if_wrong": {
+          "en": "Keep your finger on one row while checking both fields.",
+          "zh": "检查两字段时手指停在同一行。"
+        }
+      },
+      "code": "SELECT memberName\nFROM Member\nWHERE age >= 15 AND clubID = 'C1'\nORDER BY memberName ASC;",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\")\nrows=c.execute(\"SELECT memberName\\nFROM Member\\nWHERE age >= 15 AND clubID = 'C1'\\nORDER BY memberName ASC;\").fetchall()\nassert rows==[('Bo',)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Bo',)]\n"
+        }
+      ],
+      "slide_number": 10
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Explain the OR result",
+        "zh": "解释OR结果"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "This time the conditions are connected by OR. Mark each record if at least one condition is true, then sort only the retained names. Do not assume OR means exactly one: a record satisfying both would also qualify. Explain one included record and one excluded record to justify your answer.",
+          "zh": "这次用OR连接。至少一条件真就标记记录，再只对保留姓名排序。不要认为OR表示恰一项；两项都真也合格。解释一个包含和一个排除例子作为依据。"
+        },
+        "ask": {
+          "en": "What names are returned in order by this query on the supplied Member table?",
+          "zh": "此查询在给定Member表按顺序返回哪些姓名？"
+        },
+        "expected": {
+          "en": "Ari, Bo, Chen. Ari and Bo are in C1; Chen is exactly 15. Dev meets neither condition.",
+          "zh": "Ari、Bo、Chen。Ari与Bo在C1；Chen恰15岁；Dev两条件均不合。"
+        },
+        "if_wrong": {
+          "en": "Make separate checks for clubID and age before combining them with OR.",
+          "zh": "先分别检查clubID与age，再用OR合并。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q3",
+          "prompt": {
+            "en": "What names are returned in order by this query on the supplied Member table?",
+            "zh": "此查询在给定Member表按顺序返回哪些姓名？"
+          },
+          "hint": {
+            "en": "A record may pass either condition or both.",
+            "zh": "记录可通过任一条件或两者。"
+          },
+          "answer": {
+            "en": "Ari, Bo, Chen. Ari and Bo are in C1; Chen is exactly 15. Dev meets neither condition.",
+            "zh": "Ari、Bo、Chen。Ari与Bo在C1；Chen恰15岁；Dev两条件均不合。"
+          },
+          "code": "SELECT memberName\nFROM Member\nWHERE clubID = 'C1' OR age = 15\nORDER BY memberName ASC;",
+          "code_language": "sql",
+          "options": [
+            {
+              "en": "Bo only",
+              "zh": "仅Bo"
+            },
+            {
+              "en": "Ari, Bo, Chen",
+              "zh": "Ari、Bo、Chen"
+            },
+            {
+              "en": "Ari, Bo, Chen, Dev",
+              "zh": "Ari、Bo、Chen、Dev"
+            }
+          ],
+          "correct": 1
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\")\nrows=c.execute(\"SELECT memberName\\nFROM Member\\nWHERE clubID = 'C1' OR age = 15\\nORDER BY memberName ASC;\").fetchall()\nassert rows==[('Ari',), ('Bo',), ('Chen',)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Ari',), ('Bo',), ('Chen',)]\n"
+        }
+      ],
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "memberName",
+            "zh": "memberName（姓名）"
+          },
+          {
+            "en": "age",
+            "zh": "age（年龄）"
+          },
+          {
+            "en": "clubID",
+            "zh": "clubID"
+          }
+        ],
+        "rows": [
+          [
+            "Ari",
+            "14",
+            "C1"
+          ],
+          [
+            "Bo",
+            "16",
+            "C1"
+          ],
+          [
+            "Chen",
+            "15",
+            "C2"
+          ],
+          [
+            "Dev",
+            "16",
+            "C2"
+          ]
+        ]
+      },
+      "slide_number": 11
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Ari, Bo and Chen qualify; Dev does not.",
+          "zh": "Ari、Bo、Chen符合；Dev不符合。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Ari, Bo, Chen. Ari and Bo are in C1; Chen is exactly 15. Dev meets neither condition. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。Ari、Bo、Chen。Ari与Bo在C1；Chen恰15岁；Dev两条件均不合。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Ari, Bo, Chen. Ari and Bo are in C1; Chen is exactly 15. Dev meets neither condition.",
+          "zh": "Ari、Bo、Chen。Ari与Bo在C1；Chen恰15岁；Dev两条件均不合。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 12
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Join records by matching keys",
+        "zh": "用匹配的键连接记录"
+      },
+      "body": [
+        {
+          "en": "An equijoin matches records where related key values are equal.",
+          "zh": "等值连接匹配关联键值相等的记录。"
+        },
+        {
+          "en": "Use table names to make repeated field names unambiguous.",
+          "zh": "用表名明确区分重复字段名。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "To show a human-readable club name beside a member, we need both tables. The equality Member.clubID = Club.clubID connects each member to the intended club record. Naming two tables alone does not establish that relationship. Without the matching condition, combinations can pair members with clubs they do not belong to.",
+          "zh": "要在成员旁显示人可读社团名，需要两表。Member.clubID = Club.clubID把成员连到正确社团。仅写两个表名不会建立这种关系；缺匹配条件会把成员与不属的社团组合。"
+        },
+        "ask": {
+          "en": "Which condition establishes the relationship?",
+          "zh": "哪条件建立关联？"
+        },
+        "expected": {
+          "en": "Member.clubID = Club.clubID.",
+          "zh": "Member.clubID = Club.clubID。"
+        },
+        "if_wrong": {
+          "en": "Follow a single member’s foreign key to the matching primary key before writing the equality.",
+          "zh": "先沿一个成员外键找到匹配主键，再写等式。"
+        }
+      },
+      "code": "SELECT Member.memberName, Club.clubName\nFROM Member, Club\nWHERE Member.clubID = Club.clubID\nORDER BY Member.memberName ASC;",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\")\nrows=c.execute('SELECT Member.memberName, Club.clubName FROM Member, Club WHERE Member.clubID=Club.clubID ORDER BY Member.memberName ASC').fetchall()\nassert rows==[('Ari', 'Repair'), ('Bo', 'Repair'), ('Chen', 'Film'), ('Dev', 'Film')]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Ari', 'Repair'), ('Bo', 'Repair'), ('Chen', 'Film'), ('Dev', 'Film')]\n"
+        }
+      ],
+      "slide_number": 13
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Join, then restrict the club",
+        "zh": "连接并限定社团"
+      },
+      "body": [
+        {
+          "en": "Club records: C1 / Repair; C2 / Film.",
+          "zh": "Club记录：C1 / Repair；C2 / Film。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "There are two conditions with different jobs. The key equality establishes the relationship, while the club-name condition restricts the result to Film. Keep both. Predict the two rows from the original records before checking the SQL. Output field order matters because the request names the member before the club.",
+          "zh": "两个条件作用不同：键相等建立关系，社团名称条件把结果限为Film。两者都保留。先从原记录预测两行，再核对SQL。输出字段顺序也重要，题目先成员后社团。"
+        },
+        "ask": {
+          "en": "Write a two-table query showing memberName and clubName only for the Film club, ordered by memberName.",
+          "zh": "写两表查询，仅显示Film社团的memberName与clubName，按memberName升序。"
+        },
+        "expected": {
+          "en": "Join on the clubID fields and filter Club.clubName = 'Film'. Results: Chen, Film; Dev, Film, in that order.",
+          "zh": "用clubID连接，并筛Club.clubName = 'Film'。按顺序得到Chen, Film；Dev, Film。"
+        },
+        "if_wrong": {
+          "en": "Label one condition “link” and the other “filter”; add the missing one if necessary.",
+          "zh": "把两条件分别标为“连接”和“筛选”，补缺项。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q4",
+          "prompt": {
+            "en": "Write a two-table query showing memberName and clubName only for the Film club, ordered by memberName.",
+            "zh": "写两表查询，仅显示Film社团的memberName与clubName，按memberName升序。"
+          },
+          "hint": {
+            "en": "You need the key-matching condition and a club-name filter.",
+            "zh": "需要键匹配条件与社团名称筛选。"
+          },
+          "answer": {
+            "en": "Join on the clubID fields and filter Club.clubName = 'Film'. Results: Chen, Film; Dev, Film, in that order.",
+            "zh": "用clubID连接，并筛Club.clubName = 'Film'。按顺序得到Chen, Film；Dev, Film。"
+          },
+          "code_language": "sql",
+          "answer_code": "SELECT Member.memberName, Club.clubName\nFROM Member, Club\nWHERE Member.clubID = Club.clubID\n  AND Club.clubName = 'Film'\nORDER BY Member.memberName ASC;"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\")\nrows=c.execute(\"SELECT Member.memberName, Club.clubName\\nFROM Member, Club\\nWHERE Member.clubID = Club.clubID\\n  AND Club.clubName = 'Film'\\nORDER BY Member.memberName ASC;\").fetchall()\nassert rows==[('Chen', 'Film'), ('Dev', 'Film')]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Chen', 'Film'), ('Dev', 'Film')]\n"
+        }
+      ],
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "memberName",
+            "zh": "memberName（姓名）"
+          },
+          {
+            "en": "age",
+            "zh": "age（年龄）"
+          },
+          {
+            "en": "clubID",
+            "zh": "clubID"
+          }
+        ],
+        "rows": [
+          [
+            "Ari",
+            "14",
+            "C1"
+          ],
+          [
+            "Bo",
+            "16",
+            "C1"
+          ],
+          [
+            "Chen",
+            "15",
+            "C2"
+          ],
+          [
+            "Dev",
+            "16",
+            "C2"
+          ]
+        ]
+      },
+      "slide_number": 14
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Chen / Film and Dev / Film are the two returned rows.",
+          "zh": "返回Chen / Film与Dev / Film两行。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Join on the clubID fields and filter Club.clubName = 'Film'. Results: Chen, Film; Dev, Film, in that order. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。用clubID连接，并筛Club.clubName = 'Film'。按顺序得到Chen, Film；Dev, Film。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Join on the clubID fields and filter Club.clubName = 'Film'. Results: Chen, Film; Dev, Film, in that order.",
+          "zh": "用clubID连接，并筛Club.clubName = 'Film'。按顺序得到Chen, Film；Dev, Film。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "code": "SELECT Member.memberName, Club.clubName\nFROM Member, Club\nWHERE Member.clubID = Club.clubID\n  AND Club.clubName = 'Film'\nORDER BY Member.memberName ASC;",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\")\nrows=c.execute(\"SELECT Member.memberName, Club.clubName\\nFROM Member, Club\\nWHERE Member.clubID = Club.clubID\\n  AND Club.clubName = 'Film'\\nORDER BY Member.memberName ASC;\").fetchall()\nassert rows==[('Chen', 'Film'), ('Dev', 'Film')]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Chen', 'Film'), ('Dev', 'Film')]\n"
+        }
+      ],
+      "slide_number": 15
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Use a second field for ties",
+        "zh": "用第二字段处理相同值"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Sort by the first field before considering the second. Bo and Dev share the highest age, so their names decide their order within that age group. Chen and Ari are then placed by age. A second sort field is not a request to forget the first sort and reorder the entire table alphabetically.",
+          "zh": "先按第一字段，再看第二。Bo与Dev年龄最高且相同，所以姓名决定同组先后；Chen与Ari再按年龄排。第二排序字段不表示抛弃第一字段，把整表重按字母排。"
+        },
+        "ask": {
+          "en": "Sort all members by age descending, then memberName ascending for ties. State the name order and write the query.",
+          "zh": "所有成员先按年龄降序，同龄按姓名升序。写姓名顺序与查询。"
+        },
+        "expected": {
+          "en": "Bo, Dev, Chen, Ari. ORDER BY age DESC, memberName ASC uses descending age first, then alphabetical names only when ages tie.",
+          "zh": "Bo、Dev、Chen、Ari。先age DESC，再memberName ASC；第二字段只处理同龄。"
+        },
+        "if_wrong": {
+          "en": "Make age groups first, then alphabetise only within each tied group.",
+          "zh": "先分年龄组，再只在同值组内按字母排。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q5",
+          "prompt": {
+            "en": "Sort all members by age descending, then memberName ascending for ties. State the name order and write the query.",
+            "zh": "所有成员先按年龄降序，同龄按姓名升序。写姓名顺序与查询。"
+          },
+          "hint": {
+            "en": "Resolve the two age-sixteen records using the second field.",
+            "zh": "用第二字段处理两个16岁记录。"
+          },
+          "answer": {
+            "en": "Bo, Dev, Chen, Ari. ORDER BY age DESC, memberName ASC uses descending age first, then alphabetical names only when ages tie.",
+            "zh": "Bo、Dev、Chen、Ari。先age DESC，再memberName ASC；第二字段只处理同龄。"
+          },
+          "code_language": "sql",
+          "answer_code": "SELECT memberName, age\nFROM Member\nORDER BY age DESC, memberName ASC;"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\")\nrows=c.execute('SELECT memberName, age\\nFROM Member\\nORDER BY age DESC, memberName ASC;').fetchall()\nassert rows==[('Bo', 16), ('Dev', 16), ('Chen', 15), ('Ari', 14)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Bo', 16), ('Dev', 16), ('Chen', 15), ('Ari', 14)]\n"
+        }
+      ],
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "memberName",
+            "zh": "memberName（姓名）"
+          },
+          {
+            "en": "age",
+            "zh": "age（年龄）"
+          }
+        ],
+        "rows": [
+          [
+            "Ari",
+            "14"
+          ],
+          [
+            "Bo",
+            "16"
+          ],
+          [
+            "Chen",
+            "15"
+          ],
+          [
+            "Dev",
+            "16"
+          ]
+        ]
+      },
+      "slide_number": 16
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Order: Bo, Dev, Chen, Ari. Use age DESC, memberName ASC.",
+          "zh": "顺序Bo、Dev、Chen、Ari；用age DESC, memberName ASC。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. Bo, Dev, Chen, Ari. ORDER BY age DESC, memberName ASC uses descending age first, then alphabetical names only when ages tie. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。Bo、Dev、Chen、Ari。先age DESC，再memberName ASC；第二字段只处理同龄。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "Bo, Dev, Chen, Ari. ORDER BY age DESC, memberName ASC uses descending age first, then alphabetical names only when ages tie.",
+          "zh": "Bo、Dev、Chen、Ari。先age DESC，再memberName ASC；第二字段只处理同龄。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "code": "SELECT memberName, age\nFROM Member\nORDER BY age DESC, memberName ASC;",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\")\nrows=c.execute('SELECT memberName, age\\nFROM Member\\nORDER BY age DESC, memberName ASC;').fetchall()\nassert rows==[('Bo', 16), ('Dev', 16), ('Chen', 15), ('Ari', 14)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Bo', 16), ('Dev', 16), ('Chen', 15), ('Ari', 14)]\n"
+        }
+      ],
+      "slide_number": 17
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: age interval",
+        "zh": "独立检查：年龄区间"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this new example without the previous solution. Read the exact request, make a prediction or plan, and explain your reason before checking. I will record your first response and whether a hint was used; a corrected repeat does not replace independent evidence.",
+          "zh": "不看前题答案，处理这个新例子。读清要求，先预测或规划，并在核对前说明理由。我会保留首次作答及是否用过提示；订正后的重做不能替代独立证据。"
+        },
+        "ask": {
+          "en": "From the supplied Member table, show names aged at least 14 and at most 15, in alphabetical order. Write SQL and predict the rows.",
+          "zh": "用给定Member表，按姓名升序显示至少14且至多15岁者。写SQL并预测行。"
+        },
+        "expected": {
+          "en": "Ari and Chen. Use age >= 14 AND age <= 15, then ORDER BY memberName ASC.",
+          "zh": "Ari与Chen。用age >= 14 AND age <= 15，再ORDER BY memberName ASC。"
+        },
+        "if_wrong": {
+          "en": "Record P or R before helping. Change the names, values and target condition for a fresh check after reteaching; do not reuse this revealed answer as independent evidence.",
+          "zh": "帮助前先记 P 或 R。重教后更换名称、数值和目标条件做新题，不把已经揭示的答案当独立证据。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E1",
+          "prompt": {
+            "en": "From the supplied Member table, show names aged at least 14 and at most 15, in alphabetical order. Write SQL and predict the rows.",
+            "zh": "用给定Member表，按姓名升序显示至少14且至多15岁者。写SQL并预测行。"
+          },
+          "hint": {
+            "en": "Both inclusive bounds must be true for the same record.",
+            "zh": "同一记录须同时满足两含端点边界。"
+          },
+          "answer": {
+            "en": "Ari and Chen. Use age >= 14 AND age <= 15, then ORDER BY memberName ASC.",
+            "zh": "Ari与Chen。用age >= 14 AND age <= 15，再ORDER BY memberName ASC。"
+          },
+          "code_language": "sql",
+          "answer_code": "SELECT memberName\nFROM Member\nWHERE age >= 14 AND age <= 15\nORDER BY memberName ASC;"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\")\nrows=c.execute('SELECT memberName\\nFROM Member\\nWHERE age >= 14 AND age <= 15\\nORDER BY memberName ASC;').fetchall()\nassert rows==[('Ari',), ('Chen',)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Ari',), ('Chen',)]\n"
+        }
+      ],
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "memberName",
+            "zh": "memberName（姓名）"
+          },
+          {
+            "en": "age",
+            "zh": "age（年龄）"
+          }
+        ],
+        "rows": [
+          [
+            "Ari",
+            "14"
+          ],
+          [
+            "Bo",
+            "16"
+          ],
+          [
+            "Chen",
+            "15"
+          ],
+          [
+            "Dev",
+            "16"
+          ]
+        ]
+      },
+      "slide_number": 18
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: linked output",
+        "zh": "独立检查：关联输出"
+      },
+      "body": [
+        {
+          "en": "Club records: C1 / Repair; C2 / Film.",
+          "zh": "Club记录：C1 / Repair；C2 / Film。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this new example without the previous solution. Read the exact request, make a prediction or plan, and explain your reason before checking. I will record your first response and whether a hint was used; a corrected repeat does not replace independent evidence.",
+          "zh": "不看前题答案，处理这个新例子。读清要求，先预测或规划，并在核对前说明理由。我会保留首次作答及是否用过提示；订正后的重做不能替代独立证据。"
+        },
+        "ask": {
+          "en": "Show names and club names for Repair members, ordered by age descending. Use both tables and give the exact rows.",
+          "zh": "用两表显示Repair成员姓名与社团名，按年龄降序。写查询与准确行。"
+        },
+        "expected": {
+          "en": "Bo, Repair; Ari, Repair. Join Member.clubID = Club.clubID, filter Repair, then order by Member.age DESC.",
+          "zh": "Bo, Repair；Ari, Repair。连接两clubID，筛Repair，再按Member.age DESC。"
+        },
+        "if_wrong": {
+          "en": "Record P or R before helping. Change the names, values and target condition for a fresh check after reteaching; do not reuse this revealed answer as independent evidence.",
+          "zh": "帮助前先记 P 或 R。重教后更换名称、数值和目标条件做新题，不把已经揭示的答案当独立证据。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E2",
+          "prompt": {
+            "en": "Show names and club names for Repair members, ordered by age descending. Use both tables and give the exact rows.",
+            "zh": "用两表显示Repair成员姓名与社团名，按年龄降序。写查询与准确行。"
+          },
+          "hint": {
+            "en": "Combine the matching-key condition with the club-name condition.",
+            "zh": "结合键匹配条件与社团名称条件。"
+          },
+          "answer": {
+            "en": "Bo, Repair; Ari, Repair. Join Member.clubID = Club.clubID, filter Repair, then order by Member.age DESC.",
+            "zh": "Bo, Repair；Ari, Repair。连接两clubID，筛Repair，再按Member.age DESC。"
+          },
+          "code_language": "sql",
+          "answer_code": "SELECT Member.memberName, Club.clubName\nFROM Member, Club\nWHERE Member.clubID = Club.clubID\n  AND Club.clubName = 'Repair'\nORDER BY Member.age DESC;"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\")\nrows=c.execute(\"SELECT Member.memberName, Club.clubName\\nFROM Member, Club\\nWHERE Member.clubID = Club.clubID\\n  AND Club.clubName = 'Repair'\\nORDER BY Member.age DESC;\").fetchall()\nassert rows==[('Bo', 'Repair'), ('Ari', 'Repair')]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Bo', 'Repair'), ('Ari', 'Repair')]\n"
+        }
+      ],
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "memberName",
+            "zh": "memberName（姓名）"
+          },
+          {
+            "en": "age",
+            "zh": "age（年龄）"
+          },
+          {
+            "en": "clubID",
+            "zh": "clubID"
+          }
+        ],
+        "rows": [
+          [
+            "Ari",
+            "14",
+            "C1"
+          ],
+          [
+            "Bo",
+            "16",
+            "C1"
+          ],
+          [
+            "Chen",
+            "15",
+            "C2"
+          ],
+          [
+            "Dev",
+            "16",
+            "C2"
+          ]
+        ]
+      },
+      "slide_number": 19
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check filters and exact row order",
+        "zh": "核对筛选与准确行序"
+      },
+      "body": [
+        {
+          "en": "E1: Ari, Chen; both inclusive age conditions apply.",
+          "zh": "E1：Ari、Chen；两个含端点年龄条件同时适用。"
+        },
+        {
+          "en": "E2: Bo / Repair, then Ari / Repair; the join and club filter are both needed.",
+          "zh": "E2：Bo / Repair，再Ari / Repair；连接和社团筛选均需。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare field selection, qualifying records and result order separately. An answer can have the correct names but the wrong order, or the correct filter but a missing relationship condition. Keep the original predictions as evidence. If support was needed, use new data and a changed boundary before recording a later independent success.",
+          "zh": "分别对照输出字段、合格记录与结果顺序。姓名正确仍可能顺序错，筛选正确仍可能缺连接。保留原预测作证据。若用了帮助，后续要换数据与边界，再记录新的独立成功。"
+        },
+        "ask": {
+          "en": "Which clause controls row order, not membership of the result?",
+          "zh": "哪子句控制行序而不是入选资格？"
+        },
+        "expected": {
+          "en": "ORDER BY controls order; WHERE filters membership.",
+          "zh": "ORDER BY控制顺序，WHERE筛选资格。"
+        },
+        "if_wrong": {
+          "en": "Keep the set of selected records fixed while demonstrating only a sorting change.",
+          "zh": "保持选中记录集合不变，只演示排序变化。"
+        }
+      },
+      "slide_number": 20
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Explain the method",
+        "zh": "说清方法"
+      },
+      "body": [
+        {
+          "en": "Fields → source → filter/link → order → predicted rows.",
+          "zh": "字段 → 来源 → 筛选/连接 → 排序 → 预测行。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use the request to check every clause of a query. State what the result should contain before running it, then compare the returned rows. SELECT leaves the stored data unchanged. Next lesson we will distinguish those read-only requests from commands that add, edit or remove records, using a disposable practice database.",
+          "zh": "用需求核对每个子句。运行前说出预期内容，再比较返回行。SELECT不改变存储数据。下次区分只读请求与增改删命令，并使用可丢弃练习数据库。"
+        },
+        "ask": {
+          "en": "What evidence would show the result meets the requirement?",
+          "zh": "什么证据表明结果满足需求？"
+        },
+        "expected": {
+          "en": "A specific observation or query result compared with a stated expected outcome.",
+          "zh": "把具体观察或查询结果与明确预期对照。"
+        },
+        "if_wrong": {
+          "en": "Replace “it works” with the tested action, expected result and observed result.",
+          "zh": "把“可以用”换成测试操作、预期结果与实际结果。"
+        }
+      },
+      "slide_number": 21
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Short follow-up, if agreed",
+        "zh": "商定后的简短练习"
+      },
+      "body": [
+        {
+          "en": "If agreed: 5 minutes read db-select, 5 write one AND query, 5 explain one two-table result.",
+          "zh": "如商定：5分钟读db-select，5分钟写AND查询，5分钟解释两表结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose these short tasks only if time has been agreed between sessions. Work on a copy, keep your first attempt, and note where you used help. Bring one example and one explanation next time. The aim is a focused follow-up, not finishing every linked website topic in one sitting.",
+          "zh": "只有课间时间已商定才做这些短任务。在副本上练习，保留首次尝试并记录用过帮助的位置。下次带一个例子和一句解释。目标是聚焦巩固，不是一次完成所有关联网页知识点。"
+        },
+        "ask": {
+          "en": "Which small task can you complete and explain next time?",
+          "zh": "下次能完成并解释哪个小任务？"
+        },
+        "expected": {
+          "en": "One agreed task with an artefact or recorded result.",
+          "zh": "一个已商定任务及其作品或记录结果。"
+        },
+        "if_wrong": {
+          "en": "Reduce the task to one example and arrange the remaining practice in the next session.",
+          "zh": "把任务缩小到一个例子，其余练习安排到下次。"
+        }
+      },
+      "slide_number": 22
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: a missing join condition",
+        "zh": "支架：缺少连接条件"
+      },
+      "body": [
+        {
+          "en": "Naming two tables alone can combine every record from one with every record from the other.",
+          "zh": "仅列两表会把一表每记录与另一表每记录组合。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "Our practice dataset has four members and two clubs. Without a relationship condition, the unrestricted combination produces eight rows, including wrong member–club pairings. Adding the equality between the related keys keeps the intended four pairings. This is a diagnosis of a missing join, not a new requirement to study advanced database query planning.",
+          "zh": "练习数据有四成员两社团。没有关系条件会产生八行，含错误配对。加关联键相等条件后保留正确四组。这是在诊断缺连接，不要求学习高级数据库查询规划。"
+        },
+        "ask": {
+          "en": "Why can the wrong query produce too many rows?",
+          "zh": "错误查询为何行太多？"
+        },
+        "expected": {
+          "en": "It pairs members with all clubs instead of only the matching club.",
+          "zh": "把成员与所有社团配对，而非仅匹配社团。"
+        },
+        "if_wrong": {
+          "en": "Use two member cards and two club cards to show all four combinations.",
+          "zh": "用两张成员卡和两张社团卡展示四种组合。"
+        }
+      },
+      "code": "SELECT Member.memberName, Club.clubName\nFROM Member, Club;",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\")\nrows=c.execute('SELECT Member.memberName, Club.clubName FROM Member, Club ORDER BY Member.memberName,Club.clubID').fetchall()\nassert rows==[('Ari', 'Repair'), ('Ari', 'Film'), ('Bo', 'Repair'), ('Bo', 'Film'), ('Chen', 'Repair'), ('Chen', 'Film'), ('Dev', 'Repair'), ('Dev', 'Film')]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('Ari', 'Repair'), ('Ari', 'Film'), ('Bo', 'Repair'), ('Bo', 'Film'), ('Chen', 'Repair'), ('Chen', 'Film'), ('Dev', 'Repair'), ('Dev', 'Film')]\n"
+        }
+      ],
+      "slide_number": 23
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: SELECT does not store a sort",
+        "zh": "支架：SELECT不保存排序"
+      },
+      "body": [
+        {
+          "en": "Specify ORDER BY whenever the required output order matters.",
+          "zh": "要求输出次序时应明确ORDER BY。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "A query result can be ordered without rearranging the stored table. Do not depend on the order in which rows happened to be inserted or displayed previously. If the task asks for alphabetical names, specify that in the query. The request is for a predictable result order, not a permanent change to the underlying records.",
+          "zh": "查询结果可排序而不重排存储表。不要依赖记录插入顺序或之前显示顺序。若题目要姓名字母序，就在查询中声明。要求的是可预测结果顺序，不是永久修改底层记录。"
+        },
+        "ask": {
+          "en": "Can a query without ORDER BY promise alphabetical output?",
+          "zh": "没有ORDER BY能承诺字母序吗？"
+        },
+        "expected": {
+          "en": "No; specify the required ordering explicitly.",
+          "zh": "不能；应明确指定排序。"
+        },
+        "if_wrong": {
+          "en": "Compare the same selected records under ascending and descending output orders.",
+          "zh": "比较同一记录集合的升序与降序输出。"
+        }
+      },
+      "slide_number": 24
+    }
+  ]
+}

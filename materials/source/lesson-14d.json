@@ -1,0 +1,1270 @@
+{
+  "id": "14d",
+  "number": 14,
+  "route": "ddd",
+  "title": {
+    "en": "Change records without losing control",
+    "zh": "有控制地修改记录"
+  },
+  "strapline": {
+    "en": "Name the intended record; predict the final table.",
+    "zh": "指明目标记录，预测最终表。"
+  },
+  "date": "2027-03-27",
+  "duration": 60,
+  "goals": [
+    {
+      "en": "Distinguish INSERT, UPDATE and DELETE and use precise conditions.",
+      "zh": "区分INSERT、UPDATE与DELETE，使用准确条件。"
+    },
+    {
+      "en": "Test validation boundaries and protect valid relationships.",
+      "zh": "测试验证边界，并保护有效关联。"
+    }
+  ],
+  "prerequisites": [
+    {
+      "en": "Read a small table and explain a simple condition.",
+      "zh": "能读小表格，并解释简单条件。"
+    }
+  ],
+  "website_topics": [
+    "db-changes",
+    "db-validation",
+    "db-data-protection"
+  ],
+  "coverage": [
+    "INSERT UPDATE DELETE",
+    "WHERE targets intended record",
+    "post-change SELECT verification",
+    "range/presence/length validation",
+    "data dictionary types",
+    "referential integrity on changes",
+    "UK GDPR principles educational support"
+  ],
+  "overview": {
+    "en": "DDD alternative. The core is controlled changes in an in-memory fictional database. Privacy principles and dictionary design are support to revisit during 19d. No live personal records are used.",
+    "zh": "DDD替代路线。核心是在虚构内存数据库中有控制地修改。隐私原则和字典设计作为支架，在19d复习；不使用真实个人记录。"
+  },
+  "slow_route": {
+    "en": "Keep one worked example and one guided task. Use the first exit task only as a diagnostic; schedule the second fresh check after reteaching, not after revealing its answer.",
+    "zh": "保留一个示范和一个指导任务。第一道离堂题可作诊断；重教后另排第二道新题，不要看答案后仍算独立。"
+  },
+  "fast_route": {
+    "en": "Complete the core first, then choose one support task and explain a new case. Do not rush through both school options.",
+    "zh": "先做核心，再选一个支架任务并解释新情境；不要赶进度把两条学校选项都学一遍。"
+  },
+  "timing": [
+    {
+      "minutes": "0–6",
+      "activity": {
+        "en": "Retrieve and set the goal",
+        "zh": "回顾并明确目标"
+      }
+    },
+    {
+      "minutes": "6–18",
+      "activity": {
+        "en": "Explain and model one small example",
+        "zh": "讲解并示范一个小例子"
+      }
+    },
+    {
+      "minutes": "18–34",
+      "activity": {
+        "en": "Guided practice and feedback",
+        "zh": "指导练习与反馈"
+      }
+    },
+    {
+      "minutes": "34–46",
+      "activity": {
+        "en": "Apply and repair",
+        "zh": "应用与修正"
+      }
+    },
+    {
+      "minutes": "46–56",
+      "activity": {
+        "en": "Two fresh independent checks",
+        "zh": "两道全新独立检查"
+      }
+    },
+    {
+      "minutes": "56–60",
+      "activity": {
+        "en": "Review and choose short follow-up",
+        "zh": "回顾并选简短后续任务"
+      }
+    }
+  ],
+  "mastery": {
+    "en": "Record each exit first attempt as I (independent), P (prompted) or R (reteach). Both fresh checks need correct reasoning without hints. A repeat or answer view cannot become I; use a new equivalent case after support.",
+    "zh": "把每道离堂题第一次作答记为 I（独立）、P（提示后）或 R（需重教）。两道新题都须无提示且推理正确。重做或看过答案不能变为 I；帮助后改用等价新题。"
+  },
+  "homework": [
+    {
+      "en": "If agreed: 5 minutes write one UPDATE, 5 predict one DELETE result, 5 review one data-protection example.",
+      "zh": "如商定：5分钟写UPDATE，5分钟预测DELETE结果，5分钟回顾数据保护例子。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National 5 Computing Science course specification",
+      "url": "https://www.sqa.org.uk/files_ccc/n5-course-spec-computing-science.pdf",
+      "section": "Web design and development / Database design and development"
+    },
+    {
+      "title": "ICO: A guide to the data protection principles",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/",
+      "section": "Article 5 principles; educational summary, checked December 2026"
+    }
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": {
+        "en": "Change records without losing control",
+        "zh": "有控制地修改记录"
+      },
+      "body": [
+        {
+          "en": "Name the intended record; predict the final table.",
+          "zh": "指明目标记录，预测最终表。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Last time SELECT returned a result without changing stored records. Today some commands will change data, so we use a disposable practice database. We will say exactly which record should change and check the final table. The goal is understanding the effect and scope of each command, not editing real school records.",
+          "zh": "上次SELECT返回结果而不改记录。今天有命令会改数据，因此使用可丢弃练习数据库。先说明哪个记录应变，再检查最终表。目标是理解每条命令作用与范围，不编辑真实学校记录。"
+        },
+        "ask": {
+          "en": "What does the user need to achieve in this task?",
+          "zh": "用户需要在本任务完成什么？"
+        },
+        "expected": {
+          "en": "Distinguish INSERT, UPDATE and DELETE and use precise conditions.",
+          "zh": "区分INSERT、UPDATE与DELETE，使用准确条件。"
+        },
+        "if_wrong": {
+          "en": "Return to the stated task before choosing implementation details.",
+          "zh": "先回到指定任务，再选择实现细节。"
+        }
+      },
+      "slide_number": 1
+    },
+    {
+      "kind": "recall",
+      "title": {
+        "en": "Read or change?",
+        "zh": "读取还是改变"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Before writing anything, identify whether the task asks to see data or change it. These are different intentions. A filtered SELECT does not remove excluded records, whereas a DELETE removes the matching records. State the purpose of each command rather than choosing one because it contains a familiar field name.",
+          "zh": "先判断任务是查看还是修改，这是不同意图。筛选SELECT不会删除被排除记录，而DELETE会移除匹配记录。先说命令目的，不因看见熟悉字段名就选择。"
+        },
+        "ask": {
+          "en": "Which SQL command returns query results without changing the stored records?",
+          "zh": "哪条SQL命令返回查询结果而不改存储记录？"
+        },
+        "expected": {
+          "en": "SELECT reads data. INSERT adds, UPDATE edits and DELETE removes records.",
+          "zh": "SELECT读取；INSERT添加，UPDATE修改，DELETE删除记录。"
+        },
+        "if_wrong": {
+          "en": "Place read, add, edit and remove beside the four command names.",
+          "zh": "把读、加、改、删分别对应四命令。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q1",
+          "prompt": {
+            "en": "Which SQL command returns query results without changing the stored records?",
+            "zh": "哪条SQL命令返回查询结果而不改存储记录？"
+          },
+          "hint": {
+            "en": "Recall the request used in the previous lesson.",
+            "zh": "回想上课索取结果用的命令。"
+          },
+          "answer": {
+            "en": "SELECT reads data. INSERT adds, UPDATE edits and DELETE removes records.",
+            "zh": "SELECT读取；INSERT添加，UPDATE修改，DELETE删除记录。"
+          },
+          "options": [
+            {
+              "en": "SELECT",
+              "zh": "SELECT"
+            },
+            {
+              "en": "UPDATE",
+              "zh": "UPDATE"
+            },
+            {
+              "en": "DELETE",
+              "zh": "DELETE"
+            }
+          ],
+          "correct": 0
+        }
+      ],
+      "slide_number": 2
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "SELECT reads; INSERT adds; UPDATE edits; DELETE removes.",
+          "zh": "SELECT读，INSERT加，UPDATE改，DELETE删。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. SELECT reads data. INSERT adds, UPDATE edits and DELETE removes records. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。SELECT读取；INSERT添加，UPDATE修改，DELETE删除记录。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "SELECT reads data. INSERT adds, UPDATE edits and DELETE removes records.",
+          "zh": "SELECT读取；INSERT添加，UPDATE修改，DELETE删除记录。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 3
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "State the intended final change",
+        "zh": "说明预期最终变化"
+      },
+      "body": [
+        {
+          "en": "INSERT adds a record; UPDATE changes fields in matching records; DELETE removes matching records.",
+          "zh": "INSERT加记录；UPDATE改匹配记录字段；DELETE删匹配记录。"
+        },
+        {
+          "en": "Predict the intended final table before running a change.",
+          "zh": "执行修改前预测最终表。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "A safe classroom workflow begins with the intended result. Are we adding a new member, correcting an age or removing a cancelled record? Choose the command that matches that intention, then identify its affected records. We use fresh copies of fictional data so that mistakes remain a learning exercise rather than a real data-loss incident.",
+          "zh": "课堂流程先从预期结果开始：加新成员、改年龄，还是删取消的记录？选对应命令，再确定影响哪些记录。使用虚构数据新副本，让错误保持为学习练习，而不造成真实数据丢失。"
+        },
+        "ask": {
+          "en": "Which command corrects one stored age?",
+          "zh": "哪命令修正已存年龄？"
+        },
+        "expected": {
+          "en": "UPDATE, with a condition selecting the intended record.",
+          "zh": "UPDATE，配选择目标记录的条件。"
+        },
+        "if_wrong": {
+          "en": "Ask whether a new person is being added or an existing record is being corrected.",
+          "zh": "问是在加新人，还是修正现有记录。"
+        }
+      },
+      "slide_number": 4
+    },
+    {
+      "kind": "analogy",
+      "title": {
+        "en": "Edit the right catalogue card",
+        "zh": "编辑正确目录卡"
+      },
+      "body": [
+        {
+          "en": "A primary-key condition locates the intended record before an edit.",
+          "zh": "主键条件在编辑前定位目标记录。"
+        },
+        {
+          "en": "Like choosing a catalogue card by its unique number, not just a shared name.",
+          "zh": "像按唯一编号找目录卡，而非只按可重复名字。"
+        },
+        {
+          "en": "SQL can affect many records at once; a physical card analogy must not hide that scope.",
+          "zh": "SQL可同时影响多记录，卡片类比不能掩盖这种范围。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Imagine correcting a catalogue card. Its unique number tells you which card to edit, even if two cards have the same title. A WHERE condition using the primary key serves that targeting role. The limit is important: SQL does not naturally stop after one card; without the right condition it can update every record in a table.",
+          "zh": "想象修正目录卡。唯一编号告诉你改哪张，即使两卡同名。用主键的WHERE起定位作用。边界很重要：SQL不会天然只改一张；缺正确条件可能修改整表。"
+        },
+        "ask": {
+          "en": "Why not rely on a name that can repeat?",
+          "zh": "为何不能依赖可能重复的名字？"
+        },
+        "expected": {
+          "en": "It may match more than the intended record.",
+          "zh": "可能匹配超出目标的多条记录。"
+        },
+        "if_wrong": {
+          "en": "Show two same-name records with different IDs, then compare the two conditions.",
+          "zh": "展示同名不同ID两行，再对照条件。"
+        }
+      },
+      "slide_number": 5
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Add values in the named field order",
+        "zh": "按命名字段顺序添加"
+      },
+      "body": [
+        {
+          "en": "The field list determines the order of VALUES.",
+          "zh": "字段清单决定VALUES的对应顺序。"
+        },
+        {
+          "en": "The new memberID must be unique and clubID must refer to an existing club.",
+          "zh": "新memberID须唯一，clubID须指现有社团。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Read the field list and values together. M5 belongs to memberID, Eli to memberName, thirteen to age and C1 to clubID. The new ID is not already used, and C1 exists in Club. After inserting, select the new record by M5 and compare all four values with the intended result.",
+          "zh": "把字段清单与值一起读：M5对应memberID，Eli对应姓名，13对应年龄，C1对应clubID。新ID未占用，C1在Club存在。添加后按M5查询，逐一核对四值与预期。"
+        },
+        "ask": {
+          "en": "Why is the field list useful?",
+          "zh": "字段清单有什么用？"
+        },
+        "expected": {
+          "en": "It makes the value-to-field mapping explicit.",
+          "zh": "明确每个值对应哪个字段。"
+        },
+        "if_wrong": {
+          "en": "Draw a one-to-one arrow from each value to its listed field.",
+          "zh": "逐值画箭头指对应字段。"
+        }
+      },
+      "code": "INSERT INTO Member\n(memberID, memberName, age, clubID)\nVALUES ('M5', 'Eli', 13, 'C1');",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\\nINSERT INTO Member\\n(memberID, memberName, age, clubID)\\nVALUES ('M5', 'Eli', 13, 'C1');\")\nrows=c.execute(\"SELECT * FROM Member WHERE memberID='M5'\").fetchall()\nassert rows==[('M5', 'Eli', 13, 'C1')]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('M5', 'Eli', 13, 'C1')]\n"
+        }
+      ],
+      "slide_number": 6
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Write one new record",
+        "zh": "写一条新记录"
+      },
+      "body": [
+        {
+          "en": "Member fields: memberID, memberName, age, clubID.",
+          "zh": "Member字段：memberID、memberName、age、clubID。"
+        },
+        {
+          "en": "Existing member IDs: M1–M4. Existing Club keys: C1, C2.",
+          "zh": "已有成员ID：M1–M4；已有Club键：C1、C2。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use a fresh copy of the original table for this task. Include the field names so the mapping is visible. Before checking syntax, read the proposed record aloud and confirm that the member ID is new and the club exists. These checks concern validity; they do not independently establish that the fictional age is a true real-world fact.",
+          "zh": "本题用原表新副本。写字段名，使对应关系可见。查语法前先读出拟添加记录，确认成员ID新且社团存在。这是有效性检查，并不独立证明虚构年龄是真实事实。"
+        },
+        "ask": {
+          "en": "Add M6, Fay, age 17, club C2 to the supplied Member table. Write the INSERT with an explicit field list.",
+          "zh": "给Member添加M6、Fay、17岁、C2社团。写带明确字段清单的INSERT。"
+        },
+        "expected": {
+          "en": "INSERT the four values in the declared field order. M6 is new and C2 exists, so the stated key checks are satisfied.",
+          "zh": "按声明字段顺序插入四值。M6是新键，C2存在，因此满足给定键检查。"
+        },
+        "if_wrong": {
+          "en": "Return to four labelled boxes and place each value once.",
+          "zh": "回到四个带名方框，每值只放一次。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q2",
+          "prompt": {
+            "en": "Add M6, Fay, age 17, club C2 to the supplied Member table. Write the INSERT with an explicit field list.",
+            "zh": "给Member添加M6、Fay、17岁、C2社团。写带明确字段清单的INSERT。"
+          },
+          "hint": {
+            "en": "Match each listed field to its value in the same order.",
+            "zh": "按相同顺序把各字段对应到值。"
+          },
+          "answer": {
+            "en": "INSERT the four values in the declared field order. M6 is new and C2 exists, so the stated key checks are satisfied.",
+            "zh": "按声明字段顺序插入四值。M6是新键，C2存在，因此满足给定键检查。"
+          },
+          "code_language": "sql",
+          "answer_code": "INSERT INTO Member\n(memberID, memberName, age, clubID)\nVALUES ('M6', 'Fay', 17, 'C2');"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\\nINSERT INTO Member\\n(memberID, memberName, age, clubID)\\nVALUES ('M6', 'Fay', 17, 'C2');\")\nrows=c.execute(\"SELECT * FROM Member WHERE memberID='M6'\").fetchall()\nassert rows==[('M6', 'Fay', 17, 'C2')]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('M6', 'Fay', 17, 'C2')]\n"
+        }
+      ],
+      "slide_number": 7
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Insert M6, Fay, 17, C2 in the stated field order.",
+          "zh": "按字段顺序插入M6、Fay、17、C2。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. INSERT the four values in the declared field order. M6 is new and C2 exists, so the stated key checks are satisfied. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。按声明字段顺序插入四值。M6是新键，C2存在，因此满足给定键检查。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "INSERT the four values in the declared field order. M6 is new and C2 exists, so the stated key checks are satisfied.",
+          "zh": "按声明字段顺序插入四值。M6是新键，C2存在，因此满足给定键检查。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "code": "INSERT INTO Member\n(memberID, memberName, age, clubID)\nVALUES ('M6', 'Fay', 17, 'C2');",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\\nINSERT INTO Member\\n(memberID, memberName, age, clubID)\\nVALUES ('M6', 'Fay', 17, 'C2');\")\nrows=c.execute(\"SELECT * FROM Member WHERE memberID='M6'\").fetchall()\nassert rows==[('M6', 'Fay', 17, 'C2')]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('M6', 'Fay', 17, 'C2')]\n"
+        }
+      ],
+      "slide_number": 8
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "WHERE controls which records change",
+        "zh": "WHERE控制修改范围"
+      },
+      "body": [
+        {
+          "en": "UPDATE sets field values for records matching WHERE.",
+          "zh": "UPDATE给符合WHERE的记录设置字段值。"
+        },
+        {
+          "en": "Without WHERE, an UPDATE normally affects every record in that table.",
+          "zh": "没有WHERE时，UPDATE通常影响该表所有记录。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The assignment after SET gives the new value. The WHERE condition gives the target records. These two jobs must not be confused. In our examples a unique memberID condition selects one member. Removing the condition does not make the database guess which member you meant; it broadens the update to all records.",
+          "zh": "SET后赋值说明新值，WHERE条件说明目标记录，两作用不能混淆。本例唯一memberID条件选一个成员。去掉条件不会让数据库猜你指谁，而会把修改扩展到全部记录。"
+        },
+        "ask": {
+          "en": "Which part answers “who changes”?",
+          "zh": "哪部分回答“谁改变”？"
+        },
+        "expected": {
+          "en": "WHERE memberID = the intended key.",
+          "zh": "WHERE memberID等于目标键。"
+        },
+        "if_wrong": {
+          "en": "Separate the new value from the identifier of the record to edit.",
+          "zh": "把新值与待改记录标识分开。"
+        }
+      },
+      "slide_number": 9
+    },
+    {
+      "kind": "worked",
+      "title": {
+        "en": "Correct one member, then inspect",
+        "zh": "修正一人后再检查"
+      },
+      "body": [
+        {
+          "en": "M1 changes from age 14 to 15; all other ages remain as before.",
+          "zh": "M1年龄14改15，其他年龄保持原值。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Predict the table before execution. Only M1 matches the WHERE condition, so its age becomes fifteen. M2, M3 and M4 retain their previous values. After the command, query all member IDs and ages, not only M1, if you want evidence that unintended records were left unchanged.",
+          "zh": "执行前预测表。只有M1匹配WHERE，所以年龄变15；M2、M3、M4保留原值。执行后若要证明未误改其他记录，应查所有ID及年龄，而不仅查询M1。"
+        },
+        "ask": {
+          "en": "What additional evidence checks that nobody else changed?",
+          "zh": "哪项额外证据检查未改到别人？"
+        },
+        "expected": {
+          "en": "Compare every member’s age before and after.",
+          "zh": "比较每位成员修改前后年龄。"
+        },
+        "if_wrong": {
+          "en": "A correct M1 result alone does not rule out unintended edits elsewhere.",
+          "zh": "M1结果正确不能排除其他行误改。"
+        }
+      },
+      "code": "UPDATE Member\nSET age = 15\nWHERE memberID = 'M1';",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\\nUPDATE Member\\nSET age = 15\\nWHERE memberID = 'M1';\")\nrows=c.execute('SELECT memberID,age FROM Member ORDER BY memberID').fetchall()\nassert rows==[('M1', 15), ('M2', 16), ('M3', 15), ('M4', 16)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('M1', 15), ('M2', 16), ('M3', 15), ('M4', 16)]\n"
+        }
+      ],
+      "slide_number": 10
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Repair the scope of an update",
+        "zh": "修正修改范围"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "We are reading the unsafe example rather than running it on valuable data. State the consequence, then add the missing targeting condition. The corrected command should leave the number of records unchanged and alter only M2’s age. Explain both points before looking at the result check.",
+          "zh": "我们读取这个不合任务的例子，不在有价值数据上执行。先说明后果，再加定位条件。修正命令应保持记录数不变，只改M2年龄。看结果检查前先解释这两点。"
+        },
+        "ask": {
+          "en": "The intention is to set only M2 to age 17. What is wrong with this command?",
+          "zh": "只想把M2改为17岁。这条命令哪里有问题？"
+        },
+        "expected": {
+          "en": "It has no WHERE, so it changes every Member age to 17. Add WHERE memberID = 'M2' and verify other records remain unchanged.",
+          "zh": "缺WHERE，会把所有Member年龄改17。加WHERE memberID = 'M2'，并核对其他记录不变。"
+        },
+        "if_wrong": {
+          "en": "Write the exact primary key beside WHERE; do not put the new age there as the sole target.",
+          "zh": "在WHERE写准确主键，不要只用新年龄作目标。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q3",
+          "prompt": {
+            "en": "The intention is to set only M2 to age 17. What is wrong with this command?",
+            "zh": "只想把M2改为17岁。这条命令哪里有问题？"
+          },
+          "hint": {
+            "en": "Look for the condition that selects M2.",
+            "zh": "找选择M2的条件。"
+          },
+          "answer": {
+            "en": "It has no WHERE, so it changes every Member age to 17. Add WHERE memberID = 'M2' and verify other records remain unchanged.",
+            "zh": "缺WHERE，会把所有Member年龄改17。加WHERE memberID = 'M2'，并核对其他记录不变。"
+          },
+          "code": "UPDATE Member\nSET age = 17;",
+          "code_language": "sql",
+          "answer_code": "UPDATE Member\nSET age = 17\nWHERE memberID = 'M2';",
+          "options": [
+            {
+              "en": "It changes no records",
+              "zh": "不改任何记录"
+            },
+            {
+              "en": "It changes every record’s age",
+              "zh": "改所有记录年龄"
+            },
+            {
+              "en": "It adds a new member",
+              "zh": "添加新成员"
+            }
+          ],
+          "correct": 1
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\\nUPDATE Member\\nSET age = 17\\nWHERE memberID = 'M2';\")\nrows=c.execute('SELECT memberID,age FROM Member ORDER BY memberID').fetchall()\nassert rows==[('M1', 14), ('M2', 17), ('M3', 15), ('M4', 16)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('M1', 14), ('M2', 17), ('M3', 15), ('M4', 16)]\n"
+        }
+      ],
+      "slide_number": 11
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Add WHERE memberID = 'M2'; only that member’s age changes.",
+          "zh": "加WHERE memberID = 'M2'；只改该成员年龄。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. It has no WHERE, so it changes every Member age to 17. Add WHERE memberID = 'M2' and verify other records remain unchanged. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。缺WHERE，会把所有Member年龄改17。加WHERE memberID = 'M2'，并核对其他记录不变。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "It has no WHERE, so it changes every Member age to 17. Add WHERE memberID = 'M2' and verify other records remain unchanged.",
+          "zh": "缺WHERE，会把所有Member年龄改17。加WHERE memberID = 'M2'，并核对其他记录不变。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "code": "UPDATE Member\nSET age = 17\nWHERE memberID = 'M2';",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\\nUPDATE Member\\nSET age = 17\\nWHERE memberID = 'M2';\")\nrows=c.execute('SELECT memberID,age FROM Member ORDER BY memberID').fetchall()\nassert rows==[('M1', 14), ('M2', 17), ('M3', 15), ('M4', 16)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('M1', 14), ('M2', 17), ('M3', 15), ('M4', 16)]\n"
+        }
+      ],
+      "slide_number": 12
+    },
+    {
+      "kind": "concept",
+      "title": {
+        "en": "Validation checks a stated rule",
+        "zh": "验证检查明确规则"
+      },
+      "body": [
+        {
+          "en": "Presence checks required data; range checks numeric boundaries; length checks permitted text length.",
+          "zh": "存在性检查必填；范围检查数值边界；长度检查文字长度。"
+        },
+        {
+          "en": "A valid value may still be inaccurate.",
+          "zh": "有效值仍可能不准确。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose validation that matches the field. A required name needs a presence check, while a permitted age interval needs a range check. Length restricts the number of characters, not the numerical value. These rules help reject unsuitable entries, but a plausible age can still be the wrong person’s age.",
+          "zh": "按字段选择验证。必填姓名需存在性检查，允许年龄区间需范围检查；长度限制字符数，不是数值大小。规则有助拒绝不合适输入，但看似合理年龄仍可能不是该人的真实年龄。"
+        },
+        "ask": {
+          "en": "Would a range check establish that a recorded age is factually correct?",
+          "zh": "范围检查能证明年龄事实正确吗？"
+        },
+        "expected": {
+          "en": "No; it only establishes compliance with the range.",
+          "zh": "不能，只证明符合范围。"
+        },
+        "if_wrong": {
+          "en": "Use a wrong but allowed age to distinguish validity from truth.",
+          "zh": "用错误但允许的年龄区分有效与真实。"
+        }
+      },
+      "slide_number": 13
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Test the validation boundary",
+        "zh": "测试验证边界"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Write the expected decisions before trying any form or program. The word inclusive means both endpoints are allowed. Add the nearest integer on each outside edge to expose off-by-one comparisons. These four tests target the numeric range; empty text or non-numeric input would be separate tests for different requirements.",
+          "zh": "试表单或程序前先写预期。含端点表示两端均允许，再加两侧最近整数，揭示边界差一错误。这四项针对数值范围；空值或非数值是其他需求的另项测试。"
+        },
+        "ask": {
+          "en": "A membership rule accepts integer ages 12–18 inclusive. Give two accepted boundary tests and two just-outside tests, with expected decisions.",
+          "zh": "会员规则接受12–18岁整数，含端点。给两项边界通过及两项紧邻范围外测试，写预期。"
+        },
+        "expected": {
+          "en": "12 accept, 18 accept; 11 reject, 19 reject. These test the inclusive endpoints and adjacent invalid values, not all possible input errors.",
+          "zh": "12通过、18通过；11拒绝、19拒绝。测试含端点边界及相邻无效值，不覆盖全部输入错误。"
+        },
+        "if_wrong": {
+          "en": "Draw 11, 12, 18 and 19 on a number line and mark the inclusive interval.",
+          "zh": "在数轴标11、12、18、19，再圈含端点区间。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q4",
+          "prompt": {
+            "en": "A membership rule accepts integer ages 12–18 inclusive. Give two accepted boundary tests and two just-outside tests, with expected decisions.",
+            "zh": "会员规则接受12–18岁整数，含端点。给两项边界通过及两项紧邻范围外测试，写预期。"
+          },
+          "hint": {
+            "en": "Use each endpoint and the nearest integer outside it.",
+            "zh": "用两端点及外侧最近整数。"
+          },
+          "answer": {
+            "en": "12 accept, 18 accept; 11 reject, 19 reject. These test the inclusive endpoints and adjacent invalid values, not all possible input errors.",
+            "zh": "12通过、18通过；11拒绝、19拒绝。测试含端点边界及相邻无效值，不覆盖全部输入错误。"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "values=[11,12,18,19]\nprint([(v,12<=v<=18) for v in values])",
+          "stdin": [],
+          "stdout": "[(11, False), (12, True), (18, True), (19, False)]\n"
+        }
+      ],
+      "slide_number": 14
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Accept 12 and 18; reject 11 and 19.",
+          "zh": "12和18通过；11和19拒绝。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. 12 accept, 18 accept; 11 reject, 19 reject. These test the inclusive endpoints and adjacent invalid values, not all possible input errors. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。12通过、18通过；11拒绝、19拒绝。测试含端点边界及相邻无效值，不覆盖全部输入错误。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "12 accept, 18 accept; 11 reject, 19 reject. These test the inclusive endpoints and adjacent invalid values, not all possible input errors.",
+          "zh": "12通过、18通过；11拒绝、19拒绝。测试含端点边界及相邻无效值，不覆盖全部输入错误。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "slide_number": 15
+    },
+    {
+      "kind": "practice",
+      "title": {
+        "en": "Delete only the intended record",
+        "zh": "只删指定记录"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use the original dataset again so earlier insertions do not change this answer. Identify M3 by its primary key, predict the remaining IDs, and then compare the query result after deletion. Deleting a member does not inherently delete their club; the command names Member as its target table.",
+          "zh": "再次用原始数据，前面添加不影响本题答案。按主键找M3，预测剩余ID，再比较删除后查询结果。删成员不会天然删社团，命令目标表是Member。"
+        },
+        "ask": {
+          "en": "On a fresh original Member table, remove only cancelled member M3. Write the command and state the remaining member IDs.",
+          "zh": "在原始Member表新副本中，只移除已取消M3。写命令及剩余ID。"
+        },
+        "expected": {
+          "en": "DELETE FROM Member WHERE memberID = 'M3'; leaves M1, M2 and M4. It removes one member record, not the Club C2 record.",
+          "zh": "DELETE FROM Member WHERE memberID = 'M3'; 留M1、M2、M4。删除的是成员记录，不是Club C2。"
+        },
+        "if_wrong": {
+          "en": "Cross out exactly one Member row on paper before writing SQL.",
+          "zh": "写SQL前只在纸上划掉一条Member行。"
+        }
+      },
+      "questions": [
+        {
+          "id": "Q5",
+          "prompt": {
+            "en": "On a fresh original Member table, remove only cancelled member M3. Write the command and state the remaining member IDs.",
+            "zh": "在原始Member表新副本中，只移除已取消M3。写命令及剩余ID。"
+          },
+          "hint": {
+            "en": "DELETE needs the same precise targeting habit as UPDATE.",
+            "zh": "DELETE同样需要准确定位。"
+          },
+          "answer": {
+            "en": "DELETE FROM Member WHERE memberID = 'M3'; leaves M1, M2 and M4. It removes one member record, not the Club C2 record.",
+            "zh": "DELETE FROM Member WHERE memberID = 'M3'; 留M1、M2、M4。删除的是成员记录，不是Club C2。"
+          },
+          "code_language": "sql",
+          "answer_code": "DELETE FROM Member\nWHERE memberID = 'M3';"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\\nDELETE FROM Member\\nWHERE memberID = 'M3';\")\nrows=c.execute('SELECT memberID FROM Member ORDER BY memberID').fetchall()\nassert rows==[('M1',), ('M2',), ('M4',)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('M1',), ('M2',), ('M4',)]\n"
+        }
+      ],
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Starting memberID",
+            "zh": "初始memberID"
+          }
+        ],
+        "rows": [
+          [
+            "M1"
+          ],
+          [
+            "M2"
+          ],
+          [
+            "M3"
+          ],
+          [
+            "M4"
+          ]
+        ]
+      },
+      "slide_number": 16
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check and explain",
+        "zh": "核对并解释"
+      },
+      "body": [
+        {
+          "en": "Delete Member M3 only; M1, M2 and M4 remain.",
+          "zh": "只删Member的M3；保留M1、M2、M4。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Compare the explanation with your first attempt. DELETE FROM Member WHERE memberID = 'M3'; leaves M1, M2 and M4. It removes one member record, not the Club C2 record. Keep that first attempt visible: a corrected response after support shows useful learning, but does not replace evidence from the original independent attempt.",
+          "zh": "把解释与第一次作答对照。DELETE FROM Member WHERE memberID = 'M3'; 留M1、M2、M4。删除的是成员记录，不是Club C2。保留第一次作答：获得帮助后的订正能体现学习，但不能替代原来的独立作答证据。"
+        },
+        "ask": {
+          "en": "Which detail makes this answer work?",
+          "zh": "哪个细节使这个答案成立？"
+        },
+        "expected": {
+          "en": "DELETE FROM Member WHERE memberID = 'M3'; leaves M1, M2 and M4. It removes one member record, not the Club C2 record.",
+          "zh": "DELETE FROM Member WHERE memberID = 'M3'; 留M1、M2、M4。删除的是成员记录，不是Club C2。"
+        },
+        "if_wrong": {
+          "en": "Return to the exact requirement or data in the question. Point to the evidence for each part of the explanation before trying a fresh example.",
+          "zh": "回到题目的准确要求或数据。指出解释中各部分的证据，再做一道新题。"
+        }
+      },
+      "code": "DELETE FROM Member\nWHERE memberID = 'M3';",
+      "code_language": "sql",
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Club(clubID TEXT PRIMARY KEY,clubName TEXT NOT NULL);\\nCREATE TABLE Member(memberID TEXT PRIMARY KEY,memberName TEXT NOT NULL,age INTEGER,clubID TEXT NOT NULL REFERENCES Club(clubID));\\nINSERT INTO Club VALUES('C1','Repair'),('C2','Film');\\nINSERT INTO Member VALUES('M1','Ari',14,'C1'),('M2','Bo',16,'C1'),('M3','Chen',15,'C2'),('M4','Dev',16,'C2');\\nDELETE FROM Member\\nWHERE memberID = 'M3';\")\nrows=c.execute('SELECT memberID FROM Member ORDER BY memberID').fetchall()\nassert rows==[('M1',), ('M2',), ('M4',)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('M1',), ('M2',), ('M4',)]\n"
+        }
+      ],
+      "slide_number": 17
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: product correction",
+        "zh": "独立检查：商品修正"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this new example without the previous solution. Read the exact request, make a prediction or plan, and explain your reason before checking. I will record your first response and whether a hint was used; a corrected repeat does not replace independent evidence.",
+          "zh": "不看前题答案，处理这个新例子。读清要求，先预测或规划，并在核对前说明理由。我会保留首次作答及是否用过提示；订正后的重做不能替代独立证据。"
+        },
+        "ask": {
+          "en": "Product has P1/Pen/2 and P2/Pad/4 in fields productID, name, price. Set only P2’s price to 5. Write SQL and the final prices.",
+          "zh": "Product字段为productID、name、price。\n记录：P1/Pen/2；P2/Pad/4。\n只把P2价格改5，写SQL及最终价格。"
+        },
+        "expected": {
+          "en": "P1 remains 2; P2 becomes 5. UPDATE Product SET price = 5 WHERE productID = 'P2'; changes only P2.",
+          "zh": "P1仍2；P2变5。UPDATE Product SET price = 5 WHERE productID = 'P2'; 只改P2。"
+        },
+        "if_wrong": {
+          "en": "Record P or R before helping. Change the names, values and target condition for a fresh check after reteaching; do not reuse this revealed answer as independent evidence.",
+          "zh": "帮助前先记 P 或 R。重教后更换名称、数值和目标条件做新题，不把已经揭示的答案当独立证据。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E1",
+          "prompt": {
+            "en": "Product has P1/Pen/2 and P2/Pad/4 in fields productID, name, price. Set only P2’s price to 5. Write SQL and the final prices.",
+            "zh": "Product字段为productID、name、price。\n记录：P1/Pen/2；P2/Pad/4。\n只把P2价格改5，写SQL及最终价格。"
+          },
+          "hint": {
+            "en": "Use the product’s unique identifier as the condition.",
+            "zh": "用商品唯一标识作条件。"
+          },
+          "answer": {
+            "en": "P1 remains 2; P2 becomes 5. UPDATE Product SET price = 5 WHERE productID = 'P2'; changes only P2.",
+            "zh": "P1仍2；P2变5。UPDATE Product SET price = 5 WHERE productID = 'P2'; 只改P2。"
+          },
+          "code_language": "sql",
+          "answer_code": "UPDATE Product\nSET price = 5\nWHERE productID = 'P2';"
+        }
+      ],
+      "checks": [
+        {
+          "language": "python",
+          "code": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('PRAGMA foreign_keys = ON')\nc.executescript(\"CREATE TABLE Product(productID TEXT PRIMARY KEY,name TEXT,price INTEGER); INSERT INTO Product VALUES('P1','Pen',2),('P2','Pad',4);\\nUPDATE Product\\nSET price = 5\\nWHERE productID = 'P2';\")\nrows=c.execute('SELECT productID,price FROM Product ORDER BY productID').fetchall()\nassert rows==[('P1', 2), ('P2', 5)]\nprint(rows)",
+          "stdin": [],
+          "stdout": "[('P1', 2), ('P2', 5)]\n"
+        }
+      ],
+      "slide_number": 18
+    },
+    {
+      "kind": "exit",
+      "title": {
+        "en": "Independent check: rejected booking",
+        "zh": "独立检查：被拒预订"
+      },
+      "body": [],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Use this new example without the previous solution. Read the exact request, make a prediction or plan, and explain your reason before checking. I will record your first response and whether a hint was used; a corrected repeat does not replace independent evidence.",
+          "zh": "不看前题答案，处理这个新例子。读清要求，先预测或规划，并在核对前说明理由。我会保留首次作答及是否用过提示；订正后的重做不能替代独立证据。"
+        },
+        "ask": {
+          "en": "Workshop contains only W1 and W2. Booking requires a valid workshopID. Explain why inserting B7 with workshopID W8 fails, even if B7 is unique.",
+          "zh": "Workshop仅有W1、W2。\nBooking须引用有效workshopID。\n解释：即使B7唯一，为何引用W8仍被拒？"
+        },
+        "expected": {
+          "en": "W8 has no Workshop record, so the required foreign-key reference is invalid. A unique bookingID satisfies only its own key rule; it does not create a parent workshop.",
+          "zh": "Workshop没有W8，必填外键引用无效。bookingID唯一只满足自身键规则，不会创建父工作坊。"
+        },
+        "if_wrong": {
+          "en": "Record P or R before helping. Change the names, values and target condition for a fresh check after reteaching; do not reuse this revealed answer as independent evidence.",
+          "zh": "帮助前先记 P 或 R。重教后更换名称、数值和目标条件做新题，不把已经揭示的答案当独立证据。"
+        }
+      },
+      "questions": [
+        {
+          "id": "E2",
+          "prompt": {
+            "en": "Workshop contains only W1 and W2. Booking requires a valid workshopID. Explain why inserting B7 with workshopID W8 fails, even if B7 is unique.",
+            "zh": "Workshop仅有W1、W2。\nBooking须引用有效workshopID。\n解释：即使B7唯一，为何引用W8仍被拒？"
+          },
+          "hint": {
+            "en": "Uniqueness and a matching parent are separate requirements.",
+            "zh": "唯一性与匹配父记录是两项要求。"
+          },
+          "answer": {
+            "en": "W8 has no Workshop record, so the required foreign-key reference is invalid. A unique bookingID satisfies only its own key rule; it does not create a parent workshop.",
+            "zh": "Workshop没有W8，必填外键引用无效。bookingID唯一只满足自身键规则，不会创建父工作坊。"
+          }
+        }
+      ],
+      "slide_number": 19
+    },
+    {
+      "kind": "answer",
+      "title": {
+        "en": "Check final data and constraints",
+        "zh": "核对最终数据与约束"
+      },
+      "body": [
+        {
+          "en": "E1: target P2; final prices P1 = 2, P2 = 5.",
+          "zh": "E1：定位P2；最终P1=2、P2=5。"
+        },
+        {
+          "en": "E2: W8 is missing; a unique booking ID cannot repair a missing parent.",
+          "zh": "E2：缺W8；唯一预订ID不能修复父记录缺失。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "The product answer must demonstrate scope, not merely the new price. The booking answer must distinguish two independent constraints. Keep the original attempts before feedback. If either explanation needed a prompt, schedule a fresh case with different products or workshop identifiers rather than relabelling the corrected answer as independent.",
+          "zh": "商品答案要展示范围，不只给新价格；预订答案要区分两种独立约束。反馈前保留原尝试。若需要提示，应安排不同商品或工作坊标识的新情境，不能把订正答案改记独立。"
+        },
+        "ask": {
+          "en": "What stayed unchanged in the product table?",
+          "zh": "商品表什么保持不变？"
+        },
+        "expected": {
+          "en": "P1’s price and both record identities; only P2’s price changed.",
+          "zh": "P1价格和两记录身份不变，仅P2价格改变。"
+        },
+        "if_wrong": {
+          "en": "Compare the entire before/after pair, not just the edited field.",
+          "zh": "对照完整前后两行，不只看被改字段。"
+        }
+      },
+      "slide_number": 20
+    },
+    {
+      "kind": "summary",
+      "title": {
+        "en": "Explain the method",
+        "zh": "说清方法"
+      },
+      "body": [
+        {
+          "en": "Choose the command, target the records, predict the change, then verify the stored result.",
+          "zh": "选命令、定记录、预测变化、核对存储结果。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Changing data requires clear scope and evidence after the change. Explain one successful validation test and one limit of validation. For the application lesson, we will combine queries, controlled edits and the support principles about collecting only necessary personal data and checking access and retention.",
+          "zh": "改数据需要明确范围及修改后证据。解释一项成功验证测试及验证的一项限制。应用课会结合查询、受控修改，以及支架中的必要数据、访问与保留原则。"
+        },
+        "ask": {
+          "en": "What evidence would show the result meets the requirement?",
+          "zh": "什么证据表明结果满足需求？"
+        },
+        "expected": {
+          "en": "A specific observation or query result compared with a stated expected outcome.",
+          "zh": "把具体观察或查询结果与明确预期对照。"
+        },
+        "if_wrong": {
+          "en": "Replace “it works” with the tested action, expected result and observed result.",
+          "zh": "把“可以用”换成测试操作、预期结果与实际结果。"
+        }
+      },
+      "slide_number": 21
+    },
+    {
+      "kind": "homework",
+      "title": {
+        "en": "Short follow-up, if agreed",
+        "zh": "商定后的简短练习"
+      },
+      "body": [
+        {
+          "en": "If agreed: 5 minutes write one UPDATE, 5 predict one DELETE result, 5 review one data-protection example.",
+          "zh": "如商定：5分钟写UPDATE，5分钟预测DELETE结果，5分钟回顾数据保护例子。"
+        }
+      ],
+      "optional": false,
+      "notes": {
+        "say": {
+          "en": "Choose these short tasks only if time has been agreed between sessions. Work on a copy, keep your first attempt, and note where you used help. Bring one example and one explanation next time. The aim is a focused follow-up, not finishing every linked website topic in one sitting.",
+          "zh": "只有课间时间已商定才做这些短任务。在副本上练习，保留首次尝试并记录用过帮助的位置。下次带一个例子和一句解释。目标是聚焦巩固，不是一次完成所有关联网页知识点。"
+        },
+        "ask": {
+          "en": "Which small task can you complete and explain next time?",
+          "zh": "下次能完成并解释哪个小任务？"
+        },
+        "expected": {
+          "en": "One agreed task with an artefact or recorded result.",
+          "zh": "一个已商定任务及其作品或记录结果。"
+        },
+        "if_wrong": {
+          "en": "Reduce the task to one example and arrange the remaining practice in the next session.",
+          "zh": "把任务缩小到一个例子，其余练习安排到下次。"
+        }
+      },
+      "slide_number": 22
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: dictionary and validation",
+        "zh": "支架：字典与验证"
+      },
+      "body": [
+        {
+          "en": "State type, purpose and constraints before constructing the table.",
+          "zh": "建表前说明类型、用途与约束。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "A data dictionary makes implementation decisions explicit. A field storing an identifier may be text even when some characters are digits. A whole-number quantity can use an integer type. State any length or range limit as part of this system’s requirement; do not treat an arbitrary classroom limit as universal.",
+          "zh": "数据字典明确实现决定。标识中即使有数字也可用文字类型；整数量可用整数。长度或范围限制属于本系统需求，不应把任意课堂限制当普遍规则。"
+        },
+        "ask": {
+          "en": "Which rule rejects an empty required name?",
+          "zh": "哪规则拒绝空的必填姓名？"
+        },
+        "expected": {
+          "en": "A presence/required-field check.",
+          "zh": "存在性或必填检查。"
+        },
+        "if_wrong": {
+          "en": "Match the type of error to presence, length or range rather than using one check for everything.",
+          "zh": "把错误类型对应存在性、长度或范围，不用一个检查包办。"
+        }
+      },
+      "visual": {
+        "type": "table",
+        "headers": [
+          {
+            "en": "Field",
+            "zh": "字段"
+          },
+          {
+            "en": "Type",
+            "zh": "类型"
+          },
+          {
+            "en": "Stated check",
+            "zh": "声明检查"
+          }
+        ],
+        "rows": [
+          [
+            "bookingID",
+            "Text\n文字",
+            "Required, unique\n必填唯一"
+          ],
+          [
+            "attendee",
+            "Text\n文字",
+            "Required; max 30 characters\n必填，最多30字符"
+          ],
+          [
+            "places",
+            "Integer\n整数",
+            "1–4 inclusive\n含1与4"
+          ],
+          [
+            "workshopID",
+            "Text\n文字",
+            "Existing parent key\n匹配父表键"
+          ]
+        ]
+      },
+      "slide_number": 23
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: collect data for a purpose",
+        "zh": "支架：为明确目的收集数据"
+      },
+      "body": [
+        {
+          "en": "Use personal data lawfully, fairly and transparently, for specified purposes.",
+          "zh": "依法、公平、透明地为明确目的使用个人数据。"
+        },
+        {
+          "en": "Collect only what is needed; keep it accurate.",
+          "zh": "只收集必要信息，并保持准确。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "These are educational examples of UK GDPR principles, not a complete legal checklist. A club should explain its purpose and the relevant basis for processing, avoid collecting unnecessary details, and correct inaccurate records. A small classroom table does not establish compliance with every legal requirement; use the organisation’s current policy for real personal data.",
+          "zh": "这是UK GDPR原则的教学例子，不是完整法律清单。社团应说明目的及相关处理依据，避免收集不必要信息，并更正不准确记录。小型课堂表不能证明完全合规；真实个人数据应遵循机构现行政策。"
+        },
+        "ask": {
+          "en": "Does booking a repair session normally justify collecting unrelated health details?",
+          "zh": "预订修理活动通常能支持收集无关健康详情吗？"
+        },
+        "expected": {
+          "en": "No; explain necessity for the stated purpose rather than collecting extra data by default.",
+          "zh": "不能默认收集；须围绕明确目的说明必要性。"
+        },
+        "if_wrong": {
+          "en": "Ask what the system needs to perform the booking task, not what it could possibly store.",
+          "zh": "问预订任务需要什么，不问数据库能存什么。"
+        }
+      },
+      "slide_number": 24
+    },
+    {
+      "kind": "support",
+      "title": {
+        "en": "Support: retain and protect records",
+        "zh": "支架：保留与保护记录"
+      },
+      "body": [
+        {
+          "en": "Keep identifiable data only as long as necessary; protect confidentiality and integrity.",
+          "zh": "可识别数据只保留必要时长，保护机密性与完整性。"
+        },
+        {
+          "en": "Accountability means taking responsibility and being able to demonstrate compliance.",
+          "zh": "问责要求承担责任，并能证明遵守原则。"
+        }
+      ],
+      "optional": true,
+      "notes": {
+        "say": {
+          "en": "A purpose does not automatically justify indefinite retention. Consider how long the records are needed and who should have access. Protect against unauthorised changes or disclosure, and keep evidence of the organisation’s decisions. No single fixed retention period fits every situation, and a password alone does not demonstrate compliance with all data-protection principles.",
+          "zh": "有目的不自动允许永久保留。考虑记录需保留多久、谁应能访问，防止未经授权修改或泄露，并保留机构决定证据。不存在适合所有情境的统一保留期限；只有密码也不能证明遵守全部原则。"
+        },
+        "ask": {
+          "en": "Why is “keep everything forever just in case” a weak plan?",
+          "zh": "“以防万一永远保留全部”为什么不合理？"
+        },
+        "expected": {
+          "en": "It does not justify ongoing necessity for the stated purpose.",
+          "zh": "未证明为明确目的持续保留的必要性。"
+        },
+        "if_wrong": {
+          "en": "Identify a genuine ongoing purpose and an agreed review or deletion process.",
+          "zh": "确定实际持续目的及约定复核或删除流程。"
+        }
+      },
+      "slide_number": 25
+    }
+  ]
+}
