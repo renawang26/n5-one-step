@@ -1,0 +1,1072 @@
+{
+  "sets": [
+    {
+      "testId": "practical-1",
+      "route": "wdd",
+      "questions": [
+        {
+          "title": {
+            "en": "Seed Circle: interpret the website brief",
+            "zh": "Seed Circle：理解网站需求"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Select ONE functional requirement for the Seed exchange page.",
+                "zh": "选择 Seed exchange 页面的一项功能需求。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-requirements",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Some visitors are new to growing plants.",
+                  "zh": "部分访客刚开始种植物。"
+                },
+                {
+                  "en": "Selecting Home opens index.html.",
+                  "zh": "选择 Home 后打开 index.html。"
+                },
+                {
+                  "en": "The organisers meet on Saturdays.",
+                  "zh": "组织者在星期六见面。"
+                },
+                {
+                  "en": "Visitors are interested in seeds.",
+                  "zh": "访客对种子感兴趣。"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "Selecting Home opens index.html.",
+                "zh": "选择 Home 后打开 index.html。"
+              },
+              "explanation": {
+                "en": "The Home link has a specific, observable action and destination that can be tested.",
+                "zh": "Home 链接有明确且可观察的动作与目标，可以进行测试。"
+              },
+              "id": "practical-1-wdd-q01-p01"
+            },
+            {
+              "prompt": {
+                "en": "The main-content design requires the title first, then the instructions, then the seed image and finally the audio player. Select ONE matching wireframe sequence from top to bottom.",
+                "zh": "主内容区的设计要求先放标题，然后是说明、种子图片，最后是音频播放器。选择一项从上到下符合要求的线框图顺序。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-prototypes",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Title → audio player → image → instructions",
+                  "zh": "标题 → 音频播放器 → 图片 → 说明"
+                },
+                {
+                  "en": "Image → instructions → title → audio player",
+                  "zh": "图片 → 说明 → 标题 → 音频播放器"
+                },
+                {
+                  "en": "Title → instructions → image → audio player",
+                  "zh": "标题 → 说明 → 图片 → 音频播放器"
+                },
+                {
+                  "en": "Instructions → image → audio player → title",
+                  "zh": "说明 → 图片 → 音频播放器 → 标题"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "Title → instructions → image → audio player",
+                "zh": "标题 → 说明 → 图片 → 音频播放器"
+              },
+              "explanation": {
+                "en": "The sequence preserves the relative vertical positions stated in the design.",
+                "zh": "这个顺序保留了设计要求的各元素上下位置。"
+              },
+              "id": "practical-1-wdd-q01-p02"
+            }
+          ],
+          "context": {
+            "en": "This is an original structured practical task, not an official or live assignment. Seed Circle needs a two-page site for a seed exchange. The home page index.html already exists; swap.html contains a heading, instructions, a seed image and a spoken introduction. Both pages use garden.css. Visitors must return from swap.html to Home. Supplied media are approved for this project.",
+            "zh": "这是原创的结构化实作练习，不是官方试题或正在进行的正式作业。Seed Circle 需要一个两页的种子交换网站。首页 index.html 已存在；swap.html 包含标题、说明、种子图片及语音介绍。两页共用 garden.css；访客必须能从 swap.html 返回首页。提供的媒体已获准用于本项目。"
+          },
+          "id": "practical-1-wdd-q01"
+        },
+        {
+          "title": {
+            "en": "Implement swap.html",
+            "zh": "实现 swap.html"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter only the rel value for loading garden.css as a stylesheet.",
+                "zh": "空 A：只输入把 garden.css 作为样式表加载的 rel 值。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-html",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "stylesheet"
+              ],
+              "modelAnswer": {
+                "en": "stylesheet",
+                "zh": "stylesheet"
+              },
+              "explanation": {
+                "en": "rel=\"stylesheet\" identifies the linked file as the page’s stylesheet.",
+                "zh": "rel=\"stylesheet\" 表明链接文件是页面的样式表。"
+              },
+              "id": "practical-1-wdd-q02-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter only the relative path for the Home link, without quotes.",
+                "zh": "空 B：只输入 Home 链接的相对路径，不加引号。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-links",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "index.html"
+              ],
+              "modelAnswer": {
+                "en": "index.html",
+                "zh": "index.html"
+              },
+              "explanation": {
+                "en": "swap.html and index.html share the root folder, so the filename is sufficient.",
+                "zh": "swap.html 与 index.html 在同一个根文件夹中，因此只需文件名。"
+              },
+              "id": "practical-1-wdd-q02-p02"
+            },
+            {
+              "prompt": {
+                "en": "Gap C: enter the relative image path from swap.html, without quotes.",
+                "zh": "空 C：输入相对于 swap.html 的图片路径，不加引号。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-html",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "images/seeds.png"
+              ],
+              "modelAnswer": {
+                "en": "images/seeds.png",
+                "zh": "images/seeds.png"
+              },
+              "explanation": {
+                "en": "The image is named seeds.png and is in the images subfolder.",
+                "zh": "图片名为 seeds.png，位于 images 子文件夹内。"
+              },
+              "id": "practical-1-wdd-q02-p03"
+            },
+            {
+              "prompt": {
+                "en": "Gap D: enter the HTML attribute that displays the browser’s audio playback controls.",
+                "zh": "空 D：输入显示浏览器音频播放控件的 HTML 属性名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-html",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "controls"
+              ],
+              "modelAnswer": {
+                "en": "controls",
+                "zh": "controls"
+              },
+              "explanation": {
+                "en": "The controls attribute gives the user standard playback controls such as play and pause.",
+                "zh": "controls 属性向用户提供播放、暂停等标准控件。"
+              },
+              "id": "practical-1-wdd-q02-p04"
+            },
+            {
+              "prompt": {
+                "en": "Gap E: enter only the HTML tag name for one item in the unordered list.",
+                "zh": "空 E：只输入无序列表中一个列表项的 HTML 标签名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-html",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "li"
+              ],
+              "modelAnswer": {
+                "en": "li",
+                "zh": "li"
+              },
+              "explanation": {
+                "en": "Each list item is wrapped in li tags inside the ul element.",
+                "zh": "在 ul 元素内，每个列表项由 li 标签包围。"
+              },
+              "id": "practical-1-wdd-q02-p05"
+            }
+          ],
+          "context": {
+            "en": "Save this page as swap.html in the root folder, alongside index.html and garden.css. The supplied files are images/seeds.png and audio/intro.mp3. Fill only the labelled gap requested; do not enter a full tag or a whole document.",
+            "zh": "把页面存为根文件夹中的 swap.html，与 index.html、garden.css 同级。提供的文件是 images/seeds.png 和 audio/intro.mp3。每题只填指定空格，不输入完整标签或整份文档。"
+          },
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Seed exchange</title>\n  <link rel=\"[A]\" href=\"garden.css\">\n</head>\n<body>\n  <a href=\"[B]\">Home</a>\n  <h1 id=\"exchange\">Seed exchange</h1>\n  <p class=\"note\">Bring labelled packets.</p>\n  <p class=\"note\">Saturday at 14:00.</p>\n  <ul><[E]>Write the plant name on each packet.</[E]></ul>\n  <img src=\"[C]\" alt=\"Packets of seeds\">\n  <audio [D] src=\"audio/intro.mp3\"></audio>\n</body>\n</html>",
+          "id": "practical-1-wdd-q02"
+        },
+        {
+          "title": {
+            "en": "Implement the shared garden.css",
+            "zh": "实现共享的 garden.css"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter the selector for every element with class=\"note\". Enter the selector only.",
+                "zh": "空 A：输入选中所有 class=\"note\" 元素的选择器，只填选择器。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-css-selectors",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                ".note"
+              ],
+              "modelAnswer": {
+                "en": ".note",
+                "zh": ".note"
+              },
+              "explanation": {
+                "en": "The class selector .note applies the rule to both matching paragraphs.",
+                "zh": "class 选择器 .note 把规则应用到两个匹配的段落。"
+              },
+              "id": "practical-1-wdd-q03-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter only the property that sets the note text size to 18px.",
+                "zh": "空 B：只输入把 note 文字大小设为 18px 的属性名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-css-style",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "font-size"
+              ],
+              "modelAnswer": {
+                "en": "font-size",
+                "zh": "font-size"
+              },
+              "explanation": {
+                "en": "font-size sets the text size; 18px is the supplied value.",
+                "zh": "font-size 设置文字大小，18px 是给定值。"
+              },
+              "id": "practical-1-wdd-q03-p02"
+            },
+            {
+              "prompt": {
+                "en": "Gap C: enter the selector for the heading with id=\"exchange\". Enter the selector only.",
+                "zh": "空 C：输入选中 id=\"exchange\" 标题的选择器，只填选择器。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-css-selectors",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "#exchange"
+              ],
+              "modelAnswer": {
+                "en": "#exchange",
+                "zh": "#exchange"
+              },
+              "explanation": {
+                "en": "An ID selector uses #, so this rule centres the exchange heading.",
+                "zh": "id 选择器使用 #，因此这条规则让 exchange 标题居中。"
+              },
+              "id": "practical-1-wdd-q03-p03"
+            }
+          ],
+          "context": {
+            "en": "The brief requires navy, 18px Arial text in both note paragraphs and a centred exchange heading. Fill the selectors and property in the external stylesheet.",
+            "zh": "需求规定两个 note 段落均使用 navy 颜色、18px 的 Arial 字体，exchange 标题居中。请在外部样式表中填写选择器和属性。"
+          },
+          "code": "body { background-color: #f3f8f1; }\n[A] { color: navy; [B]: 18px; font-family: Arial; }\n[C] { text-align: center; }",
+          "id": "practical-1-wdd-q03"
+        },
+        {
+          "title": {
+            "en": "Plan precise acceptance tests",
+            "zh": "规划准确的验收测试"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "From index.html, the Seed exchange link must open the new page. Enter only the expected destination filename.",
+                "zh": "在 index.html 上，Seed exchange 链接必须打开新页面。只输入预期目标文件名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-testing",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "swap.html"
+              ],
+              "modelAnswer": {
+                "en": "swap.html",
+                "zh": "swap.html"
+              },
+              "explanation": {
+                "en": "The required destination is the implemented seed-exchange page, swap.html.",
+                "zh": "要求的目标是已实现的种子交换页面 swap.html。"
+              },
+              "id": "practical-1-wdd-q04-p01"
+            },
+            {
+              "prompt": {
+                "en": "Select ONE expected result that actually tests the spoken-introduction requirement.",
+                "zh": "选择一项确实测试语音介绍要求的预期结果。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-testing",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "The audio filename is visible somewhere.",
+                  "zh": "某处能看见音频文件名。"
+                },
+                {
+                  "en": "Selecting Play produces the supplied spoken introduction.",
+                  "zh": "选择 Play 后能够听到提供的语音介绍。"
+                },
+                {
+                  "en": "The page heading is centred.",
+                  "zh": "页面标题居中。"
+                },
+                {
+                  "en": "The CSS file is not empty.",
+                  "zh": "CSS 文件非空。"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "Selecting Play produces the supplied spoken introduction.",
+                "zh": "选择 Play 后能够听到提供的语音介绍。"
+              },
+              "explanation": {
+                "en": "Playing the intended audio checks the required behaviour; seeing a filename or a control alone does not.",
+                "zh": "播放指定音频才检查了所需行为；只看见文件名或控件并不能证明能播放。"
+              },
+              "id": "practical-1-wdd-q04-p02"
+            },
+            {
+              "prompt": {
+                "en": "The supplied swap.html has two paragraphs with class=\"note\" and no other note elements. With correct CSS, how many paragraphs should display navy text? Enter a number.",
+                "zh": "给定 swap.html 有两个 class=\"note\" 段落，没有其他 note 元素。CSS 正确时，应有几个段落显示 navy 颜色？只填数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-css-selectors",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "2"
+              ],
+              "modelAnswer": {
+                "en": "2",
+                "zh": "2"
+              },
+              "explanation": {
+                "en": "Both matching paragraphs should receive the shared class rule.",
+                "zh": "两个匹配段落都应得到共用的 class 样式规则。"
+              },
+              "id": "practical-1-wdd-q04-p03"
+            }
+          ],
+          "id": "practical-1-wdd-q04"
+        },
+        {
+          "title": {
+            "en": "Evaluate the first implementation",
+            "zh": "评价首次实现"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "The test log shows that the seed image is missing. The file exists at images/seeds.png, but the implemented src is images/seed.png. Select ONE cause.",
+                "zh": "测试记录显示种子图片缺失。文件实际位于 images/seeds.png，但实现中的 src 为 images/seed.png。选择一项原因。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-html",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "The src filename does not match the supplied filename.",
+                  "zh": "src 中的文件名与提供的文件名不一致。"
+                },
+                {
+                  "en": "PNG files can never appear on web pages.",
+                  "zh": "PNG 文件永远不能出现在网页上。"
+                },
+                {
+                  "en": "The Home link must have changed the picture.",
+                  "zh": "Home 链接一定修改了图片。"
+                },
+                {
+                  "en": "Every image needs to be stored in an audio element.",
+                  "zh": "每张图片都必须放在 audio 元素中。"
+                }
+              ],
+              "correct": 0,
+              "modelAnswer": {
+                "en": "The src filename does not match the supplied filename.",
+                "zh": "src 中的文件名与提供的文件名不一致。"
+              },
+              "explanation": {
+                "en": "The missing s changes the filename, so the browser requests a different file.",
+                "zh": "少了字母 s 后文件名发生变化，浏览器会请求另一个文件。"
+              },
+              "id": "practical-1-wdd-q05-p01"
+            },
+            {
+              "prompt": {
+                "en": "Select ONE justified evaluation of fitness for purpose using the log.",
+                "zh": "根据记录，选择一项有依据的是否满足用途的评价。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-testing",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "All requirements are proved because Home works.",
+                  "zh": "Home 正常，所以全部要求都已得到证明。"
+                },
+                {
+                  "en": "Nothing works, including the tested Home link.",
+                  "zh": "没有任何功能正常，包括已测试的 Home 链接。"
+                },
+                {
+                  "en": "Home and audio passed; the image fault must be repaired and retested before that requirement is met.",
+                  "zh": "Home 和音频通过测试；图片故障必须修复并重测，才能满足该要求。"
+                },
+                {
+                  "en": "A missing image is evidence that all CSS is correct.",
+                  "zh": "图片缺失说明所有 CSS 都正确。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "Home and audio passed; the image fault must be repaired and retested before that requirement is met.",
+                "zh": "Home 和音频通过测试；图片故障必须修复并重测，才能满足该要求。"
+              },
+              "explanation": {
+                "en": "The evaluation should refer to the recorded successes and the specific unmet image requirement.",
+                "zh": "评价应说明记录中的成功项，并指出尚未满足的具体图片要求。"
+              },
+              "id": "practical-1-wdd-q05-p02"
+            }
+          ],
+          "table": {
+            "headers": [
+              {
+                "en": "Test",
+                "zh": "测试"
+              },
+              {
+                "en": "Expected",
+                "zh": "预期"
+              },
+              {
+                "en": "Actual",
+                "zh": "实际"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "en": "Home link",
+                  "zh": "首页链接"
+                },
+                {
+                  "en": "index.html opens",
+                  "zh": "打开 index.html"
+                },
+                {
+                  "en": "index.html opens",
+                  "zh": "打开 index.html"
+                }
+              ],
+              [
+                {
+                  "en": "Audio Play",
+                  "zh": "音频播放"
+                },
+                {
+                  "en": "Spoken introduction plays",
+                  "zh": "播放语音介绍"
+                },
+                {
+                  "en": "Spoken introduction plays",
+                  "zh": "播放语音介绍"
+                }
+              ],
+              [
+                {
+                  "en": "Seed image",
+                  "zh": "种子图片"
+                },
+                {
+                  "en": "Seed packets are shown",
+                  "zh": "显示种子包图片"
+                },
+                {
+                  "en": "Image is missing",
+                  "zh": "图片缺失"
+                }
+              ]
+            ]
+          },
+          "id": "practical-1-wdd-q05"
+        }
+      ]
+    },
+    {
+      "testId": "practical-1",
+      "route": "ddd",
+      "questions": [
+        {
+          "title": {
+            "en": "Seed Circle: design the stock records",
+            "zh": "Seed Circle：设计库存记录"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Enter the field name that uniquely identifies each Packet record.",
+                "zh": "输入唯一标识每条 Packet 记录的字段名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-keys",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "PacketID"
+              ],
+              "modelAnswer": {
+                "en": "PacketID",
+                "zh": "PacketID"
+              },
+              "explanation": {
+                "en": "PacketID identifies one packet even when several packets share the same variety.",
+                "zh": "即使多个种子包属于同一品种，PacketID 仍唯一标识每个种子包。"
+              },
+              "id": "practical-1-ddd-q01-p01"
+            },
+            {
+              "prompt": {
+                "en": "Enter the field in Packet that links to the Variety table.",
+                "zh": "输入 Packet 中关联 Variety 表的字段名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-keys",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "VarietyID"
+              ],
+              "modelAnswer": {
+                "en": "VarietyID",
+                "zh": "VarietyID"
+              },
+              "explanation": {
+                "en": "Packet.VarietyID refers to the matching key in Variety.",
+                "zh": "Packet.VarietyID 引用 Variety 中匹配的键。"
+              },
+              "id": "practical-1-ddd-q01-p02"
+            },
+            {
+              "prompt": {
+                "en": "Seeds must be a whole number from 10 to 60 inclusive. Select ONE suitable data-dictionary entry.",
+                "zh": "Seeds 必须是 10 至 60 之间的整数，包含两端。选择一项合适的数据字典定义。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-validation",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Text, any value allowed",
+                  "zh": "文本，允许任意值"
+                },
+                {
+                  "en": "Number, whole numbers, range 10–60 inclusive",
+                  "zh": "数值、整数、范围 10–60 且包含两端"
+                },
+                {
+                  "en": "Date, presence check only",
+                  "zh": "日期，仅存在性检查"
+                },
+                {
+                  "en": "Boolean, True or False only",
+                  "zh": "布尔类型，只允许 True 或 False"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "Number, whole numbers, range 10–60 inclusive",
+                "zh": "数值、整数、范围 10–60 且包含两端"
+              },
+              "explanation": {
+                "en": "The type and range together specify the permitted seed counts.",
+                "zh": "字段类型与范围共同规定允许的种子数量。"
+              },
+              "id": "practical-1-ddd-q01-p03"
+            }
+          ],
+          "context": {
+            "en": "This is an original structured practical task, not an official or live assignment. Seed Circle stores stock in two linked tables. Variety has VarietyID as its primary key and Name. Its records are V1: Sunflower; V2: Pea; V3: Radish. Packet stores the rows below. Each packet has one variety; a variety may have several packets. Ready is Boolean. All data is fictional.",
+            "zh": "这是原创的结构化实作练习，不是官方试题或正在进行的正式作业。Seed Circle 用两个关联表保存库存。Variety 的主键为 VarietyID，另有 Name 字段；数据为 V1：Sunflower、V2：Pea、V3：Radish。Packet 保存下列记录。每包属于一个品种，一个品种可有多包。Ready 为布尔类型。所有数据均为虚构。"
+          },
+          "table": {
+            "headers": [
+              {
+                "en": "PacketID",
+                "zh": "PacketID"
+              },
+              {
+                "en": "VarietyID",
+                "zh": "VarietyID"
+              },
+              {
+                "en": "Seeds",
+                "zh": "种子数"
+              },
+              {
+                "en": "Ready",
+                "zh": "已备妥"
+              }
+            ],
+            "rows": [
+              [
+                "P11",
+                "V2",
+                "30",
+                "True"
+              ],
+              [
+                "P12",
+                "V1",
+                "15",
+                "False"
+              ],
+              [
+                "P13",
+                "V3",
+                "20",
+                "True"
+              ],
+              [
+                "P14",
+                "V2",
+                "50",
+                "True"
+              ]
+            ]
+          },
+          "id": "practical-1-ddd-q01"
+        },
+        {
+          "title": {
+            "en": "Implement and predict the stock query",
+            "zh": "实现库存查询并预测结果"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter only the qualified field for the variety name, in Table.Field form.",
+                "zh": "空 A：只输入品种名的完整字段名，使用 Table.Field 形式。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "Variety.Name"
+              ],
+              "modelAnswer": {
+                "en": "Variety.Name",
+                "zh": "Variety.Name"
+              },
+              "explanation": {
+                "en": "The display name is stored in Variety.Name.",
+                "zh": "要显示的品种名保存在 Variety.Name 中。"
+              },
+              "id": "practical-1-ddd-q02-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter only the qualified Variety field that matches Packet.VarietyID.",
+                "zh": "空 B：只输入 Variety 中与 Packet.VarietyID 匹配的完整字段名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "Variety.VarietyID"
+              ],
+              "modelAnswer": {
+                "en": "Variety.VarietyID",
+                "zh": "Variety.VarietyID"
+              },
+              "explanation": {
+                "en": "Matching these key values connects each packet to its own variety.",
+                "zh": "匹配这两个键值后，每包会连接到所属品种。"
+              },
+              "id": "practical-1-ddd-q02-p02"
+            },
+            {
+              "prompt": {
+                "en": "Gap C: enter the comparison operator for at least 20 seeds.",
+                "zh": "空 C：输入表示至少 20 颗种子的比较运算符。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "code",
+              "answers": [
+                ">="
+              ],
+              "modelAnswer": {
+                "en": ">=",
+                "zh": ">="
+              },
+              "explanation": {
+                "en": "At least 20 includes 20 itself, so use greater than or equal to.",
+                "zh": "至少 20 包含 20 本身，因此使用大于等于。"
+              },
+              "id": "practical-1-ddd-q02-p03"
+            },
+            {
+              "prompt": {
+                "en": "Gap D: enter ASC or DESC to sort the variety names from A to Z.",
+                "zh": "空 D：输入 ASC 或 DESC，让品种名按 A–Z 顺序排序。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "ASC"
+              ],
+              "modelAnswer": {
+                "en": "ASC",
+                "zh": "ASC"
+              },
+              "explanation": {
+                "en": "Ascending text order places the variety names in A–Z order.",
+                "zh": "文本升序让品种名按 A–Z 排列。"
+              },
+              "id": "practical-1-ddd-q02-p04"
+            },
+            {
+              "prompt": {
+                "en": "Gap E: enter ASC or DESC so larger packets come first within the same variety.",
+                "zh": "空 E：输入 ASC 或 DESC，让同一品种内种子更多的包先出现。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "DESC"
+              ],
+              "modelAnswer": {
+                "en": "DESC",
+                "zh": "DESC"
+              },
+              "explanation": {
+                "en": "The second sort field orders matching varieties by Seeds from largest to smallest.",
+                "zh": "第二排序字段让同一品种的 Seeds 从大到小排列。"
+              },
+              "id": "practical-1-ddd-q02-p05"
+            },
+            {
+              "prompt": {
+                "en": "With every gap correctly completed, enter only the PacketID in the first result row.",
+                "zh": "所有空格补全正确后，只输入第一条结果的 PacketID。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "P14"
+              ],
+              "modelAnswer": {
+                "en": "P14",
+                "zh": "P14"
+              },
+              "explanation": {
+                "en": "Pea sorts before Radish; P14 has 50 Pea seeds, so it precedes P11 with 30.",
+                "zh": "Pea 排在 Radish 前；P14 有 50 颗 Pea 种子，因此排在只有 30 颗的 P11 前。"
+              },
+              "id": "practical-1-ddd-q02-p06"
+            },
+            {
+              "prompt": {
+                "en": "Enter only the variety Name in the last result row, preserving its spelling.",
+                "zh": "只输入最后一条结果的品种 Name，按给定拼写填写。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "Radish"
+              ],
+              "modelAnswer": {
+                "en": "Radish",
+                "zh": "Radish"
+              },
+              "explanation": {
+                "en": "The matching rows are P14 Pea, P11 Pea and P13 Radish, in that order.",
+                "zh": "符合条件的结果依次为 P14 Pea、P11 Pea、P13 Radish。"
+              },
+              "id": "practical-1-ddd-q02-p07"
+            }
+          ],
+          "context": {
+            "en": "Display each ready packet’s ID and variety name when it has at least 20 seeds. Sort by variety name A–Z, then seed count highest first. Variety stores V1: Sunflower; V2: Pea; V3: Radish. Use the original Packet rows below.",
+            "zh": "显示已备妥且至少有 20 颗种子的每包编号及品种名。先按品种名 A–Z 排序，再按种子数从高到低排序。Variety 保存 V1：Sunflower、V2：Pea、V3：Radish。使用下列原始 Packet 数据。"
+          },
+          "code": "SELECT Packet.PacketID, [A]\nFROM Packet, Variety\nWHERE Packet.VarietyID = [B]\n  AND Packet.Ready = TRUE\n  AND Packet.Seeds [C] 20\nORDER BY Variety.Name [D], Packet.Seeds [E];",
+          "table": {
+            "headers": [
+              {
+                "en": "PacketID",
+                "zh": "PacketID"
+              },
+              {
+                "en": "VarietyID",
+                "zh": "VarietyID"
+              },
+              {
+                "en": "Seeds",
+                "zh": "种子数"
+              },
+              {
+                "en": "Ready",
+                "zh": "已备妥"
+              }
+            ],
+            "rows": [
+              [
+                "P11",
+                "V2",
+                "30",
+                "True"
+              ],
+              [
+                "P12",
+                "V1",
+                "15",
+                "False"
+              ],
+              [
+                "P13",
+                "V3",
+                "20",
+                "True"
+              ],
+              [
+                "P14",
+                "V2",
+                "50",
+                "True"
+              ]
+            ]
+          },
+          "id": "practical-1-ddd-q02"
+        },
+        {
+          "title": {
+            "en": "Implement the requested stock changes",
+            "zh": "实现要求的库存修改"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter only the new seed count requested for P12.",
+                "zh": "空 A：只输入 P12 要改成的种子数。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-changes",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "25"
+              ],
+              "modelAnswer": {
+                "en": "25",
+                "zh": "25"
+              },
+              "explanation": {
+                "en": "The UPDATE sets Seeds to 25 and the WHERE clause targets only P12.",
+                "zh": "UPDATE 把 Seeds 设为 25，WHERE 子句仅指定 P12。"
+              },
+              "id": "practical-1-ddd-q03-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter the single SQL keyword before the new packet’s values.",
+                "zh": "空 B：输入新种子包各值前面的一个 SQL 关键字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-changes",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "VALUES"
+              ],
+              "modelAnswer": {
+                "en": "VALUES",
+                "zh": "VALUES"
+              },
+              "explanation": {
+                "en": "VALUES introduces data in the field order listed after Packet.",
+                "zh": "VALUES 按 Packet 后列出的字段顺序引入数据。"
+              },
+              "id": "practical-1-ddd-q03-p02"
+            },
+            {
+              "prompt": {
+                "en": "Gap C: enter only the PacketID to remove, without quotes.",
+                "zh": "空 C：只输入要移除的 PacketID，不加引号。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-changes",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "P13"
+              ],
+              "modelAnswer": {
+                "en": "P13",
+                "zh": "P13"
+              },
+              "explanation": {
+                "en": "The quoted ID in the WHERE clause limits deletion to P13.",
+                "zh": "WHERE 子句中的引号内编号把删除范围限制为 P13。"
+              },
+              "id": "practical-1-ddd-q03-p03"
+            }
+          ],
+          "context": {
+            "en": "Apply these requests to the original stock: change P12 to 25 seeds; add packet P15 containing 40 Radish seeds (V3), ready for exchange; remove P13. Do not change other records.",
+            "zh": "对原始库存执行这些要求：把 P12 改成 25 颗种子；新增 P15，内有 40 颗 Radish 种子（V3），且已备妥；移除 P13。不修改其他记录。"
+          },
+          "code": "UPDATE Packet SET Seeds = [A] WHERE PacketID = 'P12';\nINSERT INTO Packet (PacketID, VarietyID, Seeds, Ready)\n  [B] ('P15', 'V3', 40, TRUE);\nDELETE FROM Packet WHERE PacketID = '[C]';",
+          "id": "practical-1-ddd-q03"
+        },
+        {
+          "title": {
+            "en": "Check the stated constraints",
+            "zh": "检查给定约束"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Seeds accepts whole numbers from 10 through 60 inclusive. A test uses 60. Enter only the expected decision: Accept or Reject.",
+                "zh": "Seeds 接受 10 至 60 的整数，包含两端。测试输入为 60。只输入预期决定：Accept 或 Reject。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-validation",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "Accept"
+              ],
+              "modelAnswer": {
+                "en": "Accept",
+                "zh": "Accept"
+              },
+              "explanation": {
+                "en": "60 is an allowed boundary value. A correct inclusive range check must accept it.",
+                "zh": "60 是合法边界值；正确的包含端点的范围检查必须接受它。"
+              },
+              "id": "practical-1-ddd-q04-p01"
+            },
+            {
+              "prompt": {
+                "en": "A new packet is given VarietyID V9, but only V1, V2 and V3 exist. Select ONE expected result when referential integrity is enforced.",
+                "zh": "新种子包的 VarietyID 为 V9，但只存在 V1、V2、V3。实施参照完整性时，选择一项预期结果。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-keys",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Accept it because the PacketID is new.",
+                  "zh": "接受，因为 PacketID 是新的。"
+                },
+                {
+                  "en": "Silently create an unknown variety for V9.",
+                  "zh": "静默为 V9 创建未知品种。"
+                },
+                {
+                  "en": "Reject the reference because V9 has no matching Variety record.",
+                  "zh": "拒绝该引用，因为 V9 没有匹配的 Variety 记录。"
+                },
+                {
+                  "en": "Delete all existing packets before inserting it.",
+                  "zh": "插入前先删除全部现有种子包。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "Reject the reference because V9 has no matching Variety record.",
+                "zh": "拒绝该引用，因为 V9 没有匹配的 Variety 记录。"
+              },
+              "explanation": {
+                "en": "A valid foreign-key reference must match a primary-key value in the related table.",
+                "zh": "合法外键引用必须匹配关联表中的某个主键值。"
+              },
+              "id": "practical-1-ddd-q04-p02"
+            }
+          ],
+          "id": "practical-1-ddd-q04"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,767 @@
+{
+  "sets": [
+    {
+      "testId": "practical-1",
+      "route": "core",
+      "questions": [
+        {
+          "id": "pr1-sdd-q1",
+          "title": {
+            "en": "Plan the collection program",
+            "zh": "规划回收记录程序"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Give the most suitable N5 data type for each accepted return count. Enter one type name.",
+                "zh": "写出每个有效归还数量最适合的N5数据类型。只输入一种类型名称。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-data-types",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "integer",
+                "int",
+                "整数",
+                "整型"
+              ],
+              "explanation": {
+                "en": "The brief requires whole-number counts, so an integer is suitable for each element.",
+                "zh": "需求规定数量为整数，因此每个元素适合使用整数类型。"
+              },
+              "modelAnswer": {
+                "en": "integer",
+                "zh": "integer"
+              },
+              "id": "pr1-sdd-q1-a"
+            },
+            {
+              "prompt": {
+                "en": "Select ONE data structure that meets the storage requirement directly.",
+                "zh": "选择一个直接满足存储要求的数据结构。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "sdd-arrays",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "A single Boolean value for the whole project.",
+                  "zh": "整个项目只使用一个布尔值。"
+                },
+                {
+                  "en": "A one-dimensional array with one integer element for each collection point.",
+                  "zh": "使用一维数组，为每个收集点保存一个整数元素。"
+                },
+                {
+                  "en": "A text label without any stored counts.",
+                  "zh": "只存储文字标签，不保存数量。"
+                }
+              ],
+              "correct": 1,
+              "explanation": {
+                "en": "Four positions keep the accepted counts associated with the four collection points.",
+                "zh": "四个位置分别保存四个收集点的有效数量。"
+              },
+              "modelAnswer": {
+                "en": "A one-dimensional array with one integer element for each collection point.",
+                "zh": "使用一维数组，为每个收集点保存一个整数元素。"
+              },
+              "id": "pr1-sdd-q1-b"
+            },
+            {
+              "prompt": {
+                "en": "Where should total be initialised to 0? Select ONE design decision.",
+                "zh": "应在哪里将total初始化为0？选择一个设计决定。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "sdd-design",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Once before collecting the four counts.",
+                  "zh": "在收集四个计数前，只初始化一次。"
+                },
+                {
+                  "en": "After every addition inside the collection loop.",
+                  "zh": "在收集循环内，每次加法之后初始化。"
+                },
+                {
+                  "en": "Only after displaying the total.",
+                  "zh": "只在显示总和之后初始化。"
+                }
+              ],
+              "correct": 0,
+              "explanation": {
+                "en": "Initialising once before the loop allows contributions from earlier points to be preserved.",
+                "zh": "在循环前只初始化一次，才能保留之前收集点的累计贡献。"
+              },
+              "modelAnswer": {
+                "en": "Once before collecting the four counts.",
+                "zh": "在收集四个计数前，只初始化一次。"
+              },
+              "id": "pr1-sdd-q1-c"
+            },
+            {
+              "prompt": {
+                "en": "An entered count is invalid. Select ONE next action that makes progress toward a valid count for that point.",
+                "zh": "输入数量无效。选择一个能够推动该收集点获得有效计数的下一步操作。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "sdd-validation",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Advance immediately to the next point.",
+                  "zh": "立即进入下一个收集点。"
+                },
+                {
+                  "en": "Test the unchanged invalid value forever.",
+                  "zh": "无限重复测试未改变的无效值。"
+                },
+                {
+                  "en": "Read another count for the same point, then check it.",
+                  "zh": "为同一个收集点重新读取数量，再检查。"
+                }
+              ],
+              "correct": 2,
+              "explanation": {
+                "en": "A new input can change the invalid value; the point advances only after acceptance.",
+                "zh": "重新输入可以改变无效值，只有接受有效值后才进入下一个收集点。"
+              },
+              "modelAnswer": {
+                "en": "Read another count for the same point, then check it.",
+                "zh": "为同一个收集点重新读取数量，再检查。"
+              },
+              "id": "pr1-sdd-q1-d"
+            },
+            {
+              "prompt": {
+                "en": "Select ONE correct place to store the count and add it to total.",
+                "zh": "选择一个保存计数并加入total的正确位置。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "sdd-design",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Before validation, so every attempted input contributes.",
+                  "zh": "在验证前，使每次尝试输入都参与累计。"
+                },
+                {
+                  "en": "After the retry loop has accepted the count, once for the current point.",
+                  "zh": "重试循环接受有效计数后，为当前收集点执行一次。"
+                },
+                {
+                  "en": "Inside every failed validation attempt.",
+                  "zh": "在每次验证失败的尝试中执行。"
+                }
+              ],
+              "correct": 1,
+              "explanation": {
+                "en": "Only accepted counts belong in the stored array and total, with one contribution per point.",
+                "zh": "数组和总和只应包含接受的计数，每个收集点贡献一次。"
+              },
+              "modelAnswer": {
+                "en": "After the retry loop has accepted the count, once for the current point.",
+                "zh": "重试循环接受有效计数后，为当前收集点执行一次。"
+              },
+              "id": "pr1-sdd-q1-e"
+            }
+          ],
+          "context": {
+            "en": "A reusable-cup project records returns from four collection points. Each point supplies a whole-number count from 0 to 30 inclusive. An invalid integer must be entered again for the SAME point. Store the four accepted counts in a one-dimensional array. Display their total, then their mean, then Target met if the total is at least 80; otherwise display Keep collecting. Assume every input text can be converted to an integer. This is an original structured practical simulation.",
+            "zh": "可重复使用杯回收项目记录四个收集点的归还数量。每个点提供0到30（含两端）的整数。输入无效整数时，必须为同一个收集点重新输入。将四个有效计数存入一维数组。依次显示总和、平均值；总和至少80时显示Target met，否则显示Keep collecting。假设所有输入文本都能转换为整数。这是原创的结构化实作模拟练习。"
+          }
+        },
+        {
+          "id": "pr1-sdd-q2",
+          "title": {
+            "en": "Complete one connected Python program",
+            "zh": "补全一个相互连接的Python程序"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Fill gap A with one integer literal.",
+                "zh": "在A处填入一个整数常量。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-running-total",
+              "skill": "application",
+              "match": "code",
+              "answers": [
+                "0"
+              ],
+              "explanation": {
+                "en": "The running total starts at zero before any return count is added.",
+                "zh": "在加入任何归还数量前，累计总和从零开始。"
+              },
+              "modelAnswer": {
+                "en": "0",
+                "zh": "0"
+              },
+              "id": "pr1-sdd-q2-a"
+            },
+            {
+              "prompt": {
+                "en": "Fill gap B with one integer literal.",
+                "zh": "在B处填入一个整数常量。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-loops",
+              "skill": "application",
+              "match": "code",
+              "answers": [
+                "4"
+              ],
+              "explanation": {
+                "en": "range(4) supplies indices 0, 1, 2 and 3 for the four collection points.",
+                "zh": "range(4)提供0、1、2、3，分别对应四个收集点。"
+              },
+              "modelAnswer": {
+                "en": "4",
+                "zh": "4"
+              },
+              "id": "pr1-sdd-q2-b"
+            },
+            {
+              "prompt": {
+                "en": "Fill gap C with the name of the Python function that converts the input text to an integer. Enter only its name.",
+                "zh": "在C处填入将输入文本转换为整数的Python函数名称。只输入名称。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-functions",
+              "skill": "application",
+              "match": "code",
+              "answers": [
+                "int"
+              ],
+              "explanation": {
+                "en": "int converts the stated integer-form input text into an integer value.",
+                "zh": "int将题目规定的整数形式文本转换为整数值。"
+              },
+              "modelAnswer": {
+                "en": "int",
+                "zh": "int"
+              },
+              "id": "pr1-sdd-q2-c"
+            },
+            {
+              "prompt": {
+                "en": "Fill gap D with one comparison operator.",
+                "zh": "在D处填入一个比较运算符。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-validation",
+              "skill": "application",
+              "match": "code",
+              "answers": [
+                "<"
+              ],
+              "explanation": {
+                "en": "A value below zero is invalid; zero itself is allowed.",
+                "zh": "小于零的值无效，零本身允许。"
+              },
+              "modelAnswer": {
+                "en": "<",
+                "zh": "<"
+              },
+              "id": "pr1-sdd-q2-d"
+            },
+            {
+              "prompt": {
+                "en": "Fill gap E with one Python Boolean operator.",
+                "zh": "在E处填入一个Python布尔运算符。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-validation",
+              "skill": "application",
+              "match": "code",
+              "answers": [
+                "or"
+              ],
+              "explanation": {
+                "en": "Either below zero or above 30 is sufficient to require another input.",
+                "zh": "小于零或大于30，任一情况都足以要求重新输入。"
+              },
+              "modelAnswer": {
+                "en": "or",
+                "zh": "or"
+              },
+              "id": "pr1-sdd-q2-e"
+            },
+            {
+              "prompt": {
+                "en": "Fill gap F with one comparison operator.",
+                "zh": "在F处填入一个比较运算符。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-validation",
+              "skill": "application",
+              "match": "code",
+              "answers": [
+                ">"
+              ],
+              "explanation": {
+                "en": "A value above 30 is invalid; 30 itself is allowed.",
+                "zh": "大于30的值无效，30本身允许。"
+              },
+              "modelAnswer": {
+                "en": ">",
+                "zh": ">"
+              },
+              "id": "pr1-sdd-q2-f"
+            },
+            {
+              "prompt": {
+                "en": "Fill gap G with the identifier of the loop variable that selects the current point. Enter one identifier.",
+                "zh": "在G处填入用于选择当前收集点的循环变量名。只输入一个变量名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-arrays",
+              "skill": "application",
+              "match": "code",
+              "answers": [
+                "index"
+              ],
+              "explanation": {
+                "en": "index takes 0, 1, 2 and 3, selecting each array position once.",
+                "zh": "index依次为0、1、2、3，每个数组位置被选择一次。"
+              },
+              "modelAnswer": {
+                "en": "index",
+                "zh": "index"
+              },
+              "id": "pr1-sdd-q2-g"
+            },
+            {
+              "prompt": {
+                "en": "Fill gap H with one arithmetic operator.",
+                "zh": "在H处填入一个算术运算符。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-running-total",
+              "skill": "application",
+              "match": "code",
+              "answers": [
+                "+"
+              ],
+              "explanation": {
+                "en": "Add the newly stored count to the existing total.",
+                "zh": "将新保存的计数加到已有总和中。"
+              },
+              "modelAnswer": {
+                "en": "+",
+                "zh": "+"
+              },
+              "id": "pr1-sdd-q2-h"
+            },
+            {
+              "prompt": {
+                "en": "Fill gap I with the Python division operator that can give a fractional mean.",
+                "zh": "在I处填入可以得到含小数平均值的Python除法运算符。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-running-total",
+              "skill": "application",
+              "match": "code",
+              "answers": [
+                "/"
+              ],
+              "explanation": {
+                "en": "The mean is total divided by the number of stored counts, using / to retain a fractional result.",
+                "zh": "平均值是总和除以存储计数的数量，使用/以保留小数结果。"
+              },
+              "modelAnswer": {
+                "en": "/",
+                "zh": "/"
+              },
+              "id": "pr1-sdd-q2-i"
+            },
+            {
+              "prompt": {
+                "en": "Fill gap J with the name of the Python function that returns the array length. Enter only its name.",
+                "zh": "在J处填入返回数组长度的Python函数名。只输入名称。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-functions",
+              "skill": "application",
+              "match": "code",
+              "answers": [
+                "len"
+              ],
+              "explanation": {
+                "en": "len(returns) gives the number of array elements: four.",
+                "zh": "len(returns)给出数组元素数量，即四个。"
+              },
+              "modelAnswer": {
+                "en": "len",
+                "zh": "len"
+              },
+              "id": "pr1-sdd-q2-j"
+            },
+            {
+              "prompt": {
+                "en": "Fill gap K with one comparison operator.",
+                "zh": "在K处填入一个比较运算符。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-selection",
+              "skill": "application",
+              "match": "code",
+              "answers": [
+                ">="
+              ],
+              "explanation": {
+                "en": "At least 80 includes a total exactly equal to 80.",
+                "zh": "至少80包含总和恰好等于80的情况。"
+              },
+              "modelAnswer": {
+                "en": ">=",
+                "zh": ">="
+              },
+              "id": "pr1-sdd-q2-k"
+            }
+          ],
+          "context": {
+            "en": "Implement the same brief: four accepted counts from 0 to 30 inclusive, an array, a total, a mean and the stated decision at total 80. Fill only the labelled tokens. Keep the supplied names, indentation and remaining statements.",
+            "zh": "实现同一需求：四个0到30（含两端）的有效计数、数组、总和、平均值，以及总和达到80时的规定判断。只填写标记处的单个数字、名称或运算符。保留给定变量名、缩进及其余语句。"
+          },
+          "code": "returns = [0, 0, 0, 0]\ntotal = [A]\nfor index in range([B]):\n    value = [C](input())\n    while value [D] 0 [E] value [F] 30:\n        value = int(input())\n    returns[[G]] = value\n    total = total [H] returns[index]\nmean = total [I] [J](returns)\nprint(total)\nprint(mean)\nif total [K] 80:\n    print(\"Target met\")\nelse:\n    print(\"Keep collecting\")"
+        },
+        {
+          "id": "pr1-sdd-q3",
+          "title": {
+            "en": "Specify expected results for normal data",
+            "zh": "写出正常数据的预期结果"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Give the first output line: the total. Enter only the displayed number.",
+                "zh": "写出第一行输出，即总和。只输入显示的数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-test-data",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "70"
+              ],
+              "explanation": {
+                "en": "The accepted counts sum to 15 + 20 + 25 + 10 = 70.",
+                "zh": "有效计数之和为15 + 20 + 25 + 10 = 70。"
+              },
+              "modelAnswer": {
+                "en": "70",
+                "zh": "70"
+              },
+              "id": "pr1-sdd-q3-a"
+            },
+            {
+              "prompt": {
+                "en": "Give the second output line: the mean. Enter only the displayed number.",
+                "zh": "写出第二行输出，即平均值。只输入显示的数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-test-data",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "17.5"
+              ],
+              "explanation": {
+                "en": "70 / 4 gives 17.5.",
+                "zh": "70 / 4得到17.5。"
+              },
+              "modelAnswer": {
+                "en": "17.5",
+                "zh": "17.5"
+              },
+              "id": "pr1-sdd-q3-b"
+            },
+            {
+              "prompt": {
+                "en": "Give the third output line. Use the exact decision text without quotation marks.",
+                "zh": "写出第三行输出，使用准确的判断文字，不加引号。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-test-data",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "Keep collecting"
+              ],
+              "explanation": {
+                "en": "A total of 70 is below the required 80, so the other decision is displayed.",
+                "zh": "总和70低于要求的80，因此显示Keep collecting。"
+              },
+              "modelAnswer": {
+                "en": "Keep collecting",
+                "zh": "Keep collecting"
+              },
+              "id": "pr1-sdd-q3-c"
+            }
+          ],
+          "context": {
+            "en": "For these questions, use the correctly completed program, regardless of your earlier gap answers. Test A inputs are 15, 20, 25 and 10, in that order. Predict the expected results before running a test.",
+            "zh": "这些题目使用正确补全后的程序，不受你先前填空答案的影响。测试A依次输入15、20、25、10。请在运行测试前预测预期结果。"
+          }
+        },
+        {
+          "id": "pr1-sdd-q4",
+          "title": {
+            "en": "Test retries and the target boundary",
+            "zh": "测试重试与目标边界"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "How many input calls execute in total? Enter a number.",
+                "zh": "input总共执行多少次？只输入数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-test-data",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "6"
+              ],
+              "explanation": {
+                "en": "The two invalid attempts add two reads to the four accepted counts, giving six reads.",
+                "zh": "两个无效尝试在四个有效计数之外增加两次读取，共六次。"
+              },
+              "modelAnswer": {
+                "en": "6",
+                "zh": "6"
+              },
+              "id": "pr1-sdd-q4-a"
+            },
+            {
+              "prompt": {
+                "en": "What value is stored in returns[0] when the first point is accepted? Enter a number.",
+                "zh": "第一个收集点被接受时，returns[0]存储什么值？只输入数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-test-data",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "0"
+              ],
+              "explanation": {
+                "en": "The initial -1 is rejected. Zero is a valid lower endpoint and is stored for the first point.",
+                "zh": "初始值-1被拒绝。0是有效下边界，被保存为第一个收集点的计数。"
+              },
+              "modelAnswer": {
+                "en": "0",
+                "zh": "0"
+              },
+              "id": "pr1-sdd-q4-b"
+            },
+            {
+              "prompt": {
+                "en": "Give the final output line. Use the exact decision text without quotation marks.",
+                "zh": "写出最后一行输出，使用准确的判断文字，不加引号。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-test-data",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "Target met"
+              ],
+              "explanation": {
+                "en": "The stored values are 0, 30, 30, 20. Their total is exactly 80, which meets the inclusive target.",
+                "zh": "存储值为0、30、30、20，总和恰好80，符合包含端点的目标条件。"
+              },
+              "modelAnswer": {
+                "en": "Target met",
+                "zh": "Target met"
+              },
+              "id": "pr1-sdd-q4-c"
+            }
+          ],
+          "context": {
+            "en": "Use the correctly completed program. Test B inputs are -1, 0, 31, 30, 30, 20, in that order. The program keeps asking for the same point until that point has a valid count.",
+            "zh": "使用正确补全后的程序。测试B依次输入-1、0、31、30、30、20。程序会为同一个收集点反复请求输入，直到获得有效计数。"
+          }
+        },
+        {
+          "id": "pr1-sdd-q5",
+          "title": {
+            "en": "Evaluate recorded test evidence",
+            "zh": "评价记录的测试证据"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "For the faulty version shown in the test record, is Test B a Pass or Fail? Enter one of those words.",
+                "zh": "根据测试记录中的错误版本，测试B是Pass还是Fail？输入其中一个词，也可输入中文。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "sdd-evaluation",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "Fail",
+                "failed",
+                "failure",
+                "不通过",
+                "失败",
+                "未通过"
+              ],
+              "explanation": {
+                "en": "The actual total, mean and decision differ from the expected results, so this test fails.",
+                "zh": "实际总和、平均值和判断均不同于预期，因此该测试未通过。"
+              },
+              "modelAnswer": {
+                "en": "Fail",
+                "zh": "Fail"
+              },
+              "id": "pr1-sdd-q5-a"
+            },
+            {
+              "prompt": {
+                "en": "Select ONE justified next step for the faulty version.",
+                "zh": "选择一个针对错误版本、有依据的下一步操作。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "sdd-evaluation",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Replace the expected results with the faulty actual results.",
+                  "zh": "用错误的实际结果替换预期结果。"
+                },
+                {
+                  "en": "Keep both records, inspect how accepted values reach the total, then rerun the test after a repair.",
+                  "zh": "保留两种记录，检查有效值如何加入总和，修复后重新测试。"
+                },
+                {
+                  "en": "Delete the failed test because a normal test passed.",
+                  "zh": "因为正常测试通过，就删除失败的测试。"
+                }
+              ],
+              "correct": 1,
+              "explanation": {
+                "en": "The requirement determines the expected result. Preserve the mismatch as evidence and investigate the program.",
+                "zh": "预期结果由需求决定；应保留不一致的证据并检查程序。"
+              },
+              "modelAnswer": {
+                "en": "Keep both records, inspect how accepted values reach the total, then rerun the test after a repair.",
+                "zh": "保留两种记录，检查有效值如何加入总和，修复后重新测试。"
+              },
+              "id": "pr1-sdd-q5-b"
+            },
+            {
+              "prompt": {
+                "en": "The corrected program passes Tests A and B. Select ONE claim justified by that evidence and the stated input assumption.",
+                "zh": "修复后的程序通过测试A、B。结合输入假设，选择一个由这些证据支持的说法。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "sdd-evaluation",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "It is proven safe for every possible text input, including words and blank input.",
+                  "zh": "已证明它能安全处理所有可能文本，包括单词和空输入。"
+                },
+                {
+                  "en": "It no longer needs its integer-input assumption.",
+                  "zh": "它不再需要输入能转换为整数这一假设。"
+                },
+                {
+                  "en": "The tested integer cases now work; these tests do not show safe handling of non-integer text.",
+                  "zh": "已测试的整数情况现在正确，但这些测试不能证明能安全处理非整数文本。"
+                }
+              ],
+              "correct": 2,
+              "explanation": {
+                "en": "The program calls int on input. Tests of numeric integer strings do not establish safe handling of words or other non-integer text.",
+                "zh": "程序对输入调用int。整数数字文本的测试不能证明它能安全处理单词等非整数文本。"
+              },
+              "modelAnswer": {
+                "en": "The tested integer cases now work; these tests do not show safe handling of non-integer text.",
+                "zh": "已测试的整数情况现在正确，但这些测试不能证明能安全处理非整数文本。"
+              },
+              "id": "pr1-sdd-q5-c"
+            }
+          ],
+          "context": {
+            "en": "A separate, faulty version was run on Test B. Use the record below; do not assume this faulty version matches the correctly completed code. The values are recorded evidence, not values to change.",
+            "zh": "另一个有错误的版本运行了测试B。使用下表记录，不要假设此错误版本与正确补全后的代码相同。表中数值是已记录的证据，不是要修改的值。"
+          },
+          "table": {
+            "headers": [
+              {
+                "en": "Output",
+                "zh": "输出"
+              },
+              {
+                "en": "Expected",
+                "zh": "预期"
+              },
+              {
+                "en": "Actual from faulty version",
+                "zh": "错误版本的实际结果"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "en": "Total",
+                  "zh": "总和"
+                },
+                "80",
+                "79"
+              ],
+              [
+                {
+                  "en": "Mean",
+                  "zh": "平均值"
+                },
+                "20.0",
+                "19.75"
+              ],
+              [
+                {
+                  "en": "Decision",
+                  "zh": "判断"
+                },
+                "Target met",
+                "Keep collecting"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

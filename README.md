@@ -42,6 +42,36 @@ Teaching questions are original practice, not official exam questions or solutio
 
 题目为原创教学练习，不是官方试题或正在进行的正式考核答案；课程与评核要求以官方文件为准。
 
+## Stage tests and both assessment forms / 阶段测试与两类考核模拟
+
+**[Open interactive tests / 打开互动测试](https://renawang26.github.io/n5-one-step/assessments.html)**
+
+The tests page separates **Question paper practice** from **Assignment-style practical practice**. Both forms offer Web and Database variants; select the option being studied at school. All questions are original, bilingual and automatically marked after submission.
+
+测试页分为 **Question paper 笔试练习** 与 **Assignment 实作模拟**。两类均提供网页和数据库版本，根据学校所学方向选择。所有题目均为原创、双语，提交后自动评分。
+
+| Test / 测试 | Suggested point / 建议节点 | Timing / 时长 | Marks / 分值 |
+| --- | --- | --- | --- |
+| Values and decisions / 数值与条件判断 | After lesson 4 / 第4课后 | 20 minutes / 分钟 | 20 |
+| Loops, arrays and algorithms / 循环、数组与算法 | After lesson 8 / 第8课后 | 35 minutes / 分钟 | 30 |
+| Data and computer systems / 数据与计算机系统 | After lesson 11 / 第11课后 | 25 minutes / 分钟 | 20 |
+| Chosen design route / 所选设计方向 | After lesson 14 / 第14课后 | 30 minutes / 分钟 | 25 |
+| April checkpoint / 四月综合检查 | After lesson 16 / 第16课后 | 45 minutes / 分钟 | 28 common + 12 option / 共同28＋选考12 |
+| Full written mock / 完整笔试模拟 | After lesson 20 / 第20课后 | 90 minutes / 分钟 | 55 common + 25 option / 共同55＋选考25 |
+| Assignment-style practical / 实作模拟 | After lesson 19, or once school has covered the skills / 第19课后，或学校教完所需技能后 | Up to 6 hours; untimed practice also available / 最多6小时；也可选择不限时练习 | 25 software + 15 option / 软件25＋选考15 |
+
+The [official course specification](https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-computing-science.pdf) gives a 90-minute, 80-mark question paper and a 40-mark assignment completed within six hours, normally over several supervised sessions. The written mock follows the 55+25 split; the practical follows the 25+15 split. The website's optional six-hour practical timer is continuous; use untimed mode for practice spread across separate sessions. The shorter checkpoints are teaching assessments with their own timings.
+
+[官方课程规范](https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-computing-science.pdf)规定笔试90分钟、80分；实作40分，在6小时内完成，通常分成数次监督下的课时。本站笔试模拟采用55＋25分，实作模拟采用25＋15分。网站可选的6小时实作计时为连续倒计时；需要跨课次练习时选择不限时模式。较短的阶段测试采用教学用时长。
+
+To make marking reliable, extended explanations, design and coding are adapted into constrained answers, code gaps, query results and test cases. The practical uses connected tasks and checks the requested code/SQL/HTML/CSS fragments and expected results; it does not execute an entire submitted program or grade a freely created project. Official assessment also requires open responses and independent construction, so practise those with a teacher. These raw scores are practice feedback, not official N5 grades or grade predictions.
+
+为可靠地自动评分，长解释、设计与编程题改编为限定作答、代码补全、查询结果和测试用例。实作围绕连贯任务，核对指定的代码、SQL、HTML、CSS片段与预期结果，不会运行整份提交程序，也不会自动评价自由创作的完整项目。正式考核还需要开放作答和独立构建，应配合老师练习。这里的原始分数用于学习反馈，不代表官方N5等级或等级预测。
+
+Timed attempts save each answer locally, retain the original deadline on reload and submit saved answers when time expires. Answers and explanations appear after submission, alongside topic scores and revision links. Standard time, 25%/50% extra time and untimed practice are labelled separately. Retakes use the same questions and are saved separately; the first and latest scores are shown. Records retain the first plus the 29 most recent attempts per variant when the history limit is reached.
+
+限时作答会逐项保存在本地，刷新后保留原截止时间，到时自动提交已保存答案。交卷后显示答案解析、分主题得分和复习链接。标准用时、延长25%／50%和不限时练习会分别标明。重做使用同一套题，单独保存，显示首次和最近成绩；每个版本超过历史上限时，保留首次和最近29次作答。
+
 ## Student records / 学生档案
 
 Select the student's existing record before practising. Profiles are local browser records, not authenticated cloud accounts. Records do not automatically synchronise between devices or appear on the tutor's computer.
@@ -68,9 +98,9 @@ Use a short recall check, explanation and analogy, worked example, immediate pra
 
 ## Offline use / 离线使用
 
-The downloadable `offline.html` contains the 45 knowledge topics, question bank and built-in labs. Lesson slide views, separately stored teaching files and external sources need internet access unless their files have been downloaded separately. Export progress before replacing an offline copy.
+The downloadable `offline.html` contains the 45 knowledge topics, question bank and built-in labs. Lesson slide views, stage tests and mocks, separately stored teaching files and external sources need internet access unless their files have been downloaded separately. Export progress before replacing an offline copy.
 
-下载的 `offline.html` 包含45个知识点、题库和内置实验。互动课件、独立教学文件与外部来源需要联网，除非已另行下载相关文件。更换离线版本前请导出进度。
+下载的 `offline.html` 包含45个知识点、题库和内置实验。互动课件、阶段测试与模拟、独立教学文件与外部来源需要联网，除非已另行下载相关文件。更换离线版本前请导出进度。
 
 ## Maintenance / 维护
 
@@ -81,3 +111,7 @@ This is a static GitHub Pages site. `course-index-data.js` indexes all packs; `c
 When changing content, keep the source JSON, slide views, PowerPoint, student PDF, answers and speaking script consistent. Check bilingual text, code outputs, links and progress import/export, and rebuild the offline file when shared application code changes.
 
 修改内容时，保持源JSON、互动课件、PowerPoint、学生PDF、答案和讲稿一致。检查双语、代码输出、链接及进度导入导出；修改共用应用代码后更新离线文件。
+
+Assessment sources live in `assessment-source/`; see `assessment-schema.md` for the question contract. Rebuild with `node scripts/build-assessments.js`; run `node tests/assessment-core.test.js` to check marking, deadlines and record preservation. `assessments.html` is the public entry point. Rebuild `offline.html` with `node scripts/build-offline.js` after changing shared application code. These scripts require only Node's standard library. Increment a test version if changing questions or accepted answers after students have used it.
+
+测试源数据位于 `assessment-source/`，题目结构见 `assessment-schema.md`。使用 `node scripts/build-assessments.js` 生成数据，运行 `node tests/assessment-core.test.js` 检查评分、时限和档案保留；公开入口为 `assessments.html`。修改共用应用代码后运行 `node scripts/build-offline.js` 更新离线版。以上脚本仅依赖Node标准库。学生已使用某测试后，如修改题目或可接受答案，应增加该测试版本号。

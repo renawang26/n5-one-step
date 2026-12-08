@@ -7,7 +7,116 @@
   const SCHEMA = 1;
   const MODULES = ['sdd', 'sys', 'wdd', 'ddd', 'exam'];
   function freshProgress() {
-    return {schemaVersion: SCHEMA, resetAt: 0, settings: {chinese: true, language: 'both', route: 'wdd'}, lessons: {}, classroom: {}, updatedAt: 0};
+    return {schemaVersion: SCHEMA, resetAt: 0, settings: {chinese: true, language: 'both', route: 'wdd'}, lessons: {}, classroom: {}, assessments: {}, updatedAt: 0};
+  }
+  const MAX_ASSESSMENT_ATTEMPTS = 30;
+  const assessmentObject = value => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+  const assessmentId = value => typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$/.test(value) && !['constructor','prototype','__proto__'].includes(value);
+  function stableAssessmentJSON(value) {
+    if (Array.isArray(value)) return '[' + value.map(stableAssessmentJSON).join(',') + ']';
+    if (assessmentObject(value)) return '{' + Object.keys(value).sort().map(key => JSON.stringify(key) + ':' + stableAssessmentJSON(value[key])).join(',') + '}';
+    return JSON.stringify(value);
+  }
+  function cleanAssessmentResult(raw) {
+    if (!assessmentObject(raw) || !assessmentObject(raw.parts)) return null;
+    const parts = {}, topics = {};
+    let earned = 0, total = 0;
+    for (const [id, part] of Object.entries(raw.parts).slice(0, 200)) {
+      if (!assessmentId(id) || !assessmentObject(part) || !Number.isInteger(part.total) || part.total < 1 || part.total > 20 || !Number.isInteger(part.earned) || part.earned < 0 || part.earned > part.total) continue;
+      parts[id] = {earned: part.earned, total: part.total, correct: part.earned === part.total, answered: part.answered === true};
+      earned += part.earned; total += part.total;
+    }
+    if (!total || total > 500) return null;
+    if (assessmentObject(raw.topics)) for (const [id, topic] of Object.entries(raw.topics).slice(0, 100)) {
+      if (!assessmentId(id) || !assessmentObject(topic) || !Number.isInteger(topic.total) || topic.total < 1 || topic.total > total || !Number.isInteger(topic.earned) || topic.earned < 0 || topic.earned > topic.total) continue;
+      topics[id] = {earned: topic.earned, total: topic.total};
+    }
+    // A malformed topic summary must not contradict the retained part totals.
+    const topicTotals = Object.values(topics).reduce((sum, topic) => ({earned: sum.earned + topic.earned, total: sum.total + topic.total}), {earned: 0, total: 0});
+    return {earned, total, parts, topics: topicTotals.earned === earned && topicTotals.total === total ? topics : {}};
+  }
+  function cleanAssessmentAttempt(raw, id, testId, resetAt) {
+    if (!assessmentObject(raw) || !assessmentId(id) || raw.id !== id || raw.testId !== testId) return null;
+    if (!['timed','untimed'].includes(raw.mode) || ![1,1.25,1.5].includes(raw.timeMultiplier) || !['in-progress','submitted'].includes(raw.status)) return null;
+    if (!Number.isFinite(raw.startedAt) || raw.startedAt < resetAt || raw.startedAt < 0 || raw.startedAt > Date.now() + 86400000) return null;
+    if (!Number.isFinite(raw.durationMs) || raw.durationMs < 60000 || raw.durationMs > 32400000) return null;
+    if (!(Number.isInteger(raw.version) && raw.version > 0 && raw.version < 100000) && !(typeof raw.version === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,39}$/.test(raw.version))) return null;
+    const startedAt = raw.startedAt;
+    const deadlineAt = raw.mode === 'untimed' ? null : raw.deadlineAt;
+    if (raw.mode === 'timed' && (!Number.isFinite(deadlineAt) || deadlineAt <= startedAt || deadlineAt > startedAt + raw.durationMs)) return null;
+    const submitted = raw.status === 'submitted';
+    if (submitted && (!Number.isFinite(raw.submittedAt) || raw.submittedAt < startedAt || raw.submittedAt > Date.now() + 86400000)) return null;
+    const submittedAt = submitted ? Math.min(raw.submittedAt, deadlineAt === null ? Infinity : deadlineAt) : 0;
+    const timeLimit = submitted ? submittedAt : Date.now() + 86400000;
+    const responses = {};
+    if (assessmentObject(raw.responses)) for (const [partId, response] of Object.entries(raw.responses).slice(0, 200)) {
+      if (!assessmentId(partId) || !assessmentObject(response) || !Number.isFinite(response.updatedAt) || response.updatedAt < startedAt || response.updatedAt > timeLimit || (deadlineAt !== null && response.updatedAt >= deadlineAt)) continue;
+      let value;
+      if (response.value === null) value = null;
+      else if (typeof response.value === 'string') value = response.value.slice(0, 4000);
+      else if (Number.isInteger(response.value) && response.value >= 0 && response.value < 200) value = response.value;
+      else if (Array.isArray(response.value) && response.value.length <= 30 && response.value.every(item => item === null || (Number.isInteger(item) && item >= 0 && item < 200))) value = response.value.slice();
+      else continue;
+      responses[partId] = {value, updatedAt: response.updatedAt};
+    }
+    const responseTime = Math.max(startedAt, ...Object.values(responses).map(response => response.updatedAt));
+    const updatedAt = submitted ? submittedAt : Math.max(responseTime, Number.isFinite(raw.updatedAt) && raw.updatedAt >= startedAt ? Math.min(raw.updatedAt, Date.now() + 86400000) : startedAt);
+    return {id, testId, version: raw.version, mode: raw.mode, timeMultiplier: raw.timeMultiplier, language: ['en','zh','both'].includes(raw.language) ? raw.language : 'both', status: raw.status, startedAt, deadlineAt, durationMs: raw.durationMs, updatedAt, submittedAt, reason: submitted ? (deadlineAt !== null && submittedAt >= deadlineAt ? 'timeout' : 'manual') : '', responses, result: submitted ? cleanAssessmentResult(raw.result) : null};
+  }
+  function retainAssessmentAttempts(entry) {
+    const values = Object.values(entry.attempts).sort((a, b) => a.startedAt - b.startedAt || a.id.localeCompare(b.id));
+    if (values.length <= MAX_ASSESSMENT_ATTEMPTS) return entry;
+    const retained = [values[0], ...values.slice(-(MAX_ASSESSMENT_ATTEMPTS - 1))];
+    return {attempts: Object.fromEntries(retained.map(attempt => [attempt.id, attempt])), historyTruncated: true};
+  }
+  function validateAssessments(raw, resetAt = 0) {
+    const assessments = {};
+    if (!assessmentObject(raw)) return assessments;
+    for (const [testId, record] of Object.entries(raw).slice(0, 60)) {
+      if (!assessmentId(testId) || !assessmentObject(record) || !assessmentObject(record.attempts)) continue;
+      const entry = {attempts: {}, historyTruncated: record.historyTruncated === true};
+      for (const [id, rawAttempt] of Object.entries(record.attempts).slice(0, 1000)) {
+        const attempt = cleanAssessmentAttempt(rawAttempt, id, testId, resetAt);
+        if (attempt) entry.attempts[id] = attempt;
+      }
+      if (Object.keys(record.attempts).length > 1000) entry.historyTruncated = true;
+      assessments[testId] = retainAssessmentAttempts(entry);
+    }
+    return assessments;
+  }
+  function mergeAssessmentAttempt(a, b) {
+    // Submission closes the attempt: a newer draft cannot rewrite its answers.
+    if (a.status === 'submitted' || b.status === 'submitted') {
+      if (a.status !== 'submitted') return b;
+      if (b.status !== 'submitted') return a;
+      if (a.submittedAt !== b.submittedAt) return a.submittedAt < b.submittedAt ? a : b;
+      return stableAssessmentJSON(a) <= stableAssessmentJSON(b) ? a : b;
+    }
+    // Identifiers name one attempt with fixed timing and mode. Conflicting
+    // imported metadata must not extend a deadline or change the scoring set.
+    const identity = attempt => JSON.stringify([attempt.testId, String(attempt.version), attempt.mode, attempt.timeMultiplier, attempt.startedAt, attempt.deadlineAt, attempt.durationMs]);
+    if (identity(a) !== identity(b)) {
+      if (a.startedAt !== b.startedAt) return a.startedAt < b.startedAt ? a : b;
+      if (a.deadlineAt !== b.deadlineAt) return (a.deadlineAt === null ? Infinity : a.deadlineAt) <= (b.deadlineAt === null ? Infinity : b.deadlineAt) ? a : b;
+      return stableAssessmentJSON(a) <= stableAssessmentJSON(b) ? a : b;
+    }
+    const next = {...a, updatedAt: Math.max(a.updatedAt, b.updatedAt), responses: {...a.responses}};
+    for (const [id, response] of Object.entries(b.responses)) {
+      const existing = next.responses[id];
+      if (!existing || response.updatedAt > existing.updatedAt || (response.updatedAt === existing.updatedAt && stableAssessmentJSON(response) < stableAssessmentJSON(existing))) next.responses[id] = response;
+    }
+    return next;
+  }
+  function mergeAssessments(current, incoming) {
+    const result = {...current};
+    for (const [testId, entry] of Object.entries(incoming)) {
+      if (!result[testId]) { result[testId] = entry; continue; }
+      const existing = result[testId];
+      const next = {attempts: {...existing.attempts}, historyTruncated: existing.historyTruncated || entry.historyTruncated};
+      for (const [id, attempt] of Object.entries(entry.attempts)) next.attempts[id] = next.attempts[id] ? mergeAssessmentAttempt(next.attempts[id], attempt) : attempt;
+      result[testId] = retainAssessmentAttempts(next);
+    }
+    return result;
   }
   function coreQuestions(lesson) { return lesson.questions.slice(0, Number.isInteger(lesson.coreQuestionCount) && lesson.coreQuestionCount > 0 ? lesson.coreQuestionCount : lesson.questions.length); }
   function extensionQuestions(lesson) { return lesson.questions.slice(coreQuestions(lesson).length); }
@@ -147,6 +256,7 @@
     const time = v => Number.isFinite(v) && v >= 0 ? Math.min(v, Date.now() + 86400000) : 0;
     clean.updatedAt = time(raw.updatedAt);
     clean.resetAt = time(raw.resetAt);
+    clean.assessments = validateAssessments(raw.assessments, clean.resetAt);
     if(raw.classroom && typeof raw.classroom==='object' && !Array.isArray(raw.classroom)){
       for(const [id,item] of Object.entries(raw.classroom).slice(0,60)){
         if(!/^(0[1-9]|1[0-9]|2[0-2])[wd]?$/.test(id)||!item||typeof item!=='object'||Array.isArray(item))continue;
@@ -193,10 +303,14 @@
   function mergeProgress(current, imported, lessons) {
     const result = validateProgress(current, lessons);
     const incoming = validateProgress(imported, lessons);
+    // Imports or stale tabs must not revive records cleared by a later reset.
+    if (incoming.resetAt > result.resetAt) return incoming;
+    if (incoming.resetAt < result.resetAt) return result;
     const hasCurrentActivity = Object.values(result.lessons).some(entry =>
       entry.visitedAt || entry.learnedAt || entry.completedAt || entry.note || Object.keys(entry.questions).length
     );
-    if (!hasCurrentActivity && !Object.keys(result.classroom).length) result.settings = {...incoming.settings};
+    if (!hasCurrentActivity && !Object.keys(result.classroom).length && !Object.keys(result.assessments).length) result.settings = {...incoming.settings};
+    result.assessments = mergeAssessments(result.assessments, incoming.assessments);
     for(const [id,next] of Object.entries(incoming.classroom)){
       if(!result.classroom[id]){result.classroom[id]=next;continue;}
       const target=result.classroom[id];

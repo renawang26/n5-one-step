@@ -1,0 +1,4325 @@
+{
+  "sets": [
+    {
+      "testId": "checkpoint-4",
+      "route": "wdd",
+      "questions": [
+        {
+          "title": {
+            "en": "Plan the repair café site",
+            "zh": "规划维修咖啡馆网站"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Select ONE functional requirement that can be tested.",
+                "zh": "选择一项可以测试的功能需求。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-requirements",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Visitors may have little technical experience.",
+                  "zh": "访客可能没有多少技术经验。"
+                },
+                {
+                  "en": "Selecting Sessions opens the session timetable page.",
+                  "zh": "选择 Sessions 后打开活动时间表页面。"
+                },
+                {
+                  "en": "The website should feel welcoming.",
+                  "zh": "网站应让人感觉亲切。"
+                },
+                {
+                  "en": "Most visitors live nearby.",
+                  "zh": "多数访客住在附近。"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "Selecting Sessions opens the session timetable page.",
+                "zh": "选择 Sessions 后打开活动时间表页面。"
+              },
+              "explanation": {
+                "en": "A functional requirement specifies what the site does: the link must open the named page.",
+                "zh": "功能需求规定网站要做什么：链接必须打开指定页面。"
+              },
+              "id": "checkpoint-4-wdd-q01-p01"
+            },
+            {
+              "prompt": {
+                "en": "Select ONE useful purpose of a paper prototype before coding.",
+                "zh": "选择纸面原型在编写代码前的一项适当用途。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-prototypes",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Measure the final download speed.",
+                  "zh": "测量最终下载速度。"
+                },
+                {
+                  "en": "Prove every audio file will play.",
+                  "zh": "证明每个音频文件都能播放。"
+                },
+                {
+                  "en": "Try the proposed layout and navigation with a visitor.",
+                  "zh": "让访客试用拟定的布局和导航。"
+                },
+                {
+                  "en": "Verify that CSS has no syntax errors.",
+                  "zh": "确认 CSS 没有语法错误。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "Try the proposed layout and navigation with a visitor.",
+                "zh": "让访客试用拟定的布局和导航。"
+              },
+              "explanation": {
+                "en": "A low-fidelity prototype lets a visitor try an early layout and navigation before implementation.",
+                "zh": "低保真原型让访客在实现之前试用初步布局和导航。"
+              },
+              "id": "checkpoint-4-wdd-q01-p02"
+            },
+            {
+              "prompt": {
+                "en": "Each topic page needs a direct route back to the home page. Select ONE link to add to every topic page.",
+                "zh": "每个主题页面都须能直接回到首页。选择应加到每个主题页面的一项链接。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-navigation",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "A Home link to index.html",
+                  "zh": "指向 index.html 的 Home 链接"
+                },
+                {
+                  "en": "A link only to the café’s social account",
+                  "zh": "仅指向咖啡馆社交账号的链接"
+                },
+                {
+                  "en": "A link to an image file",
+                  "zh": "指向图片文件的链接"
+                },
+                {
+                  "en": "A link to the same topic page",
+                  "zh": "指向当前主题页面的链接"
+                }
+              ],
+              "correct": 0,
+              "modelAnswer": {
+                "en": "A Home link to index.html",
+                "zh": "指向 index.html 的 Home 链接"
+              },
+              "explanation": {
+                "en": "The stated requirement is a direct return to index.html, not an unrelated external destination.",
+                "zh": "题目要求直接返回 index.html；无关的外部页面不能满足它。"
+              },
+              "id": "checkpoint-4-wdd-q01-p03"
+            }
+          ],
+          "context": {
+            "en": "A repair café plans a home page (index.html), a timetable (sessions.html) and a contact page (contact.html). Visitors should find a session and return home easily.",
+            "zh": "一家维修咖啡馆计划制作首页 index.html、时间表 sessions.html 和联系页 contact.html。访客应能轻松找到活动并回到首页。"
+          },
+          "id": "checkpoint-4-wdd-q01"
+        },
+        {
+          "title": {
+            "en": "Complete the home-page HTML",
+            "zh": "补全首页 HTML"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter the single rel value that loads a CSS stylesheet.",
+                "zh": "空 A：输入加载 CSS 样式表的 rel 属性值，只填一个词。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-html",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "stylesheet"
+              ],
+              "modelAnswer": {
+                "en": "stylesheet",
+                "zh": "stylesheet"
+              },
+              "explanation": {
+                "en": "The link element uses rel=\"stylesheet\" to identify the linked file as a stylesheet.",
+                "zh": "link 元素用 rel=\"stylesheet\" 表示链接文件是样式表。"
+              },
+              "id": "checkpoint-4-wdd-q02-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter only the HTML tag name for a hyperlink.",
+                "zh": "空 B：只输入超链接的 HTML 标签名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-html",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "a"
+              ],
+              "modelAnswer": {
+                "en": "a",
+                "zh": "a"
+              },
+              "explanation": {
+                "en": "An a element with href creates a hyperlink.",
+                "zh": "带 href 的 a 元素创建超链接。"
+              },
+              "id": "checkpoint-4-wdd-q02-p02"
+            },
+            {
+              "prompt": {
+                "en": "Gap C: enter the relative path to the timetable. Use the filename only, without quotes.",
+                "zh": "空 C：填写时间表的相对路径。只输入文件名，不加引号。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-links",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "sessions.html"
+              ],
+              "modelAnswer": {
+                "en": "sessions.html",
+                "zh": "sessions.html"
+              },
+              "explanation": {
+                "en": "Both pages are in the same folder, so sessions.html is the required relative path.",
+                "zh": "两个页面在同一文件夹中，因此相对路径是 sessions.html。"
+              },
+              "id": "checkpoint-4-wdd-q02-p03"
+            },
+            {
+              "prompt": {
+                "en": "Gap D: enter the image path relative to index.html, without quotes.",
+                "zh": "空 D：输入相对于 index.html 的图片路径，不加引号。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-html",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "images/repair.png"
+              ],
+              "modelAnswer": {
+                "en": "images/repair.png",
+                "zh": "images/repair.png"
+              },
+              "explanation": {
+                "en": "The image is inside the images subfolder, so include that folder in the path.",
+                "zh": "图片位于 images 子文件夹中，因此路径必须包含该文件夹。"
+              },
+              "id": "checkpoint-4-wdd-q02-p04"
+            },
+            {
+              "prompt": {
+                "en": "Gap E: enter only the tag name used for one item inside this ordered list.",
+                "zh": "空 E：只输入有序列表中一个列表项的标签名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-html",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "li"
+              ],
+              "modelAnswer": {
+                "en": "li",
+                "zh": "li"
+              },
+              "explanation": {
+                "en": "The ol element contains li list items.",
+                "zh": "ol 元素包含 li 列表项。"
+              },
+              "id": "checkpoint-4-wdd-q02-p05"
+            }
+          ],
+          "context": {
+            "en": "index.html, sessions.html and site.css share one folder. The repair.png image is in its images subfolder. Fill each labelled gap only.",
+            "zh": "index.html、sessions.html 和 site.css 在同一文件夹中；repair.png 在其中的 images 子文件夹内。每题只填写指定空格。"
+          },
+          "code": "<head>\n  <link rel=\"[A]\" href=\"site.css\">\n</head>\n<body>\n  <h1>Repair café</h1>\n  <[B] href=\"[C]\">Sessions</[B]>\n  <img src=\"[D]\" alt=\"Repair café\">\n  <ol><[E]>Book a place</[E]></ol>\n</body>",
+          "id": "checkpoint-4-wdd-q02"
+        },
+        {
+          "title": {
+            "en": "Target the right CSS elements",
+            "zh": "用 CSS 选中正确元素"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter the selector for every element with class=\"notice\".",
+                "zh": "空 A：输入选中所有 class=\"notice\" 元素的选择器。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-css-selectors",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                ".notice"
+              ],
+              "modelAnswer": {
+                "en": ".notice",
+                "zh": ".notice"
+              },
+              "explanation": {
+                "en": "A class selector starts with a full stop: .notice.",
+                "zh": "class 选择器以前导点号开头：.notice。"
+              },
+              "id": "checkpoint-4-wdd-q03-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter the selector for the element with id=\"opening\".",
+                "zh": "空 B：输入选中 id=\"opening\" 元素的选择器。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-css-selectors",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "#opening"
+              ],
+              "modelAnswer": {
+                "en": "#opening",
+                "zh": "#opening"
+              },
+              "explanation": {
+                "en": "An ID selector starts with #: #opening.",
+                "zh": "id 选择器以 # 开头：#opening。"
+              },
+              "id": "checkpoint-4-wdd-q03-p02"
+            },
+            {
+              "prompt": {
+                "en": "Gap C: enter the CSS property that sets the text size to 20px.",
+                "zh": "空 C：输入把文字大小设为 20px 的 CSS 属性名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-css-style",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "font-size"
+              ],
+              "modelAnswer": {
+                "en": "font-size",
+                "zh": "font-size"
+              },
+              "explanation": {
+                "en": "font-size controls the text size; the value here is 20px.",
+                "zh": "font-size 控制文字大小；这里的值是 20px。"
+              },
+              "id": "checkpoint-4-wdd-q03-p03"
+            },
+            {
+              "prompt": {
+                "en": "Gap D: enter the CSS property that centres the text.",
+                "zh": "空 D：输入让文字居中对齐的 CSS 属性名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-css-style",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "text-align"
+              ],
+              "modelAnswer": {
+                "en": "text-align",
+                "zh": "text-align"
+              },
+              "explanation": {
+                "en": "text-align: center centres text within its containing element.",
+                "zh": "text-align: center 让文字在所在元素内居中。"
+              },
+              "id": "checkpoint-4-wdd-q03-p04"
+            }
+          ],
+          "context": {
+            "en": "Two paragraphs use class=\"notice\". A single heading uses id=\"opening\". Complete one selector or property per gap.",
+            "zh": "两个段落使用 class=\"notice\"；一个标题使用 id=\"opening\"。每空填写一个选择器或属性名。"
+          },
+          "code": "[A] { color: navy; }\n[B] { [C]: 20px; [D]: center; }",
+          "id": "checkpoint-4-wdd-q03"
+        },
+        {
+          "title": {
+            "en": "Choose and size media",
+            "zh": "选择媒体并判断大小"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Choose JPEG, GIF or PNG: which supports a transparent background and lossless storage with millions of colours? Enter the abbreviation.",
+                "zh": "从 JPEG、GIF、PNG 中选择：哪种支持透明背景、无损存储及数百万种颜色？只输入缩写。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-image-formats",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "PNG"
+              ],
+              "modelAnswer": {
+                "en": "PNG",
+                "zh": "PNG"
+              },
+              "explanation": {
+                "en": "PNG supports lossless compression, transparency and true-colour images; GIF has a limited palette.",
+                "zh": "PNG 支持无损压缩、透明效果与真彩色；GIF 的调色板颜色数量有限。"
+              },
+              "id": "checkpoint-4-wdd-q04-p01"
+            },
+            {
+              "prompt": {
+                "en": "A detailed café photograph is saved as a smaller JPEG. Select ONE accurate statement about normal JPEG compression.",
+                "zh": "详细的咖啡馆照片存成较小的 JPEG 文件。选择对通常 JPEG 压缩的一项准确描述。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-image-formats",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "It always preserves every original pixel value.",
+                  "zh": "它总会保留每个原始像素值。"
+                },
+                {
+                  "en": "It adds animation frames.",
+                  "zh": "它会添加动画帧。"
+                },
+                {
+                  "en": "It can discard image information to reduce file size.",
+                  "zh": "它可以舍弃图像信息以减小文件。"
+                },
+                {
+                  "en": "It converts the photo to editable vector objects.",
+                  "zh": "它把照片变成可编辑的矢量对象。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "It can discard image information to reduce file size.",
+                "zh": "它可以舍弃图像信息以减小文件。"
+              },
+              "explanation": {
+                "en": "JPEG normally uses lossy compression: some original information is discarded.",
+                "zh": "JPEG 通常使用有损压缩，会舍弃部分原始信息。"
+              },
+              "id": "checkpoint-4-wdd-q04-p02"
+            },
+            {
+              "prompt": {
+                "en": "The spoken introduction is distributed as MP3 instead of uncompressed PCM WAV. Select ONE likely benefit.",
+                "zh": "语音介绍由未压缩 PCM WAV 改用 MP3 发布。选择一项通常的好处。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-audio-compression",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "A smaller file that needs less data to download.",
+                  "zh": "文件更小，下载所需数据更少。"
+                },
+                {
+                  "en": "A guarantee of higher quality than the source WAV.",
+                  "zh": "保证音质高于原始 WAV。"
+                },
+                {
+                  "en": "No compression is involved.",
+                  "zh": "不涉及任何压缩。"
+                },
+                {
+                  "en": "The sound becomes a vector graphic.",
+                  "zh": "声音变成矢量图。"
+                }
+              ],
+              "correct": 0,
+              "modelAnswer": {
+                "en": "A smaller file that needs less data to download.",
+                "zh": "文件更小，下载所需数据更少。"
+              },
+              "explanation": {
+                "en": "MP3 uses lossy compression and is usually smaller than the equivalent uncompressed PCM recording.",
+                "zh": "MP3 使用有损压缩，通常比对应的未压缩 PCM 录音更小。"
+              },
+              "id": "checkpoint-4-wdd-q04-p03"
+            },
+            {
+              "prompt": {
+                "en": "An uncompressed recording doubles its sampling rate. Duration, bit depth and channel count stay the same. By what factor does the audio data size increase? Enter a number.",
+                "zh": "一段未压缩录音的采样率加倍，时长、采样位深和声道数不变。音频数据量变为原来的几倍？只填数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-audio-compression",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "2"
+              ],
+              "modelAnswer": {
+                "en": "2",
+                "zh": "2"
+              },
+              "explanation": {
+                "en": "Twice as many samples are stored each second, so the audio data size doubles, ignoring headers.",
+                "zh": "每秒保存的样本数加倍，因此忽略文件头后，音频数据量加倍。"
+              },
+              "id": "checkpoint-4-wdd-q04-p04"
+            }
+          ],
+          "id": "checkpoint-4-wdd-q04"
+        },
+        {
+          "title": {
+            "en": "Read the mouse-event behaviour",
+            "zh": "阅读鼠标事件行为"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "The pointer moves onto the image. Enter only the image filename then displayed.",
+                "zh": "指针移到图片上。只输入此时显示的图片文件名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-events",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "open.png"
+              ],
+              "modelAnswer": {
+                "en": "open.png",
+                "zh": "open.png"
+              },
+              "explanation": {
+                "en": "The onmouseover handler changes src to open.png.",
+                "zh": "onmouseover 事件处理代码把 src 改成 open.png。"
+              },
+              "id": "checkpoint-4-wdd-q05-p01"
+            },
+            {
+              "prompt": {
+                "en": "The pointer then leaves the image. Enter only the image filename then displayed.",
+                "zh": "随后指针离开图片。只输入此时显示的图片文件名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-events",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "closed.png"
+              ],
+              "modelAnswer": {
+                "en": "closed.png",
+                "zh": "closed.png"
+              },
+              "explanation": {
+                "en": "The onmouseout handler restores closed.png.",
+                "zh": "onmouseout 事件处理代码把图片恢复为 closed.png。"
+              },
+              "id": "checkpoint-4-wdd-q05-p02"
+            },
+            {
+              "prompt": {
+                "en": "Enter the exact mouse-event attribute name that runs when the pointer leaves.",
+                "zh": "输入指针离开时触发的鼠标事件属性名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-events",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "onmouseout"
+              ],
+              "modelAnswer": {
+                "en": "onmouseout",
+                "zh": "onmouseout"
+              },
+              "explanation": {
+                "en": "onmouseout handles the pointer leaving the element; onmouseover handles entering it.",
+                "zh": "onmouseout 处理指针离开元素；onmouseover 处理进入元素。"
+              },
+              "id": "checkpoint-4-wdd-q05-p03"
+            }
+          ],
+          "code": "<img src=\"closed.png\"\n     onmouseover=\"this.src='open.png';\"\n     onmouseout=\"this.src='closed.png';\">",
+          "id": "checkpoint-4-wdd-q05"
+        },
+        {
+          "title": {
+            "en": "Use test evidence",
+            "zh": "使用测试证据"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "The Sessions link is required to open the timetable. Select ONE suitable expected result for its test.",
+                "zh": "Sessions 链接必须打开时间表。为该测试选择一项合适的预期结果。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-testing",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "A page opens; its contents do not matter.",
+                  "zh": "打开一个页面即可，不管内容。"
+                },
+                {
+                  "en": "sessions.html opens and displays the timetable.",
+                  "zh": "sessions.html 打开并显示时间表。"
+                },
+                {
+                  "en": "The logo is blue.",
+                  "zh": "标志是蓝色的。"
+                },
+                {
+                  "en": "The developer likes the site.",
+                  "zh": "开发者喜欢这个网站。"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "sessions.html opens and displays the timetable.",
+                "zh": "sessions.html 打开并显示时间表。"
+              },
+              "explanation": {
+                "en": "A useful expected result names the required destination and content.",
+                "zh": "有用的预期结果应指明所需目标页面和内容。"
+              },
+              "id": "checkpoint-4-wdd-q06-p01"
+            },
+            {
+              "prompt": {
+                "en": "The timetable opens, but Home leads to a missing file. Select ONE accurate conclusion.",
+                "zh": "时间表能打开，但 Home 指向不存在的文件。选择一项准确结论。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-testing",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "All navigation requirements have passed.",
+                  "zh": "所有导航要求都已通过。"
+                },
+                {
+                  "en": "The site must have an audio fault.",
+                  "zh": "网站一定有音频故障。"
+                },
+                {
+                  "en": "The return-home requirement has failed and its link needs repair.",
+                  "zh": "返回首页的要求未通过，需要修复该链接。"
+                },
+                {
+                  "en": "No test can be recorded until every page works.",
+                  "zh": "必须等所有页面正常后才能记录测试。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "The return-home requirement has failed and its link needs repair.",
+                "zh": "返回首页的要求未通过，需要修复该链接。"
+              },
+              "explanation": {
+                "en": "The observed missing destination is evidence that this specific navigation requirement is not met.",
+                "zh": "目标文件不存在，说明这项具体导航要求没有满足。"
+              },
+              "id": "checkpoint-4-wdd-q06-p02"
+            },
+            {
+              "prompt": {
+                "en": "Only link tests have been completed. Select ONE justified evaluation.",
+                "zh": "目前只完成了链接测试。选择一项有证据支持的评价。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-testing",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "The link results provide some evidence, but media and layout still need checking.",
+                  "zh": "链接结果提供部分证据，但媒体与布局仍须检查。"
+                },
+                {
+                  "en": "Every website requirement is proved.",
+                  "zh": "所有网站要求都已被证明满足。"
+                },
+                {
+                  "en": "Copyright permission is automatically proved.",
+                  "zh": "版权许可也已自动得到证明。"
+                },
+                {
+                  "en": "The audio must play correctly because a link works.",
+                  "zh": "既然链接正常，音频就一定能播放。"
+                }
+              ],
+              "correct": 0,
+              "modelAnswer": {
+                "en": "The link results provide some evidence, but media and layout still need checking.",
+                "zh": "链接结果提供部分证据，但媒体与布局仍须检查。"
+              },
+              "explanation": {
+                "en": "Evidence should support the claim made; link tests do not establish media or layout correctness.",
+                "zh": "结论应与证据范围一致；链接测试无法证明媒体和布局正确。"
+              },
+              "id": "checkpoint-4-wdd-q06-p03"
+            }
+          ],
+          "id": "checkpoint-4-wdd-q06"
+        },
+        {
+          "title": {
+            "en": "Publish consistent and permitted content",
+            "zh": "发布一致且获准使用的内容"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "A photographer offers a licence allowing website reuse with a credit. Select ONE suitable action.",
+                "zh": "摄影师提供了允许网站使用、但要求署名的许可。选择一项合适的做法。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-copyright",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Remove the credit because the site is educational.",
+                  "zh": "因为网站用于教育，所以删除署名。"
+                },
+                {
+                  "en": "Copy a different unlicensed photograph instead.",
+                  "zh": "改用另一张没有许可的照片。"
+                },
+                {
+                  "en": "Use the photograph within the licence terms and include the required credit.",
+                  "zh": "按许可条款使用照片，并加上要求的署名。"
+                },
+                {
+                  "en": "Assume all images online now have the same permission.",
+                  "zh": "认为网上所有图片都因此获得同样许可。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "Use the photograph within the licence terms and include the required credit.",
+                "zh": "按许可条款使用照片，并加上要求的署名。"
+              },
+              "explanation": {
+                "en": "A licence permits specified uses under its conditions; this one requires a credit.",
+                "zh": "许可是在规定条件下允许特定用途；本题的许可要求署名。"
+              },
+              "id": "checkpoint-4-wdd-q07-p01"
+            },
+            {
+              "prompt": {
+                "en": "Select ONE change that improves consistency across the three pages.",
+                "zh": "选择一项能改善三个页面一致性的修改。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-navigation",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Keep the navigation labels and their order the same.",
+                  "zh": "保持导航标签和排列顺序相同。"
+                },
+                {
+                  "en": "Use a different Home label on every page.",
+                  "zh": "每页都用不同的首页链接名称。"
+                },
+                {
+                  "en": "Move navigation to an unrelated place on each page.",
+                  "zh": "把导航放在每页互不相干的位置。"
+                },
+                {
+                  "en": "Remove every return link.",
+                  "zh": "删除所有返回链接。"
+                }
+              ],
+              "correct": 0,
+              "modelAnswer": {
+                "en": "Keep the navigation labels and their order the same.",
+                "zh": "保持导航标签和排列顺序相同。"
+              },
+              "explanation": {
+                "en": "Predictable navigation helps users transfer what they learn on one page to the next.",
+                "zh": "可预测的导航让用户能把在一页学会的操作用于下一页。"
+              },
+              "id": "checkpoint-4-wdd-q07-p02"
+            },
+            {
+              "prompt": {
+                "en": "A bitmap uses 8 bits for each pixel’s colour. What is the maximum number of different colour codes? Enter a number.",
+                "zh": "位图每个像素使用 8 位表示颜色。最多可以表示多少个不同颜色编码？只填数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-image-formats",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "256"
+              ],
+              "modelAnswer": {
+                "en": "256",
+                "zh": "256"
+              },
+              "explanation": {
+                "en": "Eight bits have 2 to the power of 8 possible patterns: 256.",
+                "zh": "8 位共有 2 的 8 次方种组合，即 256 种。"
+              },
+              "id": "checkpoint-4-wdd-q07-p03"
+            }
+          ],
+          "id": "checkpoint-4-wdd-q07"
+        }
+      ]
+    },
+    {
+      "testId": "checkpoint-4",
+      "route": "ddd",
+      "questions": [
+        {
+          "title": {
+            "en": "Connect bookings to workshops",
+            "zh": "关联预订与工作坊"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Enter the field name that uniquely identifies each Booking record.",
+                "zh": "输入唯一标识每条 Booking 记录的字段名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-keys",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "BookingID"
+              ],
+              "modelAnswer": {
+                "en": "BookingID",
+                "zh": "BookingID"
+              },
+              "explanation": {
+                "en": "BookingID is different for each booking, so it is the primary key.",
+                "zh": "BookingID 对每次预订都不同，因此它是主键。"
+              },
+              "id": "checkpoint-4-ddd-q01-p01"
+            },
+            {
+              "prompt": {
+                "en": "Enter the foreign-key field in Booking that links to Workshop.",
+                "zh": "输入 Booking 中关联 Workshop 的外键字段名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-keys",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "WorkshopID"
+              ],
+              "modelAnswer": {
+                "en": "WorkshopID",
+                "zh": "WorkshopID"
+              },
+              "explanation": {
+                "en": "Booking.WorkshopID stores the key of the related Workshop record.",
+                "zh": "Booking.WorkshopID 保存相关 Workshop 记录的键。"
+              },
+              "id": "checkpoint-4-ddd-q01-p02"
+            },
+            {
+              "prompt": {
+                "en": "One workshop can have many bookings; each booking is for one workshop. Select ONE relationship from Workshop to Booking.",
+                "zh": "一个工作坊可以有多条预订，每条预订只属于一个工作坊。选择从 Workshop 到 Booking 的关系。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-keys",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "One-to-one",
+                  "zh": "一对一"
+                },
+                {
+                  "en": "One-to-many",
+                  "zh": "一对多"
+                },
+                {
+                  "en": "Many-to-many",
+                  "zh": "多对多"
+                },
+                {
+                  "en": "There is no relationship.",
+                  "zh": "没有关系。"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "One-to-many",
+                "zh": "一对多"
+              },
+              "explanation": {
+                "en": "The one side is Workshop and the many side is Booking.",
+                "zh": "Workshop 是“一”端，Booking 是“多”端。"
+              },
+              "id": "checkpoint-4-ddd-q01-p03"
+            },
+            {
+              "prompt": {
+                "en": "A new booking refers to W9, but no Workshop record has that ID. Select ONE correct outcome when referential integrity is enforced.",
+                "zh": "新预订引用 W9，但 Workshop 中没有此编号。实施参照完整性时，选择一项正确结果。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-keys",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Accept it because every text value is valid.",
+                  "zh": "接受，因为任何文本值都有效。"
+                },
+                {
+                  "en": "Automatically change W9 into a customer name.",
+                  "zh": "自动把 W9 改成顾客姓名。"
+                },
+                {
+                  "en": "Reject that reference because the parent record does not exist.",
+                  "zh": "拒绝该引用，因为被引用的记录不存在。"
+                },
+                {
+                  "en": "Delete every workshop.",
+                  "zh": "删除所有工作坊。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "Reject that reference because the parent record does not exist.",
+                "zh": "拒绝该引用，因为被引用的记录不存在。"
+              },
+              "explanation": {
+                "en": "A foreign-key value must refer to an existing related primary-key value.",
+                "zh": "外键值必须引用相关表中已经存在的主键值。"
+              },
+              "id": "checkpoint-4-ddd-q01-p04"
+            }
+          ],
+          "context": {
+            "en": "Workshop contains IDs W1, W2, W3 and W4. Booking stores the records below. All data is fictional.",
+            "zh": "Workshop 有 W1、W2、W3、W4 四个编号。Booking 保存下列记录。数据均为虚构。"
+          },
+          "table": {
+            "headers": [
+              {
+                "en": "BookingID",
+                "zh": "BookingID"
+              },
+              {
+                "en": "Customer",
+                "zh": "顾客"
+              },
+              {
+                "en": "WorkshopID",
+                "zh": "WorkshopID"
+              },
+              {
+                "en": "Places",
+                "zh": "名额数"
+              }
+            ],
+            "rows": [
+              [
+                "B11",
+                "Ada",
+                "W2",
+                "2"
+              ],
+              [
+                "B12",
+                "Ben",
+                "W4",
+                "1"
+              ],
+              [
+                "B13",
+                "Cara",
+                "W2",
+                "1"
+              ],
+              [
+                "B14",
+                "Dev",
+                "W1",
+                "2"
+              ]
+            ]
+          },
+          "id": "checkpoint-4-ddd-q01"
+        },
+        {
+          "title": {
+            "en": "Specify fields and validation",
+            "zh": "规定字段与验证"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "A contact code may be 0047 and is not used in calculations. Enter Text or Number for the most suitable database type.",
+                "zh": "联系代码可能是 0047，且不用于计算。从 Text、Number 中输入最合适的数据库类型。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-validation",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "Text"
+              ],
+              "modelAnswer": {
+                "en": "Text",
+                "zh": "Text"
+              },
+              "explanation": {
+                "en": "Text preserves leading zeroes and treats the code as an identifier.",
+                "zh": "文本能保留前导零，并把代码作为标识符处理。"
+              },
+              "id": "checkpoint-4-ddd-q02-p01"
+            },
+            {
+              "prompt": {
+                "en": "Paid stores only yes or no. Enter the most suitable database type: Text, Date or Boolean.",
+                "zh": "Paid 只保存是或否。从 Text、Date、Boolean 中输入最合适的数据库类型。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-validation",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "Boolean"
+              ],
+              "modelAnswer": {
+                "en": "Boolean",
+                "zh": "Boolean"
+              },
+              "explanation": {
+                "en": "Boolean stores one of two logical states.",
+                "zh": "布尔类型保存两种逻辑状态之一。"
+              },
+              "id": "checkpoint-4-ddd-q02-p02"
+            },
+            {
+              "prompt": {
+                "en": "Places must be a whole number from 1 to 4 inclusive. Select ONE appropriate validation rule.",
+                "zh": "Places 必须是 1 至 4 之间的整数，包含两端。选择一项合适的验证规则。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-validation",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Presence check only",
+                  "zh": "只做存在性检查"
+                },
+                {
+                  "en": "A range of 1 to 4, with a whole-number field",
+                  "zh": "整数字段，范围为 1 至 4"
+                },
+                {
+                  "en": "Any four-character text",
+                  "zh": "任意四字符文本"
+                },
+                {
+                  "en": "A maximum of 40",
+                  "zh": "最大值为 40"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "A range of 1 to 4, with a whole-number field",
+                "zh": "整数字段，范围为 1 至 4"
+              },
+              "explanation": {
+                "en": "The field must reject values below 1 and above 4 as well as non-whole-number data.",
+                "zh": "字段必须拒绝小于 1、大于 4 及非整数的数据。"
+              },
+              "id": "checkpoint-4-ddd-q02-p03"
+            },
+            {
+              "prompt": {
+                "en": "A required Customer field must not be blank. Enter Presence check, Range check or Restricted choice.",
+                "zh": "必填 Customer 字段不能留空。从 Presence check、Range check、Restricted choice 中输入相应检查名称。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-validation",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "Presence check",
+                "Presence"
+              ],
+              "modelAnswer": {
+                "en": "Presence check",
+                "zh": "Presence check"
+              },
+              "explanation": {
+                "en": "A presence check requires some value to be entered; it does not prove that value is accurate.",
+                "zh": "存在性检查要求填写某个值，但不能证明该值准确。"
+              },
+              "id": "checkpoint-4-ddd-q02-p04"
+            }
+          ],
+          "id": "checkpoint-4-ddd-q02"
+        },
+        {
+          "title": {
+            "en": "Filter and sort workshops",
+            "zh": "筛选并排序工作坊"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter the comparison operator for a cost strictly greater than 12.",
+                "zh": "空 A：输入表示费用严格大于 12 的比较运算符。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "code",
+              "answers": [
+                ">"
+              ],
+              "modelAnswer": {
+                "en": ">",
+                "zh": ">"
+              },
+              "explanation": {
+                "en": "Strictly greater than excludes a cost of exactly 12.",
+                "zh": "严格大于不包含费用恰好为 12 的情况。"
+              },
+              "id": "checkpoint-4-ddd-q03-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter AND or OR so both the cost condition and Seats > 0 must be true.",
+                "zh": "空 B：输入 AND 或 OR，让费用条件和 Seats > 0 都必须成立。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "AND"
+              ],
+              "modelAnswer": {
+                "en": "AND",
+                "zh": "AND"
+              },
+              "explanation": {
+                "en": "AND requires both conditions to be true for a record to be selected.",
+                "zh": "AND 要求两个条件都成立才能选中该记录。"
+              },
+              "id": "checkpoint-4-ddd-q03-p02"
+            },
+            {
+              "prompt": {
+                "en": "Gap C: enter ASC or DESC to list the highest cost first.",
+                "zh": "空 C：输入 ASC 或 DESC，让最高费用排在前面。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "DESC"
+              ],
+              "modelAnswer": {
+                "en": "DESC",
+                "zh": "DESC"
+              },
+              "explanation": {
+                "en": "DESC sorts the numeric cost from highest to lowest.",
+                "zh": "DESC 将数值费用从高到低排序。"
+              },
+              "id": "checkpoint-4-ddd-q03-p03"
+            },
+            {
+              "prompt": {
+                "en": "With all gaps correctly completed, how many records are returned? Enter a number.",
+                "zh": "所有空格正确补全后，查询返回多少条记录？只填数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "2"
+              ],
+              "modelAnswer": {
+                "en": "2",
+                "zh": "2"
+              },
+              "explanation": {
+                "en": "Stitch costs 15 with 4 seats; Wood costs 18 with 1 seat. Both match, while Screen and Print do not.",
+                "zh": "Stitch 费用 15、余位 4；Wood 费用 18、余位 1，两者符合。Screen 和 Print 不符合。"
+              },
+              "id": "checkpoint-4-ddd-q03-p04"
+            }
+          ],
+          "code": "SELECT Title, Cost\nFROM Workshop\nWHERE Cost [A] 12 [B] Seats > 0\nORDER BY Cost [C];",
+          "table": {
+            "headers": [
+              {
+                "en": "WorkshopID",
+                "zh": "WorkshopID"
+              },
+              {
+                "en": "Title",
+                "zh": "活动名"
+              },
+              {
+                "en": "Cost (£)",
+                "zh": "费用（英镑）"
+              },
+              {
+                "en": "Seats",
+                "zh": "剩余座位"
+              }
+            ],
+            "rows": [
+              [
+                "W1",
+                "Screen",
+                "8",
+                "2"
+              ],
+              [
+                "W2",
+                "Stitch",
+                "15",
+                "4"
+              ],
+              [
+                "W3",
+                "Print",
+                "12",
+                "0"
+              ],
+              [
+                "W4",
+                "Wood",
+                "18",
+                "1"
+              ]
+            ]
+          },
+          "id": "checkpoint-4-ddd-q03"
+        },
+        {
+          "title": {
+            "en": "Retrieve related information",
+            "zh": "提取关联信息"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter only the qualified field name for the customer in Booking, in Table.Field form.",
+                "zh": "空 A：只输入 Booking 中顾客字段的完整名称，使用 Table.Field 形式。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "Booking.Customer"
+              ],
+              "modelAnswer": {
+                "en": "Booking.Customer",
+                "zh": "Booking.Customer"
+              },
+              "explanation": {
+                "en": "Booking.Customer identifies the customer field in the Booking table.",
+                "zh": "Booking.Customer 指明 Booking 表中的顾客字段。"
+              },
+              "id": "checkpoint-4-ddd-q04-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter only the qualified Workshop field that matches Booking.WorkshopID.",
+                "zh": "空 B：只输入与 Booking.WorkshopID 匹配的 Workshop 完整字段名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "Workshop.WorkshopID"
+              ],
+              "modelAnswer": {
+                "en": "Workshop.WorkshopID",
+                "zh": "Workshop.WorkshopID"
+              },
+              "explanation": {
+                "en": "Equal matching key values join each booking to its own workshop.",
+                "zh": "相等的键值把每条预订关联到它所属的工作坊。"
+              },
+              "id": "checkpoint-4-ddd-q04-p02"
+            },
+            {
+              "prompt": {
+                "en": "Gap C: enter AND or OR so the query requires both a matching key and a cost above 12.",
+                "zh": "空 C：输入 AND 或 OR，让查询同时要求键匹配、费用大于 12。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "AND"
+              ],
+              "modelAnswer": {
+                "en": "AND",
+                "zh": "AND"
+              },
+              "explanation": {
+                "en": "AND keeps the join condition in force as well as the cost filter.",
+                "zh": "AND 同时保留连接条件和费用筛选条件。"
+              },
+              "id": "checkpoint-4-ddd-q04-p03"
+            },
+            {
+              "prompt": {
+                "en": "How many rows does the completed query return? Enter a number.",
+                "zh": "补全后的查询返回多少行？只填数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "3"
+              ],
+              "modelAnswer": {
+                "en": "3",
+                "zh": "3"
+              },
+              "explanation": {
+                "en": "Ada and Cara booked Stitch; Ben booked Wood. These workshops cost more than 12.",
+                "zh": "Ada 和 Cara 预订了 Stitch，Ben 预订了 Wood；它们的费用都大于 12。"
+              },
+              "id": "checkpoint-4-ddd-q04-p04"
+            },
+            {
+              "prompt": {
+                "en": "The rows are ordered by Customer from A to Z. Enter only the Title in the first result row.",
+                "zh": "结果按 Customer 从 A 到 Z 排序。只输入第一行的 Title 值。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "Stitch"
+              ],
+              "modelAnswer": {
+                "en": "Stitch",
+                "zh": "Stitch"
+              },
+              "explanation": {
+                "en": "Ada is the first matching customer alphabetically, and Ada’s workshop is Stitch.",
+                "zh": "符合条件的顾客中，Ada 按字母顺序最先；她预订的工作坊是 Stitch。"
+              },
+              "id": "checkpoint-4-ddd-q04-p05"
+            }
+          ],
+          "context": {
+            "en": "Workshop has W1: Screen, £8; W2: Stitch, £15; W3: Print, £12; W4: Wood, £18. Booking is shown below. Compare customer names using ordinary A–Z ordering.",
+            "zh": "Workshop 的数据是 W1：Screen，£8；W2：Stitch，£15；W3：Print，£12；W4：Wood，£18。Booking 如下。顾客姓名按通常的 A–Z 字母顺序比较。"
+          },
+          "code": "SELECT [A], Workshop.Title\nFROM Booking, Workshop\nWHERE Booking.WorkshopID = [B]\n  [C] Workshop.Cost > 12\nORDER BY Booking.Customer ASC;",
+          "table": {
+            "headers": [
+              {
+                "en": "BookingID",
+                "zh": "BookingID"
+              },
+              {
+                "en": "Customer",
+                "zh": "顾客"
+              },
+              {
+                "en": "WorkshopID",
+                "zh": "WorkshopID"
+              },
+              {
+                "en": "Places",
+                "zh": "名额数"
+              }
+            ],
+            "rows": [
+              [
+                "B11",
+                "Ada",
+                "W2",
+                "2"
+              ],
+              [
+                "B12",
+                "Ben",
+                "W4",
+                "1"
+              ],
+              [
+                "B13",
+                "Cara",
+                "W2",
+                "1"
+              ],
+              [
+                "B14",
+                "Dev",
+                "W1",
+                "2"
+              ]
+            ]
+          },
+          "id": "checkpoint-4-ddd-q04"
+        },
+        {
+          "title": {
+            "en": "Make targeted data changes",
+            "zh": "准确修改数据"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter the new number of places for booking B11.",
+                "zh": "空 A：输入 B11 预订要修改成的名额数。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-changes",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "3"
+              ],
+              "modelAnswer": {
+                "en": "3",
+                "zh": "3"
+              },
+              "explanation": {
+                "en": "The requested new value is 3; the WHERE clause limits the change to B11.",
+                "zh": "要求的新值为 3；WHERE 子句把修改限制为 B11。"
+              },
+              "id": "checkpoint-4-ddd-q05-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter the single SQL keyword before the values of the new record.",
+                "zh": "空 B：输入新记录各值前面的一个 SQL 关键字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-changes",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "VALUES"
+              ],
+              "modelAnswer": {
+                "en": "VALUES",
+                "zh": "VALUES"
+              },
+              "explanation": {
+                "en": "INSERT INTO names the table and fields; VALUES supplies the new record’s data.",
+                "zh": "INSERT INTO 指定表和字段，VALUES 提供新记录的数据。"
+              },
+              "id": "checkpoint-4-ddd-q05-p02"
+            },
+            {
+              "prompt": {
+                "en": "Gap C: enter only the booking ID to delete, without quotes.",
+                "zh": "空 C：只输入要删除的预订编号，不加引号。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-changes",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "B12"
+              ],
+              "modelAnswer": {
+                "en": "B12",
+                "zh": "B12"
+              },
+              "explanation": {
+                "en": "The deletion must identify B12 rather than remove all bookings.",
+                "zh": "删除操作必须指定 B12，不能删除全部预订。"
+              },
+              "id": "checkpoint-4-ddd-q05-p03"
+            },
+            {
+              "prompt": {
+                "en": "If the UPDATE statement lost its WHERE clause, which ONE result would occur?",
+                "zh": "如果 UPDATE 语句丢失 WHERE 子句，会发生哪一种结果？"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-changes",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Only B11 would still change.",
+                  "zh": "仍然只修改 B11。"
+                },
+                {
+                  "en": "Every Booking record would have Places changed to 3.",
+                  "zh": "所有 Booking 记录的 Places 都改成 3。"
+                },
+                {
+                  "en": "The table name would become 3.",
+                  "zh": "表名变成 3。"
+                },
+                {
+                  "en": "The statement would automatically choose the latest record.",
+                  "zh": "语句自动选择最新记录。"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "Every Booking record would have Places changed to 3.",
+                "zh": "所有 Booking 记录的 Places 都改成 3。"
+              },
+              "explanation": {
+                "en": "Without WHERE, this UPDATE applies the new Places value to every row in Booking.",
+                "zh": "没有 WHERE 时，此 UPDATE 会把 Booking 中每行的 Places 都改为新值。"
+              },
+              "id": "checkpoint-4-ddd-q05-p04"
+            },
+            {
+              "prompt": {
+                "en": "Start with the four original records. After these three completed statements, how many Booking records remain? Enter a number.",
+                "zh": "从原来的四条记录开始。正确执行这三条语句后，Booking 还剩多少条记录？只填数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-changes",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "4"
+              ],
+              "modelAnswer": {
+                "en": "4",
+                "zh": "4"
+              },
+              "explanation": {
+                "en": "UPDATE changes no row count; INSERT adds one; DELETE removes one: 4 + 1 − 1 = 4.",
+                "zh": "UPDATE 不改变条数，INSERT 增加一条，DELETE 删除一条：4 + 1 − 1 = 4。"
+              },
+              "id": "checkpoint-4-ddd-q05-p05"
+            }
+          ],
+          "context": {
+            "en": "Starting from the four original bookings, change B11 to 3 places, insert the supplied new booking, then delete B12. These are separate practice changes.",
+            "zh": "以原来的四条预订为起点：把 B11 改成 3 个名额，插入给定新预订，然后删除 B12。这些是独立的练习修改。"
+          },
+          "code": "UPDATE Booking SET Places = [A] WHERE BookingID = 'B11';\nINSERT INTO Booking (BookingID, Customer, WorkshopID, Places)\n  [B] ('B15', 'Eli', 'W4', 1);\nDELETE FROM Booking WHERE BookingID = '[C]';",
+          "id": "checkpoint-4-ddd-q05"
+        },
+        {
+          "title": {
+            "en": "Protect data and test results",
+            "zh": "保护数据并测试结果"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "The booking service does not need customers’ medical histories. Select ONE action consistent with data minimisation.",
+                "zh": "预订服务不需要顾客的病史。选择一项符合数据最少化原则的做法。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-data-protection",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Collect a full history in case it is interesting later.",
+                  "zh": "收集完整病史，以防以后感兴趣。"
+                },
+                {
+                  "en": "Make every visitor publish their history.",
+                  "zh": "要求每位访客公开病史。"
+                },
+                {
+                  "en": "Do not collect this unnecessary information.",
+                  "zh": "不收集这种不必要的信息。"
+                },
+                {
+                  "en": "Rename the field so it is no longer personal data.",
+                  "zh": "把字段改名，让它不再是个人数据。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "Do not collect this unnecessary information.",
+                "zh": "不收集这种不必要的信息。"
+              },
+              "explanation": {
+                "en": "Data minimisation limits collection to what the stated purpose needs.",
+                "zh": "数据最少化把收集范围限制在既定用途所需要的信息内。"
+              },
+              "id": "checkpoint-4-ddd-q06-p01"
+            },
+            {
+              "prompt": {
+                "en": "A customer reports that their stored contact detail is wrong. Select ONE action that supports accuracy.",
+                "zh": "顾客指出保存的联系方式有误。选择一项支持准确性原则的做法。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-data-protection",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Check and correct the detail through the appropriate process.",
+                  "zh": "通过适当流程核实并更正该信息。"
+                },
+                {
+                  "en": "Keep the known error forever.",
+                  "zh": "永远保留已知错误。"
+                },
+                {
+                  "en": "Publish all customers’ details.",
+                  "zh": "公开所有顾客信息。"
+                },
+                {
+                  "en": "Delete the primary-key field from the table.",
+                  "zh": "删除表中的主键字段。"
+                }
+              ],
+              "correct": 0,
+              "modelAnswer": {
+                "en": "Check and correct the detail through the appropriate process.",
+                "zh": "通过适当流程核实并更正该信息。"
+              },
+              "explanation": {
+                "en": "Accuracy requires reasonable steps to keep relevant personal information correct and up to date.",
+                "zh": "准确性要求采取合理措施，让相关个人信息正确并保持更新。"
+              },
+              "id": "checkpoint-4-ddd-q06-p02"
+            },
+            {
+              "prompt": {
+                "en": "A query should return two named bookings. Select ONE strongest correctness check.",
+                "zh": "查询应返回指定的两条预订。选择最有力的一项正确性检查。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Check only that some text appears.",
+                  "zh": "只检查是否出现文字。"
+                },
+                {
+                  "en": "Check only the font size.",
+                  "zh": "只检查字号。"
+                },
+                {
+                  "en": "Compare returned record IDs and field values with the expected result.",
+                  "zh": "把返回的记录编号及字段值与预期结果比较。"
+                },
+                {
+                  "en": "Assume any two returned rows must be correct.",
+                  "zh": "认为只要返回两行就一定正确。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "Compare returned record IDs and field values with the expected result.",
+                "zh": "把返回的记录编号及字段值与预期结果比较。"
+              },
+              "explanation": {
+                "en": "The correct row count alone is insufficient: the selected records and their values must also match.",
+                "zh": "只有行数正确还不够；选出的记录及其字段值也必须正确。"
+              },
+              "id": "checkpoint-4-ddd-q06-p03"
+            }
+          ],
+          "id": "checkpoint-4-ddd-q06"
+        }
+      ]
+    },
+    {
+      "testId": "checkpoint-5",
+      "route": "wdd",
+      "questions": [
+        {
+          "title": {
+            "en": "Turn the trail brief into a plan",
+            "zh": "把步道需求转成计划"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Select ONE functional requirement from the brief.",
+                "zh": "从需求中选择一项功能需求。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-requirements",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Some walkers have not visited before.",
+                  "zh": "有些步行者以前没来过。"
+                },
+                {
+                  "en": "Selecting Routes opens the route information page.",
+                  "zh": "选择 Routes 后打开路线信息页。"
+                },
+                {
+                  "en": "The organisers enjoy walking.",
+                  "zh": "组织者喜欢步行。"
+                },
+                {
+                  "en": "The site is being built in spring.",
+                  "zh": "网站在春天制作。"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "Selecting Routes opens the route information page.",
+                "zh": "选择 Routes 后打开路线信息页。"
+              },
+              "explanation": {
+                "en": "The required link behaviour describes something the website must do.",
+                "zh": "所要求的链接行为说明网站必须执行的功能。"
+              },
+              "id": "checkpoint-5-wdd-q01-p01"
+            },
+            {
+              "prompt": {
+                "en": "Which file must a Home link open? Enter only the specified filename.",
+                "zh": "Home 链接必须打开哪个文件？只输入题目指定的文件名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-navigation",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "index.html"
+              ],
+              "modelAnswer": {
+                "en": "index.html",
+                "zh": "index.html"
+              },
+              "explanation": {
+                "en": "The brief identifies index.html as the home page.",
+                "zh": "需求明确把 index.html 指定为首页。"
+              },
+              "id": "checkpoint-5-wdd-q01-p02"
+            },
+            {
+              "prompt": {
+                "en": "Select ONE question a paper wireframe can help answer before coding.",
+                "zh": "选择纸面线框图在编程前能帮助回答的一个问题。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-prototypes",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Will the finished audio file decode in every browser?",
+                  "zh": "最终音频能否在每个浏览器解码？"
+                },
+                {
+                  "en": "Does the server have an error today?",
+                  "zh": "服务器今天有无错误？"
+                },
+                {
+                  "en": "Can visitors see where route details and navigation will appear?",
+                  "zh": "访客能否看出路线详情和导航将放在哪里？"
+                },
+                {
+                  "en": "Does every SQL command run?",
+                  "zh": "所有 SQL 命令能否运行？"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "Can visitors see where route details and navigation will appear?",
+                "zh": "访客能否看出路线详情和导航将放在哪里？"
+              },
+              "explanation": {
+                "en": "A wireframe communicates planned layout and relative positions, not final runtime behaviour.",
+                "zh": "线框图表达计划中的布局与相对位置，不表示最终运行行为。"
+              },
+              "id": "checkpoint-5-wdd-q01-p03"
+            }
+          ],
+          "context": {
+            "en": "The River Trail site has index.html as its home page and pages/routes.html for routes. A visitor must be able to open Routes from Home and return directly to Home.",
+            "zh": "River Trail 网站以 index.html 为首页，以 pages/routes.html 为路线页。访客必须能从首页打开 Routes，再直接返回首页。"
+          },
+          "id": "checkpoint-5-wdd-q01"
+        },
+        {
+          "title": {
+            "en": "Use paths and page anchors",
+            "zh": "使用路径与页面锚点"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter the relative path from pages/routes.html to index.html. No quotes.",
+                "zh": "空 A：输入从 pages/routes.html 到 index.html 的相对路径，不加引号。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-links",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "../index.html"
+              ],
+              "modelAnswer": {
+                "en": "../index.html",
+                "zh": "../index.html"
+              },
+              "explanation": {
+                "en": ".. moves from the pages folder to its parent, where index.html is stored.",
+                "zh": ".. 从 pages 文件夹返回上一级，index.html 位于该处。"
+              },
+              "id": "checkpoint-5-wdd-q02-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter the relative path from pages/routes.html to styles/main.css. No quotes.",
+                "zh": "空 B：输入从 pages/routes.html 到 styles/main.css 的相对路径，不加引号。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-links",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "../styles/main.css"
+              ],
+              "modelAnswer": {
+                "en": "../styles/main.css",
+                "zh": "../styles/main.css"
+              },
+              "explanation": {
+                "en": "Move up from pages, then into the neighbouring styles folder.",
+                "zh": "先从 pages 返回上一级，再进入同级的 styles 文件夹。"
+              },
+              "id": "checkpoint-5-wdd-q02-p02"
+            },
+            {
+              "prompt": {
+                "en": "Gap C: enter the href value that jumps to id=\"access\" in this same page. No quotes.",
+                "zh": "空 C：输入跳到本页面 id=\"access\" 位置的 href 值，不加引号。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-links",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "#access"
+              ],
+              "modelAnswer": {
+                "en": "#access",
+                "zh": "#access"
+              },
+              "explanation": {
+                "en": "A same-page fragment link uses # followed by the target ID.",
+                "zh": "本页片段链接用 # 加目标 id。"
+              },
+              "id": "checkpoint-5-wdd-q02-p03"
+            }
+          ],
+          "context": {
+            "en": "The root folder contains index.html, a pages folder containing routes.html, and a styles folder containing main.css. The shown HTML is inside pages/routes.html.",
+            "zh": "根文件夹包含 index.html、存有 routes.html 的 pages 文件夹，以及存有 main.css 的 styles 文件夹。下列 HTML 位于 pages/routes.html。"
+          },
+          "code": "<link rel=\"stylesheet\" href=\"[B]\">\n<a href=\"[A]\">Home</a>\n<a href=\"[C]\">Access information</a>\n<h2 id=\"access\">Access information</h2>",
+          "id": "checkpoint-5-wdd-q02"
+        },
+        {
+          "title": {
+            "en": "Read the styling result",
+            "zh": "阅读样式结果"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Replace [A] with the selector for all elements with class=\"alert\".",
+                "zh": "把 [A] 替换为选中所有 class=\"alert\" 元素的选择器。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-css-selectors",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                ".alert"
+              ],
+              "modelAnswer": {
+                "en": ".alert",
+                "zh": ".alert"
+              },
+              "explanation": {
+                "en": "The full stop marks a class selector.",
+                "zh": "前导点号表示 class 选择器。"
+              },
+              "id": "checkpoint-5-wdd-q03-p01"
+            },
+            {
+              "prompt": {
+                "en": "After the correct selector is used, how many paragraphs have red text? Enter a number.",
+                "zh": "使用正确选择器后，几个段落显示红色文字？只填数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-css-selectors",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "2"
+              ],
+              "modelAnswer": {
+                "en": "2",
+                "zh": "2"
+              },
+              "explanation": {
+                "en": "Exactly two paragraphs carry class=\"alert\"; the third has no matching class.",
+                "zh": "恰好两个段落有 class=\"alert\"，第三个没有匹配的 class。"
+              },
+              "id": "checkpoint-5-wdd-q03-p02"
+            },
+            {
+              "prompt": {
+                "en": "Enter only the declared background colour of an alert paragraph.",
+                "zh": "只输入 alert 段落所声明的背景颜色值。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-css-style",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "white"
+              ],
+              "modelAnswer": {
+                "en": "white",
+                "zh": "white"
+              },
+              "explanation": {
+                "en": "color controls text; background-color sets the white background.",
+                "zh": "color 控制文字颜色；background-color 设置白色背景。"
+              },
+              "id": "checkpoint-5-wdd-q03-p03"
+            }
+          ],
+          "code": "<style>\n  [A] { color: red; background-color: white; }\n</style>\n<p class=\"alert\">Flood warning</p>\n<p>Route description</p>\n<p class=\"alert\">Bridge closed</p>",
+          "id": "checkpoint-5-wdd-q03"
+        },
+        {
+          "title": {
+            "en": "Check behaviour and evidence",
+            "zh": "检查行为与证据"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "After the pointer enters and then leaves the image, which file is displayed? Enter only the filename.",
+                "zh": "指针进入图片后又离开，此时显示哪个文件？只输入文件名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-events",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "trail.png"
+              ],
+              "modelAnswer": {
+                "en": "trail.png",
+                "zh": "trail.png"
+              },
+              "explanation": {
+                "en": "Entering switches to map.png; leaving runs onmouseout and restores trail.png.",
+                "zh": "进入时换成 map.png；离开时执行 onmouseout，恢复 trail.png。"
+              },
+              "id": "checkpoint-5-wdd-q04-p01"
+            },
+            {
+              "prompt": {
+                "en": "The site needs a small downloadable voice guide. Select ONE justified reason to use MP3 instead of equivalent uncompressed PCM WAV.",
+                "zh": "网站需要较小的可下载语音指南。选择用 MP3 代替对应未压缩 PCM WAV 的一项合理原因。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-audio-compression",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "MP3 always preserves every sample exactly.",
+                  "zh": "MP3 总能精确保留每个样本。"
+                },
+                {
+                  "en": "MP3 normally reduces file size using lossy compression.",
+                  "zh": "MP3 通常用有损压缩缩小文件。"
+                },
+                {
+                  "en": "MP3 guarantees a longer recording.",
+                  "zh": "MP3 保证录音更长。"
+                },
+                {
+                  "en": "MP3 removes the need to check copyright.",
+                  "zh": "MP3 免除了检查版权的需要。"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "MP3 normally reduces file size using lossy compression.",
+                "zh": "MP3 通常用有损压缩缩小文件。"
+              },
+              "explanation": {
+                "en": "MP3 trades some source information for a smaller file, useful when download size matters.",
+                "zh": "MP3 以损失部分原始信息换取更小文件，适合重视下载数据量的情境。"
+              },
+              "id": "checkpoint-5-wdd-q04-p02"
+            },
+            {
+              "prompt": {
+                "en": "Navigation has passed testing, but the voice guide has never been played. Select ONE evidence-based evaluation.",
+                "zh": "导航测试已通过，但还没有播放过语音指南。选择一项基于证据的评价。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-testing",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "All functional requirements are confirmed.",
+                  "zh": "全部功能需求已得到确认。"
+                },
+                {
+                  "en": "The guide must fail because it is MP3.",
+                  "zh": "语音指南一定失败，因为它是 MP3。"
+                },
+                {
+                  "en": "Navigation works in the recorded tests; audio playback still needs a test.",
+                  "zh": "记录的测试显示导航正常，音频播放仍须测试。"
+                },
+                {
+                  "en": "No conclusion at all can be made about navigation.",
+                  "zh": "对导航完全不能作出任何结论。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "Navigation works in the recorded tests; audio playback still needs a test.",
+                "zh": "记录的测试显示导航正常，音频播放仍须测试。"
+              },
+              "explanation": {
+                "en": "State what the evidence supports and identify the untested requirement separately.",
+                "zh": "应说明证据支持的结论，并另行指出尚未测试的要求。"
+              },
+              "id": "checkpoint-5-wdd-q04-p03"
+            }
+          ],
+          "code": "<img src=\"trail.png\"\n  onmouseover=\"this.src='map.png';\"\n  onmouseout=\"this.src='trail.png';\">",
+          "id": "checkpoint-5-wdd-q04"
+        }
+      ]
+    },
+    {
+      "testId": "checkpoint-5",
+      "route": "ddd",
+      "questions": [
+        {
+          "title": {
+            "en": "Link routes and departures",
+            "zh": "关联路线与班次"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Enter the primary-key field of Departure.",
+                "zh": "输入 Departure 的主键字段名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-keys",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "DepartureID"
+              ],
+              "modelAnswer": {
+                "en": "DepartureID",
+                "zh": "DepartureID"
+              },
+              "explanation": {
+                "en": "Each departure needs its own unique identifier, even when it shares a route with another departure.",
+                "zh": "即使多个班次属于同一路线，每个班次仍须有唯一标识符。"
+              },
+              "id": "checkpoint-5-ddd-q01-p01"
+            },
+            {
+              "prompt": {
+                "en": "Enter the foreign-key field of Departure.",
+                "zh": "输入 Departure 的外键字段名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-keys",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "RouteID"
+              ],
+              "modelAnswer": {
+                "en": "RouteID",
+                "zh": "RouteID"
+              },
+              "explanation": {
+                "en": "Departure.RouteID refers to Route.RouteID.",
+                "zh": "Departure.RouteID 引用 Route.RouteID。"
+              },
+              "id": "checkpoint-5-ddd-q01-p02"
+            },
+            {
+              "prompt": {
+                "en": "A departure is entered with RouteID R9. Route contains only R1 and R2. Select ONE correct explanation for rejecting the record.",
+                "zh": "某班次输入 RouteID R9，但 Route 只有 R1 和 R2。选择拒绝该记录的一项正确原因。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-keys",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Every route can have only one departure.",
+                  "zh": "每条路线只能有一个班次。"
+                },
+                {
+                  "en": "R9 has no matching record in Route.",
+                  "zh": "R9 在 Route 中没有匹配记录。"
+                },
+                {
+                  "en": "All identifiers must be numbers.",
+                  "zh": "所有标识符必须是数字。"
+                },
+                {
+                  "en": "The departure has too many text fields.",
+                  "zh": "该班次的文本字段太多。"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "R9 has no matching record in Route.",
+                "zh": "R9 在 Route 中没有匹配记录。"
+              },
+              "explanation": {
+                "en": "This is a referential-integrity failure: the foreign-key value has no parent key.",
+                "zh": "这是参照完整性错误：外键值没有对应的主键。"
+              },
+              "id": "checkpoint-5-ddd-q01-p03"
+            }
+          ],
+          "context": {
+            "en": "Route has RouteID and Destination. Departure has DepartureID, RouteID, Time and Seats. One route can have several departures; each departure belongs to one route.",
+            "zh": "Route 有 RouteID、Destination 字段。Departure 有 DepartureID、RouteID、Time、Seats 字段。一条路线可有多个班次，每个班次属于一条路线。"
+          },
+          "id": "checkpoint-5-ddd-q01"
+        },
+        {
+          "title": {
+            "en": "Find the earliest available departure",
+            "zh": "寻找最早的有余位班次"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter the comparison operator to include only positive seat counts.",
+                "zh": "空 A：输入比较运算符，只选取座位数为正数的班次。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "code",
+              "answers": [
+                ">"
+              ],
+              "modelAnswer": {
+                "en": ">",
+                "zh": ">"
+              },
+              "explanation": {
+                "en": "Seats > 0 selects departures with at least one remaining seat.",
+                "zh": "Seats > 0 选取至少还剩一个座位的班次。"
+              },
+              "id": "checkpoint-5-ddd-q02-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter ASC or DESC to place the earliest time first.",
+                "zh": "空 B：输入 ASC 或 DESC，让最早时间排在前面。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "ASC"
+              ],
+              "modelAnswer": {
+                "en": "ASC",
+                "zh": "ASC"
+              },
+              "explanation": {
+                "en": "Ascending time order places earlier departures before later ones.",
+                "zh": "时间升序把较早班次放在较晚班次之前。"
+              },
+              "id": "checkpoint-5-ddd-q02-p02"
+            },
+            {
+              "prompt": {
+                "en": "With the gaps correct, enter only the DepartureID in the first returned row.",
+                "zh": "空格补全正确后，只输入第一条返回记录的 DepartureID。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "D2"
+              ],
+              "modelAnswer": {
+                "en": "D2",
+                "zh": "D2"
+              },
+              "explanation": {
+                "en": "D1 has no seats. Of D2, D3 and D4, D2 at 09:05 is earliest.",
+                "zh": "D1 没有余位；D2、D3、D4 中，09:05 的 D2 最早。"
+              },
+              "id": "checkpoint-5-ddd-q02-p03"
+            }
+          ],
+          "code": "SELECT DepartureID, Time\nFROM Departure\nWHERE Seats [A] 0\nORDER BY Time [B];",
+          "table": {
+            "headers": [
+              {
+                "en": "DepartureID",
+                "zh": "DepartureID"
+              },
+              {
+                "en": "RouteID",
+                "zh": "RouteID"
+              },
+              {
+                "en": "Time",
+                "zh": "时间"
+              },
+              {
+                "en": "Seats",
+                "zh": "余位"
+              }
+            ],
+            "rows": [
+              [
+                "D1",
+                "R1",
+                "08:40",
+                "0"
+              ],
+              [
+                "D2",
+                "R2",
+                "09:05",
+                "6"
+              ],
+              [
+                "D3",
+                "R1",
+                "09:20",
+                "3"
+              ],
+              [
+                "D4",
+                "R2",
+                "10:00",
+                "8"
+              ]
+            ]
+          },
+          "id": "checkpoint-5-ddd-q02"
+        },
+        {
+          "title": {
+            "en": "Join destinations to departure times",
+            "zh": "把目的地与发车时间连接"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter the qualified field name for the destination, using Table.Field.",
+                "zh": "空 A：输入目的地字段的完整名称，使用 Table.Field 格式。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "Route.Destination"
+              ],
+              "modelAnswer": {
+                "en": "Route.Destination",
+                "zh": "Route.Destination"
+              },
+              "explanation": {
+                "en": "The destination value is stored in Route, not Departure.",
+                "zh": "目的地保存在 Route，而不是 Departure 中。"
+              },
+              "id": "checkpoint-5-ddd-q03-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter the qualified field in Departure that matches Route.RouteID.",
+                "zh": "空 B：输入 Departure 中与 Route.RouteID 匹配的完整字段名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "Departure.RouteID"
+              ],
+              "modelAnswer": {
+                "en": "Departure.RouteID",
+                "zh": "Departure.RouteID"
+              },
+              "explanation": {
+                "en": "Matching the route keys connects a departure to its destination.",
+                "zh": "匹配路线键后，班次即可关联到目的地。"
+              },
+              "id": "checkpoint-5-ddd-q03-p02"
+            },
+            {
+              "prompt": {
+                "en": "Enter the Destination returned for D3. Use the exact destination name.",
+                "zh": "输入 D3 返回的 Destination 值，使用题目中的目的地名称。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "Harbour"
+              ],
+              "modelAnswer": {
+                "en": "Harbour",
+                "zh": "Harbour"
+              },
+              "explanation": {
+                "en": "D3 uses route R1, whose destination is Harbour.",
+                "zh": "D3 属于 R1，而 R1 的目的地是 Harbour。"
+              },
+              "id": "checkpoint-5-ddd-q03-p03"
+            }
+          ],
+          "context": {
+            "en": "Route stores R1 → Harbour and R2 → Park. Departure D3 has RouteID R1 and Time 09:20.",
+            "zh": "Route 保存 R1 → Harbour、R2 → Park。班次 D3 的 RouteID 为 R1，Time 为 09:20。"
+          },
+          "code": "SELECT [A], Departure.Time\nFROM Route, Departure\nWHERE Route.RouteID = [B]\n  AND Departure.DepartureID = 'D3';",
+          "id": "checkpoint-5-ddd-q03"
+        },
+        {
+          "title": {
+            "en": "Validate and keep accurate records",
+            "zh": "验证并保持记录准确"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "A separate booking field accepts 1–5 passengers inclusive. Select ONE validation rule.",
+                "zh": "另一个预订字段接受 1 至 5 名乘客，包含两端。选择一项验证规则。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-validation",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "A range check from 1 to 5 on a whole-number field",
+                  "zh": "在整数字段上设 1 至 5 的范围检查"
+                },
+                {
+                  "en": "A presence check only",
+                  "zh": "只做存在性检查"
+                },
+                {
+                  "en": "A text field with no restrictions",
+                  "zh": "不受限制的文本字段"
+                },
+                {
+                  "en": "A rule allowing only the number 3",
+                  "zh": "只允许数字 3 的规则"
+                }
+              ],
+              "correct": 0,
+              "modelAnswer": {
+                "en": "A range check from 1 to 5 on a whole-number field",
+                "zh": "在整数字段上设 1 至 5 的范围检查"
+              },
+              "explanation": {
+                "en": "A range check applies the allowed lower and upper limits.",
+                "zh": "范围检查实施允许的上下限。"
+              },
+              "id": "checkpoint-5-ddd-q04-p01"
+            },
+            {
+              "prompt": {
+                "en": "For that 1–5 rule, enter the expected decision for an input of 0: Accept or Reject.",
+                "zh": "针对 1 至 5 的规则，输入 0 时预期应 Accept 还是 Reject？只输入其中一个词。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-validation",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "Reject"
+              ],
+              "modelAnswer": {
+                "en": "Reject",
+                "zh": "Reject"
+              },
+              "explanation": {
+                "en": "Zero lies below the allowed minimum of 1.",
+                "zh": "0 小于允许的最小值 1。"
+              },
+              "id": "checkpoint-5-ddd-q04-p02"
+            },
+            {
+              "prompt": {
+                "en": "A passenger reports an incorrect contact number in the booking records. Select ONE appropriate response.",
+                "zh": "乘客指出预订记录中的电话号码有误。选择一项适当处理。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-data-protection",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Keep using the known wrong number.",
+                  "zh": "继续使用已知错误的号码。"
+                },
+                {
+                  "en": "Give every passenger access to every record.",
+                  "zh": "让所有乘客访问全部记录。"
+                },
+                {
+                  "en": "Verify the correction and update the relevant record.",
+                  "zh": "核实更正信息并更新相关记录。"
+                },
+                {
+                  "en": "Change all route IDs.",
+                  "zh": "修改全部路线编号。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "Verify the correction and update the relevant record.",
+                "zh": "核实更正信息并更新相关记录。"
+              },
+              "explanation": {
+                "en": "Updating a verified correction supports the accuracy of the relevant personal data.",
+                "zh": "核实后更新正确内容，有助于保持相关个人信息的准确性。"
+              },
+              "id": "checkpoint-5-ddd-q04-p03"
+            }
+          ],
+          "id": "checkpoint-5-ddd-q04"
+        }
+      ]
+    },
+    {
+      "testId": "mock-1",
+      "route": "wdd",
+      "questions": [
+        {
+          "title": {
+            "en": "Short web questions",
+            "zh": "网页简答检查"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Enter the CSS selector for the element with id=\"programme\".",
+                "zh": "输入选中 id=\"programme\" 元素的 CSS 选择器。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-css-selectors",
+              "skill": "knowledge",
+              "match": "output",
+              "answers": [
+                "#programme"
+              ],
+              "modelAnswer": {
+                "en": "#programme",
+                "zh": "#programme"
+              },
+              "explanation": {
+                "en": "An ID selector uses # followed by the exact ID.",
+                "zh": "id 选择器使用 # 加准确的 id。"
+              },
+              "id": "mock-1-wdd-q01-p01"
+            },
+            {
+              "prompt": {
+                "en": "Choose JPEG, GIF or PNG. Which format is limited to a palette of at most 256 colours per frame? Enter its abbreviation.",
+                "zh": "从 JPEG、GIF、PNG 中选择：哪种格式每帧最多使用 256 色调色板？只输入缩写。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-image-formats",
+              "skill": "knowledge",
+              "match": "text",
+              "answers": [
+                "GIF"
+              ],
+              "modelAnswer": {
+                "en": "GIF",
+                "zh": "GIF"
+              },
+              "explanation": {
+                "en": "GIF uses an indexed palette with up to 256 colours per frame.",
+                "zh": "GIF 每帧使用最多 256 色的索引调色板。"
+              },
+              "id": "mock-1-wdd-q01-p02"
+            },
+            {
+              "prompt": {
+                "en": "A photo has no visible copyright symbol or reuse licence. Select ONE accurate conclusion.",
+                "zh": "一张照片没有可见的版权符号，也没有再利用许可。选择一项准确结论。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-copyright",
+              "skill": "knowledge",
+              "options": [
+                {
+                  "en": "The photo is automatically free for any website.",
+                  "zh": "照片自动可供任何网站免费使用。"
+                },
+                {
+                  "en": "The absence of a symbol does not establish permission to reuse it.",
+                  "zh": "没有版权符号并不能证明获准再利用。"
+                },
+                {
+                  "en": "Adding your own name makes you the owner.",
+                  "zh": "写上自己的名字就成为版权所有者。"
+                },
+                {
+                  "en": "Changing the filename removes copyright.",
+                  "zh": "修改文件名即可消除版权。"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "The absence of a symbol does not establish permission to reuse it.",
+                "zh": "没有版权符号并不能证明获准再利用。"
+              },
+              "explanation": {
+                "en": "Copyright does not depend on displaying a symbol; establish permission or an applicable permitted use.",
+                "zh": "版权不以展示符号为前提；应确认许可或适用的获准用途。"
+              },
+              "id": "mock-1-wdd-q01-p03"
+            }
+          ],
+          "id": "mock-1-wdd-q01"
+        },
+        {
+          "title": {
+            "en": "Design the astronomy evening site",
+            "zh": "设计天文之夜网站"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Select ONE functional requirement rather than a description of the audience.",
+                "zh": "选择一项功能需求，而不是对受众的描述。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-requirements",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Some visitors are new to astronomy.",
+                  "zh": "部分访客不了解天文学。"
+                },
+                {
+                  "en": "The audience includes families.",
+                  "zh": "受众包含家庭。"
+                },
+                {
+                  "en": "Selecting Listen plays the supplied spoken introduction.",
+                  "zh": "选择 Listen 后播放提供的语音介绍。"
+                },
+                {
+                  "en": "Some visitors prefer short text.",
+                  "zh": "部分访客喜欢简短文字。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "Selecting Listen plays the supplied spoken introduction.",
+                "zh": "选择 Listen 后播放提供的语音介绍。"
+              },
+              "explanation": {
+                "en": "Playing the introduction is an observable action the site must perform.",
+                "zh": "播放介绍是网站必须执行的可观察行为。"
+              },
+              "id": "mock-1-wdd-q02-p01"
+            },
+            {
+              "prompt": {
+                "en": "Select ONE design choice that directly helps visitors unfamiliar with the topic.",
+                "zh": "选择一项能直接帮助不熟悉该主题的访客的设计选择。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-requirements",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Use unexplained abbreviations for every navigation label.",
+                  "zh": "所有导航都用不作解释的缩写。"
+                },
+                {
+                  "en": "Use short, descriptive labels and readable text.",
+                  "zh": "使用简短明确的标签和可读的文字。"
+                },
+                {
+                  "en": "Hide Home behind an image with no label.",
+                  "zh": "把 Home 隐藏在没有标签的图片后。"
+                },
+                {
+                  "en": "Give each page a different meaning for the same link label.",
+                  "zh": "同一链接名称在不同页面代表不同内容。"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "Use short, descriptive labels and readable text.",
+                "zh": "使用简短明确的标签和可读的文字。"
+              },
+              "explanation": {
+                "en": "Clear labels and readable text address the stated audience need.",
+                "zh": "清楚的标签及易读文字对应题目给出的受众需求。"
+              },
+              "id": "mock-1-wdd-q02-p02"
+            },
+            {
+              "prompt": {
+                "en": "The home page links to programme.html, gallery.html and visit.html. How many directly linked internal topic pages are listed? Enter a number.",
+                "zh": "首页链接到 programme.html、gallery.html、visit.html。这里列出了几个直接链接的站内主题页面？只填数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-navigation",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "3"
+              ],
+              "modelAnswer": {
+                "en": "3",
+                "zh": "3"
+              },
+              "explanation": {
+                "en": "The three named topic pages are separate destinations; the home page is not counted again.",
+                "zh": "三个主题页面是三个不同目标；首页不重复计入。"
+              },
+              "id": "mock-1-wdd-q02-p03"
+            },
+            {
+              "prompt": {
+                "en": "A paper prototype places the introduction above the gallery and shows the navigation links. Select ONE useful next step before implementation.",
+                "zh": "纸面原型把介绍放在图库上方，并画出导航链接。选择实现之前有用的一项下一步行动。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-prototypes",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Ask a visitor to locate the programme and follow the proposed route back home.",
+                  "zh": "请访客找到节目表，并按拟定路径返回首页。"
+                },
+                {
+                  "en": "Treat the drawing as proof that the video codec works.",
+                  "zh": "把草图视为视频编解码器正常的证据。"
+                },
+                {
+                  "en": "Skip all future media tests.",
+                  "zh": "跳过以后所有媒体测试。"
+                },
+                {
+                  "en": "Claim the final CSS is already correct.",
+                  "zh": "宣称最终 CSS 已正确。"
+                }
+              ],
+              "correct": 0,
+              "modelAnswer": {
+                "en": "Ask a visitor to locate the programme and follow the proposed route back home.",
+                "zh": "请访客找到节目表，并按拟定路径返回首页。"
+              },
+              "explanation": {
+                "en": "A low-fidelity prototype supports checking the planned journey and layout with users.",
+                "zh": "低保真原型支持与用户一起检查计划中的操作路径和布局。"
+              },
+              "id": "mock-1-wdd-q02-p04"
+            }
+          ],
+          "context": {
+            "en": "North Light Astronomy is preparing a small public event site. Families need clear programme information, a spoken introduction and easy navigation. The home page is index.html. All examples are fictional.",
+            "zh": "North Light Astronomy 正准备一个小型公众活动网站。家庭访客需要清楚的节目表、语音介绍及方便的导航。首页为 index.html。例子均为虚构。"
+          },
+          "id": "mock-1-wdd-q02"
+        },
+        {
+          "title": {
+            "en": "Complete a gallery page",
+            "zh": "补全图库页面"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter only the tag name for linking an external stylesheet.",
+                "zh": "空 A：只输入链接外部样式表的标签名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-html",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "link"
+              ],
+              "modelAnswer": {
+                "en": "link",
+                "zh": "link"
+              },
+              "explanation": {
+                "en": "The head uses a link element with rel=\"stylesheet\" and an href.",
+                "zh": "head 中使用带 rel=\"stylesheet\" 与 href 的 link 元素。"
+              },
+              "id": "mock-1-wdd-q03-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter the relative path to index.html from pages/gallery.html, without quotes.",
+                "zh": "空 B：输入从 pages/gallery.html 到 index.html 的相对路径，不加引号。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-links",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "../index.html"
+              ],
+              "modelAnswer": {
+                "en": "../index.html",
+                "zh": "../index.html"
+              },
+              "explanation": {
+                "en": "The gallery is one folder below the root, so ../ reaches the home page’s folder.",
+                "zh": "图库页面在根文件夹下一层，因此 ../ 可返回首页所在文件夹。"
+              },
+              "id": "mock-1-wdd-q03-p02"
+            },
+            {
+              "prompt": {
+                "en": "Gap C: enter the same-page href value for jumping to the picture section with id=\"pictures\", without quotes.",
+                "zh": "空 C：输入跳到本页 id=\"pictures\" 图片区域的 href 值，不加引号。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-links",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "#pictures"
+              ],
+              "modelAnswer": {
+                "en": "#pictures",
+                "zh": "#pictures"
+              },
+              "explanation": {
+                "en": "The # fragment names a target ID within the current page.",
+                "zh": "# 片段指明当前页面内的目标 id。"
+              },
+              "id": "mock-1-wdd-q03-p03"
+            },
+            {
+              "prompt": {
+                "en": "Gap D: enter the image path relative to pages/gallery.html, without quotes.",
+                "zh": "空 D：输入相对于 pages/gallery.html 的图片路径，不加引号。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-html",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "../images/moon.png"
+              ],
+              "modelAnswer": {
+                "en": "../images/moon.png",
+                "zh": "../images/moon.png"
+              },
+              "explanation": {
+                "en": "Move up from pages, then into images to locate moon.png.",
+                "zh": "先从 pages 返回上一级，再进入 images，找到 moon.png。"
+              },
+              "id": "mock-1-wdd-q03-p04"
+            },
+            {
+              "prompt": {
+                "en": "Gap E: enter the HTML attribute that displays the standard play/pause controls for the audio element.",
+                "zh": "空 E：输入让 audio 元素显示标准播放／暂停控件的 HTML 属性名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-html",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "controls"
+              ],
+              "modelAnswer": {
+                "en": "controls",
+                "zh": "controls"
+              },
+              "explanation": {
+                "en": "The controls attribute requests the browser’s built-in playback controls.",
+                "zh": "controls 属性要求浏览器显示内置播放控件。"
+              },
+              "id": "mock-1-wdd-q03-p05"
+            }
+          ],
+          "context": {
+            "en": "The root contains index.html, event.css, images/moon.png and audio/welcome.mp3. This code is saved in pages/gallery.html. Fill only the labelled gap asked for.",
+            "zh": "根文件夹包含 index.html、event.css、images/moon.png 和 audio/welcome.mp3。代码保存在 pages/gallery.html 中。每题只填指定空格。"
+          },
+          "code": "<head>\n  <[A] rel=\"stylesheet\" href=\"../event.css\">\n</head>\n<body>\n  <a href=\"[B]\">Home</a>\n  <a href=\"[C]\">Pictures</a>\n  <div id=\"pictures\">\n    <img src=\"[D]\" alt=\"The Moon\">\n  </div>\n  <audio [E] src=\"../audio/welcome.mp3\"></audio>\n</body>",
+          "id": "mock-1-wdd-q03"
+        },
+        {
+          "title": {
+            "en": "Style repeated information",
+            "zh": "设置重复信息的样式"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter the selector for both paragraphs with class=\"fact\".",
+                "zh": "空 A：输入选中两个 class=\"fact\" 段落的选择器。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-css-selectors",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                ".fact"
+              ],
+              "modelAnswer": {
+                "en": ".fact",
+                "zh": ".fact"
+              },
+              "explanation": {
+                "en": "A shared class allows one rule to style several elements.",
+                "zh": "共用 class 能让一条规则设置多个元素的样式。"
+              },
+              "id": "mock-1-wdd-q04-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter the property that makes the paragraph text navy.",
+                "zh": "空 B：输入让段落文字显示为 navy 的 CSS 属性名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-css-style",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "color"
+              ],
+              "modelAnswer": {
+                "en": "color",
+                "zh": "color"
+              },
+              "explanation": {
+                "en": "color sets the foreground text colour; it is not background-color.",
+                "zh": "color 设置文字前景色，而不是 background-color。"
+              },
+              "id": "mock-1-wdd-q04-p02"
+            },
+            {
+              "prompt": {
+                "en": "Gap C: enter the property that sets the heading’s font family to Arial.",
+                "zh": "空 C：输入把标题字体设为 Arial 的 CSS 属性名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-css-style",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "font-family"
+              ],
+              "modelAnswer": {
+                "en": "font-family",
+                "zh": "font-family"
+              },
+              "explanation": {
+                "en": "font-family selects the typeface family.",
+                "zh": "font-family 选择字体家族。"
+              },
+              "id": "mock-1-wdd-q04-p03"
+            },
+            {
+              "prompt": {
+                "en": "Every page links the same external event.css. Select ONE maintenance advantage.",
+                "zh": "每页都链接同一个外部 event.css。选择一项维护方面的优点。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-css-style",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "All image files become smaller.",
+                  "zh": "所有图片文件都会变小。"
+                },
+                {
+                  "en": "All links become correct automatically.",
+                  "zh": "所有链接都会自动正确。"
+                },
+                {
+                  "en": "A shared style change can be made once and applied across the linked pages.",
+                  "zh": "共享样式只改一次，就可应用到所有链接该样式表的页面。"
+                },
+                {
+                  "en": "No HTML is required on any page.",
+                  "zh": "所有页面都不再需要 HTML。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "A shared style change can be made once and applied across the linked pages.",
+                "zh": "共享样式只改一次，就可应用到所有链接该样式表的页面。"
+              },
+              "explanation": {
+                "en": "A shared stylesheet centralises styling and supports consistency across the pages using it.",
+                "zh": "共享样式表集中管理样式，有利于使用它的页面保持一致。"
+              },
+              "id": "mock-1-wdd-q04-p04"
+            }
+          ],
+          "code": "<p class=\"fact\">Moon facts</p>\n<p class=\"fact\">Star facts</p>\n<h1 id=\"night\">Astronomy evening</h1>\n\n/* event.css */\n[A] { [B]: navy; }\n#night { [C]: Arial; font-size: 28px; }",
+          "id": "mock-1-wdd-q04"
+        },
+        {
+          "title": {
+            "en": "Choose media for its purpose",
+            "zh": "按用途选择媒体"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "The event logo needs transparency and lossless storage with more than 256 colours. Choose JPEG, GIF or PNG; enter the abbreviation.",
+                "zh": "活动标志需要透明背景、无损存储及超过 256 种颜色。从 JPEG、GIF、PNG 中选择，只输入缩写。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-image-formats",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "PNG"
+              ],
+              "modelAnswer": {
+                "en": "PNG",
+                "zh": "PNG"
+              },
+              "explanation": {
+                "en": "PNG meets all three stated requirements; standard JPEG lacks transparency and GIF limits its palette.",
+                "zh": "PNG 满足三项要求；标准 JPEG 不支持透明，GIF 的调色板颜色数量有限。"
+              },
+              "id": "mock-1-wdd-q05-p01"
+            },
+            {
+              "prompt": {
+                "en": "An uncompressed bitmap keeps its height and colour depth but doubles its width. Ignoring headers, by what factor does pixel data size increase? Enter a number.",
+                "zh": "未压缩位图的高度与颜色深度不变，宽度加倍。忽略文件头，像素数据量变为原来的几倍？只填数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-image-formats",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "2"
+              ],
+              "modelAnswer": {
+                "en": "2",
+                "zh": "2"
+              },
+              "explanation": {
+                "en": "The number of pixels doubles, and each pixel still uses the same number of bits.",
+                "zh": "像素数量加倍，而每个像素所占位数保持不变。"
+              },
+              "id": "mock-1-wdd-q05-p02"
+            },
+            {
+              "prompt": {
+                "en": "Compare an MP3 with its uncompressed PCM WAV source. Select ONE accurate trade-off.",
+                "zh": "比较 MP3 与它的未压缩 PCM WAV 源文件。选择一项准确的取舍说明。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-audio-compression",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "MP3 can reduce download size by discarding some sound information.",
+                  "zh": "MP3 可通过舍弃部分声音信息减少下载数据量。"
+                },
+                {
+                  "en": "MP3 must contain more source information than WAV.",
+                  "zh": "MP3 必须包含比 WAV 更多的原始信息。"
+                },
+                {
+                  "en": "Uncompressed PCM WAV is necessarily a tiny file.",
+                  "zh": "未压缩 PCM WAV 必然很小。"
+                },
+                {
+                  "en": "The format alone guarantees permission to publish the recording.",
+                  "zh": "单凭格式即可保证有权发布录音。"
+                }
+              ],
+              "correct": 0,
+              "modelAnswer": {
+                "en": "MP3 can reduce download size by discarding some sound information.",
+                "zh": "MP3 可通过舍弃部分声音信息减少下载数据量。"
+              },
+              "explanation": {
+                "en": "MP3’s lossy compression usually gives a smaller file but does not preserve every source detail.",
+                "zh": "MP3 的有损压缩通常缩小文件，但不能保留全部原始细节。"
+              },
+              "id": "mock-1-wdd-q05-p03"
+            }
+          ],
+          "id": "mock-1-wdd-q05"
+        },
+        {
+          "title": {
+            "en": "Read events and test a link",
+            "zh": "阅读事件并测试链接"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Enter the event attribute that restores moon.png when the pointer leaves.",
+                "zh": "输入指针离开时恢复 moon.png 的事件属性名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-events",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "onmouseout"
+              ],
+              "modelAnswer": {
+                "en": "onmouseout",
+                "zh": "onmouseout"
+              },
+              "explanation": {
+                "en": "The supplied onmouseout handler restores the original src.",
+                "zh": "给定的 onmouseout 处理代码恢复原来的 src。"
+              },
+              "id": "mock-1-wdd-q06-p01"
+            },
+            {
+              "prompt": {
+                "en": "With the pointer resting over the image, enter only the displayed filename.",
+                "zh": "指针停留在图片上方时，只输入显示的图片文件名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "web-events",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "labelled.png"
+              ],
+              "modelAnswer": {
+                "en": "labelled.png",
+                "zh": "labelled.png"
+              },
+              "explanation": {
+                "en": "onmouseover replaces the image source with labelled.png while the pointer is over it.",
+                "zh": "指针进入时，onmouseover 把图片源换成 labelled.png。"
+              },
+              "id": "mock-1-wdd-q06-p02"
+            },
+            {
+              "prompt": {
+                "en": "The Home link from pages/gallery.html has href=\"index.html\". Select ONE expected test result for this incorrect relative path, given the stated files.",
+                "zh": "pages/gallery.html 中 Home 链接的 href=\"index.html\"。根据给定文件结构，选择测试此错误相对路径的一项预期结果。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-links",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "It must correctly open the root index.html.",
+                  "zh": "它一定能正确打开根目录的 index.html。"
+                },
+                {
+                  "en": "It looks for pages/index.html, which does not exist in the stated files.",
+                  "zh": "它会寻找 pages/index.html，而给定文件中不存在该文件。"
+                },
+                {
+                  "en": "It sends an email automatically.",
+                  "zh": "它会自动发送邮件。"
+                },
+                {
+                  "en": "It changes the CSS selector.",
+                  "zh": "它会修改 CSS 选择器。"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "It looks for pages/index.html, which does not exist in the stated files.",
+                "zh": "它会寻找 pages/index.html，而给定文件中不存在该文件。"
+              },
+              "explanation": {
+                "en": "Relative paths start from the current document’s folder; ../index.html is needed here.",
+                "zh": "相对路径从当前文档所在文件夹起算；这里需要 ../index.html。"
+              },
+              "id": "mock-1-wdd-q06-p03"
+            }
+          ],
+          "context": {
+            "en": "index.html is in the root; gallery.html is in pages. There is no pages/index.html. Both moon.png and labelled.png exist in the root images folder. The image-event code below is in the gallery.",
+            "zh": "index.html 在根目录，gallery.html 在 pages 文件夹中，不存在 pages/index.html。moon.png 和 labelled.png 都位于根目录的 images 文件夹。下列图片事件代码位于图库页。"
+          },
+          "code": "<img src=\"../images/moon.png\"\n onmouseover=\"this.src='../images/labelled.png';\"\n onmouseout=\"this.src='../images/moon.png';\">",
+          "id": "mock-1-wdd-q06"
+        },
+        {
+          "title": {
+            "en": "Evaluate against the brief",
+            "zh": "对照需求作评价"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Select ONE conclusion justified by the test log.",
+                "zh": "选择一项得到测试记录支持的结论。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-testing",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "All requirements are fully met.",
+                  "zh": "全部要求都已完全满足。"
+                },
+                {
+                  "en": "No part of the website works.",
+                  "zh": "网站没有任何部分能运行。"
+                },
+                {
+                  "en": "Navigation passed, but the spoken-introduction requirement failed in this test.",
+                  "zh": "导航测试通过，但此次测试中语音介绍要求未通过。"
+                },
+                {
+                  "en": "The audio must be correct because its filename ends in .mp3.",
+                  "zh": "文件名以 .mp3 结尾，所以音频一定正常。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "Navigation passed, but the spoken-introduction requirement failed in this test.",
+                "zh": "导航测试通过，但此次测试中语音介绍要求未通过。"
+              },
+              "explanation": {
+                "en": "The actual audio result conflicts with the requirement, even though the navigation tests passed.",
+                "zh": "尽管导航测试通过，音频实际结果仍不符合需求。"
+              },
+              "id": "mock-1-wdd-q07-p01"
+            },
+            {
+              "prompt": {
+                "en": "Select ONE next test needed to check the site’s consistent appearance.",
+                "zh": "选择一项下一步所需测试，检查网站外观的一致性。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-testing",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Compare headings and navigation styling across the pages against the design.",
+                  "zh": "对照设计，比较各页面标题和导航样式。"
+                },
+                {
+                  "en": "Count the developer’s browser bookmarks.",
+                  "zh": "数开发者的浏览器书签。"
+                },
+                {
+                  "en": "Repeat only the already-passed Home click test.",
+                  "zh": "只重复已经通过的 Home 点击测试。"
+                },
+                {
+                  "en": "Change every filename without testing.",
+                  "zh": "不测试就修改所有文件名。"
+                }
+              ],
+              "correct": 0,
+              "modelAnswer": {
+                "en": "Compare headings and navigation styling across the pages against the design.",
+                "zh": "对照设计，比较各页面标题和导航样式。"
+              },
+              "explanation": {
+                "en": "Consistency requires comparison across the pages; a link test alone cannot show it.",
+                "zh": "一致性需要跨页面比较，单独的链接测试无法体现。"
+              },
+              "id": "mock-1-wdd-q07-p02"
+            },
+            {
+              "prompt": {
+                "en": "The supplied recording licence allows web publication only if the named creator is credited. Select ONE compliant implementation.",
+                "zh": "给定录音许可要求为指定创作者署名，才允许在网站发布。选择一项符合条件的实现。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "web-copyright",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Publish it and remove the creator’s name.",
+                  "zh": "发布并移除创作者姓名。"
+                },
+                {
+                  "en": "Publish within the licence terms and display the required credit.",
+                  "zh": "按许可条款发布，并展示要求的署名。"
+                },
+                {
+                  "en": "Claim that compression cancels the licence terms.",
+                  "zh": "宣称压缩会取消许可条款。"
+                },
+                {
+                  "en": "Credit a different person because it looks better.",
+                  "zh": "为了好看而署另一个人的名字。"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "Publish within the licence terms and display the required credit.",
+                "zh": "按许可条款发布，并展示要求的署名。"
+              },
+              "explanation": {
+                "en": "The required credit is part of the permission; format conversion does not remove that condition.",
+                "zh": "要求的署名是许可条件的一部分，格式转换不会取消它。"
+              },
+              "id": "mock-1-wdd-q07-p03"
+            }
+          ],
+          "table": {
+            "headers": [
+              {
+                "en": "Test",
+                "zh": "测试"
+              },
+              {
+                "en": "Expected",
+                "zh": "预期"
+              },
+              {
+                "en": "Actual",
+                "zh": "实际"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "en": "Home link",
+                  "zh": "首页链接"
+                },
+                {
+                  "en": "Home opens",
+                  "zh": "打开首页"
+                },
+                {
+                  "en": "Home opens",
+                  "zh": "打开首页"
+                }
+              ],
+              [
+                {
+                  "en": "Programme link",
+                  "zh": "节目表链接"
+                },
+                {
+                  "en": "Programme opens",
+                  "zh": "打开节目表"
+                },
+                {
+                  "en": "Programme opens",
+                  "zh": "打开节目表"
+                }
+              ],
+              [
+                {
+                  "en": "Listen control",
+                  "zh": "Listen 控件"
+                },
+                {
+                  "en": "Introduction plays",
+                  "zh": "播放介绍"
+                },
+                {
+                  "en": "No sound",
+                  "zh": "没有声音"
+                }
+              ]
+            ]
+          },
+          "id": "mock-1-wdd-q07"
+        }
+      ]
+    },
+    {
+      "testId": "mock-1",
+      "route": "ddd",
+      "questions": [
+        {
+          "title": {
+            "en": "Short database questions",
+            "zh": "数据库简答检查"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Select ONE purpose of a primary key.",
+                "zh": "选择主键的一项用途。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-keys",
+              "skill": "knowledge",
+              "options": [
+                {
+                  "en": "To make every field contain a different value",
+                  "zh": "让所有字段的值都不相同"
+                },
+                {
+                  "en": "To uniquely identify each record in its table",
+                  "zh": "唯一标识表中的每条记录"
+                },
+                {
+                  "en": "To guarantee that every entered fact is true",
+                  "zh": "保证输入的每项事实都真实"
+                },
+                {
+                  "en": "To store only calculations",
+                  "zh": "只保存计算结果"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "To uniquely identify each record in its table",
+                "zh": "唯一标识表中的每条记录"
+              },
+              "explanation": {
+                "en": "A primary key distinguishes records; it does not make every other field unique or accurate.",
+                "zh": "主键区分记录，并不让其他字段都唯一，也不保证所有数据准确。"
+              },
+              "id": "mock-1-ddd-q01-p01"
+            },
+            {
+              "prompt": {
+                "en": "A telephone number can begin with 0 and is not used in arithmetic. Enter Text or Number for its suitable database type.",
+                "zh": "电话号码可能以 0 开头，且不用于算术计算。从 Text、Number 中输入合适的数据库类型。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-validation",
+              "skill": "knowledge",
+              "match": "text",
+              "answers": [
+                "Text"
+              ],
+              "modelAnswer": {
+                "en": "Text",
+                "zh": "Text"
+              },
+              "explanation": {
+                "en": "Text preserves the identifier, including leading zeroes.",
+                "zh": "文本保留这个标识信息，包括前导零。"
+              },
+              "id": "mock-1-ddd-q01-p02"
+            },
+            {
+              "prompt": {
+                "en": "A field records only whether equipment is available. Enter Text, Date or Boolean for the suitable type.",
+                "zh": "字段只记录设备是否可借用。从 Text、Date、Boolean 中输入合适类型。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-validation",
+              "skill": "knowledge",
+              "match": "text",
+              "answers": [
+                "Boolean"
+              ],
+              "modelAnswer": {
+                "en": "Boolean",
+                "zh": "Boolean"
+              },
+              "explanation": {
+                "en": "Availability is represented as one of two logical states.",
+                "zh": "是否可借用用两种逻辑状态之一表示。"
+              },
+              "id": "mock-1-ddd-q01-p03"
+            }
+          ],
+          "id": "mock-1-ddd-q01"
+        },
+        {
+          "title": {
+            "en": "Model a neighbourhood lending service",
+            "zh": "为社区借用服务建模"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Enter the foreign-key field in Listing.",
+                "zh": "输入 Listing 中的外键字段名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-keys",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "LenderID"
+              ],
+              "modelAnswer": {
+                "en": "LenderID",
+                "zh": "LenderID"
+              },
+              "explanation": {
+                "en": "Listing.LenderID links each item listing to the lender’s record.",
+                "zh": "Listing.LenderID 把每条物品记录关联到提供者记录。"
+              },
+              "id": "mock-1-ddd-q02-p01"
+            },
+            {
+              "prompt": {
+                "en": "Each listing has one lender, and a lender may have several listings. Select ONE relationship from Lender to Listing.",
+                "zh": "每条物品记录对应一个提供者，而每个提供者可提供多件物品。选择从 Lender 到 Listing 的关系。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-keys",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "One-to-one",
+                  "zh": "一对一"
+                },
+                {
+                  "en": "Many-to-many",
+                  "zh": "多对多"
+                },
+                {
+                  "en": "One-to-many",
+                  "zh": "一对多"
+                },
+                {
+                  "en": "No relationship",
+                  "zh": "没有关系"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "One-to-many",
+                "zh": "一对多"
+              },
+              "explanation": {
+                "en": "One lender can be referenced by multiple Listing records.",
+                "zh": "一个提供者可以被多条 Listing 记录引用。"
+              },
+              "id": "mock-1-ddd-q02-p02"
+            },
+            {
+              "prompt": {
+                "en": "How many supplied listings belong to lender M1? Enter a number.",
+                "zh": "给定物品记录中有几条属于 M1？只填数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-tables",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "2"
+              ],
+              "modelAnswer": {
+                "en": "2",
+                "zh": "2"
+              },
+              "explanation": {
+                "en": "I22 and I23 contain LenderID M1.",
+                "zh": "I22 和 I23 的 LenderID 都是 M1。"
+              },
+              "id": "mock-1-ddd-q02-p03"
+            },
+            {
+              "prompt": {
+                "en": "Lender contains M1, M2 and M3 only. Select ONE proposed insertion that breaks referential integrity.",
+                "zh": "Lender 只有 M1、M2、M3。选择一项会破坏参照完整性的拟插入数据。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-keys",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "A new listing whose LenderID is M2",
+                  "zh": "LenderID 为 M2 的新物品记录"
+                },
+                {
+                  "en": "A new listing whose LenderID is M8",
+                  "zh": "LenderID 为 M8 的新物品记录"
+                },
+                {
+                  "en": "A new listing whose LenderID is M1",
+                  "zh": "LenderID 为 M1 的新物品记录"
+                },
+                {
+                  "en": "A new listing whose LenderID is M3",
+                  "zh": "LenderID 为 M3 的新物品记录"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "A new listing whose LenderID is M8",
+                "zh": "LenderID 为 M8 的新物品记录"
+              },
+              "explanation": {
+                "en": "M8 has no corresponding primary-key value in Lender.",
+                "zh": "Lender 中没有与 M8 对应的主键值。"
+              },
+              "id": "mock-1-ddd-q02-p04"
+            }
+          ],
+          "context": {
+            "en": "Lender has LenderID, Name and Area. Listing is shown below; ListingID is its primary key. All records are fictional.",
+            "zh": "Lender 有 LenderID、Name、Area 字段。Listing 如下，主键为 ListingID。所有记录均为虚构。"
+          },
+          "table": {
+            "headers": [
+              {
+                "en": "ListingID",
+                "zh": "ListingID"
+              },
+              {
+                "en": "LenderID",
+                "zh": "LenderID"
+              },
+              {
+                "en": "Item",
+                "zh": "物品"
+              },
+              {
+                "en": "Fee (£)",
+                "zh": "费用（英镑）"
+              },
+              {
+                "en": "Available",
+                "zh": "可借用"
+              }
+            ],
+            "rows": [
+              [
+                "I21",
+                "M2",
+                "Drill",
+                "7",
+                "True"
+              ],
+              [
+                "I22",
+                "M1",
+                "Tent",
+                "9",
+                "True"
+              ],
+              [
+                "I23",
+                "M1",
+                "Saw",
+                "7",
+                "False"
+              ],
+              [
+                "I24",
+                "M3",
+                "Pump",
+                "4",
+                "True"
+              ]
+            ]
+          },
+          "id": "mock-1-ddd-q02"
+        },
+        {
+          "title": {
+            "en": "Filter available items and predict output",
+            "zh": "筛选可借物品并预测结果"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter AND or OR so both conditions must hold.",
+                "zh": "空 A：输入 AND 或 OR，让两个条件都必须成立。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "AND"
+              ],
+              "modelAnswer": {
+                "en": "AND",
+                "zh": "AND"
+              },
+              "explanation": {
+                "en": "A result must be available and cost less than 9, so both conditions are required.",
+                "zh": "结果必须既可借用又费用小于 9，因此两个条件都须成立。"
+              },
+              "id": "mock-1-ddd-q03-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter ASC or DESC so the lowest fee appears first.",
+                "zh": "空 B：输入 ASC 或 DESC，让最低费用先出现。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "ASC"
+              ],
+              "modelAnswer": {
+                "en": "ASC",
+                "zh": "ASC"
+              },
+              "explanation": {
+                "en": "Ascending order puts smaller numeric fees first.",
+                "zh": "升序把较小的数值费用放在前面。"
+              },
+              "id": "mock-1-ddd-q03-p02"
+            },
+            {
+              "prompt": {
+                "en": "Gap C: enter only the field name used to sort equal-fee records alphabetically by item name.",
+                "zh": "空 C：只输入一个字段名，使相同费用的记录按物品名的字母顺序排序。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "Item"
+              ],
+              "modelAnswer": {
+                "en": "Item",
+                "zh": "Item"
+              },
+              "explanation": {
+                "en": "Item is the secondary sort field after Fee.",
+                "zh": "Item 是 Fee 之后的第二排序字段。"
+              },
+              "id": "mock-1-ddd-q03-p03"
+            },
+            {
+              "prompt": {
+                "en": "With the gaps correct, how many rows are returned? Enter a number.",
+                "zh": "空格正确补全后，返回几行？只填数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "2"
+              ],
+              "modelAnswer": {
+                "en": "2",
+                "zh": "2"
+              },
+              "explanation": {
+                "en": "Drill is available for 7 and Pump for 4. Tent costs 9, and Saw is unavailable.",
+                "zh": "Drill 可借且费用为 7，Pump 为 4；Tent 费用等于 9，Saw 不可借。"
+              },
+              "id": "mock-1-ddd-q03-p04"
+            },
+            {
+              "prompt": {
+                "en": "Enter only the Item value in the first returned row.",
+                "zh": "只输入第一条返回记录的 Item 值。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "Pump"
+              ],
+              "modelAnswer": {
+                "en": "Pump",
+                "zh": "Pump"
+              },
+              "explanation": {
+                "en": "Pump has the lowest matching fee, 4.",
+                "zh": "Pump 在符合条件的记录中费用最低，为 4。"
+              },
+              "id": "mock-1-ddd-q03-p05"
+            }
+          ],
+          "code": "SELECT Item, Fee\nFROM Listing\nWHERE Available = TRUE [A] Fee < 9\nORDER BY Fee [B], [C] ASC;",
+          "table": {
+            "headers": [
+              {
+                "en": "ListingID",
+                "zh": "ListingID"
+              },
+              {
+                "en": "LenderID",
+                "zh": "LenderID"
+              },
+              {
+                "en": "Item",
+                "zh": "物品"
+              },
+              {
+                "en": "Fee (£)",
+                "zh": "费用（英镑）"
+              },
+              {
+                "en": "Available",
+                "zh": "可借用"
+              }
+            ],
+            "rows": [
+              [
+                "I21",
+                "M2",
+                "Drill",
+                "7",
+                "True"
+              ],
+              [
+                "I22",
+                "M1",
+                "Tent",
+                "9",
+                "True"
+              ],
+              [
+                "I23",
+                "M1",
+                "Saw",
+                "7",
+                "False"
+              ],
+              [
+                "I24",
+                "M3",
+                "Pump",
+                "4",
+                "True"
+              ]
+            ]
+          },
+          "id": "mock-1-ddd-q03"
+        },
+        {
+          "title": {
+            "en": "Join lenders to their items",
+            "zh": "连接提供者与物品"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter only the qualified Listing field used in the matching-key condition.",
+                "zh": "空 A：只输入匹配键条件中使用的 Listing 完整字段名。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "Listing.LenderID"
+              ],
+              "modelAnswer": {
+                "en": "Listing.LenderID",
+                "zh": "Listing.LenderID"
+              },
+              "explanation": {
+                "en": "The lender’s primary key must equal the listing’s foreign key.",
+                "zh": "提供者的主键必须与物品记录的外键相等。"
+              },
+              "id": "mock-1-ddd-q04-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter AND or OR so the join, area and availability conditions must all hold.",
+                "zh": "空 B：输入 AND 或 OR，使连接、地区与可借状态三个条件都必须成立。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "AND"
+              ],
+              "modelAnswer": {
+                "en": "AND",
+                "zh": "AND"
+              },
+              "explanation": {
+                "en": "AND combines the independent restrictions without weakening the key match.",
+                "zh": "AND 同时实施各项限制，不会放宽键匹配条件。"
+              },
+              "id": "mock-1-ddd-q04-p02"
+            },
+            {
+              "prompt": {
+                "en": "Enter only the Name in the first result row, using A–Z name order.",
+                "zh": "按照姓名 A–Z 顺序，只输入第一行的 Name 值。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "Iona"
+              ],
+              "modelAnswer": {
+                "en": "Iona",
+                "zh": "Iona"
+              },
+              "explanation": {
+                "en": "The matching lenders are Iona and Niamh; Iona comes first.",
+                "zh": "符合条件的提供者是 Iona 与 Niamh；Iona 排在前面。"
+              },
+              "id": "mock-1-ddd-q04-p03"
+            },
+            {
+              "prompt": {
+                "en": "Enter only the Item in the last result row.",
+                "zh": "只输入最后一行的 Item 值。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "match": "output",
+              "answers": [
+                "Pump"
+              ],
+              "modelAnswer": {
+                "en": "Pump",
+                "zh": "Pump"
+              },
+              "explanation": {
+                "en": "Niamh’s available item is Pump; that row follows Iona’s Tent.",
+                "zh": "Niamh 的可借物品是 Pump；该行排在 Iona 的 Tent 后面。"
+              },
+              "id": "mock-1-ddd-q04-p04"
+            },
+            {
+              "prompt": {
+                "en": "If the matching-key condition were removed but both filters remained, select ONE reason the result could be wrong.",
+                "zh": "如果删去匹配键条件，但保留两个筛选条件，选择结果可能错误的一项原因。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "SQL would automatically guess each item’s owner correctly.",
+                  "zh": "SQL 会自动正确猜出每件物品的提供者。"
+                },
+                {
+                  "en": "The filter would turn every available value to False.",
+                  "zh": "筛选会把所有 Available 值变成 False。"
+                },
+                {
+                  "en": "A North-area lender could be paired with another lender’s available item.",
+                  "zh": "North 地区的提供者可能被配到其他提供者的可借物品。"
+                },
+                {
+                  "en": "Every fee would be rounded up.",
+                  "zh": "所有费用都会向上取整。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "A North-area lender could be paired with another lender’s available item.",
+                "zh": "North 地区的提供者可能被配到其他提供者的可借物品。"
+              },
+              "explanation": {
+                "en": "Without the join predicate, table combinations are not restricted to the real lender–listing relationship.",
+                "zh": "没有连接条件，表之间的组合就不再限制为真实的提供者—物品关联。"
+              },
+              "id": "mock-1-ddd-q04-p05"
+            }
+          ],
+          "context": {
+            "en": "Lender contains M1: Iona, North; M2: Tariq, West; M3: Niamh, North. Listing is shown below. Use ordinary A–Z name order.",
+            "zh": "Lender 保存 M1：Iona，North；M2：Tariq，West；M3：Niamh，North。Listing 如下。姓名按通常的 A–Z 顺序排序。"
+          },
+          "code": "SELECT Lender.Name, Listing.Item\nFROM Lender, Listing\nWHERE Lender.LenderID = [A]\n  AND Lender.Area = 'North'\n  [B] Listing.Available = TRUE\nORDER BY Lender.Name ASC, Listing.Item ASC;",
+          "table": {
+            "headers": [
+              {
+                "en": "ListingID",
+                "zh": "ListingID"
+              },
+              {
+                "en": "LenderID",
+                "zh": "LenderID"
+              },
+              {
+                "en": "Item",
+                "zh": "物品"
+              },
+              {
+                "en": "Fee (£)",
+                "zh": "费用（英镑）"
+              },
+              {
+                "en": "Available",
+                "zh": "可借用"
+              }
+            ],
+            "rows": [
+              [
+                "I21",
+                "M2",
+                "Drill",
+                "7",
+                "True"
+              ],
+              [
+                "I22",
+                "M1",
+                "Tent",
+                "9",
+                "True"
+              ],
+              [
+                "I23",
+                "M1",
+                "Saw",
+                "7",
+                "False"
+              ],
+              [
+                "I24",
+                "M3",
+                "Pump",
+                "4",
+                "True"
+              ]
+            ]
+          },
+          "id": "mock-1-ddd-q04"
+        },
+        {
+          "title": {
+            "en": "Update, insert and delete precisely",
+            "zh": "准确更新、插入与删除"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Gap A: enter only the whole-number fee requested for I21.",
+                "zh": "空 A：只输入 I21 要修改成的整数费用。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-changes",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "8"
+              ],
+              "modelAnswer": {
+                "en": "8",
+                "zh": "8"
+              },
+              "explanation": {
+                "en": "The target record is fixed by WHERE, and the requested new Fee is 8.",
+                "zh": "WHERE 指定目标记录，要求的新 Fee 为 8。"
+              },
+              "id": "mock-1-ddd-q05-p01"
+            },
+            {
+              "prompt": {
+                "en": "Gap B: enter the one SQL keyword before the supplied new values.",
+                "zh": "空 B：输入给定新值前的一个 SQL 关键字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-changes",
+              "skill": "application",
+              "match": "text",
+              "answers": [
+                "VALUES"
+              ],
+              "modelAnswer": {
+                "en": "VALUES",
+                "zh": "VALUES"
+              },
+              "explanation": {
+                "en": "VALUES supplies the record data in the same order as the listed fields.",
+                "zh": "VALUES 按列出的字段顺序提供记录数据。"
+              },
+              "id": "mock-1-ddd-q05-p02"
+            },
+            {
+              "prompt": {
+                "en": "Starting with the four original listings, execute only the DELETE line. How many records remain? Enter a number.",
+                "zh": "从原来的四条物品记录开始，只执行 DELETE 这一行。还剩几条？只填数字。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-changes",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "3"
+              ],
+              "modelAnswer": {
+                "en": "3",
+                "zh": "3"
+              },
+              "explanation": {
+                "en": "Only I23 is unavailable, so that one record is deleted and three remain.",
+                "zh": "只有 I23 不可借用，因此删除一条，还剩三条。"
+              },
+              "id": "mock-1-ddd-q05-p03"
+            }
+          ],
+          "context": {
+            "en": "These are independent practice operations. Change I21’s fee to £8; insert the supplied item; and consider the DELETE separately from the original four rows.",
+            "zh": "这些是独立的练习操作。把 I21 费用改为 £8；插入给定物品；DELETE 另从原始四行开始考虑。"
+          },
+          "code": "UPDATE Listing SET Fee = [A] WHERE ListingID = 'I21';\nINSERT INTO Listing (ListingID, LenderID, Item, Fee, Available)\n  [B] ('I25', 'M2', 'Ladder', 6, TRUE);\nDELETE FROM Listing WHERE Available = FALSE;",
+          "id": "mock-1-ddd-q05"
+        },
+        {
+          "title": {
+            "en": "Design useful validation",
+            "zh": "设计有用的验证"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "Fee accepts whole numbers from 0 to 30 inclusive. Select ONE suitable rule.",
+                "zh": "Fee 接受 0 至 30 的整数，包含两端。选择一项合适规则。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-validation",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Only check that a value is present.",
+                  "zh": "只检查是否有值。"
+                },
+                {
+                  "en": "Use a whole-number field with a range check of 0–30.",
+                  "zh": "使用整数字段并设 0–30 范围检查。"
+                },
+                {
+                  "en": "Accept every negative value.",
+                  "zh": "接受所有负数。"
+                },
+                {
+                  "en": "Allow only text longer than 30 characters.",
+                  "zh": "只允许超过 30 个字符的文本。"
+                }
+              ],
+              "correct": 1,
+              "modelAnswer": {
+                "en": "Use a whole-number field with a range check of 0–30.",
+                "zh": "使用整数字段并设 0–30 范围检查。"
+              },
+              "explanation": {
+                "en": "Both the whole-number type and the stated inclusive limits must be respected.",
+                "zh": "必须同时遵守整数字段类型和给定的包含端点的范围。"
+              },
+              "id": "mock-1-ddd-q06-p01"
+            },
+            {
+              "prompt": {
+                "en": "Enter the largest permitted Fee for an upper-boundary test.",
+                "zh": "输入用于上边界测试的最大合法 Fee 值。"
+              },
+              "type": "input",
+              "marks": 1,
+              "topic": "db-validation",
+              "skill": "application",
+              "match": "numeric",
+              "answers": [
+                "30"
+              ],
+              "modelAnswer": {
+                "en": "30",
+                "zh": "30"
+              },
+              "explanation": {
+                "en": "The upper boundary is 30 and is valid because the limit is inclusive.",
+                "zh": "上边界为 30，而且由于包含端点，它是合法值。"
+              },
+              "id": "mock-1-ddd-q06-p02"
+            },
+            {
+              "prompt": {
+                "en": "ListingID must contain exactly 3 characters. Select ONE input that fails this field-length rule.",
+                "zh": "ListingID 必须恰好有 3 个字符。选择一个不符合该字段长度规则的输入。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-validation",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "I26",
+                  "zh": "I26"
+                },
+                {
+                  "en": "X10",
+                  "zh": "X10"
+                },
+                {
+                  "en": "I2",
+                  "zh": "I2"
+                },
+                {
+                  "en": "A99",
+                  "zh": "A99"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "I2",
+                "zh": "I2"
+              },
+              "explanation": {
+                "en": "I2 contains two characters; each other option contains three.",
+                "zh": "I2 只有两个字符，其他选项都有三个。"
+              },
+              "id": "mock-1-ddd-q06-p03"
+            }
+          ],
+          "id": "mock-1-ddd-q06"
+        },
+        {
+          "title": {
+            "en": "Check output and personal-data handling",
+            "zh": "检查输出与个人信息处理"
+          },
+          "parts": [
+            {
+              "prompt": {
+                "en": "The expected query result is exactly I21 and I24. Select ONE test result that confirms this requirement.",
+                "zh": "预期查询结果必须恰好为 I21 和 I24。选择一项能确认此要求的测试结果。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-select",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "The query returns I21 and I22, which is still two records.",
+                  "zh": "查询返回 I21 和 I22，仍是两条。"
+                },
+                {
+                  "en": "The query returns I21, I24 and I23.",
+                  "zh": "查询返回 I21、I24、I23。"
+                },
+                {
+                  "en": "The query returns I21 and I24, with the required fields and no extra records.",
+                  "zh": "查询返回 I21 和 I24，包含所需字段，且没有额外记录。"
+                },
+                {
+                  "en": "The query window opens without showing records.",
+                  "zh": "查询窗口能打开，但不显示记录。"
+                }
+              ],
+              "correct": 2,
+              "modelAnswer": {
+                "en": "The query returns I21 and I24, with the required fields and no extra records.",
+                "zh": "查询返回 I21 和 I24，包含所需字段，且没有额外记录。"
+              },
+              "explanation": {
+                "en": "Correctness needs the required records and fields, not merely a matching row count or an open window.",
+                "zh": "正确性要求记录与字段都符合要求，而不只是行数相同或窗口能打开。"
+              },
+              "id": "mock-1-ddd-q07-p01"
+            },
+            {
+              "prompt": {
+                "en": "The service reviews old personal contact records. Select ONE action consistent with storage limitation.",
+                "zh": "服务方复查旧的个人联系记录。选择一项符合存储期限限制原则的做法。"
+              },
+              "type": "choice",
+              "marks": 1,
+              "topic": "db-data-protection",
+              "skill": "application",
+              "options": [
+                {
+                  "en": "Review retention needs and erase or anonymise personal information when it is no longer necessary.",
+                  "zh": "复查保留需要，在个人信息不再必要时删除或匿名化。"
+                },
+                {
+                  "en": "Keep identifiable records forever just because storage is cheap.",
+                  "zh": "只因存储便宜，就永久保存可识别身份的记录。"
+                },
+                {
+                  "en": "Publish old contact details so the organisation no longer has to protect them.",
+                  "zh": "公开旧联系方式，让机构不再需要保护它们。"
+                },
+                {
+                  "en": "Keep every record indefinitely without checking any purpose.",
+                  "zh": "不检查任何用途，无限期保留所有记录。"
+                }
+              ],
+              "correct": 0,
+              "modelAnswer": {
+                "en": "Review retention needs and erase or anonymise personal information when it is no longer necessary.",
+                "zh": "复查保留需要，在个人信息不再必要时删除或匿名化。"
+              },
+              "explanation": {
+                "en": "Storage limitation links retention to necessity. Review the purpose and any relevant retention obligations rather than keeping identifiable records indefinitely.",
+                "zh": "存储期限限制把保存与必要性联系起来。应复查用途及相关保留义务，而不是无限期保存可识别身份的记录。"
+              },
+              "id": "mock-1-ddd-q07-p02"
+            }
+          ],
+          "id": "mock-1-ddd-q07"
+        }
+      ]
+    }
+  ]
+}
